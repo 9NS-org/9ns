@@ -272,6 +272,18 @@ struct ValidatorRun {
     int exitCode = -1;
     QString output;
 };
+bool pythonExpectsPosixPaths(const QString& python) {
+    QProcess probe;
+    probe.start(python, {QStringLiteral("-c"), QStringLiteral("import sys; print(sys.platform)")});
+    if (!probe.waitForFinished(5000)) return false;
+    const QString platform = QString::fromLocal8Bit(probe.readAllStandardOutput()).trimmed();
+    return platform == QStringLiteral("msys") || platform == QStringLiteral("cygwin");
+}
+
+QString forPython(const QString& path, bool posixPaths) {
+    if (!posixPaths || path.size() < 2 || path.at(1) != QLatin1Char(':')) return path;
+    return QLatin1Char('/') + path.left(1).toLower() + path.mid(2);
+}
 
 ValidatorRun runTranslationValidator(const QString& python, const QString& sourceRoot,
                                      const QString& fixtureRoot) {
@@ -280,8 +292,10 @@ ValidatorRun runTranslationValidator(const QString& python, const QString& sourc
     const QString script = QDir(sourceRoot).filePath(QStringLiteral("scripts/validate_translations.py"));
     const QString inventory = QDir(fixtureRoot).filePath(QStringLiteral("source-inventory.ts"));
     const QString translations = QDir(fixtureRoot).filePath(QStringLiteral("translations"));
-    process.start(python, {script, QStringLiteral("--source-inventory"), inventory,
-                           QStringLiteral("--translations-dir"), translations});
+    const bool posixPaths = pythonExpectsPosixPaths(python);
+    process.start(python, {forPython(script, posixPaths), QStringLiteral("--source-inventory"),
+                           forPython(inventory, posixPaths), QStringLiteral("--translations-dir"),
+                           forPython(translations, posixPaths)});
     result.started = process.waitForStarted(5000);
     if (result.started) {
         result.finished = process.waitForFinished(30000);
