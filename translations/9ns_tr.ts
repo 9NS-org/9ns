@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>Yeni DNS sorgularını kaydetmek için Motoru Başlat’a tıklayın.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>%1 bağlantı noktası dinleniyor. Windows sistem DNS’i için 53 gerekir.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows DNS kurulumu başarısız oldu. Günlüğü inceleyin.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Windows sorguları için Ayarlar → DNS altında sistem DNS’ini açın ve motoru yeniden başlatın.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>&amp;Sistem Tanılama Günlüğünü Görüntüle</translation>
+        <source>View L&amp;og</source>
+        <translation>&amp;Günlüğü göster</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>Sistem Günlüğü</translation>
+        <source>Log</source>
+        <translation>Günlük</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>Yönlendirme proxy&apos;si: başarısız (Sistem Günlüğü&apos;ne bakın)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>Yönlendirme hatası (Günlük bölümüne bakın)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>Hızlı kılavuz</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. Kurala “example.com engeli” gibi bir ad verin.</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. Her satıra https:// ve sayfa yolu olmadan bir alan adı girin. *.example.com hem example.com hem de tüm alt alanlarını kapsar.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. Bir siteyi engellemek için “%1” seçeneğini seçin. NXDOMAIN ve diğer ayarlar aynı kalsın.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. Kuralı kaydedin, ardından değişiklikleri kaydetmek için ana pencerede Ctrl+S tuşlarına basın.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>Bu adları sorgulayacak sunucuyu veya sunucu grubunu seçin.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN uygulamalara alan adının bulunamadığını bildirir.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>Bu adlar için kullanılacak IP adresini girin. Örneğin yazıcınızın adresini kullanabilirsiniz.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows bu adları sistem DNS ayarlarıyla sorgular.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>Genel</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>Proxy sunucuları</translation></message>
+    <message><source>Windows Service</source><translation>Windows hizmeti</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>Günlükte ara (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>Tüm düzeyler</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>Bu görünümdeki tüm kayıtları temizle. Günlük dosyaları korunur.</translation></message>
+    <message><source>Copy results</source><translation>Sonuçları kopyala</translation></message>
+    <message><source>Latest</source><translation>En sona git</translation></message>
+    <message><source>Waiting for log entries…</source><translation>Kayıtlar bekleniyor…</translation></message>
+    <message><source>No matching entries</source><translation>Eşleşme yok</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

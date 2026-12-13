@@ -259,7 +259,8 @@ bool writeNameServer(const GUID& guid, const std::wstring& adapterName, const st
                     if (protected_paths::isSafeAddressToken(item)) {
                         if (item.find(L':') != std::wstring::npos) {
                             if (!hasV6) {
-                                if (executeNetsh(L"interface ipv6 set dnsservers name=\"" + adapterName + L"\" static " + item + L" primary")) {
+                                const auto options = item == L"::1" ? L" primary validate=no" : L" primary";
+                                if (executeNetsh(L"interface ipv6 set dnsservers name=\"" + adapterName + L"\" static " + item + options)) {
                                     ok = true;
                                 }
                                 hasV6 = true;
@@ -268,7 +269,8 @@ bool writeNameServer(const GUID& guid, const std::wstring& adapterName, const st
                             }
                         } else if (item.find(L'.') != std::wstring::npos) {
                             if (!hasV4) {
-                                if (executeNetsh(L"interface ipv4 set dnsservers name=\"" + adapterName + L"\" static " + item + L" primary")) {
+                                const auto options = item == L"127.0.0.1" ? L" primary validate=no" : L" primary";
+                                if (executeNetsh(L"interface ipv4 set dnsservers name=\"" + adapterName + L"\" static " + item + options)) {
                                     ok = true;
                                 }
                                 hasV4 = true;

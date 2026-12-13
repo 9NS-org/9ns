@@ -12,6 +12,7 @@
     <file alias="icons/flush.svg">icons/flush.svg</file>
     <file alias="icons/clear.svg">icons/clear.svg</file>
     <file alias="icons/globe.svg">icons/globe.svg</file>
+    <file alias="icons/resolver-checked.svg">icons/resolver-checked.svg</file>
     <file alias="icons/wizard.svg">icons/wizard.svg</file>
     <file alias="icons/add.svg">icons/add.svg</file>
     <file alias="icons/folder.svg">icons/folder.svg</file>

@@ -9,11 +9,10 @@
 
 namespace {
 
-// With system DNS on, a host name in a DoH URL is resolved through this proxy, which needs that
-// same upstream. Only an IP literal avoids the loop.
+// Without a bootstrap IP, resolving the DoH host via system DNS can loop back to this proxy.
 void warnAboutHostNames(const Config& config, Logger& logger) {
     for (const auto& up : config.upstreams) {
-        if (up.type != "doh" || up.address.size() <= 8) {
+        if (up.type != "doh" || up.address.size() <= 8 || !up.bootstrapIps.empty()) {
             continue;
         }
         const std::string rest = up.address.substr(8);  // validated to start with "https://"
@@ -43,11 +42,12 @@ void Engine::recoverSystemDns() {
     systemDns_.restoreLeftover();
 }
 
-void Engine::start(const Config& config) {
+void Engine::start(const Config& config, Resolver::EventSink sink) {
     stop();
     config_ = config;
 
     auto resolver = std::make_unique<Resolver>(config, logger_);
+    resolver->setEventSink(std::move(sink));
     auto proxy = std::make_unique<Proxy>(*resolver, logger_, config.listenPort);
     proxy->start();
     resolver_ = std::move(resolver);

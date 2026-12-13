@@ -4,6 +4,7 @@
 
 #include <chrono>
 #include <memory>
+#include <mutex>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -78,17 +79,10 @@ public:
         const bool proxied = winHttpProxyName(upstreamProxy(), 8080, proxyName, error);
         // A configured proxy that WinHTTP cannot use must fail, never fall back to direct.
         if (upstreamProxy().enabled && !proxied) return false;
-        WinHttpHandle session(WinHttpOpen(L"9NS/1.0",
-                                          proxied ? WINHTTP_ACCESS_TYPE_NAMED_PROXY : WINHTTP_ACCESS_TYPE_NO_PROXY,
-                                          proxied ? proxyName.c_str() : WINHTTP_NO_PROXY_NAME,
-                                          WINHTTP_NO_PROXY_BYPASS, 0));
-        if (!session.get()) {
-            error = "cannot open HTTP session (error " + std::to_string(GetLastError()) + ")";
-            return false;
-        }
-        WinHttpSetTimeouts(session.get(), kDohTimeoutMs, kDohTimeoutMs, kDohTimeoutMs, kDohTimeoutMs);
+        const auto session = getSession(proxied, proxyName, error);
+        if (!session) return false;
 
-        WinHttpHandle conn(WinHttpConnect(session.get(), host_.c_str(), port_, 0));
+        WinHttpHandle conn(WinHttpConnect(session, host_.c_str(), port_, 0));
         if (!conn.get()) {
             error = "cannot connect to DoH server (error " + std::to_string(GetLastError()) + ")";
             return false;
@@ -117,7 +111,7 @@ public:
                 // systems fall back to connecting to the IP literal: TLS verification
                 // then names the address and fails closed unless its certificate
                 // covers it. Certificate verification is never disabled.
-                WinHttpHandle ipConn(WinHttpConnect(session.get(), bootstrap.c_str(), port_, 0));
+                WinHttpHandle ipConn(WinHttpConnect(session, bootstrap.c_str(), port_, 0));
                 if (!ipConn.get()) {
                     error = "cannot connect to DoH server (error " + std::to_string(GetLastError()) + ")";
                     return false;
@@ -134,8 +128,11 @@ public:
             }
         }
 
-        DWORD http2Flag = WINHTTP_PROTOCOL_FLAG_HTTP2;
-        WinHttpSetOption(request.get(), WINHTTP_OPTION_ENABLE_HTTP_PROTOCOL, &http2Flag, sizeof(http2Flag));
+        DWORD disabled = WINHTTP_DISABLE_COOKIES;
+        if (!WinHttpSetOption(request.get(), WINHTTP_OPTION_DISABLE_FEATURE, &disabled, sizeof(disabled))) {
+            error = "cannot disable cookies for DoH request";
+            return false;
+        }
 
         std::wstring headers = L"Content-Type: application/dns-message\r\nAccept: application/dns-message\r\nHost: " + host_ + L"\r\n";
         const DWORD size = static_cast<DWORD>(query.size());
@@ -194,6 +191,27 @@ public:
     }
 
 private:
+    HINTERNET getSession(bool proxied, const std::wstring& proxyName, std::string& error) {
+        std::lock_guard<std::mutex> lock(sessionMutex_);
+        if (session_.get()) return session_.get();
+        WinHttpHandle session(WinHttpOpen(L"9NS/1.0",
+                                          proxied ? WINHTTP_ACCESS_TYPE_NAMED_PROXY : WINHTTP_ACCESS_TYPE_NO_PROXY,
+                                          proxied ? proxyName.c_str() : WINHTTP_NO_PROXY_NAME,
+                                          WINHTTP_NO_PROXY_BYPASS, 0));
+        if (!session.get() || !WinHttpSetTimeouts(session.get(), kDohTimeoutMs, kDohTimeoutMs,
+                                                   kDohTimeoutMs, kDohTimeoutMs)) {
+            error = "cannot initialize HTTP session (error " + std::to_string(GetLastError()) + ")";
+            return nullptr;
+        }
+        DWORD http2Flag = WINHTTP_PROTOCOL_FLAG_HTTP2;
+        WinHttpSetOption(session.get(), WINHTTP_OPTION_ENABLE_HTTP_PROTOCOL, &http2Flag, sizeof(http2Flag));
+        session_ = std::move(session);
+        return session_.get();
+    }
+
+    std::mutex sessionMutex_;
+    WinHttpHandle session_{nullptr};
+
     void parseUrl(const std::string& url) {
         const std::wstring wide = widen(url);
         URL_COMPONENTS parts{};

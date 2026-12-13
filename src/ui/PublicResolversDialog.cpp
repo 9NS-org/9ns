@@ -246,6 +246,7 @@ void PublicResolversDialog::buildUi() {
         tr("Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection."));
     table_->setStyleSheet(QStringLiteral(
         "QTableWidget::item:hover { background-color: #edf4fa; }"
+        "QTableWidget::indicator:checked { image: url(:/icons/resolver-checked.svg); }"
         "QTableWidget::item:selected { background-color: #cfe6f7; color: #17324d; }"));
     table_->setSortingEnabled(false);
     connect(table_, &QTableWidget::itemSelectionChanged, this, &PublicResolversDialog::onSelectionChanged);

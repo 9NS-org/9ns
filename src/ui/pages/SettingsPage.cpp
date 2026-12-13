@@ -3,43 +3,181 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QFormLayout>
-#include <QGroupBox>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSpinBox>
+#include <QTabBar>
+#include <QTabWidget>
 #include <QVBoxLayout>
 
+#include "ui/FormFields.h"
 #include "ui/Localization.h"
 #include "ui/Theme.h"
+
+namespace {
+
+QVBoxLayout* addTab(QTabWidget* tabs, const QString& title) {
+    auto* scroll = new QScrollArea(tabs);
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    auto* body = new QWidget;
+    body->setObjectName(QStringLiteral("settingsBody"));
+    auto* layout = new QVBoxLayout(body);
+    layout->setContentsMargins(8, 12, 8, 8);
+    layout->setSpacing(12);
+    layout->setAlignment(Qt::AlignTop);
+    scroll->setWidget(body);
+    tabs->addTab(scroll, title);
+    return layout;
+}
+
+QVBoxLayout* section(QVBoxLayout* parent, const QString& title, const QString& icon) {
+    auto* card = new QFrame;
+    card->setObjectName(QStringLiteral("settingsCard"));
+    card->setAccessibleName(title);
+    auto* layout = new QVBoxLayout(card);
+    layout->setContentsMargins(18, 14, 18, 16);
+    layout->setSpacing(12);
+    auto* heading = new QHBoxLayout;
+    const QIcon image(QStringLiteral(":/icons/%1.svg").arg(icon));
+    if (!image.isNull()) {
+        auto* symbol = new QLabel(card);
+        symbol->setPixmap(image.pixmap(18, 18));
+        heading->addWidget(symbol);
+    }
+    auto* label = new QLabel(title, card);
+    label->setObjectName(QStringLiteral("settingsHeading"));
+    label->setFont(Theme::titleFont());
+    label->setWordWrap(true);
+    heading->addWidget(label, 1);
+    layout->addLayout(heading);
+    parent->addWidget(card);
+    return layout;
+}
+
+QFormLayout* form(QVBoxLayout* section, QCheckBox* toggle = nullptr) {
+    auto* layout = new QFormLayout;
+    layout->setRowWrapPolicy(QFormLayout::WrapLongRows);
+    layout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+    layout->setHorizontalSpacing(20);
+    layout->setVerticalSpacing(10);
+    if (toggle) {
+        auto* fields = new QWidget;
+        fields->setLayout(layout);
+        layout->setContentsMargins(0, 0, 0, 0);
+        section->addWidget(fields);
+        const auto updateFields = [fields](bool enabled) {
+            fields->setEnabled(enabled);
+            fields->setVisible(enabled);
+        };
+        QObject::connect(toggle, &QCheckBox::toggled, fields, updateFields);
+        updateFields(toggle->isChecked());
+    } else {
+        section->addLayout(layout);
+    }
+    return layout;
+}
+
+QSpinBox* numberField(QWidget* parent, int minimum, int maximum, const QString& name = {}) {
+    auto* field = new QSpinBox(parent);
+    field->setObjectName(name);
+    field->setRange(minimum, maximum);
+    field->setButtonSymbols(QAbstractSpinBox::NoButtons);
+    field->setMaximumWidth(160);
+    return field;
+}
+
+int defaultProxyPort(const QString& type) {
+    return type == QStringLiteral("http") ? 8080 : 1080;
+}
+
+QLabel* hint(const QString& text) {
+    auto* label = new QLabel(text);
+    label->setWordWrap(true);
+    label->setProperty("hint", true);
+    return label;
+}
+
+}  // namespace
 
 SettingsPage::SettingsPage(QWidget* parent) : QWidget(parent) {
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
 
-    auto* scroll = new QScrollArea(this);
-    scroll->setWidgetResizable(true);
-    scroll->setFrameShape(QFrame::NoFrame);
-    auto* body = new QWidget(scroll);
-    auto* root = new QVBoxLayout(body);
-    root->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal());
-    root->setSpacing(Theme::spacingNormal());
+    auto* tabs = new QTabWidget(this);
+    tabs->setDocumentMode(true);
+    tabs->setUsesScrollButtons(true);
+    tabs->setElideMode(Qt::ElideNone);
+    tabs->tabBar()->setExpanding(false);
+    outer->addWidget(tabs, 1);
+    auto* general = addTab(tabs, tr("General"));
+    auto* dns = addTab(tabs, tr("DNS"));
+    auto* proxies = addTab(tabs, tr("Proxies"));
+    auto* service = addTab(tabs, tr("Windows Service"));
+    if (!Theme::isHighContrast()) {
+        setStyleSheet(QStringLiteral(R"(
+            QWidget#settingsBody, QScrollArea { background: #f8fafc; }
+            QTabBar::tab { padding: 10px 14px; color: #475569; border-bottom: 3px solid #e2e8f0; }
+            QTabBar::tab:hover { background: #f0fdfa; }
+            QTabBar::tab:selected { color: #0f766e; background: #f0fdfa; border-color: #0d9488; }
+            QTabBar::tab:selected:focus { background: #ccfbf1; }
+            QFrame#settingsCard { background: white; border: 1px solid #dce4ed; border-radius: 10px; }
+            QLabel { color: #334155; }
+            QLabel#settingsHeading { color: #0f172a; font-size: 15px; font-weight: bold; }
+            QLabel[hint="true"] { color: #526379; }
+            QCheckBox::indicator:checked { image: url(:/icons/resolver-checked.svg); }
+            QCheckBox:disabled { color: #64748b; }
+            QPushButton { padding: 6px 8px; }
+            QPushButton:focus { border-color: #0d9488; }
+            QPushButton#saveSettings { background: #0f766e; border-color: #0f766e; color: white; font-weight: bold; }
+            QPushButton#saveSettings:hover { background: #115e59; }
+            QPushButton#saveSettings:pressed, QPushButton#saveSettings:focus { border-color: #042f2e; background: #134e4a; }
+        )"));
+    }
 
-    auto* languageBox = new QGroupBox(tr("Language"), body);
-    auto* languageForm = new QFormLayout(languageBox);
+    buildGeneralTab(general);
+    buildDnsTab(dns);
+    buildInboundProxy(proxies);
+    buildOutboundProxy(proxies);
+    buildServiceTab(service);
+
+    auto* actions = new QHBoxLayout();
+    actions->setContentsMargins(4, 4, 4, 4);
+    actions->setSpacing(4);
+    auto* saveBtn = actionButton(tr("Save Changes"), &SettingsPage::saveRequested);
+    saveBtn->setObjectName(QStringLiteral("saveSettings"));
+    saveBtn->setDefault(true);
+    actions->addWidget(actionButton(tr("Open Data Folder"), &SettingsPage::openDataFolderRequested));
+    actions->addStretch(1);
+    actions->addWidget(actionButton(tr("Reload from Disk"), &SettingsPage::reloadRequested));
+    actions->addWidget(saveBtn);
+    outer->addLayout(actions);
+}
+
+QPushButton* SettingsPage::actionButton(const QString& text, void (SettingsPage::*request)()) {
+    auto* button = new QPushButton(text);
+    connect(button, &QPushButton::clicked, this, request);
+    return button;
+}
+
+void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
+    auto* languageLayout = section(general, tr("Language"), QStringLiteral("globe"));
+    auto* languageBox = languageLayout->parentWidget();
+    auto* languageForm = form(languageLayout);
     languageCombo_ = new QComboBox(languageBox);
     languageCombo_->setObjectName(QStringLiteral("languageSelector"));
+    languageCombo_->setMaximumWidth(320);
     for (const auto& language : Localization::languages()) {
         languageCombo_->addItem(language.second, language.first);
     }
-    const int selectedLanguage = languageCombo_->findData(Localization::preferredLanguage());
-    languageCombo_->setCurrentIndex(selectedLanguage >= 0 ? selectedLanguage : 0);
+    FormFields::selectData(languageCombo_, Localization::preferredLanguage());
     languageForm->addRow(tr("&Language:"), languageCombo_);
-    languageInfo_ = new QLabel(tr("Language changes take effect after restarting 9NS."), languageBox);
+    languageInfo_ = hint(tr("Language changes take effect after restarting 9NS."));
     languageInfo_->setObjectName(QStringLiteral("languageRestartInfo"));
-    languageInfo_->setWordWrap(true);
     languageForm->addRow(languageInfo_);
     connect(languageCombo_, &QComboBox::currentIndexChanged, this, [this](int index) {
         const QString code = languageCombo_->itemData(index).toString();
@@ -48,62 +186,81 @@ SettingsPage::SettingsPage(QWidget* parent) : QWidget(parent) {
             ? tr("Restart 9NS to apply the selected language.")
             : tr("The language preference could not be saved."));
     });
-    root->addWidget(languageBox);
 
-    // Listener & cache
-    auto* listenerBox = new QGroupBox(tr("Listener & Cache"), body);
-    auto* listenerForm = new QFormLayout(listenerBox);
-    portSpin_ = new QSpinBox(listenerBox);
-    portSpin_->setRange(1, 65535);
+    auto* appLayout = section(general, tr("Application & Background Operation"), QStringLiteral("settings"));
+    auto* appBox = appLayout->parentWidget();
+    autostartCheck_ = new QCheckBox(tr("Start 9NS when I sign in"), appBox);
+    closeToTrayCheck_ = new QCheckBox(tr("Closing the window keeps 9NS in the tray"), appBox);
+    appLayout->addWidget(autostartCheck_);
+    appLayout->addWidget(closeToTrayCheck_);
+
+    auto* logLayout = section(general, tr("Logging"), QStringLiteral("query-log"));
+    auto* logBox = logLayout->parentWidget();
+    auto* logForm = form(logLayout);
+    logLevelCombo_ = new QComboBox(logBox);
+    logLevelCombo_->setMaximumWidth(320);
+    logLevelCombo_->addItems({QStringLiteral("error"), QStringLiteral("info"), QStringLiteral("debug")});
+    logForm->addRow(tr("Log &level:"), logLevelCombo_);
+    logFileEdit_ = FormFields::technicalInput(logBox, QStringLiteral("logFile"));
+    logFileEdit_->setToolTip(tr("Log file name inside the data folder (empty disables the log file)"));
+    logForm->addRow(tr("Log &file:"), logFileEdit_);
+    logLayout->addWidget(hint(logFileEdit_->toolTip()));
+}
+
+void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
+    auto* listenerLayout = section(dns, tr("Listener & Cache"), QStringLiteral("servers"));
+    auto* listenerBox = listenerLayout->parentWidget();
+    auto* listenerForm = form(listenerLayout);
+    portSpin_ = numberField(listenerBox, 1, 65535);
     portSpin_->setToolTip(tr("UDP/TCP port 9NS listens on (53 for system DNS)"));
     listenerForm->addRow(tr("Listen &port:"), portSpin_);
-    cacheSpin_ = new QSpinBox(listenerBox);
-    cacheSpin_->setRange(0, 1000000);
+    cacheSpin_ = numberField(listenerBox, 0, 1000000);
     cacheSpin_->setToolTip(tr("Maximum cached replies (0 turns the cache off)"));
     listenerForm->addRow(tr("&Cache entries:"), cacheSpin_);
-    minTtlSpin_ = new QSpinBox(listenerBox);
-    minTtlSpin_->setRange(0, 86400);
+    minTtlSpin_ = numberField(listenerBox, 0, 86400);
     minTtlSpin_->setToolTip(tr("Minimum TTL applied to upstream replies (0 keeps upstream TTL)"));
     listenerForm->addRow(tr("Minimum &TTL (s):"), minTtlSpin_);
-    maxTtlSpin_ = new QSpinBox(listenerBox);
-    maxTtlSpin_->setRange(0, 86400);
+    maxTtlSpin_ = numberField(listenerBox, 0, 86400);
     maxTtlSpin_->setToolTip(tr("Maximum TTL applied to upstream replies"));
     listenerForm->addRow(tr("Ma&ximum TTL (s):"), maxTtlSpin_);
-    negativeTtlSpin_ = new QSpinBox(listenerBox);
-    negativeTtlSpin_->setRange(0, 86400);
+    negativeTtlSpin_ = numberField(listenerBox, 0, 86400);
     negativeTtlSpin_->setToolTip(tr("TTL for negative (NXDOMAIN) replies"));
     listenerForm->addRow(tr("&Negative TTL (s):"), negativeTtlSpin_);
-    root->addWidget(listenerBox);
+    listenerLayout->addWidget(hint(cacheSpin_->toolTip()));
 
-    auto* forwardBox = new QGroupBox(tr("Inbound Proxy (local applications → destinations)"), body);
-    auto* forwardForm = new QFormLayout(forwardBox);
+    auto* securityLayout = section(dns, tr("Security & Privacy"), QStringLiteral("rules"));
+    auto* securityBox = securityLayout->parentWidget();
+    systemDnsCheck_ = new QCheckBox(tr("Set 9NS as the Windows system DNS"), securityBox);
+    ipv6Check_ = new QCheckBox(tr("Redirect IPv6 loopback (::1) as well as 127.0.0.1"), securityBox);
+    leakPreventCheck_ = new QCheckBox(tr("Prevent DNS leaks (disable Smart Multi-Homed Resolution)"), securityBox);
+    dnssecCheck_ = new QCheckBox(tr("DNSSEC validation (trust AD from authenticated resolvers)"), securityBox);
+    securityLayout->addWidget(systemDnsCheck_);
+    securityLayout->addWidget(ipv6Check_);
+    securityLayout->addWidget(leakPreventCheck_);
+    securityLayout->addWidget(dnssecCheck_);
+}
+
+void SettingsPage::buildInboundProxy(QVBoxLayout* proxies) {
+    auto* forwardLayout = section(proxies, tr("Inbound Proxy (local applications → destinations)"), QStringLiteral("dashboard"));
+    auto* forwardBox = forwardLayout->parentWidget();
     forwardBox->setToolTip(tr("Accepts local application connections on loopback only. Save and restart the engine to apply changes."));
     forwardProxyCheck_ = new QCheckBox(tr("Enable local SOCKS / HTTP proxy"), forwardBox);
     forwardProxyCheck_->setObjectName(QStringLiteral("forwardProxyEnabled"));
-    forwardForm->addRow(forwardProxyCheck_);
-    forwardProxyPort_ = new QSpinBox(forwardBox);
-    forwardProxyPort_->setObjectName(QStringLiteral("forwardProxyPort"));
-    forwardProxyPort_->setRange(1, 65535);
+    forwardLayout->addWidget(forwardProxyCheck_);
+    forwardLayout->addWidget(hint(forwardBox->toolTip()));
+    auto* forwardForm = form(forwardLayout, forwardProxyCheck_);
+    forwardProxyPort_ = numberField(forwardBox, 1, 65535, QStringLiteral("forwardProxyPort"));
     forwardForm->addRow(tr("Proxy port:"), forwardProxyPort_);
-    forwardProxyUsername_ = new QLineEdit(forwardBox);
-    forwardProxyUsername_->setObjectName(QStringLiteral("forwardProxyUsername"));
-    forwardProxyUsername_->setLayoutDirection(Qt::LeftToRight);
+    forwardProxyUsername_ = FormFields::technicalInput(forwardBox, QStringLiteral("forwardProxyUsername"));
     forwardProxyUsername_->setToolTip(tr("Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled."));
     forwardForm->addRow(tr("Username:"), forwardProxyUsername_);
-    forwardProxyPassword_ = new QLineEdit(forwardBox);
-    forwardProxyPassword_->setObjectName(QStringLiteral("forwardProxyPassword"));
-    forwardProxyPassword_->setLayoutDirection(Qt::LeftToRight);
-    forwardProxyPassword_->setEchoMode(QLineEdit::Password);
+    forwardProxyPassword_ = FormFields::technicalInput(forwardBox, QStringLiteral("forwardProxyPassword"), QLineEdit::Password);
     forwardProxyPassword_->setToolTip(tr("Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only."));
     forwardForm->addRow(tr("Password:"), forwardProxyPassword_);
-    forwardProxyMaxClients_ = new QSpinBox(forwardBox);
-    forwardProxyMaxClients_->setObjectName(QStringLiteral("forwardProxyMaxClients"));
-    forwardProxyMaxClients_->setRange(1, 1024);
+    forwardProxyMaxClients_ = numberField(forwardBox, 1, 1024, QStringLiteral("forwardProxyMaxClients"));
     forwardProxyMaxClients_->setToolTip(tr("Concurrent client connections"));
     forwardForm->addRow(tr("Maximum clients:"), forwardProxyMaxClients_);
-    forwardProxyIdleTimeout_ = new QSpinBox(forwardBox);
-    forwardProxyIdleTimeout_->setObjectName(QStringLiteral("forwardProxyIdleTimeout"));
-    forwardProxyIdleTimeout_->setRange(5, 3600);
+    forwardProxyIdleTimeout_ = numberField(forwardBox, 5, 3600, QStringLiteral("forwardProxyIdleTimeout"));
     forwardProxyIdleTimeout_->setSuffix(tr(" s"));
     forwardProxyIdleTimeout_->setToolTip(tr("Close a tunnel after this much silence"));
     forwardForm->addRow(tr("Idle timeout:"), forwardProxyIdleTimeout_);
@@ -124,50 +281,34 @@ SettingsPage::SettingsPage(QWidget* parent) : QWidget(parent) {
     forwardProxyInfo_->setWordWrap(true);
     forwardProxyInfo_->setTextInteractionFlags(Qt::TextSelectableByMouse);
     forwardForm->addRow(forwardProxyInfo_);
-    auto updateForwardFields = [this](bool enabled) {
-        forwardProxyPort_->setEnabled(enabled);
-        forwardProxyUsername_->setEnabled(enabled);
-        forwardProxyPassword_->setEnabled(enabled);
-        forwardProxyMaxClients_->setEnabled(enabled);
-        forwardProxyIdleTimeout_->setEnabled(enabled);
-        forwardProxyAllowPlainHttp_->setEnabled(enabled);
-    };
-    connect(forwardProxyCheck_, &QCheckBox::toggled, this, updateForwardFields);
-    updateForwardFields(false);
-    root->addWidget(forwardBox);
+}
 
-    auto* upstreamBox = new QGroupBox(tr("Outbound DNS Proxy (9NS → DNS servers)"), body);
+void SettingsPage::buildOutboundProxy(QVBoxLayout* proxies) {
+    auto* upstreamLayout = section(proxies, tr("Outbound DNS Proxy (9NS → DNS servers)"), QStringLiteral("globe"));
+    auto* upstreamBox = upstreamLayout->parentWidget();
     upstreamBox->setToolTip(tr("Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. "
                                "Queries fail rather than falling back to direct connections; resolution "
                                "of the proxy's own hostname occurs outside the tunnel. "
                                "Save and restart the engine to apply changes."));
-    auto* upstreamForm = new QFormLayout(upstreamBox);
     upstreamProxyCheck_ = new QCheckBox(tr("Route supported DNS transports through this proxy"), upstreamBox);
     upstreamProxyCheck_->setObjectName(QStringLiteral("upstreamProxyEnabled"));
-    upstreamForm->addRow(upstreamProxyCheck_);
+    upstreamLayout->addWidget(upstreamProxyCheck_);
+    upstreamLayout->addWidget(hint(upstreamBox->toolTip()));
+    auto* upstreamForm = form(upstreamLayout, upstreamProxyCheck_);
     upstreamProxyType_ = new QComboBox(upstreamBox);
     upstreamProxyType_->setObjectName(QStringLiteral("upstreamProxyType"));
     upstreamProxyType_->setEditable(false);
     upstreamProxyType_->addItems({QStringLiteral("socks5"), QStringLiteral("http")});
     upstreamProxyType_->setToolTip(tr("DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only."));
     upstreamForm->addRow(tr("&Type:"), upstreamProxyType_);
-    upstreamProxyAddress_ = new QLineEdit(upstreamBox);
-    upstreamProxyAddress_->setObjectName(QStringLiteral("upstreamProxyAddress"));
-    upstreamProxyAddress_->setLayoutDirection(Qt::LeftToRight);
+    upstreamProxyAddress_ = FormFields::technicalInput(upstreamBox, QStringLiteral("upstreamProxyAddress"));
     upstreamProxyAddress_->setPlaceholderText(tr("proxy.corp.example or 10.0.0.1"));
     upstreamForm->addRow(tr("&Address:"), upstreamProxyAddress_);
-    upstreamProxyPort_ = new QSpinBox(upstreamBox);
-    upstreamProxyPort_->setObjectName(QStringLiteral("upstreamProxyPort"));
-    upstreamProxyPort_->setRange(1, 65535);
+    upstreamProxyPort_ = numberField(upstreamBox, 1, 65535, QStringLiteral("upstreamProxyPort"));
     upstreamForm->addRow(tr("&Port:"), upstreamProxyPort_);
-    upstreamProxyUsername_ = new QLineEdit(upstreamBox);
-    upstreamProxyUsername_->setObjectName(QStringLiteral("upstreamProxyUsername"));
-    upstreamProxyUsername_->setLayoutDirection(Qt::LeftToRight);
+    upstreamProxyUsername_ = FormFields::technicalInput(upstreamBox, QStringLiteral("upstreamProxyUsername"));
     upstreamForm->addRow(tr("User&name:"), upstreamProxyUsername_);
-    upstreamProxyPassword_ = new QLineEdit(upstreamBox);
-    upstreamProxyPassword_->setObjectName(QStringLiteral("upstreamProxyPassword"));
-    upstreamProxyPassword_->setLayoutDirection(Qt::LeftToRight);
-    upstreamProxyPassword_->setEchoMode(QLineEdit::Password);
+    upstreamProxyPassword_ = FormFields::technicalInput(upstreamBox, QStringLiteral("upstreamProxyPassword"), QLineEdit::Password);
     upstreamProxyPassword_->setToolTip(
         tr("Stored in the protected configuration file, but not encrypted on disk or during proxy authentication."));
     upstreamForm->addRow(tr("Pass&word:"), upstreamProxyPassword_);
@@ -178,7 +319,7 @@ SettingsPage::SettingsPage(QWidget* parent) : QWidget(parent) {
     upstreamForm->addRow(upstreamProxyInfo_);
     const auto updateUpstreamProxyType = [this](const QString& type) {
         const bool http = type == QStringLiteral("http");
-        const int defaultPort = http ? 8080 : 1080;
+        const int defaultPort = defaultProxyPort(type);
         if (upstreamProxyPort_->value() == upstreamProxySuggestedPort_) {
             upstreamProxyPort_->setValue(defaultPort);
         }
@@ -191,105 +332,27 @@ SettingsPage::SettingsPage(QWidget* parent) : QWidget(parent) {
     };
     connect(upstreamProxyType_, &QComboBox::currentTextChanged, this, updateUpstreamProxyType);
     updateUpstreamProxyType(upstreamProxyType_->currentText());
-    auto updateUpstreamFields = [this](bool enabled) {
-        upstreamProxyType_->setEnabled(enabled);
-        upstreamProxyAddress_->setEnabled(enabled);
-        upstreamProxyPort_->setEnabled(enabled);
-        upstreamProxyUsername_->setEnabled(enabled);
-        upstreamProxyPassword_->setEnabled(enabled);
-    };
-    connect(upstreamProxyCheck_, &QCheckBox::toggled, this, updateUpstreamFields);
-    updateUpstreamFields(false);
-    root->addWidget(upstreamBox);
+}
 
-    // Security
-    auto* securityBox = new QGroupBox(tr("Security & Privacy"), body);
-    auto* securityLayout = new QVBoxLayout(securityBox);
-    systemDnsCheck_ = new QCheckBox(tr("Set 9NS as the Windows system DNS"), securityBox);
-    ipv6Check_ = new QCheckBox(tr("Redirect IPv6 loopback (::1) as well as 127.0.0.1"), securityBox);
-    leakPreventCheck_ = new QCheckBox(tr("Prevent DNS leaks (disable Smart Multi-Homed Resolution)"), securityBox);
-    dnssecCheck_ = new QCheckBox(tr("DNSSEC validation (trust AD from authenticated resolvers)"), securityBox);
-    securityLayout->addWidget(systemDnsCheck_);
-    securityLayout->addWidget(ipv6Check_);
-    securityLayout->addWidget(leakPreventCheck_);
-    securityLayout->addWidget(dnssecCheck_);
-    root->addWidget(securityBox);
-
-    // Application
-    auto* appBox = new QGroupBox(tr("Application & Background Operation"), body);
-    auto* appLayout = new QVBoxLayout(appBox);
-    autostartCheck_ = new QCheckBox(tr("Start 9NS when I sign in"), appBox);
-    closeToTrayCheck_ = new QCheckBox(tr("Closing the window keeps 9NS in the tray"), appBox);
-    appLayout->addWidget(autostartCheck_);
-    appLayout->addWidget(closeToTrayCheck_);
-
-    auto* serviceRow = new QHBoxLayout();
-    auto* installBtn = new QPushButton(tr("Install Windows Service"), appBox);
-    connect(installBtn, &QPushButton::clicked, this, &SettingsPage::installServiceRequested);
-    auto* uninstallBtn = new QPushButton(tr("Uninstall Windows Service"), appBox);
-    connect(uninstallBtn, &QPushButton::clicked, this, &SettingsPage::uninstallServiceRequested);
-    serviceRow->addWidget(installBtn);
-    serviceRow->addWidget(uninstallBtn);
-    serviceRow->addStretch(1);
-    appLayout->addLayout(serviceRow);
+void SettingsPage::buildServiceTab(QVBoxLayout* service) {
+    auto* serviceLayout = section(service, tr("Windows Service"), QStringLiteral("system-log"));
+    auto* serviceBox = serviceLayout->parentWidget();
     auto* serviceStatusRow = new QHBoxLayout();
-    serviceStatus_ = new QLabel(tr("Service status: checking…"), appBox);
+    serviceStatus_ = new QLabel(tr("Service status: checking…"), serviceBox);
     serviceStatus_->setObjectName(QStringLiteral("windowsServiceStatus"));
     serviceStatus_->setWordWrap(true);
     serviceStatusRow->addWidget(serviceStatus_, 1);
-    auto* refreshService = new QPushButton(tr("Refresh"), appBox);
-    connect(refreshService, &QPushButton::clicked, this, &SettingsPage::refreshServiceStatusRequested);
-    serviceStatusRow->addWidget(refreshService);
-    appLayout->addLayout(serviceStatusRow);
-    auto* serviceControlRow = new QHBoxLayout();
-    auto* startService = new QPushButton(tr("Start Service"), appBox);
-    connect(startService, &QPushButton::clicked, this, &SettingsPage::startServiceRequested);
-    auto* stopService = new QPushButton(tr("Stop Service"), appBox);
-    connect(stopService, &QPushButton::clicked, this, &SettingsPage::stopServiceRequested);
-    auto* enableAutostart = new QPushButton(tr("Enable Automatic Start"), appBox);
-    connect(enableAutostart, &QPushButton::clicked, this, &SettingsPage::enableServiceAutostartRequested);
-    auto* disableAutostart = new QPushButton(tr("Disable Automatic Start"), appBox);
-    connect(disableAutostart, &QPushButton::clicked, this, &SettingsPage::disableServiceAutostartRequested);
-    serviceControlRow->addWidget(startService);
-    serviceControlRow->addWidget(stopService);
-    appLayout->addLayout(serviceControlRow);
-    auto* startupRow = new QHBoxLayout();
-    startupRow->addWidget(enableAutostart);
-    startupRow->addWidget(disableAutostart);
-    startupRow->addStretch(1);
-    appLayout->addLayout(startupRow);
-    appLayout->addWidget(new QLabel(tr("Service actions are independent of saving the configuration. Disabling automatic start leaves the service manually startable and does not stop it."), appBox));
-    root->addWidget(appBox);
-
-    // Logging
-    auto* logBox = new QGroupBox(tr("Logging"), body);
-    auto* logForm = new QFormLayout(logBox);
-    logLevelCombo_ = new QComboBox(logBox);
-    logLevelCombo_->addItems({QStringLiteral("error"), QStringLiteral("info"), QStringLiteral("debug")});
-    logForm->addRow(tr("Log &level:"), logLevelCombo_);
-    logFileEdit_ = new QLineEdit(logBox);
-    logFileEdit_->setLayoutDirection(Qt::LeftToRight);
-    logFileEdit_->setToolTip(tr("Log file name inside the data folder (empty disables the log file)"));
-    logForm->addRow(tr("Log &file:"), logFileEdit_);
-    root->addWidget(logBox);
-
-    root->addStretch(1);
-    scroll->setWidget(body);
-    outer->addWidget(scroll, 1);
-
-    auto* actions = new QHBoxLayout();
-    auto* saveBtn = new QPushButton(tr("Save Changes"), this);
-    saveBtn->setDefault(true);
-    connect(saveBtn, &QPushButton::clicked, this, &SettingsPage::saveRequested);
-    auto* reloadBtn = new QPushButton(tr("Reload from Disk"), this);
-    connect(reloadBtn, &QPushButton::clicked, this, &SettingsPage::reloadRequested);
-    auto* openFolderBtn = new QPushButton(tr("Open Data Folder"), this);
-    connect(openFolderBtn, &QPushButton::clicked, this, &SettingsPage::openDataFolderRequested);
-    actions->addWidget(saveBtn);
-    actions->addWidget(reloadBtn);
-    actions->addWidget(openFolderBtn);
-    actions->addStretch(1);
-    outer->addLayout(actions);
+    serviceStatusRow->addWidget(actionButton(tr("Refresh"), &SettingsPage::refreshServiceStatusRequested));
+    serviceLayout->addLayout(serviceStatusRow);
+    auto* controls = new QGridLayout;
+    controls->addWidget(actionButton(tr("Start Service"), &SettingsPage::startServiceRequested), 0, 0);
+    controls->addWidget(actionButton(tr("Stop Service"), &SettingsPage::stopServiceRequested), 0, 1);
+    controls->addWidget(actionButton(tr("Enable Automatic Start"), &SettingsPage::enableServiceAutostartRequested), 1, 0);
+    controls->addWidget(actionButton(tr("Disable Automatic Start"), &SettingsPage::disableServiceAutostartRequested), 1, 1);
+    controls->addWidget(actionButton(tr("Install Windows Service"), &SettingsPage::installServiceRequested), 2, 0);
+    controls->addWidget(actionButton(tr("Uninstall Windows Service"), &SettingsPage::uninstallServiceRequested), 2, 1);
+    serviceLayout->addLayout(controls);
+    serviceLayout->addWidget(hint(tr("Service actions are independent of saving the configuration. Disabling automatic start leaves the service manually startable and does not stop it.")));
 }
 
 void SettingsPage::setServiceStatus(const QString& text) {
@@ -307,10 +370,9 @@ void SettingsPage::setValues(const Config& config) {
     upstreamProxyCheck_->setChecked(config.upstreamProxy.enabled);
     upstreamProxyType_->setCurrentText(QString::fromStdString(config.upstreamProxy.type));
     upstreamProxyAddress_->setText(QString::fromStdString(config.upstreamProxy.address));
-    const int defaultUpstreamProxyPort = config.upstreamProxy.type == "http" ? 8080 : 1080;
-    upstreamProxySuggestedPort_ = defaultUpstreamProxyPort;
-    upstreamProxyPort_->setValue(config.upstreamProxy.port == 0 ? defaultUpstreamProxyPort
-                                                                : config.upstreamProxy.port);
+    upstreamProxySuggestedPort_ = defaultProxyPort(upstreamProxyType_->currentText());
+    upstreamProxyPort_->setValue(config.upstreamProxy.port == 0 ? upstreamProxySuggestedPort_
+                                                               : config.upstreamProxy.port);
     upstreamProxyUsername_->setText(QString::fromStdString(config.upstreamProxy.username));
     upstreamProxyPassword_->setText(QString::fromStdString(config.upstreamProxy.password));
     portSpin_->setValue(config.listenPort);

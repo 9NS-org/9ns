@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>اضغط على بدء المحرك لتسجيل استعلامات DNS الجديدة.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>الاستماع على المنفذ %1. يتطلب DNS لنظام Windows المنفذ 53.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>تعذر إعداد DNS في Windows. راجع السجل للتفاصيل.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>لاستقبال استعلامات Windows، فعّل DNS النظام في الإعدادات ← DNS ثم أعد تشغيل المحرك.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>عرض &amp;سجل تشخيصات النظام</translation>
+        <source>View L&amp;og</source>
+        <translation>عرض ال&amp;سجل</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>سجل النظام</translation>
+        <source>Log</source>
+        <translation>السجل</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>الوكيل الأمامي: فشل (راجع سجل النظام)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>فشل الوكيل الأمامي (راجع السجل)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>دليل سريع</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>١. سمِّ القاعدة، مثل «حظر example.com».</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>٢. أدخل نطاقًا واحدًا في كل سطر دون ‎https://‎ أو مسار الصفحة. استخدم ‎*.example.com‎ لتضمين example.com وكل نطاقاته الفرعية.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>٣. لحظر موقع اختر «%1» واترك NXDOMAIN وبقية الإعدادات كما هي.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>٤. احفظ القاعدة ثم اضغط Ctrl+S في النافذة الرئيسية لحفظ التغييرات.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>اختر الخادم أو مجموعة الخوادم التي ستبحث عن هذه الأسماء.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>يخبر NXDOMAIN التطبيقات بأن النطاق غير موجود.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>أدخل عنوان IP الذي تريد استخدامه لهذه الأسماء، مثل عنوان طابعتك.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>سيبحث Windows عن هذه الأسماء باستخدام إعدادات DNS للنظام.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>عام</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>الخوادم الوكيلة</translation></message>
+    <message><source>Windows Service</source><translation>خدمة Windows</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>بحث في السجل (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>كل المستويات</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>مسح كل الإدخالات المعروضة والمخفية مع الاحتفاظ بملفات السجل.</translation></message>
+    <message><source>Copy results</source><translation>نسخ النتائج</translation></message>
+    <message><source>Latest</source><translation>الأحدث</translation></message>
+    <message><source>Waiting for log entries…</source><translation>بانتظار إدخالات السجل…</translation></message>
+    <message><source>No matching entries</source><translation>لا توجد نتائج مطابقة</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

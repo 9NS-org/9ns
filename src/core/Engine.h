@@ -26,7 +26,7 @@ public:
 
     // Stops a running instance first. Throws std::runtime_error on failure and leaves the engine stopped.
     // Adapter DNS is switched when config.systemDns is set.
-    void start(const Config& config);
+    void start(const Config& config, Resolver::EventSink sink = {});
 
     // Restores adapter DNS first, then stops the listener.
     void stop();

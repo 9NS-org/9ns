@@ -6,6 +6,8 @@
 #include "core/Config.h"
 
 class QComboBox;
+class QFormLayout;
+class QLabel;
 class QLineEdit;
 class QPlainTextEdit;
 class QPushButton;
@@ -35,12 +37,14 @@ private:
     const std::vector<UpstreamConfig>& upstreams_;
     const std::vector<PoolConfig>& pools_;
 
+    QFormLayout* form_ = nullptr;
     QLineEdit* nameEdit_ = nullptr;
     QPlainTextEdit* hostnamesEdit_ = nullptr;
     QLineEdit* hostsFileEdit_ = nullptr;
     QPushButton* browseHostsBtn_ = nullptr;
 
     QComboBox* actionCombo_ = nullptr;
+    QLabel* actionHint_ = nullptr;
     QComboBox* targetCombo_ = nullptr;
     QComboBox* blockModeCombo_ = nullptr;
     QLineEdit* localIpEdit_ = nullptr;

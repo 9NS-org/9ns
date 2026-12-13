@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>点击“启动引擎”开始记录新的 DNS 查询。</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>正在监听端口 %1。Windows 系统 DNS 需要使用端口 53。</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows DNS 设置失败。请查看日志。</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>要接收 Windows 查询，请在“设置 → DNS”中启用系统 DNS，然后重启引擎。</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>查看&amp;系统诊断日志</translation>
+        <source>View L&amp;og</source>
+        <translation>查看日志(&amp;O)</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>系统日志</translation>
+        <source>Log</source>
+        <translation>日志</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>转发代理：失败（请查看系统日志）</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>转发代理：失败（请查看日志）</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>快速指南</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1、为规则命名，例如“屏蔽 example.com”。</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2、每行输入一个域名，省略 https:// 和页面路径。输入 *.example.com 即可包含 example.com 及其所有子域名。</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3、要屏蔽网站，请选择“%1”并保留 NXDOMAIN。其他设置保持不变。</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4、保存规则后，在主窗口按 Ctrl+S 保存更改。</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>选择负责查询这些域名的服务器或服务器组。</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN 会告知应用找不到该域名。</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>输入这些域名对应的 IP 地址，例如打印机的地址。</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows 会使用系统 DNS 设置查询这些域名。</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>常规</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>代理</translation></message>
+    <message><source>Windows Service</source><translation>Windows 服务</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>搜索日志 (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>所有级别</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>清除此视图中的所有记录。保留日志文件。</translation></message>
+    <message><source>Copy results</source><translation>复制结果</translation></message>
+    <message><source>Latest</source><translation>跳至最新</translation></message>
+    <message><source>Waiting for log entries…</source><translation>正在等待日志…</translation></message>
+    <message><source>No matching entries</source><translation>没有匹配的记录</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

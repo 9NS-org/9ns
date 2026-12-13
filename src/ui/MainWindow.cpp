@@ -153,6 +153,7 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
 }
 
 MainWindow::~MainWindow() {
+    if (engine_.resolver()) engine_.resolver()->setEventSink(nullptr);
     logger_.setSink(nullptr);
 }
 
@@ -230,7 +231,7 @@ void MainWindow::buildMenuBar() {
     queryLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), tr("View &Live Query Log"), QKeySequence(Qt::CTRL | Qt::Key_1), this, [this] {
         sidebar_->setCurrentRow(0);
     });
-    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View &System Diagnostics Log"), QKeySequence(Qt::CTRL | Qt::Key_5), this, [this] {
+    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View L&og"), QKeySequence(Qt::CTRL | Qt::Key_5), this, [this] {
         sidebar_->setCurrentRow(4);
     });
     logsMenu->addSeparator();
@@ -401,7 +402,7 @@ void MainWindow::buildUi() {
     addSidebarEntry(tr("Servers & Pools"), QIcon(QStringLiteral(":/icons/servers.svg")), QStringLiteral("servers-pools"));
     addSidebarEntry(tr("Rules"), QIcon(QStringLiteral(":/icons/rules.svg")), QStringLiteral("rules"));
     addSidebarEntry(tr("Settings"), QIcon(QStringLiteral(":/icons/settings.svg")), QStringLiteral("settings"));
-    addSidebarEntry(tr("System Log"), QIcon(QStringLiteral(":/icons/system-log.svg")), QStringLiteral("system-log"));
+    addSidebarEntry(tr("Log"), QIcon(QStringLiteral(":/icons/system-log.svg")), QStringLiteral("system-log"));
 
     stack_ = new QStackedWidget(central);
     queryLogPage_ = new QueryLogPage(stack_);
@@ -484,6 +485,10 @@ void MainWindow::buildUi() {
     QAction* findAction = new QAction(tr("Find in Query Log"), this);
     findAction->setShortcut(QKeySequence::Find);
     connect(findAction, &QAction::triggered, this, [this] {
+        if (stack_->currentWidget() == systemLogPage_) {
+            systemLogPage_->focusSearch();
+            return;
+        }
         sidebar_->setCurrentRow(0);
         queryLogPage_->focusSearch();
     });
@@ -538,7 +543,7 @@ void MainWindow::wirePages() {
     connect(settingsPage_, &SettingsPage::refreshServiceStatusRequested, this, &MainWindow::refreshWindowsServiceStatus);
     connect(settingsPage_, &SettingsPage::openDataFolderRequested, this, &MainWindow::onOpenLogFolder);
 
-    // System Log
+    // Log
     connect(systemLogPage_, &SystemLogPage::openDataFolderRequested, this, &MainWindow::onOpenLogFolder);
 }
 void MainWindow::setupTrayIcon() {
@@ -838,13 +843,8 @@ void MainWindow::onToggleEngine() {
         return;
     }
     try {
-        engine_.start(candidate);
+        engine_.start(candidate, [this](const ResolveEvent& ev) { emit eventReceived(ev); });
         applyRuntimeConfig(candidate);
-        if (engine_.resolver()) {
-            engine_.resolver()->setEventSink([this](const ResolveEvent& ev) {
-                emit eventReceived(ev);
-            });
-        }
     } catch (const std::exception& e) {
         showError(tr("Cannot start engine: %1").arg(QString::fromUtf8(e.what())));
     }
@@ -853,6 +853,19 @@ void MainWindow::onToggleEngine() {
 
 void MainWindow::updateState() {
     const bool running = engine_.running();
+    QString hint;
+    if (!running) {
+        hint = tr("Click Start Engine to record new DNS queries.");
+    } else if (!engine_.systemDnsActive()) {
+        if (engine_.port() != 53) {
+            hint = tr("Listening on port %1. Windows system DNS requires port 53.").arg(engine_.port());
+        } else if (runtimeConfig_.systemDns) {
+            hint = tr("Windows DNS setup failed. Check Log for details.");
+        } else {
+            hint = tr("For Windows queries, enable system DNS in Settings → DNS and restart the engine.");
+        }
+    }
+    queryLogPage_->setEmptyHint(hint);
 
     if (running) {
         if (toggleEngineBtn_) {
@@ -895,7 +908,7 @@ void MainWindow::updateState() {
         if (engine_.forwardProxyEnabled()) {
             const QString forwardStatus = engine_.forwardProxyRunning()
                 ? tr("Forward proxy: loopback port %1").arg(engine_.forwardProxyPort())
-                : tr("Forward proxy: failed (see System Log)");
+                : tr("Forward proxy: failed (see Log)");
             if (headerStatusBadge_) headerStatusBadge_->setText(headerStatusBadge_->text() + QStringLiteral(" | ") + forwardStatus);
         }
         if (trayIcon_) {

@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>नई DNS क्वेरी रिकॉर्ड करने के लिए इंजन शुरू करें।</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>पोर्ट %1 पर सुन रहा है। Windows DNS के लिए पोर्ट 53 चाहिए।</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows DNS सेटअप विफल रहा। लॉग देखें।</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Windows क्वेरी के लिए सेटिंग → DNS में सिस्टम DNS चालू करें और इंजन फिर से शुरू करें।</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>&amp;सिस्टम डायग्नोस्टिक्स लॉग देखें</translation>
+        <source>View L&amp;og</source>
+        <translation>&amp;लॉग देखें</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>सिस्टम लॉग</translation>
+        <source>Log</source>
+        <translation>लॉग</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>फ़ॉरवर्ड प्रॉक्सी: विफल (सिस्टम लॉग देखें)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>फ़ॉरवर्ड प्रॉक्सी: विफल (लॉग देखें)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>आसान गाइड</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>१. नियम को कोई नाम दें, जैसे “example.com रोकें”।</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>२. हर पंक्ति में एक डोमेन लिखें। https:// और पेज का पथ छोड़ दें। example.com और उसके सभी सबडोमेन के लिए *.example.com लिखें।</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>३. साइट रोकने के लिए “%1” चुनें और NXDOMAIN व बाकी सेटिंग जैसी हैं वैसी ही रखें।</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>४. नियम सहेजें और फिर मुख्य विंडो में Ctrl+S दबाकर बदलाव सहेजें।</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>इन नामों को खोजने वाला सर्वर या सर्वर समूह चुनें।</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN ऐप को बताता है कि डोमेन नहीं मिला।</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>इन नामों के लिए IP पता भरें, जैसे अपने प्रिंटर का पता।</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows इन नामों को सिस्टम की DNS सेटिंग से खोजेगा।</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>सामान्य</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>प्रॉक्सी</translation></message>
+    <message><source>Windows Service</source><translation>Windows सेवा</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>लॉग खोजें (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>सभी स्तर</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>इस दृश्य से सभी प्रविष्टियाँ हटाएँ। लॉग फ़ाइलें सुरक्षित रहेंगी।</translation></message>
+    <message><source>Copy results</source><translation>नतीजे कॉपी करें</translation></message>
+    <message><source>Latest</source><translation>अंत में जाएँ</translation></message>
+    <message><source>Waiting for log entries…</source><translation>लॉग की प्रतीक्षा है…</translation></message>
+    <message><source>No matching entries</source><translation>कोई मेल नहीं मिला</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

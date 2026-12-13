@@ -107,6 +107,7 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
 
     emptyLabel_ = new QLabel(tr("No queries recorded yet."), this);
     emptyLabel_->setAlignment(Qt::AlignCenter);
+    emptyLabel_->setWordWrap(true);
     emptyLabel_->setStyleSheet(QStringLiteral("color: #64748B; font-size: 14px;"));
 
     contentStack_ = new QStackedLayout();
@@ -177,11 +178,16 @@ int QueryLogPage::selectedSourceRow() const {
     return proxy_->mapToSource(selected.first()).row();
 }
 
+void QueryLogPage::setEmptyHint(const QString& hint) {
+    emptyHint_ = hint;
+    updateEmptyState();
+}
+
 void QueryLogPage::showNoResults(bool noResults) {
     if (noResults) {
         const bool noHistory = !proxy_ || !proxy_->sourceModel() || proxy_->sourceModel()->rowCount() == 0;
         emptyLabel_->setText(noHistory
-                                 ? tr("No queries recorded yet.")
+                                 ? (emptyHint_.isEmpty() ? tr("No queries recorded yet.") : emptyHint_)
                                  : tr("No queries match the current filters."));
         contentStack_->setCurrentWidget(emptyLabel_);
     } else {

@@ -26,6 +26,7 @@ public:
     // the page drives; MainWindow routes inspection through it.
     void setModels(QAbstractItemModel* source, QSortFilterProxyModel* proxy);
     void focusSearch();
+    void setEmptyHint(const QString& hint);
 
     // Row currently selected in the view, or -1.
     int selectedSourceRow() const;
@@ -47,6 +48,7 @@ private:
     QComboBox* statusFilter_ = nullptr;
     QTableView* tableView_ = nullptr;
     QLabel* emptyLabel_ = nullptr;
+    QString emptyHint_;
     QPushButton* clearButton_ = nullptr;
     QStackedLayout* contentStack_ = nullptr;
     QAbstractItemModel* source_ = nullptr;

@@ -58,7 +58,7 @@ The application provides these primary views through the sidebar (`Ctrl+1`–`Ct
 - **Servers & Pools:** Upstream servers, pools, default target, and inline latency tests. Search pool members by name or protocol and select or clear all members at once.
 - **Rules:** First-match routing and blocking rules, with keyboard reordering.
 - **Settings:** Listener and cache options, security, background operation, logging, and optional local forwarding proxy settings.
-- **System Log:** Diagnostics and operational messages.
+- **Log:** Search the latest 5,000 diagnostic messages with Ctrl+F, filter by level, and copy matching entries. Scroll up to pause automatic scrolling or select **Latest** to resume. **Clear Log** clears the in-memory history only.
 
 The status bar shows live query totals, blocked queries, queries per second, and the cache hit rate.
 

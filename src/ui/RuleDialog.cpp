@@ -1,7 +1,7 @@
 #include "ui/RuleDialog.h"
+#include "ui/FormFields.h"
 
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QFileDialog>
 #include <QFormLayout>
 #include <QGroupBox>
@@ -23,14 +23,30 @@ RuleDialog::RuleDialog(RuleConfig& rule,
                        QWidget* parent)
     : QDialog(parent), rule_(rule), upstreams_(availableUpstreams), pools_(availablePools) {
     setWindowTitle(rule_.name.empty() ? tr("Add Routing Rule") : tr("Edit Routing Rule"));
-    resize(520, 560);
+    resize(640, 610);
     buildUi(interfaces);
     onActionChanged(actionCombo_->currentData().toString());
 }
 
 void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     auto* root = new QVBoxLayout(this);
-    auto* form = new QFormLayout();
+    if (rule_.name.empty()) {
+        auto* guide = new QGroupBox(tr("Quick guide"), this);
+        auto* steps = new QVBoxLayout(guide);
+        const QStringList instructions = {
+            tr("1. Give the rule a name, such as Block example.com."),
+            tr("2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains."),
+            tr("3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.").arg(tr("Block Query")),
+            tr("4. Save the rule, then press Ctrl+S in the main window to save your changes.")
+        };
+        for (const auto& instruction : instructions) {
+            auto* step = new QLabel(instruction, guide);
+            step->setWordWrap(true);
+            steps->addWidget(step);
+        }
+        root->addWidget(guide);
+    }
+    form_ = new QFormLayout();
 
     nameEdit_ = new QLineEdit(this);
     nameEdit_->setText(QString::fromStdString(rule_.name));
@@ -52,9 +68,7 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
 
     // Hosts file row
     auto* hostsLayout = new QHBoxLayout();
-    hostsFileEdit_ = new QLineEdit(this);
-    hostsFileEdit_->setObjectName(QStringLiteral("ruleHostsFile"));
-    hostsFileEdit_->setLayoutDirection(Qt::LeftToRight);
+    hostsFileEdit_ = FormFields::technicalInput(this, QStringLiteral("ruleHostsFile"));
     hostsFileEdit_->setText(QString::fromStdString(rule_.hostsFile));
     hostsFileEdit_->setPlaceholderText(tr("Optional path to /etc/hosts format blocklist"));
     browseHostsBtn_ = new QPushButton(tr("Browse..."), this);
@@ -70,8 +84,7 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     actionCombo_->addItem(tr("Local Static IP"), QStringLiteral("local"));
 
     const std::string initialAction = (rule_.action == "forward") ? "process" : rule_.action;
-    int actionIdx = actionCombo_->findData(QString::fromStdString(initialAction));
-    if (actionIdx >= 0) actionCombo_->setCurrentIndex(actionIdx);
+    FormFields::selectData(actionCombo_, QString::fromStdString(initialAction));
 
     // Target (Server or Pool)
     targetCombo_ = new QComboBox(this);
@@ -82,8 +95,7 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
         targetCombo_->addItem(tr("[Server] %1").arg(QString::fromStdString(u.name)), QString::fromStdString(u.name));
     }
     const std::string initialTarget = !rule_.target.empty() ? rule_.target : rule_.upstream;
-    int targetIdx = targetCombo_->findData(QString::fromStdString(initialTarget));
-    if (targetIdx >= 0) targetCombo_->setCurrentIndex(targetIdx);
+    FormFields::selectData(targetCombo_, QString::fromStdString(initialTarget));
 
     // Block Mode
     blockModeCombo_ = new QComboBox(this);
@@ -91,13 +103,10 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     blockModeCombo_->addItem(tr("Null IP (0.0.0.0 / ::)"), QStringLiteral("null_ip"));
     blockModeCombo_->addItem(tr("REFUSED (Refused error)"), QStringLiteral("refused"));
     blockModeCombo_->addItem(tr("DROP (Silent drop, no response)"), QStringLiteral("drop"));
-    int blockIdx = blockModeCombo_->findData(QString::fromStdString(rule_.blockMode));
-    if (blockIdx >= 0) blockModeCombo_->setCurrentIndex(blockIdx);
+    FormFields::selectData(blockModeCombo_, QString::fromStdString(rule_.blockMode));
 
     // Local IP
-    localIpEdit_ = new QLineEdit(this);
-    localIpEdit_->setObjectName(QStringLiteral("ruleLocalIp"));
-    localIpEdit_->setLayoutDirection(Qt::LeftToRight);
+    localIpEdit_ = FormFields::technicalInput(this, QStringLiteral("ruleLocalIp"));
     localIpEdit_->setText(QString::fromStdString(rule_.localIp));
     localIpEdit_->setPlaceholderText(tr("e.g. 192.168.1.100 or ::1"));
 
@@ -110,13 +119,8 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
         if (iface.isVpn) label += tr(" (VPN)");
         interfaceCombo_->addItem(label, QString::fromStdString(iface.guid));
     }
-    int ifaceIdx = interfaceCombo_->findData(QString::fromStdString(rule_.interfaceGuid));
-    if (ifaceIdx < 0) {
-        interfaceCombo_->addItem(tr("%1 (unavailable, current)").arg(QString::fromStdString(rule_.interfaceGuid)),
-                                 QString::fromStdString(rule_.interfaceGuid));
-        ifaceIdx = interfaceCombo_->count() - 1;
-    }
-    interfaceCombo_->setCurrentIndex(ifaceIdx);
+    const auto guid = QString::fromStdString(rule_.interfaceGuid);
+    FormFields::selectData(interfaceCombo_, guid, tr("%1 (unavailable, current)").arg(guid));
 
     // Query Type
     queryTypeCombo_ = new QComboBox(this);
@@ -129,12 +133,7 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     }
     if (!rule_.queryType.empty()) {
         const QString type = QString::fromStdString(rule_.queryType);
-        int typeIdx = queryTypeCombo_->findData(type);
-        if (typeIdx < 0) {
-            queryTypeCombo_->addItem(tr("%1 (current)").arg(type), type);
-            typeIdx = queryTypeCombo_->count() - 1;
-        }
-        queryTypeCombo_->setCurrentIndex(typeIdx);
+        FormFields::selectData(queryTypeCombo_, type, tr("%1 (current)").arg(type));
     }
 
     // DNSSEC Policy
@@ -142,36 +141,45 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     dnssecCombo_->addItem(tr("Default (Inherit global setting)"), QStringLiteral("default"));
     dnssecCombo_->addItem(tr("Force DNSSEC Validation"), QStringLiteral("force"));
     dnssecCombo_->addItem(tr("Ignore / Bypass DNSSEC"), QStringLiteral("ignore"));
-    int secIdx = dnssecCombo_->findData(QString::fromStdString(rule_.dnssecMode));
-    if (secIdx >= 0) dnssecCombo_->setCurrentIndex(secIdx);
+    FormFields::selectData(dnssecCombo_, QString::fromStdString(rule_.dnssecMode));
 
-    form->addRow(tr("Rule Name:"), nameEdit_);
-    form->addRow(tr("Hostname Masks:"), hostnamesEdit_);
-    form->addRow(tr("Hosts / Blocklist File:"), hostsLayout);
-    form->addRow(tr("Action:"), actionCombo_);
-    form->addRow(tr("Target (Server/Pool):"), targetCombo_);
-    form->addRow(tr("Block Mode:"), blockModeCombo_);
-    form->addRow(tr("Static IP:"), localIpEdit_);
-    form->addRow(tr("Network Interface:"), interfaceCombo_);
-    form->addRow(tr("Query Type:"), queryTypeCombo_);
-    form->addRow(tr("DNSSEC Policy:"), dnssecCombo_);
+    form_->addRow(tr("Rule Name:"), nameEdit_);
+    form_->addRow(tr("Hostname Masks:"), hostnamesEdit_);
+    form_->addRow(tr("Hosts / Blocklist File:"), hostsLayout);
+    form_->addRow(tr("Action:"), actionCombo_);
+    actionHint_ = new QLabel(this);
+    actionHint_->setWordWrap(true);
+    form_->addRow(QString(), actionHint_);
+    form_->addRow(tr("Target (Server/Pool):"), targetCombo_);
+    form_->addRow(tr("Block Mode:"), blockModeCombo_);
+    form_->addRow(tr("Static IP:"), localIpEdit_);
+    form_->addRow(tr("Network Interface:"), interfaceCombo_);
+    form_->addRow(tr("Query Type:"), queryTypeCombo_);
+    form_->addRow(tr("DNSSEC Policy:"), dnssecCombo_);
 
-    root->addLayout(form);
+    root->addLayout(form_);
+    root->addStretch();
 
-    connect(actionCombo_, &QComboBox::currentTextChanged, [this] {
+    connect(actionCombo_, &QComboBox::currentIndexChanged, this, [this] {
         onActionChanged(actionCombo_->currentData().toString());
     });
 
-    auto* buttonBox = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, this);
-    connect(buttonBox, &QDialogButtonBox::accepted, this, &RuleDialog::onSaveClicked);
-    connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    root->addWidget(buttonBox);
+    root->addWidget(FormFields::saveCancelButtons(this, &RuleDialog::onSaveClicked));
 }
 
 void RuleDialog::onActionChanged(const QString& action) {
-    targetCombo_->setEnabled(action == "process");
-    blockModeCombo_->setEnabled(action == "block");
-    localIpEdit_->setEnabled(action == "local");
+    form_->setRowVisible(targetCombo_, action == "process");
+    form_->setRowVisible(blockModeCombo_, action == "block");
+    form_->setRowVisible(localIpEdit_, action == "local");
+    if (action == "process") {
+        actionHint_->setText(tr("Choose the server or group of servers that will look up these names."));
+    } else if (action == "block") {
+        actionHint_->setText(tr("NXDOMAIN tells apps that the domain could not be found."));
+    } else if (action == "local") {
+        actionHint_->setText(tr("Enter the IP address to use for these names, such as your printer’s address."));
+    } else {
+        actionHint_->setText(tr("Windows will look up these names using your system DNS settings."));
+    }
 }
 
 void RuleDialog::onBrowseHostsFile() {

@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>برای ثبت درخواست‌های جدید DNS موتور را راه‌اندازی کنید.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>در حال گوش دادن روی پورت %1. برای DNS ویندوز پورت ۵۳ لازم است.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>تنظیم DNS ویندوز ناموفق بود. گزارش را ببینید.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>برای دریافت درخواست‌های ویندوز، DNS سیستم را در تنظیمات ← DNS فعال و موتور را دوباره راه‌اندازی کنید.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -145,7 +149,7 @@
     <message>
         <location line="+29"/>
         <source>9NS Running</source>
-        <translation>9NS در حال دویدن</translation>
+        <translation>9NS در حال اجرا</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>مشاهده کنید &amp;گزارش تشخیص سیستم</translation>
+        <source>View L&amp;og</source>
+        <translation>نمایش &amp;گزارش</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -287,7 +291,7 @@
     <message>
         <location line="+27"/>
         <source>Encrypted DNS Client &amp; System Protection</source>
-        <translation>رمزگذاری شده است DNS مشتری &amp; حفاظت از سیستم</translation>
+        <translation>رمزگذاری شده است DNS  &amp; حفاظت از سیستم</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -323,7 +327,7 @@
     <message>
         <location line="+8"/>
         <source>9NS - Advanced System DNS Client</source>
-        <translation>9NS - سیستم پیشرفته DNS مشتری</translation>
+        <translation>9NS - سیستم پیشرفته DNS </translation>
     </message>
     <message>
         <location line="+31"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>گزارش سیستم</translation>
+        <source>Log</source>
+        <translation>گزارش</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -410,7 +414,7 @@
     <message>
         <location line="+1"/>
         <source>Toggle Engine</source>
-        <translation>موتور را تغییر دهید</translation>
+        <translation>اجرا کننده را تغییر دهید</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -564,17 +568,17 @@ Replace the current configuration?</source>
         <location line="+20"/>
         <location line="+18"/>
         <source>Cannot start engine: %1</source>
-        <translation>نمی توان موتور را روشن کرد: %1</translation>
+        <translation>نمی توان  اجرا کرد: %1</translation>
     </message>
     <message>
         <location line="-12"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
-        <translation>نمی توان موتور را روشن کرد: پیکربندی ذخیره نشد (%1)</translation>
+        <translation>نمی توان  را اجرا کرد: پیکربندی ذخیره نشد (%1)</translation>
     </message>
     <message>
         <location line="+22"/>
         <source>Stop Engine</source>
-        <translation>استاپ موتور</translation>
+        <translation>توقف</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>پروکسی فوروارد: ناموفق (به گزارش سیستم مراجعه کنید)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>پروکسی فوروارد: ناموفق (گزارش را ببینید)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -630,7 +634,7 @@ Replace the current configuration?</source>
         <location line="+4"/>
         <location line="+266"/>
         <source>Start Engine</source>
-        <translation>موتور را راه اندازی کنید</translation>
+        <translation> اجرا  کنید</translation>
     </message>
     <message>
         <location line="-248"/>
@@ -697,12 +701,12 @@ Replace the current configuration?</source>
     <message>
         <location line="+15"/>
         <source>The configuration was saved. Start the engine now?</source>
-        <translation>پیکربندی ذخیره شد. الان موتور رو روشن کن?</translation>
+        <translation>پیکربندی ذخیره شد.اجرا شود?</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>The configuration was saved. It will be used the next time the engine starts.</source>
-        <translation>پیکربندی ذخیره شد. دفعه بعد که موتور روشن می شود استفاده می شود.</translation>
+        <translation>پیکربندی ذخیره شد. دفعه بعد که  اجرای می شود استفاده می شود.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -737,7 +741,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+7"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
-        <translation>دسکتاپ را متوقف کنید DNS موتور قبل از راه اندازی سرویس پس زمینه؛ هر دو ;از یکسان استفاده می کنند DNS شنونده.</translation>
+        <translation>دسکتاپ را متوقف کنید DNS  قبل از راه اندازی سرویس پس زمینه؛ هر دو ;از یکسان استفاده می کنند DNS شنونده.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -802,7 +806,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+1"/>
         <source>Running</source>
-        <translation>در حال دویدن</translation>
+        <translation>در حال اجرا</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1794,7 +1798,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+1"/>
         <source>Client IP</source>
-        <translation>مشتری IP</translation>
+        <translation> IP</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1934,7 +1938,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+1"/>
         <source>Client IP</source>
-        <translation>مشتری IP</translation>
+        <translation> IP</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>راهنمای سریع</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>۱. برای قانون نامی مانند «مسدود کردن example.com» انتخاب کنید.</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>۲. در هر خط یک دامنه بدون ‎https://‎ و مسیر صفحه وارد کنید. برای پوشش example.com و همهٔ زیردامنه‌های آن از ‎*.example.com‎ استفاده کنید.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>۳. برای مسدود کردن سایت، «%1» را انتخاب کنید و NXDOMAIN و بقیهٔ تنظیمات را تغییر ندهید.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>۴. قانون را ذخیره کنید و در پنجرهٔ اصلی Ctrl+S را بزنید تا تغییرات ذخیره شوند.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>سرور یا گروه سرورهایی را انتخاب کنید که این نام‌ها را جست‌وجو کنند.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN به برنامه‌ها می‌گوید که دامنه پیدا نشد.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>نشانی IP مورد نظر برای این نام‌ها را وارد کنید، مثلاً نشانی چاپگر خود را.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>ویندوز برای جست‌وجوی این نام‌ها از تنظیمات DNS سیستم استفاده می‌کند.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>عمومی</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>پروکسی‌ها</translation></message>
+    <message><source>Windows Service</source><translation>سرویس ویندوز</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2641,7 +2658,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+2"/>
         <source>Accepts local application connections on loopback only. Save and restart the engine to apply changes.</source>
-        <translation>اتصالات برنامه محلی را فقط در حلقه بک می پذیرد. برای اعمال تغییرات موتور را ذخیره و راه اندازی مجدد کنید.</translation>
+        <translation>اتصالات برنامه محلی را فقط در حلقه بک می پذیرد. برای اعمال تغییرات  را ذخیره و راه اندازی مجدد کنید.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2676,12 +2693,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+4"/>
         <source>Concurrent client connections</source>
-        <translation>اتصالات مشتری همزمان</translation>
+        <translation>اتصالات  همزمان</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Maximum clients:</source>
-        <translation>حداکثر مشتریان:</translation>
+        <translation>حداکثر :</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -2721,7 +2738,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
-        <translation>ارسال پشتیبانی می شود DNS پرس و جو از طریق یک شرکت SOCKS5 یا HTTP پروکسی کوئری ها به جای بازگشت به اتصالات مستقیم شکست می خورند.; وضوح نام میزبان خود پروکسی&apos; در خارج از تونل رخ می دهد. برای اعمال تغییرات موتور را ذخیره و راه اندازی مجدد کنید.</translation>
+        <translation>ارسال پشتیبانی می شود DNS پرس و جو از طریق یک شرکت SOCKS5 یا HTTP پروکسی کوئری ها به جای بازگشت به اتصالات مستقیم شکست می خورند.; وضوح نام میزبان خود پروکسی&apos; در خارج از تونل رخ می دهد. برای اعمال تغییرات را ذخیره و راه اندازی مجدد کنید.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>جست‌وجو در گزارش (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>همهٔ سطوح</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>همهٔ موارد از این نما پاک می‌شوند. فایل‌های گزارش حفظ می‌شوند.</translation></message>
+    <message><source>Copy results</source><translation>کپی نتایج</translation></message>
+    <message><source>Latest</source><translation>آخرین مورد</translation></message>
+    <message><source>Waiting for log entries…</source><translation>در انتظار گزارش…</translation></message>
+    <message><source>No matching entries</source><translation>موردی پیدا نشد</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

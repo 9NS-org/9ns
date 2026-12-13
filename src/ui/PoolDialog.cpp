@@ -1,7 +1,7 @@
 #include "ui/PoolDialog.h"
+#include "ui/FormFields.h"
 
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QAbstractItemView>
 #include <QFont>
 #include <QFormLayout>
@@ -33,10 +33,7 @@ void PoolDialog::buildUi() {
     strategyCombo_->addItem(tr("Fastest (Lowest latency)"), QStringLiteral("fastest"));
     strategyCombo_->addItem(tr("Random"), QStringLiteral("random"));
 
-    int strategyIndex = strategyCombo_->findData(QString::fromStdString(pool_.strategy));
-    if (strategyIndex >= 0) {
-        strategyCombo_->setCurrentIndex(strategyIndex);
-    }
+    FormFields::selectData(strategyCombo_, QString::fromStdString(pool_.strategy));
 
     form->addRow(tr("Pool Name:"), nameEdit_);
     form->addRow(tr("Strategy:"), strategyCombo_);
@@ -138,10 +135,7 @@ void PoolDialog::buildUi() {
     root->addLayout(listRow);
     connect(serverList_, &QListWidget::itemChanged, this, &PoolDialog::updateSelectionSummary);
 
-    auto* buttonBox = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, this);
-    connect(buttonBox, &QDialogButtonBox::accepted, this, &PoolDialog::onSaveClicked);
-    connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    root->addWidget(buttonBox);
+    root->addWidget(FormFields::saveCancelButtons(this, &PoolDialog::onSaveClicked));
     connect(serverList_, &QListWidget::currentRowChanged, this, [this] {
         updateMoveButtonState();
     });

@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>Нажмите «Запустить движок», чтобы записывать новые DNS-запросы.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>Используется порт %1. Системному DNS Windows нужен порт 53.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Не удалось настроить DNS Windows. Проверьте журнал.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Для запросов Windows включите системный DNS в разделе Настройки → DNS и перезапустите движок.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>Просмотреть &amp;журнал диагностики системы</translation>
+        <source>View L&amp;og</source>
+        <translation>Открыть &amp;журнал</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>Системный журнал</translation>
+        <source>Log</source>
+        <translation>Журнал</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>Прокси пересылки: ошибка (см. системный журнал)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>Ошибка прокси (см. журнал)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>Краткое руководство</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. Назовите правило, например «Блокировать example.com».</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. Введите по одному домену в строке без https:// и пути к странице. Маска *.example.com включает example.com и все его поддомены.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. Чтобы заблокировать сайт, выберите «%1» и оставьте NXDOMAIN. Остальные настройки можно не менять.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. Сохраните правило и нажмите Ctrl+S в главном окне, чтобы сохранить изменения.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>Выберите сервер или группу серверов для поиска этих имён.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN сообщает приложениям, что домен не найден.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>Введите IP-адрес для этих имён, например адрес принтера.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows будет искать эти имена с системными настройками DNS.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>Общие</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>Прокси</translation></message>
+    <message><source>Windows Service</source><translation>Служба Windows</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>Поиск в журнале (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>Все уровни</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>Очистить все записи в этом окне. Файлы журнала сохранятся.</translation></message>
+    <message><source>Copy results</source><translation>Копировать результаты</translation></message>
+    <message><source>Latest</source><translation>В конец</translation></message>
+    <message><source>Waiting for log entries…</source><translation>Ожидание записей…</translation></message>
+    <message><source>No matching entries</source><translation>Нет совпадений</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

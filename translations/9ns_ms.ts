@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>Klik Mulakan Enjin untuk merekod pertanyaan DNS baharu.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>Mendengar pada port %1. DNS sistem Windows memerlukan port 53.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Persediaan DNS Windows gagal. Semak Log.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Untuk menerima pertanyaan Windows, aktifkan DNS sistem dalam Tetapan → DNS dan mulakan semula enjin.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>Lihat Log Diagnostik &amp;Sistem</translation>
+        <source>View L&amp;og</source>
+        <translation>Lihat L&amp;og</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>Log Sistem</translation>
+        <source>Log</source>
+        <translation>Log</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>Proksi hadapan: gagal (lihat Log Sistem)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>Proksi hadapan: gagal (lihat Log)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Gantikan konfigurasi semasa?</translation>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>Panduan ringkas</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. Namakan peraturan, contohnya “Sekat example.com”.</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. Masukkan satu domain setiap baris tanpa https:// atau laluan halaman. *.example.com merangkumi example.com dan semua subdomainnya.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. Untuk menyekat laman, pilih “%1” dan kekalkan NXDOMAIN serta tetapan lain.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. Simpan peraturan, kemudian tekan Ctrl+S dalam tetingkap utama untuk menyimpan perubahan.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>Pilih pelayan atau kumpulan pelayan untuk mencari nama ini.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN memberitahu aplikasi bahawa domain tidak ditemui.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>Masukkan alamat IP untuk nama ini, contohnya alamat pencetak anda.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows akan mencari nama ini menggunakan tetapan DNS sistem.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>Umum</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>Proksi</translation></message>
+    <message><source>Windows Service</source><translation>Perkhidmatan Windows</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>Cari dalam log (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>Semua tahap</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>Kosongkan semua entri daripada paparan ini. Fail log dikekalkan.</translation></message>
+    <message><source>Copy results</source><translation>Salin hasil</translation></message>
+    <message><source>Latest</source><translation>Terkini</translation></message>
+    <message><source>Waiting for log entries…</source><translation>Menunggu entri log…</translation></message>
+    <message><source>No matching entries</source><translation>Tiada padanan</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>새 DNS 쿼리를 기록하려면 엔진 시작을 클릭하세요.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>포트 %1에서 수신 중입니다. Windows 시스템 DNS에는 포트 53이 필요합니다.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows DNS 설정에 실패했습니다. 로그를 확인하세요.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Windows 쿼리를 받으려면 설정 → DNS에서 시스템 DNS를 켜고 엔진을 다시 시작하세요.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>시스템 진단 로그 보기 &amp;</translation>
+        <source>View L&amp;og</source>
+        <translation>로그 보기(&amp;O)</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>시스템 로그</translation>
+        <source>Log</source>
+        <translation>로그</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>전달 프록시: 실패(시스템 로그 참조)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>전달 프록시: 실패(로그 참조)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>빠른 안내</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. 규칙 이름을 입력하세요. 예를 들어 ‘example.com 차단’으로 지정할 수 있습니다.</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. https:// 및 페이지 경로를 빼고 한 줄에 도메인 하나씩 입력하세요. *.example.com은 example.com과 모든 하위 도메인을 포함합니다.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. 사이트를 차단하려면 ‘%1’을 선택하고 NXDOMAIN과 나머지 설정은 그대로 두세요.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. 규칙을 저장하고 기본 창에서 Ctrl+S를 눌러 변경 사항을 저장하세요.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>이 이름을 조회할 서버 또는 서버 그룹을 선택하세요.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN은 앱에 도메인을 찾을 수 없다고 알립니다.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>프린터 주소 등 이 이름에 사용할 IP 주소를 입력하세요.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows가 시스템 DNS 설정으로 이 이름을 조회합니다.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>일반</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>프록시</translation></message>
+    <message><source>Windows Service</source><translation>Windows 서비스</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>로그 검색 (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>모든 수준</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>화면의 모든 항목을 지웁니다. 로그 파일은 유지됩니다.</translation></message>
+    <message><source>Copy results</source><translation>결과 복사</translation></message>
+    <message><source>Latest</source><translation>최신 항목</translation></message>
+    <message><source>Waiting for log entries…</source><translation>로그 대기 중…</translation></message>
+    <message><source>No matching entries</source><translation>일치하는 항목 없음</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

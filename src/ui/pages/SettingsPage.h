@@ -9,10 +9,12 @@ class QCheckBox;
 class QComboBox;
 class QLabel;
 class QLineEdit;
+class QPushButton;
 class QSpinBox;
+class QVBoxLayout;
 
-// Scrollable grouped settings form. Display only: values are read and written
-// through setValues()/values(); the page never persists anything itself.
+// Configuration is exchanged through setValues()/applyTo(). The language
+// preference is saved separately when the user changes it.
 class SettingsPage : public QWidget {
     Q_OBJECT
 
@@ -40,6 +42,13 @@ public slots:
     void setServiceStatus(const QString& text);
 
 private:
+    QPushButton* actionButton(const QString& text, void (SettingsPage::*request)());
+    void buildGeneralTab(QVBoxLayout* general);
+    void buildDnsTab(QVBoxLayout* dns);
+    void buildInboundProxy(QVBoxLayout* proxies);
+    void buildOutboundProxy(QVBoxLayout* proxies);
+    void buildServiceTab(QVBoxLayout* service);
+
     QComboBox* languageCombo_ = nullptr;
     QLabel* languageInfo_ = nullptr;
     QCheckBox* forwardProxyCheck_ = nullptr;

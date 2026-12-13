@@ -34,7 +34,7 @@ class SettingsPage;
 class SystemLogPage;
 
 // Main window: sidebar shell (Query Log, Servers & Pools, Rules, Settings,
-// System Log), footer metrics, system tray integration, and configuration lifecycle
+// Log), footer metrics, system tray integration, and configuration lifecycle
 // (ConfigSession draft/saved/running coordination).
 class MainWindow : public QMainWindow {
     Q_OBJECT

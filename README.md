@@ -6,6 +6,8 @@
 
 **Advanced System DNS Client for Windows**
 
+**English** · [العربية](docs/readme/README.ar.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [فارسی](docs/readme/README.fa.md) · [Français](docs/readme/README.fr.md) · [हिन्दी](docs/readme/README.hi.md) · [Հայերեն](docs/readme/README.hy.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Bahasa Melayu](docs/readme/README.ms.md) · [Русский](docs/readme/README.ru.md) · [Türkçe](docs/readme/README.tr.md) · [简体中文](docs/readme/README.zh_CN.md)
+
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-blue.svg)](#requirements)
 [![C++](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=c%2B%2B)](#build)
 [![Qt](https://img.shields.io/badge/Qt-6.5%2B-41CD52.svg?logo=qt)](#build)
@@ -44,7 +46,7 @@ See [features.md](features.md) for the full feature reference, including protoco
 Build from an MSYS2 UCRT64 shell with CMake, Ninja, Qt 6.5+, OpenSSL, libsodium, and nlohmann-json:
 
 ```bash
-cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/ucrt64
+cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"
 cmake --build build-win
 ```
 
@@ -59,6 +61,7 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 ## Installation and removal
 
 The native setup wizard and command-line installer support installation, upgrades, repair, and uninstall. For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](install.md).
+
 ## Donate
 
 9NS is free, open-source software. If it has earned a place on your machine, a Bitcoin

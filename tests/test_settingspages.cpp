@@ -1010,7 +1010,10 @@ void TestSettingsPages::systemLogAppendAndClear() {
     page.appendLine(QStringLiteral("new line while reading history"));
     QCoreApplication::processEvents();
     QCOMPARE(scrollBar->value(), 0);
-    scrollBar->setValue(scrollBar->maximum());
+    auto* latest = button(page, "Latest");
+    QVERIFY(latest && latest->isEnabled());
+    latest->click();
+    QCOMPARE(scrollBar->value(), scrollBar->maximum());
     page.appendLine(QStringLiteral("newest line while following"));
     QCoreApplication::processEvents();
     QCOMPARE(scrollBar->value(), scrollBar->maximum());
@@ -1028,6 +1031,23 @@ void TestSettingsPages::systemLogAppendAndClear() {
     QVERIFY(log->toPlainText().isEmpty());
     folder->click();
     QCOMPARE(open.count(), 1);
+    auto* search = page.findChild<QLineEdit*>();
+    auto* level = page.findChild<QComboBox*>();
+    QVERIFY(search && level);
+    level->setCurrentText(QStringLiteral("ERROR"));
+    search->setText(QStringLiteral("dns"));
+    const QString error = QStringLiteral("2026-12-13 12:10:20 [ERROR] DNS unavailable");
+    page.appendLine(error);
+    page.appendLine(QStringLiteral("2026-12-13 12:10:21 [INFO] DNS recovered after [ERROR]"));
+    page.appendLine(QStringLiteral("2026-12-13 12:10:22 [ERROR] Timeout"));
+    QCOMPARE(log->toPlainText(), error);
+    for (int i = 0; i < 4998; ++i) page.appendLine(QStringLiteral("[DEBUG] other"));
+    QVERIFY(log->toPlainText().isEmpty());
+    search->clear();
+    QVERIFY(log->toPlainText().endsWith(QStringLiteral("Timeout")));
+    page.clear();
+    level->setCurrentIndex(0);
+    QVERIFY(log->toPlainText().isEmpty());
     page.hide();
 }
 

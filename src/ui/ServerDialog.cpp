@@ -1,8 +1,8 @@
 #include "ui/ServerDialog.h"
+#include "ui/FormFields.h"
 
 #include <QCheckBox>
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -58,9 +58,7 @@ void ServerDialog::buildUi() {
         typeCombo_->setCurrentText(QString::fromStdString(server_.type));
     }
 
-    addressEdit_ = new QLineEdit(this);
-    addressEdit_->setObjectName(QStringLiteral("serverAddress"));
-    addressEdit_->setLayoutDirection(Qt::LeftToRight);
+    addressEdit_ = FormFields::technicalInput(this, QStringLiteral("serverAddress"));
     addressEdit_->setText(QString::fromStdString(server_.address));
 
     portSpin_ = new QSpinBox(this);
@@ -70,9 +68,7 @@ void ServerDialog::buildUi() {
     portSpin_->setSpecialValueText(tr("Default"));
     portSpin_->setValue(server_.port);
 
-    bootstrapEdit_ = new QLineEdit(this);
-    bootstrapEdit_->setObjectName(QStringLiteral("serverBootstrapIps"));
-    bootstrapEdit_->setLayoutDirection(Qt::LeftToRight);
+    bootstrapEdit_ = FormFields::technicalInput(this, QStringLiteral("serverBootstrapIps"));
     QStringList bootstraps;
     for (const auto& ip : server_.bootstrapIps) {
         bootstraps << QString::fromStdString(ip);
@@ -80,14 +76,10 @@ void ServerDialog::buildUi() {
     bootstrapEdit_->setText(bootstraps.join(QStringLiteral(", ")));
     bootstrapEdit_->setPlaceholderText(tr("Comma-separated IP addresses"));
 
-    sniEdit_ = new QLineEdit(this);
-    sniEdit_->setObjectName(QStringLiteral("serverSni"));
-    sniEdit_->setLayoutDirection(Qt::LeftToRight);
+    sniEdit_ = FormFields::technicalInput(this, QStringLiteral("serverSni"));
     sniEdit_->setText(QString::fromStdString(server_.sni));
 
-    proxyEdit_ = new QLineEdit(this);
-    proxyEdit_->setObjectName(QStringLiteral("serverProxyUrl"));
-    proxyEdit_->setLayoutDirection(Qt::LeftToRight);
+    proxyEdit_ = FormFields::technicalInput(this, QStringLiteral("serverProxyUrl"));
     proxyEdit_->setText(QString::fromStdString(server_.proxy));
     proxyEdit_->setPlaceholderText(tr("https://relay-host/path (optional ODoH relay)"));
 
@@ -114,10 +106,7 @@ void ServerDialog::buildUi() {
     testLayout->addWidget(testResultLabel_, 1);
     root->addWidget(testBox);
 
-    auto* buttonBox = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, this);
-    connect(buttonBox, &QDialogButtonBox::accepted, this, &ServerDialog::onSaveClicked);
-    connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    root->addWidget(buttonBox);
+    root->addWidget(FormFields::saveCancelButtons(this, &ServerDialog::onSaveClicked));
 
     connect(typeCombo_, &QComboBox::currentTextChanged, this, &ServerDialog::onTypeChanged);
     connect(testButton_, &QPushButton::clicked, this, &ServerDialog::onTestClicked);

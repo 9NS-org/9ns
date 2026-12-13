@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>Նոր DNS հարցումները գրանցելու համար գործարկեք շարժիչը։</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>Լսում է %1 պորտը։ Windows-ի DNS-ի համար անհրաժեշտ է 53 պորտը։</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows-ի DNS-ի կարգավորումը ձախողվեց։ Ստուգեք մատյանը։</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Windows-ի հարցումների համար միացրեք համակարգային DNS-ը Կարգավորումներ → DNS բաժնում և վերագործարկեք շարժիչը։</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>Դիտել &amp;Համակարգի ախտորոշման մատյան</translation>
+        <source>View L&amp;og</source>
+        <translation>Դիտել &amp;մատյանը</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>Համակարգի մատյան</translation>
+        <source>Log</source>
+        <translation>Մատյան</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>Փոխանցման վստահված անձ. ձախողվեց (տես Համակարգի մատյան)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>Միջնորդ սերվերի սխալ (տես մատյանը)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>Արագ ուղեցույց</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. Անվանեք կանոնը, օրինակ՝ «Արգելափակել example.com-ը»։</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. Յուրաքանչյուր տողում գրեք մեկ տիրույթ՝ առանց https:// և էջի ուղու։ *.example.com-ը ներառում է example.com-ը և նրա բոլոր ենթատիրույթները։</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. Կայքն արգելափակելու համար ընտրեք «%1» և անփոփոխ թողեք NXDOMAIN-ն ու մյուս կարգավորումները։</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. Պահպանեք կանոնը, ապա գլխավոր պատուհանում սեղմեք Ctrl+S՝ փոփոխությունները պահպանելու համար։</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>Ընտրեք այս անունները որոնող սերվերը կամ սերվերների խումբը։</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN-ը ծրագրերին հայտնում է, որ տիրույթը չի գտնվել։</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>Մուտքագրեք այս անունների համար օգտագործվող IP հասցեն, օրինակ՝ ձեր տպիչի հասցեն։</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows-ն այս անունները կփնտրի համակարգի DNS կարգավորումներով։</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>Ընդհանուր</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>Պրոքսիներ</translation></message>
+    <message><source>Windows Service</source><translation>Windows-ի ծառայություն</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>Որոնել մատյանում (Ctrl+F)</translation></message>
+    <message><source>All levels</source><translation>Բոլոր մակարդակները</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>Մաքրել տեսքի բոլոր գրառումները։ Մատյանի ֆայլերը կպահպանվեն։</translation></message>
+    <message><source>Copy results</source><translation>Պատճենել արդյունքները</translation></message>
+    <message><source>Latest</source><translation>Դեպի վերջ</translation></message>
+    <message><source>Waiting for log entries…</source><translation>Սպասում ենք գրառումների…</translation></message>
+    <message><source>No matching entries</source><translation>Համընկնում չկա</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>

@@ -137,6 +137,10 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message><source>Click Start Engine to record new DNS queries.</source><translation>Klicken Sie auf „Engine starten“, um neue DNS-Anfragen aufzuzeichnen.</translation></message>
+    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>Aktiver Port %1. Windows benötigt Port 53 für System-DNS.</translation></message>
+    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows-DNS konnte nicht eingerichtet werden. Details finden Sie im Protokoll.</translation></message>
+    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Aktivieren Sie für Windows-Anfragen das System-DNS unter Einstellungen → DNS und starten Sie die Engine neu.</translation></message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+134"/>
         <source>Cannot open log file: %1</source>
@@ -256,8 +260,8 @@
     </message>
     <message>
         <location line="+3"/>
-        <source>View &amp;System Diagnostics Log</source>
-        <translation>&amp;Systemdiagnoseprotokoll anzeigen</translation>
+        <source>View L&amp;og</source>
+        <translation>Pr&amp;otokoll anzeigen</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -373,8 +377,8 @@
     </message>
     <message>
         <location line="-77"/>
-        <source>System Log</source>
-        <translation>Systemprotokoll</translation>
+        <source>Log</source>
+        <translation>Protokoll</translation>
     </message>
     <message>
         <location line="+57"/>
@@ -614,8 +618,8 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Forward proxy: failed (see System Log)</source>
-        <translation>Weiterleitungsproxy: fehlgeschlagen (siehe Systemprotokoll)</translation>
+        <source>Forward proxy: failed (see Log)</source>
+        <translation>Weiterleitungsproxy: fehlgeschlagen (siehe Protokoll)</translation>
     </message>
     <message>
         <source>Upstream proxy: %1 %2:%3</source>
@@ -2078,6 +2082,15 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
 </context>
 <context>
     <name>RuleDialog</name>
+    <message><source>Quick guide</source><translation>Kurzanleitung</translation></message>
+    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. Geben Sie der Regel einen Namen, etwa „example.com sperren“.</translation></message>
+    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. Tragen Sie pro Zeile eine Domain ohne https:// oder Seitenpfad ein. *.example.com erfasst example.com und alle Subdomains.</translation></message>
+    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. Zum Sperren wählen Sie „%1“ und behalten NXDOMAIN bei. Lassen Sie die übrigen Einstellungen unverändert.</translation></message>
+    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. Speichern Sie die Regel und drücken Sie im Hauptfenster Strg+S, um die Änderungen zu speichern.</translation></message>
+    <message><source>Choose the server or group of servers that will look up these names.</source><translation>Wählen Sie den Server oder die Servergruppe für diese Anfragen.</translation></message>
+    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN meldet den Apps, dass die Domain nicht gefunden wurde.</translation></message>
+    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>Geben Sie die gewünschte IP-Adresse ein, etwa die Ihres Druckers.</translation></message>
+    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows verwendet für diese Namen die DNS-Einstellungen des Systems.</translation></message>
     <message>
         <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
         <source>Add Routing Rule</source>
@@ -2553,6 +2566,10 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message><source>General</source><translation>Allgemein</translation></message>
+    <message><source>DNS</source><translation>DNS</translation></message>
+    <message><source>Proxies</source><translation>Proxys</translation></message>
+    <message><source>Windows Service</source><translation>Windows-Dienst</translation></message>
     <message>
         <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
         <source>Language</source>
@@ -2919,6 +2936,13 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
 </context>
 <context>
     <name>SystemLogPage</name>
+    <message><source>Search log (Ctrl+F)</source><translation>Protokoll durchsuchen (Strg+F)</translation></message>
+    <message><source>All levels</source><translation>Alle Stufen</translation></message>
+    <message><source>Clear all entries from this view. Log files are kept.</source><translation>Alle Einträge aus der Ansicht löschen. Protokolldateien bleiben erhalten.</translation></message>
+    <message><source>Copy results</source><translation>Ergebnisse kopieren</translation></message>
+    <message><source>Latest</source><translation>Zum Ende</translation></message>
+    <message><source>Waiting for log entries…</source><translation>Warten auf Einträge…</translation></message>
+    <message><source>No matching entries</source><translation>Keine Treffer</translation></message>
     <message>
         <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>
