@@ -2,6 +2,29 @@
 
 Notable changes to 9NS are recorded here.
 
+## [1.3.1] - 2026-12-13
+
+rework settings into tabs and make the log searchable and Add translated README and install guides under docs
+
+- Split Settings into General, DNS, Proxies and Windows Service tabs with
+  card sections and a single Save/Reload action bar.
+- Turn the Log page into a searchable view: text search, level filter,
+  match count, Copy results and Latest button, with the last 5,000 entries
+  kept in memory and level highlighting. Rename System Log to Log and route
+  Ctrl+F to the visible page.
+- Add a quick guide and per-action hints to the rule editor and hide
+  irrelevant fields instead of disabling them.
+- Show a start/port/system-DNS hint in the empty query log instead of a
+  generic message.
+- Reuse one WinHTTP session per DoH upstream (mutex-guarded), enable HTTP/2
+  on the session and disable cookies on requests.
+- Skip the DoH hostname loop warning when a bootstrap IP is set, and pass
+  validate=no when installing loopback nameservers.
+- Add FormFields helpers for technical inputs, combo selection and
+  Save/Cancel buttons, and a shared resolver-checked icon.
+- Add translated README and install guides under docs/, bump installer
+  references to 1.3.1 and refresh translations.
+
 ## [1.2.4] - 2026-12-06
 
 - move live metrics to the status bar and improve resolver and pool selection

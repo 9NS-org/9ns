@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.es.md)
 
-Esta guía cubre `9NS-Setup-1.2.4.exe`, el instalador nativo de Windows para todos los usuarios. El script opcional de Inno Setup tiene su propio asistente y opciones.
+Esta guía cubre `9NS-Setup-1.3.1.exe`, el instalador nativo de Windows para todos los usuarios. El script opcional de Inno Setup tiene su propio asistente y opciones.
 
 ## Requisitos
 
@@ -16,7 +16,7 @@ Se comprueban Windows y x64, `tar.exe` del sistema, la ruta, los permisos, el es
 
 ## Instalación
 
-1. Ejecuta `9NS-Setup-1.2.4.exe` y lee la licencia.
+1. Ejecuta `9NS-Setup-1.3.1.exe` y lee la licencia.
 2. Elige **Typical** para usar los valores predeterminados o **Custom** para elegir la carpeta y los componentes.
 3. Revisa la selección y espera a que termine. La aplicación solo se abre si pulsas **Finish** con el inicio activado.
 
@@ -41,7 +41,7 @@ El instalador no inicia el servicio, reinicia Windows, activa la firma de prueba
 Usa PowerShell como administrador. Para instalar con `/silent` se requiere `/acceptlicense`. UAC sigue activo y la aplicación no se abre ni con `/launch=yes`.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.2.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.3.1.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

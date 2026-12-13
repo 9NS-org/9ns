@@ -2,7 +2,7 @@
 
 **English** · [العربية](docs/install/install.ar.md) · [Deutsch](docs/install/install.de.md) · [Español](docs/install/install.es.md) · [فارسی](docs/install/install.fa.md) · [Français](docs/install/install.fr.md) · [हिन्दी](docs/install/install.hi.md) · [Հայերեն](docs/install/install.hy.md) · [日本語](docs/install/install.ja.md) · [한국어](docs/install/install.ko.md) · [Bahasa Melayu](docs/install/install.ms.md) · [Русский](docs/install/install.ru.md) · [Türkçe](docs/install/install.tr.md) · [简体中文](docs/install/install.zh_CN.md)
 
-This guide covers the native all-users Windows installer, `9NS-Setup-1.2.4.exe`. Its wizard and command-line options are separate from the optional Inno Setup script.
+This guide covers the native all-users Windows installer, `9NS-Setup-1.3.1.exe`. Its wizard and command-line options are separate from the optional Inno Setup script.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ The installer checks Windows/x64 compatibility, the inbox `tar.exe`, destination
 
 ## Install
 
-1. Run `9NS-Setup-1.2.4.exe` and review the license.
+1. Run `9NS-Setup-1.3.1.exe` and review the license.
 2. Choose **Typical** for the current defaults or **Custom** to select the destination and components.
 3. Review the choices and allow setup to finish. The app launches only when you select **Finish** with launch enabled.
 
@@ -39,7 +39,7 @@ Setup does not start the background service, reboot Windows, enable test signing
 Run unattended installation from an elevated PowerShell session. `/silent` requires `/acceptlicense` for installation, does not bypass UAC, and never launches the app even if `/launch=yes` is supplied.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.2.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.3.1.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
