@@ -27,7 +27,7 @@ Rujuk [install.md](../install/install.ms.md) untuk pemasangan, naik taraf, pemas
 - Cari, isih dan tapis pelayan penyelesai DNS dan geganti awam serta bandingkan masa respons. Senarai yang diimport menggantikan katalog yang dipaparkan sehingga kemas kini seterusnya daripada web.
 - Anda boleh menjalankan perkhidmatan latar Windows, mengaktifkan pemacu perlindungan DNS pada peringkat kernel atau menyediakan proksi pemajuan SOCKS/HTTP CONNECT yang hanya menerima sambungan melalui gelung balik.
 
-Rujuk [features.md](../../features.md) untuk butiran protokol, alat antara muka, import senarai dan had proksi.
+Rujuk [features.md](../features/features.md) untuk butiran protokol, alat antara muka, import senarai dan had proksi.
 
 ## Keperluan
 

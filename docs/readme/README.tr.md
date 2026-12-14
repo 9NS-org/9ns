@@ -27,7 +27,7 @@ Kurulum, yükseltme, katılımsız kurulum, onarım ve kaldırma için [install.
 - Genel çözümleyicileri ve aktarıcıları arayın, sıralayın, filtreleyin ve yanıt sürelerini karşılaştırın. İçe aktarılan liste, web üzerinden yenilenene kadar görüntülenen kataloğun yerini alır.
 - İsteğe bağlı olarak arka planda bir Windows hizmeti çalıştırın, çekirdek düzeyinde DNS koruma sürücüsünü etkinleştirin veya yalnızca geri döngü arabiriminde dinleyen bir SOCKS/HTTP CONNECT proxy sunucusu kullanın.
 
-Protokoller, arayüz araçları, içe aktarma ve proxy sınırlamaları için [features.md](../../features.md) belgesine bakın.
+Protokoller, arayüz araçları, içe aktarma ve proxy sınırlamaları için [features.md](../features/features.md) belgesine bakın.
 
 ## Gereksinimler
 

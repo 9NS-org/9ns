@@ -33,7 +33,7 @@ For installation, upgrades, unattended setup, repair, and removal, see the **[In
 - **Resolver browser:** Search public resolvers and relays, benchmark latency, sort and filter entries, and import Markdown, CSV, or TXT lists. Imported lists replace the displayed catalog until refreshed from the web.
 - **Optional integrations:** Run a Windows background service, enable the kernel DNS guard driver, or provide a loopback-only SOCKS/HTTP CONNECT forwarding proxy.
 
-See [features.md](features.md) for the full feature reference, including protocol details, interface tools, resolver imports, and proxy limitations.
+See [features.md](docs/features/features.md) for the full feature reference, including protocol details, interface tools, resolver imports, and proxy limitations.
 
 ## Requirements
 

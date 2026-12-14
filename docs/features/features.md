@@ -1,6 +1,6 @@
 # 9NS Feature Reference
 
-9NS is a Windows system DNS client, proxy, and routing engine. It listens for system DNS traffic on local port 53 and routes requests through configured upstreams, pools, rules, and optional security integrations. This page describes the application’s main capabilities; see [README.md](README.md) for the project overview and [install.md](install.md) for installation, repair, and removal instructions.
+9NS is a Windows system DNS client, proxy, and routing engine. It listens for system DNS traffic on local port 53 and routes requests through configured upstreams, pools, rules, and optional security integrations. This page describes the application’s main capabilities; see [README.md](../../README.md) for the project overview and [install.md](../../install.md) for installation, repair, and removal instructions.
 
 ## DNS protocols and resolver stamps
 
@@ -112,4 +112,4 @@ Port `0` selects `1080` for SOCKS5 or `8080` for HTTP. DoH and ODoH use WinHTTP 
 
 ## Configuration
 
-Configuration is stored in `%ProgramData%\9NS\config.json`. The optional `forward_proxy` and `upstream_proxy` blocks are disabled by default; omitting them preserves DNS-only behavior. See [`src/config/config.example.json`](src/config/config.example.json) for a complete example.
+Configuration is stored in `%ProgramData%\9NS\config.json`. The optional `forward_proxy` and `upstream_proxy` blocks are disabled by default; omitting them preserves DNS-only behavior. See [`src/config/config.example.json`](../../src/config/config.example.json) for a complete example.

@@ -27,7 +27,7 @@ Consultez [install.md](../install/install.fr.md) pour installer, mettre à jour,
 - Recherchez, triez et filtrez les résolveurs et relais publics puis comparez leur latence. Une liste importée remplace le catalogue affiché jusqu’à la prochaine actualisation en ligne.
 - Vous pouvez exécuter un service Windows en arrière-plan, activer le pilote de protection DNS du noyau ou utiliser un proxy SOCKS/HTTP CONNECT accessible uniquement sur l’interface de bouclage.
 
-[features.md](../../features.md) détaille les protocoles, les outils de l’interface, les imports et les limites du proxy.
+[features.md](../features/features.md) détaille les protocoles, les outils de l’interface, les imports et les limites du proxy.
 
 ## Prérequis
 

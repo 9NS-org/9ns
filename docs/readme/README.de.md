@@ -27,7 +27,7 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 - Suchen, sortieren und filtern Sie öffentliche Resolver und Relays und messen Sie die Latenz. Importierte Listen ersetzen den angezeigten Katalog bis zur nächsten Aktualisierung aus dem Internet.
 - Optional können Sie einen Windows-Dienst, einen DNS-Schutztreiber im Kernel oder einen ausschließlich lokal erreichbaren SOCKS/HTTP-CONNECT-Proxy einsetzen.
 
-[features.md](../../features.md) erläutert Protokolle, Bedienelemente, Listenimport und Einschränkungen des Proxys.
+[features.md](../features/features.md) erläutert Protokolle, Bedienelemente, Listenimport und Einschränkungen des Proxys.
 
 ## Voraussetzungen
 

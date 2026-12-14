@@ -27,7 +27,7 @@ Consulta [install.md](../install/install.es.md) para instalar, actualizar, autom
 - Busca, ordena y filtra resolutores y retransmisores públicos y compara sus tiempos de respuesta. Una lista importada sustituye al catálogo visible hasta la próxima actualización desde la web.
 - Puedes ejecutar un servicio de Windows en segundo plano, activar el controlador de protección DNS del núcleo o usar un proxy SOCKS/HTTP CONNECT que solo escucha en la interfaz de bucle local.
 
-Consulta [features.md](../../features.md) para conocer los protocolos, las herramientas de la interfaz, la importación de listas y las limitaciones del proxy.
+Consulta [features.md](../features/features.md) para conocer los protocolos, las herramientas de la interfaz, la importación de listas y las limitaciones del proxy.
 
 ## Requisitos
 
