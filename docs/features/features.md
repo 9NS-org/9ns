@@ -1,5 +1,7 @@
 # 9NS Feature Reference
 
+**English** · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
+
 9NS is a Windows system DNS client, proxy, and routing engine. It listens for system DNS traffic on local port 53 and routes requests through configured upstreams, pools, rules, and optional security integrations. This page describes the application’s main capabilities; see [README.md](../../README.md) for the project overview and [install.md](../../install.md) for installation, repair, and removal instructions.
 
 ## DNS protocols and resolver stamps
@@ -88,7 +90,7 @@ Read and parse failures use stable `ListErrorCode` values rather than requiring 
 9ns.exe --service
 ```
 
-Disabling automatic startup changes the service to Manual; it does not stop an already running service or prevent a later explicit start. Start and stop commands wait for the Service Control Manager to confirm the requested state. For installation component choices and service upgrade behavior, see [install.md](install.md).
+Disabling automatic startup changes the service to Manual; it does not stop an already running service or prevent a later explicit start. Start and stop commands wait for the Service Control Manager to confirm the requested state. For installation component choices and service upgrade behavior, see [install.md](../../install.md).
 
 ## Optional kernel DNS guard driver
 
