@@ -31,6 +31,7 @@
 #include "../core/WindowsService.h"
 #include "SetupOptions.h"
 #include "SetupSecurity.h"
+#include "../version.h"
 
 #pragma comment(lib, "comctl32.lib")
 #pragma comment(lib, "shlwapi.lib")
@@ -45,9 +46,9 @@ constexpr int kWndWidth = 700;
 constexpr int kWndHeight = 560;
 constexpr UINT kStatusMessage = WM_APP + 1;
 constexpr UINT kCompleteMessage = WM_APP + 2;
-// Single source of the version this installer reports. Keep in step with
-// packaging/9ns.wxs, packaging/9ns-setup.iss and the scripts that name the output.
-constexpr wchar_t kAppVersion[] = L"1.3.1";
+// Version this installer reports, from the repository VERSION file via
+// NS9_VERSION (scripts/create_setup.py passes it; src/version.h has the fallback).
+constexpr wchar_t kAppVersion[] = L"" NS9_VERSION;
 constexpr wchar_t kUninstallKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\9NS";
 enum class Page { Welcome, License, Mode, Destination, Components, Review, Remove, Progress, Finish };
 constexpr int kPageCount = 9;

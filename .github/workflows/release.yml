@@ -27,6 +27,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check VERSION matches the release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          if [ "v${version}" != "$TAG" ]; then
+            echo "::error::VERSION is ${version} but the release tag is ${TAG}"
+            exit 1
+          fi
+
       # The Windows runner ships VS Build Tools (C++) but not the WDK.
       # The fwlink below downloads Microsoft's current WDK installer; the
       # exact version served is not pinned. src\driver\build.cmd only needs

@@ -2,6 +2,17 @@
 
 Notable changes to 9NS are recorded here.
 
+## [1.4] - 2026-12-14
+
+ui: show check for selected pool servers, improve routing, proxy status, and query inspection
+
+- Show the routing-rule Quick guide once and let users reopen it on demand.
+- Display forward-proxy status in the main window footer.
+- Export full DNS Query Inspector details to UTF-8 text, including decoded fields and packet hex dumps.
+- Show selected pool members with green check marks instead of checkboxes.
+- Move the English installation guide to docs/install and update links across localized docs.
+- Read the app and installer version from `VERSION` so the About dialog, window header, native setup and MSI all report the release version.
+
 ## [1.3.1] - 2026-12-13
 
 rework settings into tabs and make the log searchable and Add translated README and install guides under docs

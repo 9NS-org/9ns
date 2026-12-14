@@ -45,6 +45,7 @@
 #include "ui/pages/ServersPoolsPage.h"
 #include "ui/pages/SettingsPage.h"
 #include "ui/pages/SystemLogPage.h"
+#include "version.h"
 #include "core/Text.h"
 #include "core/SystemDns.h"
 #include "core/WindowsService.h"
@@ -272,7 +273,7 @@ void MainWindow::buildHeaderCard(QVBoxLayout* mainLayout) {
 
     auto* titleCol = new QVBoxLayout();
     titleCol->setSpacing(0);
-    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v1.3.1</span>"), headerCard);
+    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v%1</span>").arg(QString::fromLatin1(NS9_VERSION)), headerCard);
     auto* subLabel = new QLabel(tr("Encrypted DNS Client & System Protection"), headerCard);
     subLabel->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
     titleCol->addWidget(titleLabel);
@@ -1438,7 +1439,7 @@ void MainWindow::onAbout() {
     QMessageBox msg(this);
     msg.setWindowTitle(tr("About 9NS"));
     msg.setIconPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(64, 64));
-    msg.setText(tr("<h3>9NS v1.3.1</h3>"
+    msg.setText(tr("<h3>9NS v%1</h3>"
                    "<p>Modern Encrypted System DNS Client & Proxy.</p>"
                    "<ul>"
                    "<li><b>Protocols:</b> Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.</li>"
@@ -1448,8 +1449,9 @@ void MainWindow::onAbout() {
                    "<li><b>Public Resolvers:</b> Live repository browser supporting 1,000+ public resolvers and relays.</li>"
                    "<li><b>Service:</b> Windows background service support.</li>"
                    "</ul>"
-                   "<p><b>Donate (BTC):</b> <a href=\"bitcoin:%1\">%1</a></p>")
-                    .arg(QString::fromLatin1(Donate::kBtcAddress)));
+                   "<p><b>Donate (BTC):</b> <a href=\"bitcoin:%2\">%2</a></p>")
+                    .arg(QString::fromLatin1(NS9_VERSION),
+                         QString::fromLatin1(Donate::kBtcAddress)));
     msg.setTextInteractionFlags(Qt::TextBrowserInteraction);
     msg.exec();
 }

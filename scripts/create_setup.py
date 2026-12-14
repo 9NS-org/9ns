@@ -16,8 +16,8 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST_DIR = os.path.join(ROOT_DIR, "dist")
 ZIP_PKG = os.path.join(DIST_DIR, "9ns-windows-x64.zip")
 INSTALLER_DIR = os.path.join(ROOT_DIR, "src", "installer")
-# Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.3.1"
+with open(os.path.join(ROOT_DIR, "VERSION"), encoding="utf-8") as version_file:
+    VERSION = version_file.read().strip()
 SETUP_EXE = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.exe")
 
 WINDRES = shutil.which("windres")
@@ -64,6 +64,7 @@ def main():
             "-municode",
             "-s",
             "-static",
+            f'-DNS9_VERSION="{VERSION}"',
             os.path.join(INSTALLER_DIR, "setup.cpp"),
             res_obj,
             "-lcomctl32",

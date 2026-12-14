@@ -20,8 +20,8 @@ WXS = os.path.join(ROOT_DIR, "packaging", "9ns.wxs")
 HARVEST_WXS = os.path.join(DIST_DIR, "PackageFiles.wxs")
 LICENSE = os.path.join(ROOT_DIR, "LICENSE")
 LICENSE_RTF = os.path.join(DIST_DIR, "License.rtf")
-# Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.3.1"
+with open(os.path.join(ROOT_DIR, "VERSION"), encoding="utf-8") as version_file:
+    VERSION = version_file.read().strip()
 MSI_OUTPUT = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.msi")
 
 
@@ -95,6 +95,7 @@ def main():
         candle, "-nologo", "-arch", "x64",
         f"-dPackageDir={PACKAGE_DIR}",
         f"-dLicenseRtf={LICENSE_RTF}",
+        f"-dVersion={VERSION}",
         "-out", DIST_DIR + os.sep,
         WXS, HARVEST_WXS
     ], check=True)

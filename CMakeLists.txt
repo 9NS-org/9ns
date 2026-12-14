@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(9ns LANGUAGES CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" NS9_VERSION LIMIT_COUNT 1)
+string(STRIP "${NS9_VERSION}" NS9_VERSION)
+if(NOT NS9_VERSION)
+    message(FATAL_ERROR "VERSION is missing or empty at ${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
+endif()
+
+project(9ns VERSION ${NS9_VERSION} LANGUAGES CXX)
+
+add_compile_definitions(NS9_VERSION="${NS9_VERSION}")
 
 if(NOT WIN32)
     message(FATAL_ERROR "9ns builds for Windows only. It uses Winsock, WinHTTP and the Windows DNS settings API.")
