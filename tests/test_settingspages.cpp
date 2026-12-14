@@ -34,6 +34,7 @@
 
 #include "core/Config.h"
 #include "ui/Theme.h"
+#include "ui/ForwardProxyStatusWidget.h"
 #include "ui/Localization.h"
 #include "ui/PoolDialog.h"
 #include "ui/StatusMetricsWidget.h"
@@ -325,7 +326,9 @@ private slots:
     void rulesSelectionAndMoveSignals();
     void poolMoveButtonsTrackSelectionBoundaries();
     void poolMemberPickerSupportsSearchAndBulkSelection();
+    void poolMemberGreenCheckReplacesCheckbox();
     void footerMetricsAdaptToNarrowWidths();
+    void footerForwardProxyStatusShowsBothStates();
     void defaultTargetPopulationIsSilent();
     void serverAndPoolSelectionActions();
     void overviewLatencyTransitions();
@@ -830,9 +833,12 @@ void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
     QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
 
     selectAll->click();
-    QCOMPARE(list->item(0)->checkState(), Qt::Checked);
-    QCOMPARE(list->item(1)->checkState(), Qt::Checked);
-    QCOMPARE(list->item(2)->checkState(), Qt::Checked);
+    QVERIFY(list->item(0)->text().startsWith(QStringLiteral("✓ ")));
+    QCOMPARE(list->item(0)->foreground().color(), Theme::success());
+    QVERIFY(list->item(1)->text().startsWith(QStringLiteral("✓ ")));
+    QCOMPARE(list->item(1)->foreground().color(), Theme::success());
+    QVERIFY(list->item(2)->text().startsWith(QStringLiteral("✓ ")));
+    QCOMPARE(list->item(2)->foreground().color(), Theme::success());
     QCOMPARE(summary->text(), QStringLiteral("3 of 3 servers selected"));
 
     search->setText(QStringLiteral("DNSCRYPT"));
@@ -845,9 +851,13 @@ void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
     QVERIFY(list->item(2)->isHidden());
 
     clearSelection->click();
-    QCOMPARE(list->item(1)->checkState(), Qt::Unchecked);
+    QVERIFY(!list->item(1)->text().startsWith(QStringLiteral("✓ ")));
     QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
-    list->item(1)->setCheckState(Qt::Checked);
+    dialog.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
+                      list->visualItemRect(list->item(1)).center());
+    QVERIFY(list->item(1)->text().startsWith(QStringLiteral("✓ ")));
     QCOMPARE(summary->text(), QStringLiteral("1 of 3 servers selected"));
 
     auto* buttons = dialog.findChild<QDialogButtonBox*>();
@@ -855,6 +865,96 @@ void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
     buttons->button(QDialogButtonBox::Save)->click();
     QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
     QCOMPARE(pool.servers, (std::vector<std::string>{"beta"}));
+}
+
+void TestSettingsPages::poolMemberGreenCheckReplacesCheckbox() {
+    PoolConfig pool;
+    pool.name = "edit-me";
+    pool.strategy = "failover";
+    pool.servers = {"beta", "ghost"};
+    std::vector<UpstreamConfig> upstreams(3);
+    upstreams[0].name = "alpha";
+    upstreams[0].type = "doh";
+    upstreams[1].name = "beta";
+    upstreams[1].type = "dot";
+    upstreams[2].name = "gamma";
+    upstreams[2].type = "dnscrypt";
+
+    PoolDialog dialog(pool, upstreams);
+    auto* list = dialog.findChild<QListWidget*>(QStringLiteral("poolServerList"));
+    auto* summary = dialog.findChild<QLabel*>(QStringLiteral("poolSelectionSummary"));
+    auto* selectAll = dialog.findChild<QPushButton*>(QStringLiteral("poolSelectAllServers"));
+    auto* clearSelection = dialog.findChild<QPushButton*>(QStringLiteral("poolClearServerSelection"));
+    QVERIFY(list && summary && selectAll && clearSelection);
+    dialog.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+    QCOMPARE(list->count(), 4);
+    QCOMPARE(summary->text(), QStringLiteral("2 of 4 servers selected"));
+    for (int row = 0; row < list->count(); ++row) {
+        QVERIFY(!(list->item(row)->flags() & Qt::ItemIsUserCheckable));
+    }
+    QVERIFY(list->item(0)->text().startsWith(QStringLiteral("✓ ")));
+    QCOMPARE(list->item(0)->foreground().color(), Theme::success());
+    QVERIFY(list->item(1)->text().startsWith(QStringLiteral("✓ ")));
+    QVERIFY(list->item(1)->text().contains(QStringLiteral("(missing)")));
+    QCOMPARE(list->item(1)->foreground().color(), Theme::success());
+    QVERIFY(!list->item(2)->text().startsWith(QStringLiteral("✓ ")));
+    QVERIFY(list->item(2)->foreground().style() == Qt::NoBrush);
+    QVERIFY(!list->item(3)->text().startsWith(QStringLiteral("✓ ")));
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
+                      list->visualItemRect(list->item(2)).center());
+    QVERIFY(list->item(2)->text().startsWith(QStringLiteral("✓ ")));
+    QCOMPARE(list->item(2)->foreground().color(), Theme::success());
+    QCOMPARE(summary->text(), QStringLiteral("3 of 4 servers selected"));
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
+                      list->visualItemRect(list->item(2)).center());
+    QVERIFY(!list->item(2)->text().startsWith(QStringLiteral("✓ ")));
+    QCOMPARE(summary->text(), QStringLiteral("2 of 4 servers selected"));
+    list->setCurrentRow(3);
+    list->setFocus();
+    QTest::keyClick(list, Qt::Key_Space);
+    QVERIFY(list->item(3)->text().startsWith(QStringLiteral("✓ ")));
+    selectAll->click();
+    for (int row = 0; row < list->count(); ++row) {
+        QCOMPARE(list->item(row)->foreground().color(), Theme::success());
+    }
+    QCOMPARE(summary->text(), QStringLiteral("4 of 4 servers selected"));
+    clearSelection->click();
+    for (int row = 0; row < list->count(); ++row) {
+        QVERIFY(!list->item(row)->text().startsWith(QStringLiteral("✓ ")));
+    }
+    QCOMPARE(summary->text(), QStringLiteral("0 of 4 servers selected"));
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
+                      list->visualItemRect(list->item(0)).center());
+    auto* buttons = dialog.findChild<QDialogButtonBox*>();
+    QVERIFY(buttons && buttons->button(QDialogButtonBox::Save));
+    buttons->button(QDialogButtonBox::Save)->click();
+    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+    QCOMPARE(pool.servers, (std::vector<std::string>{"beta"}));
+}
+
+void TestSettingsPages::footerForwardProxyStatusShowsBothStates() {
+    QStatusBar statusBar;
+    ForwardProxyStatusWidget proxy(&statusBar);
+    StatusMetricsWidget metrics(&statusBar);
+    statusBar.addPermanentWidget(&proxy);
+    auto* spacer = new QWidget(&statusBar);
+    statusBar.addPermanentWidget(spacer, 1);
+    statusBar.addPermanentWidget(&metrics);
+    statusBar.resize(820, 32);
+    statusBar.show();
+    QCoreApplication::processEvents();
+    QVERIFY(proxy.isVisible());
+    QVERIFY(proxy.x() < metrics.x());
+
+    proxy.setForwardProxy(true, true, true, 1080);
+    QCOMPARE(proxy.text(), QStringLiteral("Forward proxy: loopback port 1080"));
+    proxy.setForwardProxy(true, false, true, 1080);
+    QCOMPARE(proxy.text(), QStringLiteral("Forward proxy: failed (see Log)"));
+    proxy.setForwardProxy(true, false, false, 1080);
+    QCOMPARE(proxy.text(), QStringLiteral("Forward proxy: enabled (engine stopped)"));
+    proxy.setForwardProxy(false, false, false, 1080);
+    QCOMPARE(proxy.text(), QStringLiteral("Forward proxy: disabled"));
 }
 
 void TestSettingsPages::footerMetricsAdaptToNarrowWidths() {

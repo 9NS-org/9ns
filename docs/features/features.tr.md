@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · **Türkçe** · [简体中文](features.zh_CN.md)
 
-9NS, bir Windows sistem DNS istemcisi, vekil sunucusu ve yönlendirme motorudur. Yerel 53 numaralı portta sistem DNS trafiğini dinler ve istekleri yapılandırılmış üst akışlar, havuzlar, kurallar ve isteğe bağlı güvenlik entegrasyonları üzerinden yönlendirir. Bu sayfa uygulamanın temel yeteneklerini açıklar; proje genel bakışı için [README.md](../../README.md), kurulum, onarım ve kaldırma talimatları için [install.md](../../install.md) belgesine bakın.
+9NS, bir Windows sistem DNS istemcisi, vekil sunucusu ve yönlendirme motorudur. Yerel 53 numaralı portta sistem DNS trafiğini dinler ve istekleri yapılandırılmış üst akışlar, havuzlar, kurallar ve isteğe bağlı güvenlik entegrasyonları üzerinden yönlendirir. Bu sayfa uygulamanın temel yeteneklerini açıklar; proje genel bakışı için [README.md](../../README.md), kurulum, onarım ve kaldırma talimatları için [install.md](../install/install.md) belgesine bakın.
 
 ## DNS protokolleri ve çözümleyici damgaları
 
@@ -90,7 +90,7 @@ Okuma ve ayrıştırma hataları, arayüzün İngilizce tanılama metniyle eşle
 9ns.exe --service
 ```
 
-Otomatik başlatmayı devre dışı bırakmak hizmeti Manuel olarak değiştirir; zaten çalışan bir hizmeti durdurmaz veya sonraki açık bir başlatmayı engellemez. Başlatma ve durdurma komutları, Hizmet Denetim Yöneticisi istenen durumu onaylayana kadar bekler. Kurulum bileşen seçimleri ve hizmet yükseltme davranışı için [install.md](../../install.md) belgesine bakın.
+Otomatik başlatmayı devre dışı bırakmak hizmeti Manuel olarak değiştirir; zaten çalışan bir hizmeti durdurmaz veya sonraki açık bir başlatmayı engellemez. Başlatma ve durdurma komutları, Hizmet Denetim Yöneticisi istenen durumu onaylayana kadar bekler. Kurulum bileşen seçimleri ve hizmet yükseltme davranışı için [install.md](../install/install.md) belgesine bakın.
 
 ## İsteğe bağlı çekirdek DNS koruma sürücüsü
 

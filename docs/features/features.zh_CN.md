@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · **简体中文**
 
-9NS 是面向 Windows 的系统 DNS 客户端、代理和路由引擎。它在本机 53 端口监听系统 DNS 流量，并通过已配置的上游、服务器池、规则和可选的安全集成转发请求。本页介绍应用的主要功能；项目概览见 [README.md](../../README.md)，安装、修复和卸载说明见 [install.md](../../install.md)。
+9NS 是面向 Windows 的系统 DNS 客户端、代理和路由引擎。它在本机 53 端口监听系统 DNS 流量，并通过已配置的上游、服务器池、规则和可选的安全集成转发请求。本页介绍应用的主要功能；项目概览见 [README.md](../../README.md)，安装、修复和卸载说明见 [install.md](../install/install.md)。
 
 ## DNS 协议与解析器标记
 
@@ -90,7 +90,7 @@ DNS 查询检查器将事件摘要、请求和响应分开显示。它显示解�
 9ns.exe --service
 ```
 
-禁用自动启动会将服务改为“手动”；它不会停止已在运行的服务，也不会阻止之后显式启动。启动和停止命令会等待服务控制管理器确认所请求的状态。有关安装组件选择和服务的升级行为，请参阅 [install.md](../../install.md)。
+禁用自动启动会将服务改为“手动”；它不会停止已在运行的服务，也不会阻止之后显式启动。启动和停止命令会等待服务控制管理器确认所请求的状态。有关安装组件选择和服务的升级行为，请参阅 [install.md](../install/install.md)。
 
 ## 可选的内核 DNS 防护驱动
 

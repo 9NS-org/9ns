@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · **한국어** · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS는 Windows용 시스템 DNS 클라이언트, 프록시 및 라우팅 엔진입니다. 로컬 포트 53에서 시스템 DNS 트래픽을 수신하고 구성된 업스트림, 풀, 규칙 및 선택적 보안 통합을 통해 요청을 라우팅합니다. 이 페이지는 애플리케이션의 주요 기능을 설명합니다. 프로젝트 개요는 [README.md](../../README.md), 설치, 복구 및 제거 지침은 [install.md](../../install.md)를 참조하세요.
+9NS는 Windows용 시스템 DNS 클라이언트, 프록시 및 라우팅 엔진입니다. 로컬 포트 53에서 시스템 DNS 트래픽을 수신하고 구성된 업스트림, 풀, 규칙 및 선택적 보안 통합을 통해 요청을 라우팅합니다. 이 페이지는 애플리케이션의 주요 기능을 설명합니다. 프로젝트 개요는 [README.md](../../README.md), 설치, 복구 및 제거 지침은 [install.md](../install/install.md)를 참조하세요.
 
 ## DNS 프로토콜 및 리졸버 스탬프
 
@@ -90,7 +90,7 @@ DNS 쿼리 검사기는 이벤트 요약, 요청, 응답을 분리합니다. CNA
 9ns.exe --service
 ```
 
-자동 시작을 사용하지 않으면 서비스가 "수동"으로 변경됩니다. 이미 실행 중인 서비스를 중지하지 않으며 이후의 명시적 시작도 막지 않습니다. 시작 및 중지 명령은 서비스 제어 관리자가 요청한 상태를 확인할 때까지 기다립니다. 설치 구성 요소 선택과 서비스 업그레이드 동작은 [install.md](../../install.md)를 참조하세요.
+자동 시작을 사용하지 않으면 서비스가 "수동"으로 변경됩니다. 이미 실행 중인 서비스를 중지하지 않으며 이후의 명시적 시작도 막지 않습니다. 시작 및 중지 명령은 서비스 제어 관리자가 요청한 상태를 확인할 때까지 기다립니다. 설치 구성 요소 선택과 서비스 업그레이드 동작은 [install.md](../install/install.md)를 참조하세요.
 
 ## 선택적 커널 DNS 가드 드라이버
 

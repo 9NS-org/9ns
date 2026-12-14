@@ -12,9 +12,14 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QVBoxLayout>
 
 #include "core/SystemDns.h"
+
+namespace {
+constexpr auto kQuickGuideShownSetting = "ruleDialog/quickGuideShown";
+}  // namespace
 
 RuleDialog::RuleDialog(RuleConfig& rule,
                        const std::vector<UpstreamConfig>& availableUpstreams,
@@ -31,20 +36,39 @@ RuleDialog::RuleDialog(RuleConfig& rule,
 void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     auto* root = new QVBoxLayout(this);
     if (rule_.name.empty()) {
-        auto* guide = new QGroupBox(tr("Quick guide"), this);
-        auto* steps = new QVBoxLayout(guide);
-        const QStringList instructions = {
-            tr("1. Give the rule a name, such as Block example.com."),
-            tr("2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains."),
-            tr("3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.").arg(tr("Block Query")),
-            tr("4. Save the rule, then press Ctrl+S in the main window to save your changes.")
+        QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
+                           QStringLiteral("9NS"), QStringLiteral("9NS"));
+        settings.sync();
+        const auto key = QLatin1String(kQuickGuideShownSetting);
+        const bool shown = settings.status() == QSettings::NoError && settings.value(key, false).toBool();
+        auto* button = new QPushButton(tr("Show quick guide"), this);
+        button->setObjectName(QStringLiteral("showQuickGuide"));
+        root->addWidget(button, 0, Qt::AlignLeading);
+
+        const auto showGuide = [this, root, button] {
+            auto* guide = new QGroupBox(tr("Quick guide"), this);
+            guide->setObjectName(QStringLiteral("quickGuide"));
+            auto* steps = new QVBoxLayout(guide);
+            const QStringList instructions = {
+                tr("1. Give the rule a name, such as Block example.com."),
+                tr("2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains."),
+                tr("3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.").arg(tr("Block Query")),
+                tr("4. Save the rule, then press Ctrl+S in the main window to save your changes.")
+            };
+            for (const auto& instruction : instructions) {
+                auto* step = new QLabel(instruction, guide);
+                step->setWordWrap(true);
+                steps->addWidget(step);
+            }
+            root->insertWidget(0, guide);
+            button->hide();
         };
-        for (const auto& instruction : instructions) {
-            auto* step = new QLabel(instruction, guide);
-            step->setWordWrap(true);
-            steps->addWidget(step);
+        connect(button, &QPushButton::clicked, this, showGuide);
+        if (!shown) {
+            showGuide();
+            settings.setValue(key, true);
+            settings.sync();
         }
-        root->addWidget(guide);
     }
     form_ = new QFormLayout();
 

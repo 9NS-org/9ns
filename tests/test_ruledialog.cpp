@@ -2,9 +2,12 @@
 
 #include <QComboBox>
 #include <QDialogButtonBox>
+#include <QGroupBox>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QSettings>
+#include <QTemporaryDir>
 
 #include "core/SystemDns.h"
 #include "ui/RuleDialog.h"
@@ -41,7 +44,48 @@ private slots:
     void intentionalSelectionChanges_data();
     void intentionalSelectionChanges();
     void cancelDoesNotMutateRule();
+    void quickGuideShowsOnceAndCanBeReshown();
 };
+
+void TestRuleDialog::quickGuideShowsOnceAndCanBeReshown() {
+    QTemporaryDir settingsDir;
+    QVERIFY(settingsDir.isValid());
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, settingsDir.path());
+    QSettings::setPath(QSettings::IniFormat, QSettings::SystemScope, settingsDir.path());
+    const auto key = QStringLiteral("ruleDialog/quickGuideShown");
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope,
+                       QStringLiteral("9NS"), QStringLiteral("9NS"));
+
+    auto existing = makeRule();
+    RuleDialog edit(existing, kUpstreams, kPools, kInterfaces);
+    QVERIFY(!edit.findChild<QGroupBox*>(QStringLiteral("quickGuide")));
+    QVERIFY(!edit.findChild<QPushButton*>(QStringLiteral("showQuickGuide")));
+    QVERIFY(!settings.contains(key));
+
+    RuleConfig addRule;
+    {
+        RuleDialog first(addRule, kUpstreams, kPools, kInterfaces);
+        auto* guide = first.findChild<QGroupBox*>(QStringLiteral("quickGuide"));
+        auto* button = first.findChild<QPushButton*>(QStringLiteral("showQuickGuide"));
+        QVERIFY(guide && !guide->isHidden());
+        QVERIFY(button && button->isHidden());
+    }
+    settings.sync();
+    QVERIFY(settings.value(key).toBool());
+
+    RuleDialog second(addRule, kUpstreams, kPools, kInterfaces);
+    QVERIFY(!second.findChild<QGroupBox*>(QStringLiteral("quickGuide")));
+    auto* button = second.findChild<QPushButton*>(QStringLiteral("showQuickGuide"));
+    QVERIFY(button && !button->isHidden());
+    button->click();
+    auto* guide = second.findChild<QGroupBox*>(QStringLiteral("quickGuide"));
+    QVERIFY(guide && !guide->isHidden());
+    QVERIFY(button->isHidden());
+
+    RuleDialog third(addRule, kUpstreams, kPools, kInterfaces);
+    QVERIFY(!third.findChild<QGroupBox*>(QStringLiteral("quickGuide")));
+}
 
 void TestRuleDialog::unchangedSavePreservesRestrictions_data() {
     QTest::addColumn<QString>("type");

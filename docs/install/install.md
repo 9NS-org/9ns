@@ -1,6 +1,6 @@
 # Install, Upgrade, Repair, and Uninstall
 
-**English** · [العربية](docs/install/install.ar.md) · [Deutsch](docs/install/install.de.md) · [Español](docs/install/install.es.md) · [فارسی](docs/install/install.fa.md) · [Français](docs/install/install.fr.md) · [हिन्दी](docs/install/install.hi.md) · [Հայերեն](docs/install/install.hy.md) · [日本語](docs/install/install.ja.md) · [한국어](docs/install/install.ko.md) · [Bahasa Melayu](docs/install/install.ms.md) · [Русский](docs/install/install.ru.md) · [Türkçe](docs/install/install.tr.md) · [简体中文](docs/install/install.zh_CN.md)
+**English** · [العربية](install.ar.md) · [Deutsch](install.de.md) · [Español](install.es.md) · [فارسی](install.fa.md) · [Français](install.fr.md) · [हिन्दी](install.hi.md) · [Հայերեն](install.hy.md) · [日本語](install.ja.md) · [한국어](install.ko.md) · [Bahasa Melayu](install.ms.md) · [Русский](install.ru.md) · [Türkçe](install.tr.md) · [简体中文](install.zh_CN.md)
 
 This guide covers the native all-users Windows installer, `9NS-Setup-1.3.1.exe`. Its wizard and command-line options are separate from the optional Inno Setup script.
 

@@ -16,6 +16,7 @@
 #include "ui/QueryLogModel.h"
 #include "ui/ResolverJobs.h"
 
+class ForwardProxyStatusWidget;
 class QAction;
 class QLabel;
 class QListWidget;
@@ -93,6 +94,7 @@ private slots:
     // Query Details & Actions
     void blockDomainFromLog(const QString& domain);
     void bypassDomainFromLog(const QString& domain);
+    void updateForwardProxyStatus();
     void updateFooterMetrics();
 
     // Public Resolvers Browser
@@ -166,6 +168,9 @@ private:
     // Header Card Controls
     QLabel* headerStatusBadge_ = nullptr;
     QLabel* headerDirtyLabel_ = nullptr;
+    ForwardProxyStatusWidget* forwardProxyStatusWidget_ = nullptr;
+    QLabel* footerMessageLabel_ = nullptr;
+    QTimer* footerMessageTimer_ = nullptr;
     StatusMetricsWidget* footerMetricsWidget_ = nullptr;
     QPushButton* toggleEngineBtn_ = nullptr;
     QPushButton* flushCacheBtn_ = nullptr;

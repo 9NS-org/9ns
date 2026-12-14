@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · **Bahasa Melayu** · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS ialah klien DNS sistem Windows, proksi dan enjin penghalaan. Ia mendengar trafik DNS sistem pada port setempat 53 dan menghala permintaan melalui hulu yang dikonfigurasi, kumpulan, peraturan dan integrasi keselamatan pilihan. Halaman ini menerangkan keupayaan utama aplikasi; lihat [README.md](../../README.md) untuk gambaran keseluruhan projek dan [install.md](../../install.md) untuk arahan pemasangan, pembaikan dan pengalihan keluar.
+9NS ialah klien DNS sistem Windows, proksi dan enjin penghalaan. Ia mendengar trafik DNS sistem pada port setempat 53 dan menghala permintaan melalui hulu yang dikonfigurasi, kumpulan, peraturan dan integrasi keselamatan pilihan. Halaman ini menerangkan keupayaan utama aplikasi; lihat [README.md](../../README.md) untuk gambaran keseluruhan projek dan [install.md](../install/install.md) untuk arahan pemasangan, pembaikan dan pengalihan keluar.
 
 ## Protokol DNS dan cap penyelesai
 
@@ -90,7 +90,7 @@ Kegagalan baca dan hurai menggunakan nilai `ListErrorCode` stabil dan bukannya m
 9ns.exe --service
 ```
 
-Menyahaktifkan permulaan automatik menukar perkhidmatan kepada Manual; ia tidak menghentikan perkhidmatan yang sedang berjalan atau menghalang permulaan eksplisit kemudian. Arahan mula dan henti menunggu Pengurus Kawalan Perkhidmatan mengesahkan keadaan yang diminta. Untuk pilihan komponen pemasangan dan kelakuan naik taraf perkhidmatan, lihat [install.md](../../install.md).
+Menyahaktifkan permulaan automatik menukar perkhidmatan kepada Manual; ia tidak menghentikan perkhidmatan yang sedang berjalan atau menghalang permulaan eksplisit kemudian. Arahan mula dan henti menunggu Pengurus Kawalan Perkhidmatan mengesahkan keadaan yang diminta. Untuk pilihan komponen pemasangan dan kelakuan naik taraf perkhidmatan, lihat [install.md](../install/install.md).
 
 ## Pemacu pengawal DNS kernel pilihan
 

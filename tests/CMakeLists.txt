@@ -127,6 +127,7 @@ add_test(NAME test_querydetails COMMAND test_querydetails)
 set_tests_properties(test_querydetails PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 
 add_executable(test_settingspages test_settingspages.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/ForwardProxyStatusWidget.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/Localization.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/PoolDialog.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/StatusMetricsWidget.cpp

@@ -1,17 +1,25 @@
 #include "ui/PoolDialog.h"
 #include "ui/FormFields.h"
+#include "ui/Theme.h"
 
 #include <QComboBox>
 #include <QAbstractItemView>
+#include <QBrush>
+#include <QEvent>
 #include <QFont>
 #include <QFormLayout>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QVBoxLayout>
+
+namespace {
+constexpr int kPoolMemberRole = Qt::UserRole + 1;
+}
 
 PoolDialog::PoolDialog(PoolConfig& pool, const std::vector<UpstreamConfig>& availableUpstreams, QWidget* parent)
     : QDialog(parent), pool_(pool), upstreams_(availableUpstreams) {
@@ -45,7 +53,7 @@ void PoolDialog::buildUi() {
     memberHeading->setFont(headingFont);
     root->addWidget(memberHeading);
     auto* memberHelp = new QLabel(
-        tr("Check the servers to include. For failover, the order below sets priority (top is tried first)."), this);
+        tr("Select the servers to include . For failover, order below sets priority (top --> first)."), this);
     memberHelp->setWordWrap(true);
     root->addWidget(memberHelp);
 
@@ -84,7 +92,7 @@ void PoolDialog::buildUi() {
     serverList_->setObjectName(QStringLiteral("poolServerList"));
     serverList_->setAccessibleName(tr("Pool member servers"));
     serverList_->setAccessibleDescription(
-        tr("Check a server to include it. Use Move Up and Move Down to change priority."));
+        tr("Select a server to include it. Use Move Up/Down to change priority."));
     serverList_->setAlternatingRowColors(true);
     serverList_->setUniformItemSizes(true);
     serverList_->setSelectionMode(QAbstractItemView::SingleSelection);
@@ -107,13 +115,13 @@ void PoolDialog::buildUi() {
         } else {
             item->setText(QString::fromStdString(name) + tr(" (missing)"));
         }
-        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
         item->setToolTip(up != upstreams_.end()
                              ? tr("%1 — %2").arg(QString::fromStdString(name), QString::fromStdString(up->type))
                              : tr("This pool member no longer exists in the server list."));
-        item->setCheckState(std::find(pool_.servers.begin(), pool_.servers.end(), name) != pool_.servers.end()
-                                ? Qt::Checked
-                                : Qt::Unchecked);
+        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
+        item->setData(kPoolMemberRole,
+                      std::find(pool_.servers.begin(), pool_.servers.end(), name) != pool_.servers.end());
+        refreshPoolItemDisplay(item);
     }
     listRow->addWidget(serverList_, 1);
 
@@ -133,7 +141,9 @@ void PoolDialog::buildUi() {
     moveCol->addStretch(1);
     listRow->addLayout(moveCol);
     root->addLayout(listRow);
-    connect(serverList_, &QListWidget::itemChanged, this, &PoolDialog::updateSelectionSummary);
+    connect(serverList_, &QListWidget::itemClicked, this, &PoolDialog::togglePoolMember);
+    serverList_->viewport()->installEventFilter(this);
+    serverList_->installEventFilter(this);
 
     root->addWidget(FormFields::saveCancelButtons(this, &PoolDialog::onSaveClicked));
     connect(serverList_, &QListWidget::currentRowChanged, this, [this] {
@@ -141,6 +151,52 @@ void PoolDialog::buildUi() {
     });
     updateMoveButtonState();
     updateSelectionSummary();
+}
+
+bool PoolDialog::isPoolItemSelected(QListWidgetItem* item) const {
+    return item != nullptr && item->data(kPoolMemberRole).toBool();
+}
+
+void PoolDialog::setPoolItemSelected(QListWidgetItem* item, bool selected) {
+    if (item == nullptr) {
+        return;
+    }
+    item->setData(kPoolMemberRole, selected);
+    refreshPoolItemDisplay(item);
+    updateSelectionSummary();
+}
+
+void PoolDialog::refreshPoolItemDisplay(QListWidgetItem* item) {
+    const QString name = item->data(Qt::UserRole).toString();
+    const auto up = std::find_if(upstreams_.begin(), upstreams_.end(),
+                                 [&](const UpstreamConfig& u) { return u.name == name.toStdString(); });
+    const QString base = up != upstreams_.end()
+                             ? name + " (" + QString::fromStdString(up->type) + ")"
+                             : name + tr(" (missing)");
+    if (isPoolItemSelected(item)) {
+        item->setText(QStringLiteral("✓ ") + base);
+        item->setForeground(QBrush(Theme::success()));
+    } else {
+        item->setText(base);
+        item->setForeground(QBrush());  // Qt::NoBrush: default text color
+    }
+}
+
+void PoolDialog::togglePoolMember(QListWidgetItem* item) {
+    if (item != nullptr) {
+        setPoolItemSelected(item, !isPoolItemSelected(item));
+    }
+}
+
+bool PoolDialog::eventFilter(QObject* watched, QEvent* event) {
+    if ((watched == serverList_ || watched == serverList_->viewport()) && event->type() == QEvent::KeyPress) {
+        auto* key = static_cast<QKeyEvent*>(event);
+        if (key->key() == Qt::Key_Space && serverList_->currentItem() != nullptr) {
+            togglePoolMember(serverList_->currentItem());
+            return true;
+        }
+    }
+    return QDialog::eventFilter(watched, event);
 }
 
 void PoolDialog::filterServers(const QString& query) {
@@ -153,22 +209,20 @@ void PoolDialog::filterServers(const QString& query) {
 
 void PoolDialog::selectAllServers() {
     for (int row = 0; row < serverList_->count(); ++row) {
-        serverList_->item(row)->setCheckState(Qt::Checked);
+        setPoolItemSelected(serverList_->item(row), true);
     }
-    updateSelectionSummary();
 }
 
 void PoolDialog::clearServerSelection() {
     for (int row = 0; row < serverList_->count(); ++row) {
-        serverList_->item(row)->setCheckState(Qt::Unchecked);
+        setPoolItemSelected(serverList_->item(row), false);
     }
-    updateSelectionSummary();
 }
 
 void PoolDialog::updateSelectionSummary() {
     int selected = 0;
     for (int row = 0; row < serverList_->count(); ++row) {
-        if (serverList_->item(row)->checkState() == Qt::Checked) ++selected;
+        if (isPoolItemSelected(serverList_->item(row))) ++selected;
     }
     selectionSummary_->setText(tr("%1 of %2 servers selected").arg(selected).arg(serverList_->count()));
 }
@@ -208,17 +262,17 @@ void PoolDialog::onSaveClicked() {
         return;
     }
 
-    // Checked items are collected in list order: top of the list is highest
+    // Included items are collected in list order: top of the list is highest
     // priority for failover.
     std::vector<std::string> chosen;
     for (int i = 0; i < serverList_->count(); ++i) {
         auto* item = serverList_->item(i);
-        if (item->checkState() == Qt::Checked) {
+        if (isPoolItemSelected(item)) {
             chosen.push_back(item->data(Qt::UserRole).toString().toStdString());
         }
     }
     if (chosen.empty()) {
-        QMessageBox::warning(this, tr("Empty Pool"), tr("Please check at least one server to include in this pool."));
+        QMessageBox::warning(this, tr("Empty Pool"), tr("Please select at least one server to include in this pool."));
         return;
     }
 

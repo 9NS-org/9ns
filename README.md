@@ -20,7 +20,7 @@
 
 **9NS** is a DNS client, proxy, and routing engine for Windows 10 and 11 (x64). It handles system DNS requests on local port 53 and routes them through configurable upstreams, encrypted transports, server pools, and filtering rules.
 
-For installation, upgrades, unattended setup, repair, and removal, see the **[Installation and Uninstallation Guide](install.md)**.
+For installation, upgrades, unattended setup, repair, and removal, see the **[Installation and Uninstallation Guide](docs/install/install.md)**.
 
 ## Features
 
@@ -60,7 +60,7 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 
 ## Installation and removal
 
-The native setup wizard and command-line installer support installation, upgrades, repair, and uninstall. For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](install.md).
+The native setup wizard and command-line installer support installation, upgrades, repair, and uninstall. For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 
 ## Donate
 

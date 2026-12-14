@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · **Español** · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS es un cliente DNS del sistema, proxy y motor de enrutamiento para Windows. Escucha el tráfico DNS del sistema en el puerto local 53 y enruta las solicitudes a través de servidores ascendentes, grupos, reglas e integraciones de seguridad opcionales configurados. Esta página describe las capacidades principales de la aplicación; consulte [README.md](../../README.md) para la descripción del proyecto e [install.md](../../install.md) para las instrucciones de instalación, reparación y desinstalación.
+9NS es un cliente DNS del sistema, proxy y motor de enrutamiento para Windows. Escucha el tráfico DNS del sistema en el puerto local 53 y enruta las solicitudes a través de servidores ascendentes, grupos, reglas e integraciones de seguridad opcionales configurados. Esta página describe las capacidades principales de la aplicación; consulte [README.md](../../README.md) para la descripción del proyecto e [install.md](../install/install.md) para las instrucciones de instalación, reparación y desinstalación.
 
 ## Protocolos DNS y sellos de resolución
 
@@ -90,7 +90,7 @@ Los fallos de lectura y análisis usan valores `ListErrorCode` estables en lugar
 9ns.exe --service
 ```
 
-Desactivar el inicio automático cambia el servicio a Manual; no detiene un servicio ya en ejecución ni impide un inicio explícito posterior. Los comandos de inicio y detención esperan a que el Administrador de control de servicios confirme el estado solicitado. Para las opciones de componentes de instalación y el comportamiento de actualización del servicio, consulte [install.md](../../install.md).
+Desactivar el inicio automático cambia el servicio a Manual; no detiene un servicio ya en ejecución ni impide un inicio explícito posterior. Los comandos de inicio y detención esperan a que el Administrador de control de servicios confirme el estado solicitado. Para las opciones de componentes de instalación y el comportamiento de actualización del servicio, consulte [install.md](../install/install.md).
 
 ## Controlador de protección DNS del kernel opcional
 

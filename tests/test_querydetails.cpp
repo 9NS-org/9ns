@@ -3,9 +3,14 @@
 #include <cstdint>
 #include <string>
 
-#include <QLineEdit>
 #include <QApplication>
+#include <QFile>
+#include <QFileDialog>
+#include <QLineEdit>
 #include <QPlainTextEdit>
+#include <QPushButton>
+#include <QTemporaryDir>
+#include <QTimer>
 #include <QTabWidget>
 #include <QTextBlock>
 #include <QTextLayout>
@@ -125,7 +130,79 @@ private slots:
     void filtersDecodedFieldsAndHexDump();
     void hexDumpRemainsLeftToRightUnderRtl();
     void filtersMaximumSizePacket();
+    void exportsEventAsText();
+    void exportsToFileAndHonorsCancel();
 };
+
+void TestQueryDetails::exportsEventAsText() {
+    const QString text = QueryDetailsDialog::exportText(makeEvent(true));
+    QVERIFY(text.contains(QStringLiteral("Query Name: example.test")));
+    QVERIFY(text.contains(QStringLiteral("Server Used: test-upstream")));
+    QVERIFY(text.contains(QStringLiteral("DNSSEC Status:")));
+    const auto responseStart = text.indexOf(QStringLiteral("Packet (Response)"));
+    QVERIFY(responseStart > text.indexOf(QStringLiteral("Packet (Query)")));
+    QVERIFY(text.first(responseStart).contains(QStringLiteral("12 34 01 00")));
+    QVERIFY(text.sliced(responseStart).contains(QStringLiteral("12 34 81")));
+    QVERIFY(text.sliced(responseStart).contains(QStringLiteral("Answers (1)")));
+    QVERIFY(text.sliced(responseStart).contains(QStringLiteral("192.0.2.44")));
+
+    ResolveEvent incomplete = makeEvent(false);
+    incomplete.query = {0x12, 0x34, 0x01};
+    const QString incompleteText = QueryDetailsDialog::exportText(incomplete);
+    QVERIFY(incompleteText.contains(QStringLiteral("Packet could not be decoded")));
+    QVERIFY(incompleteText.contains(QStringLiteral("12 34 01")));
+    QVERIFY(incompleteText.contains(QStringLiteral("(no response packet captured)")));
+}
+
+void TestQueryDetails::exportsToFileAndHonorsCancel() {
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const auto path = directory.filePath(QStringLiteral("query.txt"));
+    ResolveEvent event = makeEvent(true);
+    event.queryName = "<example:\xe2\x98\x83>.test";
+    QueryDetailsDialog dialog(event);
+    auto* button = dialog.findChild<QPushButton*>(QStringLiteral("exportInspectorButton"));
+    QVERIFY(button);
+
+    auto* tabs = dialog.findChild<QTabWidget*>();
+    QVERIFY(tabs);
+    auto* filter = tabs->widget(2)->findChild<QLineEdit*>(QStringLiteral("decodedFieldFilter"));
+    QVERIFY(filter);
+    filter->setText(QStringLiteral("no matching record"));
+
+    const bool nativeDialogsDisabled = QApplication::testAttribute(Qt::AA_DontUseNativeDialogs);
+    QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
+    bool accepted = false;
+    bool canceled = false;
+    QString suggested;
+    QTimer::singleShot(0, &dialog, [&] {
+        if (auto* save = qobject_cast<QFileDialog*>(QApplication::activeModalWidget())) {
+            suggested = QFileInfo(save->selectedFiles().value(0)).fileName();
+            save->selectFile(directory.filePath(QStringLiteral("query")));
+            static_cast<QDialog*>(save)->accept();
+            accepted = true;
+        }
+    });
+    button->click();
+    QTimer::singleShot(0, &dialog, [&] {
+        if (auto* save = qobject_cast<QFileDialog*>(QApplication::activeModalWidget())) {
+            save->selectFile(directory.filePath(QStringLiteral("canceled.txt")));
+            save->reject();
+            canceled = true;
+        }
+    });
+    button->click();
+    QApplication::setAttribute(Qt::AA_DontUseNativeDialogs, nativeDialogsDisabled);
+
+    QVERIFY(accepted);
+    QVERIFY(canceled);
+    QVERIFY(suggested.startsWith(QStringLiteral("9ns-query-")));
+    QVERIFY(!suggested.contains(QChar(':')) && !suggested.contains(QChar('<')) && !suggested.contains(QChar('>')));
+    QVERIFY(!QFile::exists(directory.filePath(QStringLiteral("canceled.txt"))));
+    QFile output(path);
+    QVERIFY(output.open(QIODevice::ReadOnly));
+    QCOMPARE(output.readAll(), QueryDetailsDialog::exportText(event).toUtf8());
+}
 
 void TestQueryDetails::separatesQueryAndResponsePackets() {
     QueryDetailsDialog dialog(makeEvent(true));

@@ -30,6 +30,7 @@
 #include <QVBoxLayout>
 
 #include "ui/Donate.h"
+#include "ui/ForwardProxyStatusWidget.h"
 #include "ui/PoolDialog.h"
 #include "ui/PublicResolversDialog.h"
 #include "ui/QueryDetailsDialog.h"
@@ -425,7 +426,17 @@ void MainWindow::buildUi() {
     mainLayout->addLayout(body, 1);
 
     setCentralWidget(central);
+    forwardProxyStatusWidget_ = new ForwardProxyStatusWidget(this);
+    footerMessageLabel_ = new QLabel(this);
+    footerMessageLabel_->setTextFormat(Qt::PlainText);
+    footerMessageLabel_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    footerMessageTimer_ = new QTimer(this);
+    footerMessageTimer_->setSingleShot(true);
+    connect(footerMessageTimer_, &QTimer::timeout, footerMessageLabel_, &QLabel::clear);
     footerMetricsWidget_ = new StatusMetricsWidget(this);
+    // Temporary feedback occupies the middle without hiding proxy status.
+    statusBar()->addPermanentWidget(forwardProxyStatusWidget_);
+    statusBar()->addPermanentWidget(footerMessageLabel_, 1);
     statusBar()->addPermanentWidget(footerMetricsWidget_);
     updateFooterMetrics();
 
@@ -852,6 +863,7 @@ void MainWindow::onToggleEngine() {
 }
 
 void MainWindow::updateState() {
+    updateForwardProxyStatus();
     const bool running = engine_.running();
     QString hint;
     if (!running) {
@@ -961,7 +973,15 @@ void MainWindow::onEventHandled(const ResolveEvent& ev) {
     }
 }
 
+void MainWindow::updateForwardProxyStatus() {
+    const bool running = engine_.running();
+    const bool proxyEnabled = running ? engine_.forwardProxyEnabled() : session_.saved().forwardProxy.enabled;
+    forwardProxyStatusWidget_->setForwardProxy(proxyEnabled, engine_.forwardProxyRunning(), running,
+                                                engine_.forwardProxyPort());
+}
+
 void MainWindow::updateFooterMetrics() {
+    updateForwardProxyStatus();
     double hitRate = -1.0;
     if (engine_.resolver()) {
         const uint64_t hits = engine_.resolver()->cache().hits();
@@ -1320,9 +1340,8 @@ void MainWindow::showPlainInfo(const QString& title, const QString& message) {
 
 void MainWindow::showStatus(const QString& message) {
     // Non-modal feedback: the user can keep working while the note is up.
-    if (statusBar()) {
-        statusBar()->showMessage(message, 5000);
-    }
+    footerMessageLabel_->setText(message);
+    footerMessageTimer_->start(5000);
 }
 
 void MainWindow::blockDomainFromLog(const QString& domain) {

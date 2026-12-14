@@ -4,7 +4,7 @@ Thanks for your interest in contributing. By participating, you agree to
 abide by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 For the product overview, see [README.md](README.md); [features.md](docs/features/features.md)
-describes application capabilities, and [install.md](install.md) covers the
+describes application capabilities, and [install.md](docs/install/install.md) covers the
 native Windows setup, repair, and uninstall workflows.
 
 ## Getting the code

@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · **Deutsch** · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS ist ein Windows-System-DNS-Client, Proxy und Routing-Engine. Er lauscht auf dem lokalen Port 53 auf System-DNS-Verkehr und leitet Anfragen über konfigurierte Upstreams, Pools, Regeln und optionale Sicherheitsintegrationen weiter. Diese Seite beschreibt die wichtigsten Funktionen der Anwendung; eine Projektübersicht bietet [README.md](../../README.md), Anweisungen zu Installation, Reparatur und Entfernung stehen in [install.md](../../install.md).
+9NS ist ein Windows-System-DNS-Client, Proxy und Routing-Engine. Er lauscht auf dem lokalen Port 53 auf System-DNS-Verkehr und leitet Anfragen über konfigurierte Upstreams, Pools, Regeln und optionale Sicherheitsintegrationen weiter. Diese Seite beschreibt die wichtigsten Funktionen der Anwendung; eine Projektübersicht bietet [README.md](../../README.md), Anweisungen zu Installation, Reparatur und Entfernung stehen in [install.md](../install/install.md).
 
 ## DNS-Protokolle und Resolver-Stamps
 
@@ -90,7 +90,7 @@ Lese- und Parsefehler verwenden stabile `ListErrorCode`-Werte, statt dass die UI
 9ns.exe --service
 ```
 
-Das Deaktivieren des automatischen Starts ändert den Dienst auf „Manuell“; es stoppt keinen bereits laufenden Dienst und verhindert keinen späteren expliziten Start. Start- und Stoppbefehle warten, bis der Dienststeuerungs-Manager den angeforderten Zustand bestätigt. Zu Installationskomponenten und Dienst-Upgrade-Verhalten siehe [install.md](../../install.md).
+Das Deaktivieren des automatischen Starts ändert den Dienst auf „Manuell“; es stoppt keinen bereits laufenden Dienst und verhindert keinen späteren expliziten Start. Start- und Stoppbefehle warten, bis der Dienststeuerungs-Manager den angeforderten Zustand bestätigt. Zu Installationskomponenten und Dienst-Upgrade-Verhalten siehe [install.md](../install/install.md).
 
 ## Optionaler Kernel-DNS-Guard-Treiber
 

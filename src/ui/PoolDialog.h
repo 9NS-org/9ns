@@ -30,9 +30,11 @@ inline std::vector<std::string> poolMemberListOrder(const std::vector<std::strin
 #include <QString>
 
 class QComboBox;
+class QEvent;
 class QLabel;
 class QLineEdit;
 class QListWidget;
+class QListWidgetItem;
 class QPushButton;
 
 // Dialog to add or edit a DNS Server Pool and configure load balancing or failover strategies.
@@ -51,10 +53,15 @@ private slots:
     void selectAllServers();
     void clearServerSelection();
     void updateSelectionSummary();
+    void togglePoolMember(QListWidgetItem* item);
 
 private:
     void buildUi();
     void updateMoveButtonState();
+    bool isPoolItemSelected(QListWidgetItem* item) const;
+    void setPoolItemSelected(QListWidgetItem* item, bool selected);
+    void refreshPoolItemDisplay(QListWidgetItem* item);
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
     PoolConfig& pool_;
     const std::vector<UpstreamConfig>& upstreams_;

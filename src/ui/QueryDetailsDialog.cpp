@@ -6,11 +6,17 @@
 #include <vector>
 
 #include <QDialogButtonBox>
+#include <QFileDialog>
 #include <QFontDatabase>
+#include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLineEdit>
+#include <QMessageBox>
 #include <QPalette>
 #include <QPlainTextEdit>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QSaveFile>
 #include <QScrollBar>
 #include <QStringList>
 #include <QStringView>
@@ -208,7 +214,7 @@ void addRecords(QTreeWidgetItem* section, const std::vector<dns::Record>& record
     section->setExpanded(!records.empty());
 }
 
-void populateDecodedPacket(QTreeWidget* tree, const dns::Bytes& packet) {
+void populateDecodedPacket(QTreeWidgetItem* tree, const dns::Bytes& packet) {
     if (packet.empty()) return;
 
     dns::ParsedMessage message;
@@ -258,10 +264,20 @@ void populateDecodedPacket(QTreeWidget* tree, const dns::Bytes& packet) {
     addRecords(additionals, message.additionals);
 }
 
+void appendFields(QString& text, const QTreeWidgetItem& parent, int indent = 0) {
+    for (int i = 0; i < parent.childCount(); ++i) {
+        const auto& item = *parent.child(i);
+        text += QString(indent, QLatin1Char(' ')) + item.text(0);
+        if (!item.text(1).isEmpty()) text += QStringLiteral(": ") + item.text(1);
+        text += QLatin1Char('\n');
+        appendFields(text, item, indent + 2);
+    }
+}
+
 }  // namespace
 
 QueryDetailsDialog::QueryDetailsDialog(const ResolveEvent& event, QWidget* parent)
-    : QDialog(parent) {
+    : QDialog(parent), event_(event) {
     setWindowTitle(tr("DNS Query Inspector - ") + QString::fromStdString(event.queryName));
     resize(960, 620);
     setMinimumSize(720, 460);
@@ -270,15 +286,67 @@ QueryDetailsDialog::QueryDetailsDialog(const ResolveEvent& event, QWidget* paren
     tabs_ = new QTabWidget(this);
     layout->addWidget(tabs_);
 
+    auto* footer = new QHBoxLayout();
+    auto* exportButton = new QPushButton(tr("Export…"), this);
+    exportButton->setObjectName(QStringLiteral("exportInspectorButton"));
+    exportButton->setToolTip(tr("Save this query's summary and packets as a text file"));
+    exportButton->setAutoDefault(false);
+    connect(exportButton, &QPushButton::clicked, this, &QueryDetailsDialog::onExportClicked);
+    footer->addWidget(exportButton);
+    footer->addStretch(1);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    layout->addWidget(buttons);
+    footer->addWidget(buttons);
+    layout->addLayout(footer);
 
-    populate(event);
+    populate(event_);
 }
 
-void QueryDetailsDialog::populate(const ResolveEvent& event) {
-    const auto localizedAction = [this](const std::string& action) {
+void QueryDetailsDialog::onExportClicked() {
+    QString name = QString::fromStdString(event_.queryName);
+    static const QRegularExpression unsafe(QStringLiteral(R"([\\/:*?"<>|\x00-\x1f])"));
+    name.replace(unsafe, QStringLiteral("_"));
+    QFileDialog dialog(this, tr("Export Query Details"), QString(), tr("Text Files (*.txt)"));
+    dialog.setAcceptMode(QFileDialog::AcceptSave);
+    dialog.setDefaultSuffix(QStringLiteral("txt"));
+    dialog.selectFile(QStringLiteral("9ns-query-%1.txt").arg(name.left(100)));
+    if (dialog.exec() != QDialog::Accepted) return;
+
+    const QString path = dialog.selectedFiles().value(0);
+    const QByteArray text = exportText(event_).toUtf8();
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly) || file.write(text) != text.size() || !file.commit()) {
+        QMessageBox box(QMessageBox::Warning, tr("Export Failed"),
+                        tr("Could not write %1").arg(path), QMessageBox::Ok, this);
+        box.setTextFormat(Qt::PlainText);
+        box.exec();
+    }
+}
+
+QString QueryDetailsDialog::exportText(const ResolveEvent& event) {
+    QString text = tr("DNS Query Inspector") + QStringLiteral("\n\n");
+    QTreeWidgetItem summary;
+    populateSummary(&summary, event);
+    appendFields(text, summary);
+
+    const auto appendPacket = [&text](const QString& title, const dns::Bytes& packet, const QString& missing) {
+        text += QStringLiteral("\n%1 — %2\n").arg(title, tr("%1 bytes").arg(packet.size()));
+        if (packet.empty()) {
+            text += missing + QLatin1Char('\n');
+            return;
+        }
+        QTreeWidgetItem fields;
+        populateDecodedPacket(&fields, packet);
+        appendFields(text, fields);
+        text += QLatin1Char('\n') + formatHexDump(packet);
+    };
+    appendPacket(tr("Packet (Query)"), event.query, tr("(no query packet captured)"));
+    appendPacket(tr("Packet (Response)"), event.response, tr("(no response packet captured)"));
+    return text;
+}
+
+void QueryDetailsDialog::populateSummary(QTreeWidgetItem* eventItem, const ResolveEvent& event) {
+    const auto localizedAction = [](const std::string& action) {
         if (action == "Resolved") return tr("Resolved");
         if (action == "Cached") return tr("Cached");
         if (action == "Blocked") return tr("Blocked");
@@ -287,7 +355,7 @@ void QueryDetailsDialog::populate(const ResolveEvent& event) {
         if (action == "Bogus") return tr("Bogus");
         return QString::fromStdString(action);
     };
-    const auto localizedDnssecStatus = [this](DnsSecStatus status) {
+    const auto localizedDnssecStatus = [](DnsSecStatus status) {
         switch (status) {
             case DnsSecStatus::Secure: return tr("Secure");
             case DnsSecStatus::Insecure: return tr("Insecure");
@@ -297,8 +365,6 @@ void QueryDetailsDialog::populate(const ResolveEvent& event) {
         return tr("Unknown");
     };
 
-    auto* summary = createTree(tabs_);
-    auto* eventItem = new QTreeWidgetItem(summary, QStringList{tr("Event Summary"), QString()});
     addField(eventItem, tr("Query Name"), QString::fromStdString(event.queryName));
     addField(eventItem, tr("Query Type"), QString::fromStdString(dns::typeName(event.queryType)));
     addField(eventItem, tr("Client IP"), QString::fromStdString(event.clientIp));
@@ -315,6 +381,12 @@ void QueryDetailsDialog::populate(const ResolveEvent& event) {
             addField(eventItem, tr("Response Code"), QString::fromStdString(dns::rcodeName(response.rcode)));
         }
     }
+}
+
+void QueryDetailsDialog::populate(const ResolveEvent& event) {
+    auto* summary = createTree(tabs_);
+    auto* eventItem = new QTreeWidgetItem(summary, QStringList{tr("Event Summary"), QString()});
+    populateSummary(eventItem, event);
     eventItem->setExpanded(true);
     tabs_->addTab(summary, tr("Summary"));
 
@@ -349,7 +421,7 @@ QWidget* QueryDetailsDialog::createPacketPage(const dns::Bytes& packet,
         addField(missing, QObject::tr("Details"), missingPacketMessage);
         missing->setExpanded(true);
     } else {
-        populateDecodedPacket(tree, packet);
+        populateDecodedPacket(tree->invisibleRootItem(), packet);
     }
     QObject::connect(decodedFilter, &QLineEdit::textChanged, tree,
                      [tree](const QString& query) { applyTreeFilter(tree, query); });

@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · **Français** · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS est un client DNS système, un proxy et un moteur de routage pour Windows. Il écoute le trafic DNS système sur le port local 53 et achemine les requêtes via des amonts, des pools, des règles et des intégrations de sécurité facultatives. Cette page décrit les principales capacités de l’application ; voir [README.md](../../README.md) pour la présentation du projet et [install.md](../../install.md) pour l’installation, la réparation et la désinstallation.
+9NS est un client DNS système, un proxy et un moteur de routage pour Windows. Il écoute le trafic DNS système sur le port local 53 et achemine les requêtes via des amonts, des pools, des règles et des intégrations de sécurité facultatives. Cette page décrit les principales capacités de l’application ; voir [README.md](../../README.md) pour la présentation du projet et [install.md](../install/install.md) pour l’installation, la réparation et la désinstallation.
 
 ## Protocoles DNS et stamps de résolveur
 
@@ -90,7 +90,7 @@ Les échecs de lecture et d’analyse utilisent des valeurs `ListErrorCode` stab
 9ns.exe --service
 ```
 
-La désactivation du démarrage automatique fait passer le service en Manuel ; elle n’arrête pas un service déjà en cours d’exécution et n’empêche pas un démarrage explicite ultérieur. Les commandes de démarrage et d’arrêt attendent que le gestionnaire de contrôle des services confirme l’état demandé. Pour les choix de composants d’installation et le comportement de mise à niveau du service, voir [install.md](../../install.md).
+La désactivation du démarrage automatique fait passer le service en Manuel ; elle n’arrête pas un service déjà en cours d’exécution et n’empêche pas un démarrage explicite ultérieur. Les commandes de démarrage et d’arrêt attendent que le gestionnaire de contrôle des services confirme l’état demandé. Pour les choix de composants d’installation et le comportement de mise à niveau du service, voir [install.md](../install/install.md).
 
 ## Pilote de garde DNS noyau facultatif
 
