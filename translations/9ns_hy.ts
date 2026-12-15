@@ -32,17 +32,17 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+52"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>Չհաջողվեց բեռնել կազմաձևման ֆայլը (%1) Փրկելուց առաջ վերանորոգեք ֆայլը կամ ներմուծեք փոխարինող:</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+21"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>Հնարավոր չէ ստուգել կազմաձևումը%1&apos;: %2</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+37"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>Ներմուծված ֆայլը օգտագործելի կոնֆիգուրացիա չէ. %1</translation>
     </message>
@@ -60,6 +60,19 @@
         <location line="+9"/>
         <source>Cannot write the imported configuration: %1</source>
         <translation>Հնարավոր չէ գրել ներմուծված կոնֆիգուրացիան. %1</translation>
+    </message>
+</context>
+<context>
+    <name>ForwardProxyStatusWidget</name>
+    <message>
+        <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="+16"/>
+        <source>Forward proxy: disabled</source>
+        <translation>Առաջընթաց պրոքսի՝ անջատված</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Forward proxy: enabled (engine stopped)</source>
+        <translation>Առաջընթաց պրոքսի՝ միացված (շարժիչը կանգնած է)</translation>
     </message>
 </context>
 <context>
@@ -137,17 +150,33 @@
 </context>
 <context>
     <name>MainWindow</name>
-    <message><source>Click Start Engine to record new DNS queries.</source><translation>Նոր DNS հարցումները գրանցելու համար գործարկեք շարժիչը։</translation></message>
-    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>Լսում է %1 պորտը։ Windows-ի DNS-ի համար անհրաժեշտ է 53 պորտը։</translation></message>
-    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows-ի DNS-ի կարգավորումը ձախողվեց։ Ստուգեք մատյանը։</translation></message>
-    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Windows-ի հարցումների համար միացրեք համակարգային DNS-ը Կարգավորումներ → DNS բաժնում և վերագործարկեք շարժիչը։</translation></message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+134"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <source>Click Start Engine to record new DNS queries.</source>
+        <translation>Նոր DNS հարցումները գրանցելու համար գործարկեք շարժիչը։</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Listening on port %1. Windows system DNS requires port 53.</source>
+        <translation>Լսում է %1 պորտը։ Windows-ի DNS-ի համար անհրաժեշտ է 53 պորտը։</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Windows DNS setup failed. Check Log for details.</source>
+        <translation>Windows-ի DNS-ի կարգավորումը ձախողվեց։ Ստուգեք մատյանը։</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source>
+        <translation>Windows-ի հարցումների համար միացրեք համակարգային DNS-ը Կարգավորումներ → DNS բաժնում և վերագործարկեք շարժիչը։</translation>
+    </message>
+    <message>
+        <location line="-742"/>
         <source>Cannot open log file: %1</source>
         <translation>Հնարավոր չէ բացել մատյան ֆայլը՝ %1</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>9NS Running</source>
         <translation>9NS Վազում</translation>
     </message>
@@ -174,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+985"/>
+        <location line="+1016"/>
         <source>Saved</source>
         <translation>Պահպանված է</translation>
     </message>
     <message>
-        <location line="-974"/>
+        <location line="-1005"/>
         <source>&amp;File</source>
         <translation>&amp;Ֆայլ</translation>
     </message>
@@ -305,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+248"/>
+        <location line="+262"/>
         <source>Flush Cache</source>
         <translation>Flush Cache</translation>
     </message>
     <message>
-        <location line="-247"/>
+        <location line="-261"/>
         <source>Flush DNS Reply Cache</source>
         <translation>ողողել DNS Պատասխանել քեշը</translation>
     </message>
@@ -365,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+78"/>
+        <location line="+88"/>
         <source>Rules</source>
         <translation>Կանոններ</translation>
     </message>
     <message>
-        <location line="-77"/>
-        <location line="+78"/>
+        <location line="-87"/>
+        <location line="+88"/>
         <source>Settings</source>
         <translation>Կարգավորումներ</translation>
     </message>
     <message>
-        <location line="-77"/>
+        <location line="-87"/>
         <source>Log</source>
         <translation>Մատյան</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+67"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -401,13 +430,13 @@
         <translation>Գտեք հարցումների մատյանում</translation>
     </message>
     <message>
-        <location line="+62"/>
-        <location line="+387"/>
+        <location line="+66"/>
+        <location line="+396"/>
         <source>9NS - Stopped</source>
         <translation>9ՆՍ – Դադարեցվեց</translation>
     </message>
     <message>
-        <location line="-384"/>
+        <location line="-393"/>
         <source>Open Window</source>
         <translation>Բացեք Պատուհանը</translation>
     </message>
@@ -449,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+559"/>
+        <location line="+576"/>
         <source>Could not save the configuration: %1</source>
         <translation>Չհաջողվեց պահպանել կոնֆիգուրացիան. %1</translation>
     </message>
     <message>
-        <location line="-547"/>
+        <location line="-564"/>
         <source>Replace Configuration</source>
         <translation>Փոխարինել կոնֆիգուրացիան</translation>
     </message>
@@ -469,26 +498,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+345"/>
+        <location line="+362"/>
         <source>Every upstream needs a name.</source>
         <translation>Յուրաքանչյուր հոսանքին հակառակ անուն է պետք:</translation>
     </message>
     <message>
-        <location line="-337"/>
+        <location line="-354"/>
         <location line="+45"/>
-        <location line="+297"/>
+        <location line="+314"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>Վերին հոսանքում անունով%1«Արդեն գոյություն ունի.</translation>
     </message>
     <message>
-        <location line="-336"/>
+        <location line="-353"/>
         <location line="+33"/>
-        <location line="+309"/>
+        <location line="+326"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>Լողավազան անունով%1«Արդեն գոյություն ունի.</translation>
     </message>
     <message>
-        <location line="-327"/>
+        <location line="-344"/>
         <source>The edited server is not usable: %1</source>
         <translation>Խմբագրված սերվերը օգտագործելի չէ. %1</translation>
     </message>
@@ -566,17 +595,17 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+18"/>
+        <location line="+13"/>
         <source>Cannot start engine: %1</source>
         <translation>Հնարավոր չէ գործարկել շարժիչը. %1</translation>
     </message>
     <message>
-        <location line="-12"/>
+        <location line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>Հնարավոր չէ գործարկել շարժիչը. կոնֆիգուրացիան չի պահպանվել (%1)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+31"/>
         <source>Stop Engine</source>
         <translation>Stop Engine</translation>
     </message>
@@ -612,12 +641,14 @@ Replace the current configuration?</source>
         <translation type="vanished"> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;Համակարգ DNS Ոչ ակտիվ (Գործարկել որպես ադմինիստրատոր)&lt;/b&gt;&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>Փոխանցման վստահված անձ. loopback պորտ %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+1"/>
         <source>Forward proxy: failed (see Log)</source>
         <translation>Միջնորդ սերվերի սխալ (տես մատյանը)</translation>
     </message>
@@ -626,18 +657,18 @@ Replace the current configuration?</source>
         <translation type="vanished">Վերին հոսքի վստահված անձ. %1 %2:%3</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+5"/>
         <source>9NS - Running (Port %1)</source>
         <translation>9NS - Վազում (պորտ %1)</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+266"/>
+        <location line="+274"/>
         <source>Start Engine</source>
         <translation>Սկսեք շարժիչը</translation>
     </message>
     <message>
-        <location line="-248"/>
+        <location line="-256"/>
         <source>○ Protection Stopped</source>
         <translation>○ Պաշտպանությունը դադարեցվել է</translation>
     </message>
@@ -646,7 +677,7 @@ Replace the current configuration?</source>
         <translation type="vanished">&lt;font color=&apos;gray&apos;&gt;○ Պաշտպանությունը դադարեցվել է&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+74"/>
         <source>The new server is not usable: %1</source>
         <translation>Նոր սերվերը օգտագործելի չէ. %1</translation>
     </message>
@@ -864,7 +895,7 @@ Replace the current configuration?</source>
         <translation>Սխալ</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+30"/>
         <location line="+13"/>
         <source>Rule Added</source>
         <translation>Կանոնն ավելացված է</translation>
@@ -1057,7 +1088,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+26"/>
         <source>Add DNS Server Pool</source>
         <translation>Ավելացնել DNS Սերվերի լողավազան</translation>
     </message>
@@ -1091,7 +1122,7 @@ Replace the current configuration?</source>
         <translation>Պատահական</translation>
     </message>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+7"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+4"/>
         <source>Pool Name:</source>
         <translation>Լողավազանի անվանումը:</translation>
     </message>
@@ -1111,12 +1142,11 @@ Replace the current configuration?</source>
         <translation>Խմբի անդամ սերվերներ</translation>
     </message>
     <message>
-        <location line="-37"/>
         <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
-        <translation>Նշեք ներառվող սերվերները։ Խափանման դեպքում առաջնահերթությունը որոշվում է ստորև նշված հերթականությամբ. նախ փորձարկվում է վերևի սերվերը։</translation>
+        <translation type="vanished">Նշեք ներառվող սերվերները։ Խափանման դեպքում առաջնահերթությունը որոշվում է ստորև նշված հերթականությամբ. նախ փորձարկվում է վերևի սերվերը։</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-32"/>
         <source>Find server:</source>
         <translation>Գտնել սերվեր․</translation>
     </message>
@@ -1151,17 +1181,27 @@ Replace the current configuration?</source>
         <translation>Հեռացնել բոլոր սերվերներն այս խմբից</translation>
     </message>
     <message>
-        <location line="+15"/>
         <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
-        <translation>Ներառելու համար նշեք սերվերը։ Առաջնահերթությունը փոխելու համար օգտագործեք վեր և վար տեղափոխման կոճակները։</translation>
+        <translation type="vanished">Ներառելու համար նշեք սերվերը։ Առաջնահերթությունը փոխելու համար օգտագործեք վեր և վար տեղափոխման կոճակները։</translation>
+    </message>
+    <message>
+        <location line="-24"/>
+        <source>Select the servers to include . For failover, order below sets priority (top --&gt; first).</source>
+        <translation>Ընտրեք ներառվող սերվերները։ Failover-ի դեպքում ներքևի հերթականությունը սահմանում է առաջնահերթությունը (վերևը՝ առաջին)։</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Select a server to include it. Use Move Up/Down to change priority.</source>
+        <translation>Ընտրեք սերվեր՝ այն ներառելու համար։ Վերև/ներքև կոճակներով փոխեք առաջնահերթությունը։</translation>
     </message>
     <message>
         <location line="+21"/>
+        <location line="+59"/>
         <source> (missing)</source>
         <translation> (բացակայում է)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-56"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
@@ -1171,7 +1211,7 @@ Replace the current configuration?</source>
         <translation>Խմբի այս անդամն այլևս չկա սերվերների ցանկում։</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Move Up</source>
         <translation>Շարժվել վերև</translation>
     </message>
@@ -1201,7 +1241,7 @@ Replace the current configuration?</source>
         <translation>Լողավազանի ընտրված անդամը տեղափոխեք ներքև</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+89"/>
         <source>%1 of %2 servers selected</source>
         <translation>Ընտրվել է %1 սերվեր՝ %2-ից</translation>
     </message>
@@ -1222,8 +1262,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+0"/>
+        <source>Please select at least one server to include in this pool.</source>
+        <translation>Խնդրում ենք ընտրել առնվազն մեկ սերվեր այս լողավազանում ներառելու համար։</translation>
+    </message>
+    <message>
         <source>Please check at least one server to include in this pool.</source>
-        <translation>Խնդրում ենք ստուգել առնվազն մեկ սերվեր՝ այս լողավազանում ներառելու համար:</translation>
+        <translation type="vanished">Խնդրում ենք ստուգել առնվազն մեկ սերվեր՝ այս լողավազանում ներառելու համար:</translation>
     </message>
 </context>
 <context>
@@ -1240,7 +1284,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+210"/>
+        <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1252,7 +1296,7 @@ Replace the current configuration?</source>
         <translation type="vanished">&lt;b&gt;Հանրային DNS Լուծիչներ &amp; Անանունացված ռելեներ&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Անմիջապես բեռնված է պաշտոնական պահոցներից. &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;ուժեղացուցիչ; &lt;code&gt;relays.md&lt;/code&gt;. Ընտրեք տարրեր՝ հապաղման չափորոշման համար, ներմուծեք ձեր սերվերի ցուցակ կամ ստեղծեք բազմասերվերային լողավազաններ:&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="-236"/>
+        <location line="-237"/>
         <source>Search:</source>
         <translation>Որոնում:</translation>
     </message>
@@ -1325,7 +1369,7 @@ Replace the current configuration?</source>
         <translation>Կարելի է ընտրել ամբողջ տողը։ Մի քանի տող ընտրելու համար սեղմած պահեք Ctrl-ը կամ Shift-ը և սեղմեք մկնիկը։ Անվան կողքի վանդակը ցույց է տալիս ընտրությունը։</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <source>Test Latency (Ping)</source>
         <translation>Փորձարկման ուշացում (Ping)</translation>
     </message>
@@ -1445,7 +1489,7 @@ Replace the current configuration?</source>
         <translation>Լողավազան%1ստեղծվել է %2 սերվերներ և «ամենաարագ» ռազմավարություն:</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-498"/>
         <source>Import from File…</source>
         <translation>Ներմուծել ֆայլից…</translation>
     </message>
@@ -1455,7 +1499,7 @@ Replace the current configuration?</source>
         <translation>&lt;b&gt;Հանրային DNS Լուծիչներ &amp; Անանունացված ռելեներ&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Անմիջապես բեռնված է պաշտոնական պահոցներից. &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;ուժեղացուցիչ; &lt;code&gt;relays.md&lt;/code&gt;. Ընտրելու համար սեղմեք տողի ցանկացած մասի կամ դրա վանդակի վրա։ Մի քանի տող ընտրելու համար սեղմած պահեք Ctrl-ը կամ Shift-ը և սեղմեք մկնիկը, ապա չափեք ուշացումը, ներմուծեք սերվերները կամ ստեղծեք խումբ։&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+195"/>
+        <location line="+196"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Լուծիչների ցանկեր (*.md *.markdown *.csv *.txt);;Բոլոր ֆայլերը (*)</translation>
     </message>
@@ -1525,7 +1569,7 @@ Replace the current configuration?</source>
         <translation>Փակել</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>չի կարող բացել Run registry key (սխալ %1)</translation>
     </message>
@@ -1535,7 +1579,7 @@ Replace the current configuration?</source>
         <translation>չի կարող թարմացնել Run registry key (սխալ %1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+32"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+38"/>
         <source>Field / Section</source>
         <translation>Դաշտ / Բաժին</translation>
     </message>
@@ -1672,7 +1716,7 @@ Replace the current configuration?</source>
         <translation>Լրացուցիչ (%1)</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+150"/>
         <source>Filter decoded fields…</source>
         <translation>Զտել վերծանված դաշտերը…</translation>
     </message>
@@ -1725,12 +1769,67 @@ Replace the current configuration?</source>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-149"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-205"/>
         <source>DNS Query Inspector - </source>
         <translation>DNS Հարցման տեսուչ - </translation>
     </message>
     <message>
+        <location line="+9"/>
+        <source>Export…</source>
+        <translation>Արտահանել...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Save this query&apos;s summary and packets as a text file</source>
+        <translation>Պահպանել այս հարցման ամփոփումը և փաթեթները որպես տեքստային ֆայլ</translation>
+    </message>
+    <message>
         <location line="+17"/>
+        <source>Export Query Details</source>
+        <translation>Արտահանել հարցման մանրամասները</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Text Files (*.txt)</source>
+        <translation>Տեքստային ֆայլեր (*.txt)</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Export Failed</source>
+        <translation>Արտահանումը ձախողվեց</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Could not write %1</source>
+        <translation>Չհաջողվեց գրել %1</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>DNS Query Inspector</source>
+        <translation>DNS հարցումների զննիչ</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Packet (Query)</source>
+        <translation>Փաթեթ (հարցում)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>(no query packet captured)</source>
+        <translation>(հարցման փաթեթ չի որսացվել)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Packet (Response)</source>
+        <translation>Փաթեթ (պատասխան)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>(no response packet captured)</source>
+        <translation>(պատասխանի փաթեթ չի որսացվել)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Resolved</source>
         <translation>Լուծվել է</translation>
     </message>
@@ -1781,12 +1880,12 @@ Replace the current configuration?</source>
         <translation>Անհայտ</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+23"/>
         <source>Event Summary</source>
         <translation>Միջոցառման ամփոփում</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-20"/>
         <source>Query Name</source>
         <translation>Հարցման անունը</translation>
     </message>
@@ -1836,7 +1935,8 @@ Replace the current configuration?</source>
         <translation>Հարցման փաթեթ</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-43"/>
+        <location line="+43"/>
         <location line="+1"/>
         <source>%1 bytes</source>
         <translation>%1 բայթեր</translation>
@@ -1852,7 +1952,7 @@ Replace the current configuration?</source>
         <translation>Արձագանքման կոդը</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+10"/>
         <source>Summary</source>
         <translation>Ամփոփում</translation>
     </message>
@@ -2070,7 +2170,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+76"/>
+        <location line="+82"/>
         <source>No queries recorded yet.</source>
         <translation>Դեռևս ոչ մի հարցում չի գրանցվել:</translation>
     </message>
@@ -2082,17 +2182,53 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
-    <message><source>Quick guide</source><translation>Արագ ուղեցույց</translation></message>
-    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1. Անվանեք կանոնը, օրինակ՝ «Արգելափակել example.com-ը»։</translation></message>
-    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2. Յուրաքանչյուր տողում գրեք մեկ տիրույթ՝ առանց https:// և էջի ուղու։ *.example.com-ը ներառում է example.com-ը և նրա բոլոր ենթատիրույթները։</translation></message>
-    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3. Կայքն արգելափակելու համար ընտրեք «%1» և անփոփոխ թողեք NXDOMAIN-ն ու մյուս կարգավորումները։</translation></message>
-    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4. Պահպանեք կանոնը, ապա գլխավոր պատուհանում սեղմեք Ctrl+S՝ փոփոխությունները պահպանելու համար։</translation></message>
-    <message><source>Choose the server or group of servers that will look up these names.</source><translation>Ընտրեք այս անունները որոնող սերվերը կամ սերվերների խումբը։</translation></message>
-    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN-ը ծրագրերին հայտնում է, որ տիրույթը չի գտնվել։</translation></message>
-    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>Մուտքագրեք այս անունների համար օգտագործվող IP հասցեն, օրինակ՝ ձեր տպիչի հասցեն։</translation></message>
-    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows-ն այս անունները կփնտրի համակարգի DNS կարգավորումներով։</translation></message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+49"/>
+        <source>Quick guide</source>
+        <translation>Արագ ուղեցույց</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>1. Give the rule a name, such as Block example.com.</source>
+        <translation>1. Անվանեք կանոնը, օրինակ՝ «Արգելափակել example.com-ը»։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source>
+        <translation>2. Յուրաքանչյուր տողում գրեք մեկ տիրույթ՝ առանց https:// և էջի ուղու։ *.example.com-ը ներառում է example.com-ը և նրա բոլոր ենթատիրույթները։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source>
+        <translation>3. Կայքն արգելափակելու համար ընտրեք «%1» և անփոփոխ թողեք NXDOMAIN-ն ու մյուս կարգավորումները։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source>
+        <translation>4. Պահպանեք կանոնը, ապա գլխավոր պատուհանում սեղմեք Ctrl+S՝ փոփոխությունները պահպանելու համար։</translation>
+    </message>
+    <message>
+        <location line="+143"/>
+        <source>Choose the server or group of servers that will look up these names.</source>
+        <translation>Ընտրեք այս անունները որոնող սերվերը կամ սերվերների խումբը։</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>NXDOMAIN tells apps that the domain could not be found.</source>
+        <translation>NXDOMAIN-ը ծրագրերին հայտնում է, որ տիրույթը չի գտնվել։</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Enter the IP address to use for these names, such as your printer’s address.</source>
+        <translation>Մուտքագրեք այս անունների համար օգտագործվող IP հասցեն, օրինակ՝ ձեր տպիչի հասցեն։</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Windows will look up these names using your system DNS settings.</source>
+        <translation>Windows-ն այս անունները կփնտրի համակարգի DNS կարգավորումներով։</translation>
+    </message>
+    <message>
+        <location line="-175"/>
         <source>Add Routing Rule</source>
         <translation>Ավելացնել երթուղիների կանոն</translation>
     </message>
@@ -2102,14 +2238,19 @@ Replace the current configuration?</source>
         <translation>Խմբագրել երթուղավորման կանոնը</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+14"/>
+        <source>Show quick guide</source>
+        <translation>Ցուցադրել արագ ուղեցույցը</translation>
+    </message>
+    <message>
+        <location line="+37"/>
         <source>Enter domain names or wildcard masks, one per line or separated by semicolon.
 Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Մուտքագրեք տիրույթի անունները կամ գծագրերի դիմակները՝ մեկ տողում կամ բաժանված կետ-ստորակետով:
 Օրինակներ. *.example.com, *.corp.lan, հետագծող.*, *</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Optional path to /etc/hosts format blocklist</source>
         <translation>Ընտրովի ճանապարհ դեպի /etc/hosts ձևաչափի արգելափակման ցուցակը</translation>
     </message>
@@ -2126,7 +2267,8 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="-50"/>
+        <location line="+51"/>
         <source>Block Query</source>
         <translation>Արգելափակել հարցումը</translation>
     </message>
@@ -2143,7 +2285,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Տեղական ստատիկ IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
         <source>[Pool] %1</source>
         <translation>[Լողավազան] %1</translation>
     </message>
@@ -2154,7 +2296,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location filename="../src/ui/pages/RulesPage.cpp" line="+5"/>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+7"/>
         <source>NXDOMAIN (Domain not found)</source>
         <translation>NXDOMAIN (Դոմենը չի գտնվել)</translation>
     </message>
@@ -2177,7 +2319,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ԿԱԹԻԼ (Լուռ կաթիլ, ոչ մի պատասխան)</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+6"/>
         <source>e.g. 192.168.1.100 or ::1</source>
         <translation>օր. 192.168.1.100 կամ ::1</translation>
     </message>
@@ -2192,17 +2334,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation> (VPN)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>%1 (unavailable, current)</source>
         <translation>%1 (անհասանելի, ընթացիկ)</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+13"/>
         <source>%1 (current)</source>
         <translation>%1 (ընթացիկ)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Default (Inherit global setting)</source>
         <translation>Կանխադրված (ժառանգել գլոբալ կարգավորումը)</translation>
     </message>
@@ -2217,7 +2359,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Անտեսել / շրջանցել DNSSEC</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Rule Name:</source>
         <translation>Կանոնի անվանումը.</translation>
     </message>
@@ -2237,7 +2379,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Գործողություն:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Target (Server/Pool):</source>
         <translation>Թիրախ (Սերվեր/Pool):</translation>
     </message>
@@ -2267,7 +2409,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC Քաղաքականություն:</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+28"/>
         <source>Select Hosts or Blocklist File</source>
         <translation>Ընտրեք Hosts կամ Blocklist File</translation>
     </message>
@@ -2363,17 +2505,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Խմբագրել DNS Սերվեր</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <source>Default</source>
         <translation>Կանխադրված</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+9"/>
         <source>Comma-separated IP addresses</source>
         <translation>Ստորակետերով բաժանված IP հասցեները</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+7"/>
         <source>https://relay-host/path (optional ODoH relay)</source>
         <translation>https://relay-host/path (ըստ ցանկության ODoH ռելե)</translation>
     </message>
@@ -2433,7 +2575,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Սեղմեք «Թեստային սերվեր»՝ պատասխանի ժամանակը ստուգելու համար:</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+53"/>
         <source>Pinging server...</source>
         <translation>Պինգ սերվեր...</translation>
     </message>
@@ -2566,17 +2708,34 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
-    <message><source>General</source><translation>Ընդհանուր</translation></message>
-    <message><source>DNS</source><translation>DNS</translation></message>
-    <message><source>Proxies</source><translation>Պրոքսիներ</translation></message>
-    <message><source>Windows Service</source><translation>Windows-ի ծառայություն</translation></message>
     <message>
-        <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+117"/>
+        <source>General</source>
+        <translation>Ընդհանուր</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Proxies</source>
+        <translation>Պրոքսիներ</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+237"/>
+        <source>Windows Service</source>
+        <translation>Windows-ի ծառայություն</translation>
+    </message>
+    <message>
+        <location line="-189"/>
         <source>Language</source>
         <translation>Լեզու</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>&amp;Language:</source>
         <translation>&amp;Լեզուն:</translation>
     </message>
@@ -2586,7 +2745,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Լեզվի փոփոխություններն ուժի մեջ են մտնում 9NS-ը վերագործարկելուց հետո:</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>Restart 9NS to apply the selected language.</source>
         <translation>Վերագործարկեք 9NS-ը՝ ընտրված լեզուն կիրառելու համար:</translation>
     </message>
@@ -2596,7 +2755,47 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Լեզվի նախապատվությունը չհաջողվեց պահել:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+10"/>
+        <source>DNS behavior</source>
+        <translation>DNS վարքագիծ</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Clear DNS cache on configuration change</source>
+        <translation>Մաքրել DNS քեշը կարգավորումների փոփոխության ժամանակ</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Intercept DNS packets injected by third-party filters</source>
+        <translation>Ընդհատել երրորդ կողմի զտիչների ներարկված DNS փաթեթները</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Block plain DNS over TCP from the system resolver</source>
+        <translation>Արգելափակել սովորական TCP DNS-ը համակարգային resolver-ից</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Detect captive portals and bypass local DNS</source>
+        <translation>Հայտնաբերել captive portal-ները և շրջանցել տեղային DNS-ը</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
+        <translation>Ընդհատումը պահանջում է համատեղելի վարորդ և ընդգրկում է UDP 53 պորտը։ TCP արգելափակումը բացառում է loopback-ը։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
+        <translation>Տեղային անունները և պորտալ մուտքի ընթացքում այլ DNS հարցումներ կարող են մինչև հինգ րոպե յուրաքանչյուր պորտալ նստաշրջանի համար չգաղտնագրված գնալ ցանցի DNS սերվեր։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
+        <translation>Քեշի մաքրումը կատարվում է փոփոխությունները պահպանելիս։ Փոխուղղորդման փոփոխությունները կիրառելու համար վերագործարկեք շարժիչը կամ ծառայությունը։</translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Listener &amp; Cache</source>
         <translation>Լսող &amp; Քեշ</translation>
     </message>
@@ -2611,7 +2810,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Լսիր &amp;նավահանգիստ:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Maximum cached replies (0 turns the cache off)</source>
         <translation>Քեշում պահված առավելագույն պատասխաններ (0-ն անջատում է քեշը)</translation>
     </message>
@@ -2621,7 +2820,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;Քեշի գրառումները.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Minimum TTL applied to upstream replies (0 keeps upstream TTL)</source>
         <translation>Նվազագույնը TTL կիրառվում է վերին հոսքի պատասխանների համար (0-ը պահպանվում է հոսանքին հակառակ TTL)</translation>
     </message>
@@ -2631,7 +2830,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Նվազագույնը &amp;TTL (ներ):</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Maximum TTL applied to upstream replies</source>
         <translation>Առավելագույնը TTL կիրառվում է վերին հոսքի պատասխանների համար</translation>
     </message>
@@ -2641,7 +2840,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Մա&amp;առավելագույնը TTL (ներ):</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>TTL for negative (NXDOMAIN) replies</source>
         <translation>TTL բացասականի համար (NXDOMAIN) պատասխանում է</translation>
     </message>
@@ -2651,7 +2850,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;Բացասական TTL (ներ):</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+16"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>Ներգնա վստահված անձ (տեղական հավելվածներ → ուղղություններ)</translation>
     </message>
@@ -2671,7 +2870,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Պրոքսի նավահանգիստ.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled.</source>
         <translation>Կամընտիր նույնականացում. սահմանեք և՛ օգտվողի անունը, և՛ գաղտնաբառը: SOCKS4 անհասանելի է, երբ նույնականացումը միացված է:</translation>
     </message>
@@ -2681,7 +2880,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Մականուն:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+2"/>
         <source>Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only.</source>
         <translation>Հավատարմագրերը պահվում են պաշտպանված կազմաձևման ֆայլում, ոչ կոդավորված: Նույնականացումը միայն տեղական հավելվածների համար է:</translation>
     </message>
@@ -2691,7 +2890,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Գաղտնաբառ:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>Concurrent client connections</source>
         <translation>Հաճախորդների միաժամանակյա կապեր</translation>
     </message>
@@ -2701,7 +2900,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Առավելագույն հաճախորդներ.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source> s</source>
         <translation> ս</translation>
     </message>
@@ -2731,22 +2930,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Լսողը միայն loopback-ի համար է. loopback և չճշտված ուղղություններ են refused. SOCKS5, SOCKS4a և HTTP CONNECT կիսվել այս նավահանգստով: TCP CONNECT միայն — ոչ SOCKS BIND կամ UDP ASSOCIATE. Օգտագործեք SOCKS5h կամ SOCKS4a 9NS-ի միջոցով հյուրընկալող անուններ ուղարկելու համար DNS կանոններ և անտառահատումներ: Ընտրովի նույնականացումը պահանջում է և՛ օգտվողի անուն, և՛ գաղտնաբառ, և այն անջատում է SOCKS4/4ա. SOCKS5 օգտանուն/գաղտնաբառ և HTTP Basic Նույնականացումը գաղտնագրված չէ տեղական կապի վրա: Պարզ HTTP վերահասցեավորումը կամընտիր է և չգաղտնագրված:</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+14"/>
         <source>Outbound DNS Proxy (9NS → DNS servers)</source>
         <translation>Արտագնա DNS Վստահված անձ (9NS → DNS սերվերներ)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
         <translation>Ուղարկել աջակցությամբ DNS հարցումներ կորպորատիվ ընկերության միջոցով SOCKS5 կամ HTTP վստահված անձ: Հարցումները ձախողվում են, այլ ոչ թե վերադառնում ուղիղ կապերին. վստահված անձի սեփական հոսթի անվան լուծումը տեղի է ունենում թունելի սահմաններից դուրս: Փոփոխությունները կիրառելու համար պահպանեք և վերագործարկեք շարժիչը:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Route supported DNS transports through this proxy</source>
         <translation>Երթուղին աջակցվում է DNS փոխադրում է այս վստահված անձի միջոցով</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only.</source>
         <translation>DoH և ODoH պահանջում է HTTP: SOCKS5 աջակցում է TCP- հիմնված DNS միայն տեղափոխում է.</translation>
     </message>
@@ -2756,7 +2955,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;Տեսակը:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>proxy.corp.example or 10.0.0.1</source>
         <translation>proxy.corp.example կամ 10.0.0.1</translation>
     </message>
@@ -2766,17 +2965,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;Հասցե:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>&amp;Port:</source>
         <translation>&amp;Նավահանգիստ:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>User&amp;name:</source>
         <translation>Օգտագործող&amp;անունը:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+3"/>
         <source>Stored in the protected configuration file, but not encrypted on disk or during proxy authentication.</source>
         <translation>Պահվում է պաշտպանված կազմաձևման ֆայլում, բայց չի ծածկագրված սկավառակի վրա կամ վստահված անձի նույնականացման ժամանակ:</translation>
     </message>
@@ -2796,7 +2995,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>SOCKS5: պարզ DNS և DoT օգտագործել TCP թունելներ; DoH և ODoH պահանջում է HTTP վստահված անձ: DoQ և DNSCrypt չեն աջակցվում: Հարցումները ձախողվում են, քան ուղղակիորեն հետ են ընկնում:</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="-99"/>
         <source>Security &amp; Privacy</source>
         <translation>Անվտանգություն &amp; Գաղտնիություն</translation>
     </message>
@@ -2821,7 +3020,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC վավերացում (վստահություն AD վավերացված լուծողներից)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-65"/>
         <source>Application &amp; Background Operation</source>
         <translation>Դիմում &amp; Ֆոնային գործողություն</translation>
     </message>
@@ -2836,17 +3035,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Պատուհանը փակելը պահում է 9NS սկուտեղի մեջ</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+178"/>
         <source>Install Windows Service</source>
         <translation>Տեղադրեք Windows Ծառայություն</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Uninstall Windows Service</source>
         <translation>Տեղահանել Windows Ծառայություն</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-12"/>
         <source>Service status: checking…</source>
         <translation>Ծառայության կարգավիճակը՝ ստուգվում է…</translation>
     </message>
@@ -2856,42 +3055,42 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Թարմացնել</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Start Service</source>
         <translation>Սկսեք ծառայությունը</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Stop Service</source>
         <translation>Stop Service</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Enable Automatic Start</source>
         <translation>Միացնել ավտոմատ մեկնարկը</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Disable Automatic Start</source>
         <translation>Անջատել ավտոմատ մեկնարկը</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+4"/>
         <source>Service actions are independent of saving the configuration. Disabling automatic start leaves the service manually startable and does not stop it.</source>
         <translation>Ծառայության գործողությունները անկախ են կոնֆիգուրացիան պահպանելուց: Ավտոմատ մեկնարկի անջատումը թույլ է տալիս ծառայությունը ձեռքով սկսել և չի դադարեցնում այն:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-158"/>
         <source>Logging</source>
         <translation>անտառահատումներ</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Log &amp;level:</source>
         <translation>Մատյան &amp;մակարդակ:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Log file name inside the data folder (empty disables the log file)</source>
         <translation>Մատյան ֆայլի անունը տվյալների թղթապանակում (դատարկը անջատում է գրանցամատյանի ֆայլը)</translation>
     </message>
@@ -2901,17 +3100,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Մատյան &amp;ֆայլ:</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-74"/>
         <source>Save Changes</source>
         <translation>Պահպանել փոփոխությունները</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Reload from Disk</source>
         <translation>Վերբեռնել սկավառակից</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-2"/>
         <source>Open Data Folder</source>
         <translation>Բացեք տվյալների թղթապանակը</translation>
     </message>
@@ -2936,25 +3135,53 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
-    <message><source>Search log (Ctrl+F)</source><translation>Որոնել մատյանում (Ctrl+F)</translation></message>
-    <message><source>All levels</source><translation>Բոլոր մակարդակները</translation></message>
-    <message><source>Clear all entries from this view. Log files are kept.</source><translation>Մաքրել տեսքի բոլոր գրառումները։ Մատյանի ֆայլերը կպահպանվեն։</translation></message>
-    <message><source>Copy results</source><translation>Պատճենել արդյունքները</translation></message>
-    <message><source>Latest</source><translation>Դեպի վերջ</translation></message>
-    <message><source>Waiting for log entries…</source><translation>Սպասում ենք գրառումների…</translation></message>
-    <message><source>No matching entries</source><translation>Համընկնում չկա</translation></message>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+50"/>
+        <source>Search log (Ctrl+F)</source>
+        <translation>Որոնել մատյանում (Ctrl+F)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>All levels</source>
+        <translation>Բոլոր մակարդակները</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Clear all entries from this view. Log files are kept.</source>
+        <translation>Մաքրել տեսքի բոլոր գրառումները։ Մատյանի ֆայլերը կպահպանվեն։</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Copy results</source>
+        <translation>Պատճենել արդյունքները</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Latest</source>
+        <translation>Դեպի վերջ</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Waiting for log entries…</source>
+        <translation>Սպասում ենք գրառումների…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No matching entries</source>
+        <translation>Համընկնում չկա</translation>
+    </message>
+    <message>
+        <location line="-72"/>
         <source>System diagnostics log</source>
         <translation>Համակարգի ախտորոշման մատյան</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+16"/>
         <source>Clear Log</source>
         <translation>Մաքրել գրանցամատյանը</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Open Data Folder</source>
         <translation>Բացեք տվյալների թղթապանակը</translation>
     </message>
@@ -2962,7 +3189,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>WizardDialog</name>
     <message>
-        <location filename="../src/ui/WizardDialog.cpp" line="+16"/>
+        <location filename="../src/ui/WizardDialog.cpp" line="+17"/>
         <source>First Start Wizard - 9NS</source>
         <translation>Առաջին մեկնարկի մոգ - 9NS</translation>
     </message>
@@ -2997,7 +3224,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Ձեռքով կարգավորել ա DNS սերվեր</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>e.g. https://1.1.1.1/dns-query or 8.8.8.8</source>
         <translation>օր. https://1.1.1.1/dns-query կամ 8.8.8.8</translation>
     </message>

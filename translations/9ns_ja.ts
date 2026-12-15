@@ -32,17 +32,17 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+52"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>構成ファイルを読み込めませんでした（%1）。保存する前にファイルを修復するか、別のファイルをインポートしてください。</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+21"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>構成ファイル &apos;%1&apos; を確認できません: %2</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+37"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>インポートしたファイルは使用可能な構成ではありません: %1</translation>
     </message>
@@ -60,6 +60,19 @@
         <location line="+9"/>
         <source>Cannot write the imported configuration: %1</source>
         <translation>インポートした構成を書き込めません: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ForwardProxyStatusWidget</name>
+    <message>
+        <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="+16"/>
+        <source>Forward proxy: disabled</source>
+        <translation>フォワードプロキシ: 無効</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Forward proxy: enabled (engine stopped)</source>
+        <translation>フォワードプロキシ: 有効 (エンジン停止中)</translation>
     </message>
 </context>
 <context>
@@ -137,17 +150,33 @@
 </context>
 <context>
     <name>MainWindow</name>
-    <message><source>Click Start Engine to record new DNS queries.</source><translation>新しい DNS 問い合わせを記録するには「エンジンを開始」をクリックしてください。</translation></message>
-    <message><source>Listening on port %1. Windows system DNS requires port 53.</source><translation>ポート %1 で待機中です。Windows のシステム DNS にはポート 53 が必要です。</translation></message>
-    <message><source>Windows DNS setup failed. Check Log for details.</source><translation>Windows の DNS 設定に失敗しました。ログを確認してください。</translation></message>
-    <message><source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source><translation>Windows の問い合わせを受け取るには、設定 → DNS でシステム DNS を有効にし、エンジンを再起動してください。</translation></message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+134"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <source>Click Start Engine to record new DNS queries.</source>
+        <translation>新しい DNS 問い合わせを記録するには「エンジンを開始」をクリックしてください。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Listening on port %1. Windows system DNS requires port 53.</source>
+        <translation>ポート %1 で待機中です。Windows のシステム DNS にはポート 53 が必要です。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Windows DNS setup failed. Check Log for details.</source>
+        <translation>Windows の DNS 設定に失敗しました。ログを確認してください。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>For Windows queries, enable system DNS in Settings → DNS and restart the engine.</source>
+        <translation>Windows の問い合わせを受け取るには、設定 → DNS でシステム DNS を有効にし、エンジンを再起動してください。</translation>
+    </message>
+    <message>
+        <location line="-742"/>
         <source>Cannot open log file: %1</source>
         <translation>ログファイルを開けません: %1</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>9NS Running</source>
         <translation>9NS 実行中</translation>
     </message>
@@ -174,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+985"/>
+        <location line="+1016"/>
         <source>Saved</source>
         <translation>保存済み</translation>
     </message>
     <message>
-        <location line="-974"/>
+        <location line="-1005"/>
         <source>&amp;File</source>
         <translation>&amp;ファイル</translation>
     </message>
@@ -305,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+248"/>
+        <location line="+262"/>
         <source>Flush Cache</source>
         <translation>キャッシュを消去</translation>
     </message>
     <message>
-        <location line="-247"/>
+        <location line="-261"/>
         <source>Flush DNS Reply Cache</source>
         <translation>DNS応答キャッシュを消去</translation>
     </message>
@@ -365,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+78"/>
+        <location line="+88"/>
         <source>Rules</source>
         <translation>ルール</translation>
     </message>
     <message>
-        <location line="-77"/>
-        <location line="+78"/>
+        <location line="-87"/>
+        <location line="+88"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location line="-77"/>
+        <location line="-87"/>
         <source>Log</source>
         <translation>ログ</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+67"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -401,13 +430,13 @@
         <translation>クエリログ内を検索</translation>
     </message>
     <message>
-        <location line="+62"/>
-        <location line="+387"/>
+        <location line="+66"/>
+        <location line="+396"/>
         <source>9NS - Stopped</source>
         <translation>9NS - 停止中</translation>
     </message>
     <message>
-        <location line="-384"/>
+        <location line="-393"/>
         <source>Open Window</source>
         <translation>ウィンドウを開く</translation>
     </message>
@@ -449,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+559"/>
+        <location line="+576"/>
         <source>Could not save the configuration: %1</source>
         <translation>設定を保存できませんでした: %1</translation>
     </message>
     <message>
-        <location line="-547"/>
+        <location line="-564"/>
         <source>Replace Configuration</source>
         <translation>設定を置き換え</translation>
     </message>
@@ -469,26 +498,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+345"/>
+        <location line="+362"/>
         <source>Every upstream needs a name.</source>
         <translation>すべてのアップストリームに名前が必要です。</translation>
     </message>
     <message>
-        <location line="-337"/>
+        <location line="-354"/>
         <location line="+45"/>
-        <location line="+297"/>
+        <location line="+314"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>「%1」という名前のアップストリームはすでに存在します。</translation>
     </message>
     <message>
-        <location line="-336"/>
+        <location line="-353"/>
         <location line="+33"/>
-        <location line="+309"/>
+        <location line="+326"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>「%1」という名前のプールはすでに存在します。</translation>
     </message>
     <message>
-        <location line="-327"/>
+        <location line="-344"/>
         <source>The edited server is not usable: %1</source>
         <translation>編集したサーバーは使用できません: %1</translation>
     </message>
@@ -566,17 +595,17 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+18"/>
+        <location line="+13"/>
         <source>Cannot start engine: %1</source>
         <translation>エンジンを起動できません: %1</translation>
     </message>
     <message>
-        <location line="-12"/>
+        <location line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>エンジンを起動できません: 設定が保存されていません (%1)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+31"/>
         <source>Stop Engine</source>
         <translation>エンジンを停止</translation>
     </message>
@@ -612,12 +641,14 @@ Replace the current configuration?</source>
         <translation type="vanished"> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;システム DNS 無効（管理者として実行）&lt;/b&gt;&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>フォワードプロキシ: ループバックポート %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+1"/>
         <source>Forward proxy: failed (see Log)</source>
         <translation>転送プロキシ: 失敗（ログを確認）</translation>
     </message>
@@ -626,18 +657,18 @@ Replace the current configuration?</source>
         <translation type="vanished">上流プロキシ: %1 %2:%3</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+5"/>
         <source>9NS - Running (Port %1)</source>
         <translation>9NS - 実行中（ポート %1）</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+266"/>
+        <location line="+274"/>
         <source>Start Engine</source>
         <translation>エンジンを起動</translation>
     </message>
     <message>
-        <location line="-248"/>
+        <location line="-256"/>
         <source>○ Protection Stopped</source>
         <translation>○ 保護停止中</translation>
     </message>
@@ -646,7 +677,7 @@ Replace the current configuration?</source>
         <translation type="vanished">&lt;font color=&apos;gray&apos;&gt;○ 保護停止中&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+74"/>
         <source>The new server is not usable: %1</source>
         <translation>新しいサーバーは使用できません: %1</translation>
     </message>
@@ -864,7 +895,7 @@ Replace the current configuration?</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+30"/>
         <location line="+13"/>
         <source>Rule Added</source>
         <translation>ルールを追加しました</translation>
@@ -1057,7 +1088,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+26"/>
         <source>Add DNS Server Pool</source>
         <translation>DNSサーバープールを追加</translation>
     </message>
@@ -1091,7 +1122,7 @@ Replace the current configuration?</source>
         <translation>ランダム</translation>
     </message>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+7"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+4"/>
         <source>Pool Name:</source>
         <translation>プール名：</translation>
     </message>
@@ -1111,12 +1142,11 @@ Replace the current configuration?</source>
         <translation>プールのメンバーサーバー</translation>
     </message>
     <message>
-        <location line="-37"/>
         <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
-        <translation>追加するサーバーにチェックを入れてください。フェイルオーバー時は下記の順序が優先順位となり、一番上のサーバーから試します。</translation>
+        <translation type="vanished">追加するサーバーにチェックを入れてください。フェイルオーバー時は下記の順序が優先順位となり、一番上のサーバーから試します。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-32"/>
         <source>Find server:</source>
         <translation>サーバーを検索：</translation>
     </message>
@@ -1151,17 +1181,27 @@ Replace the current configuration?</source>
         <translation>すべてのサーバーをこのプールから削除する</translation>
     </message>
     <message>
-        <location line="+15"/>
         <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
-        <translation>追加するサーバーにチェックを入れてください。「上へ移動」または「下へ移動」で優先順位を変えられます。</translation>
+        <translation type="vanished">追加するサーバーにチェックを入れてください。「上へ移動」または「下へ移動」で優先順位を変えられます。</translation>
+    </message>
+    <message>
+        <location line="-24"/>
+        <source>Select the servers to include . For failover, order below sets priority (top --&gt; first).</source>
+        <translation>含めるサーバーを選択してください。フェイルオーバーでは下の順序が優先順位になります (上が先)。</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Select a server to include it. Use Move Up/Down to change priority.</source>
+        <translation>サーバーを選択すると含まれます。上へ/下へで優先順位を変更します。</translation>
     </message>
     <message>
         <location line="+21"/>
+        <location line="+59"/>
         <source> (missing)</source>
         <translation>（不足）</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-56"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
@@ -1171,7 +1211,7 @@ Replace the current configuration?</source>
         <translation>このメンバーはサーバー一覧にありません。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Move Up</source>
         <translation>上へ移動</translation>
     </message>
@@ -1201,7 +1241,7 @@ Replace the current configuration?</source>
         <translation>選択したプールメンバーを下へ移動</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+89"/>
         <source>%1 of %2 servers selected</source>
         <translation>%2 台中 %1 台のサーバーを選択中</translation>
     </message>
@@ -1222,8 +1262,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+0"/>
+        <source>Please select at least one server to include in this pool.</source>
+        <translation>このプールに含めるサーバーを少なくとも 1 つ選択してください。</translation>
+    </message>
+    <message>
         <source>Please check at least one server to include in this pool.</source>
-        <translation>このプールに含めるサーバーを1つ以上選択してください。</translation>
+        <translation type="vanished">このプールに含めるサーバーを1つ以上選択してください。</translation>
     </message>
 </context>
 <context>
@@ -1240,7 +1284,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+210"/>
+        <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1252,7 +1296,7 @@ Replace the current configuration?</source>
         <translation type="vanished">&lt;b&gt;パブリックDNSリゾルバー &amp; 匿名化リレー&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;公式リポジトリから直接読み込み: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;。項目を選択してレイテンシを測定したり、サーバーリストにインポートしたり、複数サーバーのプールを作成したりできます。&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="-236"/>
+        <location line="-237"/>
         <source>Search:</source>
         <translation>検索:</translation>
     </message>
@@ -1325,7 +1369,7 @@ Replace the current configuration?</source>
         <translation>行全体を選択できます。Ctrl または Shift を押しながらクリックすると複数行を選択でき、名前の横にあるチェックボックスに選択状態が表示されます。</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <source>Test Latency (Ping)</source>
         <translation>レイテンシをテスト（Ping）</translation>
     </message>
@@ -1445,7 +1489,7 @@ Replace the current configuration?</source>
         <translation>「%1」プールを %2 台のサーバーと「最速」戦略で作成しました。</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-498"/>
         <source>Import from File…</source>
         <translation>ファイルからインポート…</translation>
     </message>
@@ -1455,7 +1499,7 @@ Replace the current configuration?</source>
         <translation>&lt;b&gt;パブリックDNSリゾルバー &amp; 匿名化リレー&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;公式リポジトリから直接読み込み: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;。行の任意の場所またはチェックボックスをクリックして選択します。Ctrl または Shift を押しながらクリックすると複数行を選択でき、遅延測定、インポート、プールの作成を実行できます。&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+195"/>
+        <location line="+196"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>リゾルバーリスト (*.md *.markdown *.csv *.txt);;すべてのファイル (*)</translation>
     </message>
@@ -1525,7 +1569,7 @@ Replace the current configuration?</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run レジストリキーを開けません（エラー %1）</translation>
     </message>
@@ -1535,7 +1579,7 @@ Replace the current configuration?</source>
         <translation>Run レジストリキーを更新できません（エラー %1）</translation>
     </message>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+32"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+38"/>
         <source>Field / Section</source>
         <translation>フィールド / セクション</translation>
     </message>
@@ -1672,7 +1716,7 @@ Replace the current configuration?</source>
         <translation>追加情報 (%1)</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+150"/>
         <source>Filter decoded fields…</source>
         <translation>デコード済みフィールドを絞り込む…</translation>
     </message>
@@ -1725,12 +1769,67 @@ Replace the current configuration?</source>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-149"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-205"/>
         <source>DNS Query Inspector - </source>
         <translation>DNSクエリインスペクター - </translation>
     </message>
     <message>
+        <location line="+9"/>
+        <source>Export…</source>
+        <translation>エクスポート...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Save this query&apos;s summary and packets as a text file</source>
+        <translation>このクエリの要約とパケットをテキストファイルとして保存</translation>
+    </message>
+    <message>
         <location line="+17"/>
+        <source>Export Query Details</source>
+        <translation>クエリの詳細をエクスポート</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Text Files (*.txt)</source>
+        <translation>テキストファイル (*.txt)</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Export Failed</source>
+        <translation>エクスポートに失敗しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Could not write %1</source>
+        <translation>%1 に書き込めませんでした</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>DNS Query Inspector</source>
+        <translation>DNS クエリインスペクター</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Packet (Query)</source>
+        <translation>パケット (クエリ)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>(no query packet captured)</source>
+        <translation>(クエリパケットはキャプチャされていません)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Packet (Response)</source>
+        <translation>パケット (応答)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>(no response packet captured)</source>
+        <translation>(応答パケットはキャプチャされていません)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Resolved</source>
         <translation>解決済み</translation>
     </message>
@@ -1781,12 +1880,12 @@ Replace the current configuration?</source>
         <translation>不明</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+23"/>
         <source>Event Summary</source>
         <translation>イベント概要</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-20"/>
         <source>Query Name</source>
         <translation>クエリ名</translation>
     </message>
@@ -1836,7 +1935,8 @@ Replace the current configuration?</source>
         <translation>クエリパケット</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-43"/>
+        <location line="+43"/>
         <location line="+1"/>
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
@@ -1852,7 +1952,7 @@ Replace the current configuration?</source>
         <translation>応答コード</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+10"/>
         <source>Summary</source>
         <translation>概要</translation>
     </message>
@@ -2070,7 +2170,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+76"/>
+        <location line="+82"/>
         <source>No queries recorded yet.</source>
         <translation>クエリはまだ記録されていません。</translation>
     </message>
@@ -2082,17 +2182,53 @@ Replace the current configuration?</source>
 </context>
 <context>
     <name>RuleDialog</name>
-    <message><source>Quick guide</source><translation>クイックガイド</translation></message>
-    <message><source>1. Give the rule a name, such as Block example.com.</source><translation>1．「example.com をブロック」などの名前を付けます。</translation></message>
-    <message><source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source><translation>2．https:// やページのパスを除き、1 行に 1 つずつドメインを入力します。*.example.com は example.com とそのすべてのサブドメインを含みます。</translation></message>
-    <message><source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source><translation>3．サイトをブロックするには「%1」を選び、NXDOMAIN とその他の設定はそのままにします。</translation></message>
-    <message><source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source><translation>4．ルールを保存し、メイン画面で Ctrl+S を押して変更を保存します。</translation></message>
-    <message><source>Choose the server or group of servers that will look up these names.</source><translation>これらの名前を検索するサーバーまたはサーバーグループを選びます。</translation></message>
-    <message><source>NXDOMAIN tells apps that the domain could not be found.</source><translation>NXDOMAIN はドメインが見つからないことをアプリに伝えます。</translation></message>
-    <message><source>Enter the IP address to use for these names, such as your printer’s address.</source><translation>プリンターの IP アドレスなど、これらの名前に使用する IP アドレスを入力します。</translation></message>
-    <message><source>Windows will look up these names using your system DNS settings.</source><translation>Windows がシステムの DNS 設定でこれらの名前を検索します。</translation></message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+25"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+49"/>
+        <source>Quick guide</source>
+        <translation>クイックガイド</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>1. Give the rule a name, such as Block example.com.</source>
+        <translation>1．「example.com をブロック」などの名前を付けます。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>2. Enter one domain per line without https:// or a page path. Use *.example.com to include example.com and all its subdomains.</source>
+        <translation>2．https:// やページのパスを除き、1 行に 1 つずつドメインを入力します。*.example.com は example.com とそのすべてのサブドメインを含みます。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>3. To block a site, choose %1 and keep NXDOMAIN. Leave the other settings unchanged.</source>
+        <translation>3．サイトをブロックするには「%1」を選び、NXDOMAIN とその他の設定はそのままにします。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>4. Save the rule, then press Ctrl+S in the main window to save your changes.</source>
+        <translation>4．ルールを保存し、メイン画面で Ctrl+S を押して変更を保存します。</translation>
+    </message>
+    <message>
+        <location line="+143"/>
+        <source>Choose the server or group of servers that will look up these names.</source>
+        <translation>これらの名前を検索するサーバーまたはサーバーグループを選びます。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>NXDOMAIN tells apps that the domain could not be found.</source>
+        <translation>NXDOMAIN はドメインが見つからないことをアプリに伝えます。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Enter the IP address to use for these names, such as your printer’s address.</source>
+        <translation>プリンターの IP アドレスなど、これらの名前に使用する IP アドレスを入力します。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Windows will look up these names using your system DNS settings.</source>
+        <translation>Windows がシステムの DNS 設定でこれらの名前を検索します。</translation>
+    </message>
+    <message>
+        <location line="-175"/>
         <source>Add Routing Rule</source>
         <translation>ルーティングルールを追加</translation>
     </message>
@@ -2102,14 +2238,19 @@ Replace the current configuration?</source>
         <translation>ルーティングルールを編集</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+14"/>
+        <source>Show quick guide</source>
+        <translation>クイックガイドを表示</translation>
+    </message>
+    <message>
+        <location line="+37"/>
         <source>Enter domain names or wildcard masks, one per line or separated by semicolon.
 Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ドメイン名またはワイルドカードマスクを、1行に1つずつ、またはセミコロンで区切って入力してください。
 例: *.example.com、*.corp.lan、tracker.*、*</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Optional path to /etc/hosts format blocklist</source>
         <translation>/etc/hosts形式のブロックリストファイルのパス（任意）</translation>
     </message>
@@ -2126,7 +2267,8 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="-50"/>
+        <location line="+51"/>
         <source>Block Query</source>
         <translation>クエリをブロック</translation>
     </message>
@@ -2143,7 +2285,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ローカル静的IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
         <source>[Pool] %1</source>
         <translation>[プール] %1</translation>
     </message>
@@ -2154,7 +2296,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location filename="../src/ui/pages/RulesPage.cpp" line="+5"/>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+7"/>
         <source>NXDOMAIN (Domain not found)</source>
         <translation>NXDOMAIN（ドメインが見つかりません）</translation>
     </message>
@@ -2177,7 +2319,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DROP（応答せずに破棄）</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+6"/>
         <source>e.g. 192.168.1.100 or ::1</source>
         <translation>例: 192.168.1.100 または ::1</translation>
     </message>
@@ -2192,17 +2334,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation> (VPN)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>%1 (unavailable, current)</source>
         <translation>%1（利用不可、現在使用中）</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+13"/>
         <source>%1 (current)</source>
         <translation>%1（現在使用中）</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Default (Inherit global setting)</source>
         <translation>デフォルト（グローバル設定を継承）</translation>
     </message>
@@ -2217,7 +2359,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSECを無視／バイパス</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Rule Name:</source>
         <translation>ルール名:</translation>
     </message>
@@ -2237,7 +2379,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>アクション:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Target (Server/Pool):</source>
         <translation>ターゲット（サーバー/プール）:</translation>
     </message>
@@ -2267,7 +2409,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC ポリシー:</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+28"/>
         <source>Select Hosts or Blocklist File</source>
         <translation>Hosts ファイルまたはブロックリストファイルを選択</translation>
     </message>
@@ -2363,17 +2505,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSサーバーを編集</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+9"/>
         <source>Comma-separated IP addresses</source>
         <translation>カンマ区切りのIPアドレス</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+7"/>
         <source>https://relay-host/path (optional ODoH relay)</source>
         <translation>https://relay-host/path（任意のODoHリレー）</translation>
     </message>
@@ -2433,7 +2575,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>「サーバーをテスト」をクリックして応答時間を確認します。</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+53"/>
         <source>Pinging server...</source>
         <translation>サーバーに ping を送信中...</translation>
     </message>
@@ -2566,17 +2708,34 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SettingsPage</name>
-    <message><source>General</source><translation>一般</translation></message>
-    <message><source>DNS</source><translation>DNS</translation></message>
-    <message><source>Proxies</source><translation>プロキシ</translation></message>
-    <message><source>Windows Service</source><translation>Windows サービス</translation></message>
     <message>
-        <location filename="../src/ui/pages/SettingsPage.cpp" line="+30"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+117"/>
+        <source>General</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Proxies</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+237"/>
+        <source>Windows Service</source>
+        <translation>Windows サービス</translation>
+    </message>
+    <message>
+        <location line="-189"/>
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>&amp;Language:</source>
         <translation>&amp;言語:</translation>
     </message>
@@ -2586,7 +2745,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>言語の変更は、9NSの再起動後に反映されます。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>Restart 9NS to apply the selected language.</source>
         <translation>選択した言語を適用するには、9NSを再起動してください。</translation>
     </message>
@@ -2596,7 +2755,47 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>言語設定を保存できませんでした。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+10"/>
+        <source>DNS behavior</source>
+        <translation>DNS の動作</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Clear DNS cache on configuration change</source>
+        <translation>設定変更時に DNS キャッシュを消去</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Intercept DNS packets injected by third-party filters</source>
+        <translation>サードパーティ製フィルターが注入した DNS パケットを傍受</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Block plain DNS over TCP from the system resolver</source>
+        <translation>システムリゾルバーからのプレーンな TCP DNS をブロック</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Detect captive portals and bypass local DNS</source>
+        <translation>キャプティブポータルを検出してローカル DNS をバイパス</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
+        <translation>傍受には互換ドライバーが必要で、UDP ポート 53 のみを対象とします。TCP ブロックはループバックを除外します。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
+        <translation>ローカル名や、ポータル サインイン中の他の DNS クエリは、ポータル セッションごとに最大 5 分間、ネットワークの DNS サーバーへ暗号化されずに送信されることがあります。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
+        <translation>キャッシュの消去は変更の保存時に実行されます。ルーティングの変更を反映するにはエンジンまたはサービスを再起動してください。</translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Listener &amp; Cache</source>
         <translation>リスナー &amp; キャッシュ</translation>
     </message>
@@ -2611,7 +2810,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>リッスン &amp;ポート:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Maximum cached replies (0 turns the cache off)</source>
         <translation>キャッシュする応答の最大数（0でキャッシュを無効化）</translation>
     </message>
@@ -2621,7 +2820,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;キャッシュエントリ数:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Minimum TTL applied to upstream replies (0 keeps upstream TTL)</source>
         <translation>上流の応答に適用する最小TTL（0の場合は上流のTTLを維持）</translation>
     </message>
@@ -2631,7 +2830,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>最小 &amp;TTL（秒）:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Maximum TTL applied to upstream replies</source>
         <translation>上流の応答に適用する最大TTL</translation>
     </message>
@@ -2641,7 +2840,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>最&amp;大TTL（秒）:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>TTL for negative (NXDOMAIN) replies</source>
         <translation>否定応答（NXDOMAIN）のTTL</translation>
     </message>
@@ -2651,7 +2850,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;否定応答のTTL（秒）:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+16"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>インバウンドプロキシ（ローカルアプリケーション → 宛先）</translation>
     </message>
@@ -2671,7 +2870,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>プロキシポート:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled.</source>
         <translation>認証は任意です。有効にするにはユーザー名とパスワードの両方を設定してください。認証を有効にすると SOCKS4 は利用できません。</translation>
     </message>
@@ -2681,7 +2880,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ユーザー名:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+2"/>
         <source>Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only.</source>
         <translation>認証情報は保護された設定ファイルに保存されますが、暗号化されません。認証はローカルアプリケーション専用です。</translation>
     </message>
@@ -2691,7 +2890,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>パスワード:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>Concurrent client connections</source>
         <translation>同時クライアント接続数</translation>
     </message>
@@ -2701,7 +2900,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>クライアントの最大数:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source> s</source>
         <translation> 秒</translation>
     </message>
@@ -2731,22 +2930,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>リスナーはループバック専用です。ループバックおよび未指定の宛先は拒否されます。SOCKS5、SOCKS4a、HTTP CONNECT はこのポートを共有します。TCP CONNECT のみ対応し、SOCKS BIND と UDP ASSOCIATE には対応しません。ホスト名を 9NS 経由で送信して DNS ルールを適用し、ログに記録するには、SOCKS5h または SOCKS4a を使用してください。認証を有効にするにはユーザー名とパスワードの両方が必要で、SOCKS4/4a は無効になります。SOCKS5 のユーザー名/パスワードと HTTP Basic 認証は、ローカル接続上で暗号化されません。通常の HTTP 転送は任意で、暗号化されません。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+14"/>
         <source>Outbound DNS Proxy (9NS → DNS servers)</source>
         <translation>アウトバウンド DNS プロキシ (9NS → DNS サーバー)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
         <translation>対応する DNS クエリを企業の SOCKS5 または HTTP プロキシ経由で送信します。クエリに失敗した場合、直接接続にフォールバックせず失敗します。プロキシ自体のホスト名の名前解決はトンネル外で行われます。変更を適用するには、保存してエンジンを再起動してください。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Route supported DNS transports through this proxy</source>
         <translation>対応する DNS トランスポートをこのプロキシ経由でルーティングする</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only.</source>
         <translation>DoH と ODoH には HTTP が必要です。SOCKS5 が対応するのは TCP ベースの DNS トランスポートのみです。</translation>
     </message>
@@ -2756,7 +2955,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;タイプ:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>proxy.corp.example or 10.0.0.1</source>
         <translation>proxy.corp.example または 10.0.0.1</translation>
     </message>
@@ -2766,17 +2965,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;アドレス:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>&amp;Port:</source>
         <translation>&amp;ポート:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>User&amp;name:</source>
         <translation>ユーザー&amp;名:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+3"/>
         <source>Stored in the protected configuration file, but not encrypted on disk or during proxy authentication.</source>
         <translation>保護された設定ファイルに保存されますが、ディスク上でもプロキシ認証時にも暗号化されません。</translation>
     </message>
@@ -2796,7 +2995,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>SOCKS5: 通常の DNS と DoT は TCP トンネルを使用し、DoH と ODoH には HTTP プロキシが必要です。DoQ と DNSCrypt には対応していません。クエリに失敗した場合、直接接続にフォールバックせず失敗します。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="-99"/>
         <source>Security &amp; Privacy</source>
         <translation>セキュリティ &amp; プライバシー</translation>
     </message>
@@ -2821,7 +3020,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC検証（認証済みリゾルバーからのADを信頼）</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-65"/>
         <source>Application &amp; Background Operation</source>
         <translation>アプリケーション &amp; バックグラウンド動作</translation>
     </message>
@@ -2836,17 +3035,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ウィンドウを閉じても9NSをトレイに常駐させる</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+178"/>
         <source>Install Windows Service</source>
         <translation>Windowsサービスをインストール</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Uninstall Windows Service</source>
         <translation>Windowsサービスをアンインストール</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-12"/>
         <source>Service status: checking…</source>
         <translation>サービスの状態：確認中…</translation>
     </message>
@@ -2856,42 +3055,42 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Start Service</source>
         <translation>サービスを開始</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Stop Service</source>
         <translation>サービスを停止</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Enable Automatic Start</source>
         <translation>自動起動を有効化</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Disable Automatic Start</source>
         <translation>自動起動を無効化</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+4"/>
         <source>Service actions are independent of saving the configuration. Disabling automatic start leaves the service manually startable and does not stop it.</source>
         <translation>サービスの操作は設定の保存とは独立しています。自動起動を無効にしても、サービスは手動で起動でき、停止もされません。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-158"/>
         <source>Logging</source>
         <translation>ログ</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Log &amp;level:</source>
         <translation>ログ &amp; レベル：</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Log file name inside the data folder (empty disables the log file)</source>
         <translation>データフォルダー内のログファイル名（空欄にするとログファイルを無効化）</translation>
     </message>
@@ -2901,17 +3100,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ログ &amp; ファイル：</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-74"/>
         <source>Save Changes</source>
         <translation>変更を保存</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Reload from Disk</source>
         <translation>ディスクから再読み込み</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-2"/>
         <source>Open Data Folder</source>
         <translation>データフォルダーを開く</translation>
     </message>
@@ -2936,25 +3135,53 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 </context>
 <context>
     <name>SystemLogPage</name>
-    <message><source>Search log (Ctrl+F)</source><translation>ログを検索 (Ctrl+F)</translation></message>
-    <message><source>All levels</source><translation>すべてのレベル</translation></message>
-    <message><source>Clear all entries from this view. Log files are kept.</source><translation>この画面の全記録を消去します。ログファイルは残ります。</translation></message>
-    <message><source>Copy results</source><translation>結果をコピー</translation></message>
-    <message><source>Latest</source><translation>最新へ</translation></message>
-    <message><source>Waiting for log entries…</source><translation>ログを待っています…</translation></message>
-    <message><source>No matching entries</source><translation>一致する記録はありません</translation></message>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+50"/>
+        <source>Search log (Ctrl+F)</source>
+        <translation>ログを検索 (Ctrl+F)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>All levels</source>
+        <translation>すべてのレベル</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Clear all entries from this view. Log files are kept.</source>
+        <translation>この画面の全記録を消去します。ログファイルは残ります。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Copy results</source>
+        <translation>結果をコピー</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Latest</source>
+        <translation>最新へ</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Waiting for log entries…</source>
+        <translation>ログを待っています…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No matching entries</source>
+        <translation>一致する記録はありません</translation>
+    </message>
+    <message>
+        <location line="-72"/>
         <source>System diagnostics log</source>
         <translation>システム診断ログ</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+16"/>
         <source>Clear Log</source>
         <translation>ログを消去</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Open Data Folder</source>
         <translation>データフォルダーを開く</translation>
     </message>
@@ -2962,7 +3189,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>WizardDialog</name>
     <message>
-        <location filename="../src/ui/WizardDialog.cpp" line="+16"/>
+        <location filename="../src/ui/WizardDialog.cpp" line="+17"/>
         <source>First Start Wizard - 9NS</source>
         <translation>初回起動ウィザード - 9NS</translation>
     </message>
@@ -2997,7 +3224,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNS サーバーを手動で設定</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>e.g. https://1.1.1.1/dns-query or 8.8.8.8</source>
         <translation>例: https://1.1.1.1/dns-query または 8.8.8.8</translation>
     </message>
