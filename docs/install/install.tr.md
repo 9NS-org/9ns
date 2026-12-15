@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.tr.md)
 
-Bu kılavuz tüm Windows kullanıcıları için yerel `9NS-Setup-1.4.exe` yükleyicisini kapsar. İsteğe bağlı Inno Setup betiğinin sihirbazı ve seçenekleri ayrıdır.
+Bu kılavuz tüm Windows kullanıcıları için yerel `9NS-Setup-1.4.2.exe` yükleyicisini kapsar. İsteğe bağlı Inno Setup betiğinin sihirbazı ve seçenekleri ayrıdır.
 
 ## Gereksinimler
 
@@ -16,7 +16,7 @@ Windows ve x64 uyumu, sistemdeki `tar.exe`, hedef, izinler, boş alan ve çalı�
 
 ## Kurulum
 
-1. `9NS-Setup-1.4.exe` dosyasını çalıştırıp lisansı okuyun.
+1. `9NS-Setup-1.4.2.exe` dosyasını çalıştırıp lisansı okuyun.
 2. Varsayılanlar için **Typical**, klasör ve bileşen seçimi için **Custom** seçeneğini kullanın.
 3. Seçimleri kontrol edip bekleyin. Uygulama yalnızca başlatma seçiliyken **Finish** düğmesine tıklarsanız açılır.
 
@@ -41,7 +41,7 @@ Kurulum hizmeti başlatmaz, Windows’u yeniden başlatmaz, test imzalarını a�
 PowerShell’i yönetici olarak açın. `/silent` ile kurulum `/acceptlicense` gerektirir. UAC etkin kalır ve `/launch=yes` verilse bile uygulama açılmaz.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

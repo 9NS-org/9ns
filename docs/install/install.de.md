@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.de.md)
 
-Diese Anleitung gilt für `9NS-Setup-1.4.exe`, das native Windows-Installationsprogramm für alle Benutzer. Das optionale Inno-Setup-Skript hat eigene Optionen.
+Diese Anleitung gilt für `9NS-Setup-1.4.2.exe`, das native Windows-Installationsprogramm für alle Benutzer. Das optionale Inno-Setup-Skript hat eigene Optionen.
 
 ## Voraussetzungen
 
@@ -16,7 +16,7 @@ Das Programm prüft Windows und x64, das mitgelieferte `tar.exe`, Ziel, Berechti
 
 ## Installation
 
-1. Starten Sie `9NS-Setup-1.4.exe` und lesen Sie die Lizenz.
+1. Starten Sie `9NS-Setup-1.4.2.exe` und lesen Sie die Lizenz.
 2. Wählen Sie **Typical** für die Vorgaben oder **Custom** für Zielordner und Komponenten.
 3. Prüfen Sie Ihre Auswahl und warten Sie auf den Abschluss. 9NS startet nur, wenn Sie bei aktivierter Startoption auf **Finish** klicken.
 
@@ -41,7 +41,7 @@ Das Setup startet weder den Dienst noch Windows neu. Es aktiviert keine Testsign
 Starten Sie PowerShell als Administrator. Die Installation mit `/silent` erfordert `/acceptlicense`. Die Benutzerkontensteuerung bleibt aktiv und die App startet auch bei `/launch=yes` nicht.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

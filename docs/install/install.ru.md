@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ru.md)
 
-Руководство описывает штатный установщик Windows `9NS-Setup-1.4.exe` для всех пользователей. У дополнительного сценария Inno Setup свои параметры и мастер.
+Руководство описывает штатный установщик Windows `9NS-Setup-1.4.2.exe` для всех пользователей. У дополнительного сценария Inno Setup свои параметры и мастер.
 
 ## Требования
 
@@ -16,7 +16,7 @@
 
 ## Установка
 
-1. Запустите `9NS-Setup-1.4.exe` и прочитайте лицензию.
+1. Запустите `9NS-Setup-1.4.2.exe` и прочитайте лицензию.
 2. Выберите **Typical** для стандартной установки или **Custom** для выбора папки и компонентов.
 3. Проверьте параметры и дождитесь завершения. Приложение откроется только при нажатии **Finish** с включённой опцией запуска.
 
@@ -41,7 +41,7 @@
 Запустите PowerShell от имени администратора. Для установки с `/silent` нужен `/acceptlicense`. UAC остаётся включённым, приложение не запускается даже с `/launch=yes`.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

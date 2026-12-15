@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.hi.md)
 
-यह गाइड सभी Windows उपयोगकर्ताओं के लिए मूल इंस्टॉलर `9NS-Setup-1.4.exe` की है। वैकल्पिक Inno Setup स्क्रिप्ट के अपने विज़ार्ड और विकल्प हैं।
+यह गाइड सभी Windows उपयोगकर्ताओं के लिए मूल इंस्टॉलर `9NS-Setup-1.4.2.exe` की है। वैकल्पिक Inno Setup स्क्रिप्ट के अपने विज़ार्ड और विकल्प हैं।
 
 ## ज़रूरी शर्तें
 
@@ -16,7 +16,7 @@
 
 ## इंस्टॉल करना
 
-1. `9NS-Setup-1.4.exe` चलाएँ और लाइसेंस पढ़ें।
+1. `9NS-Setup-1.4.2.exe` चलाएँ और लाइसेंस पढ़ें।
 2. डिफ़ॉल्ट सेटिंग के लिए **Typical** या फ़ोल्डर और घटक चुनने के लिए **Custom** चुनें।
 3. विकल्प जाँचें और पूरा होने दें। ऐप तभी खुलेगा जब लॉन्च का विकल्प चालू हो और आप **Finish** दबाएँ।
 
@@ -41,7 +41,7 @@
 PowerShell को व्यवस्थापक के रूप में खोलें। `/silent` से इंस्टॉल करने के लिए `/acceptlicense` ज़रूरी है। UAC सक्रिय रहता है और `/launch=yes` देने पर भी ऐप नहीं खुलता।
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

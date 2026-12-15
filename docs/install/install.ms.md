@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ms.md)
 
-Panduan ini merangkumi pemasang asli Windows `9NS-Setup-1.4.exe` untuk semua pengguna. Skrip pilihan Inno Setup mempunyai bestari dan pilihan tersendiri.
+Panduan ini merangkumi pemasang asli Windows `9NS-Setup-1.4.2.exe` untuk semua pengguna. Skrip pilihan Inno Setup mempunyai bestari dan pilihan tersendiri.
 
 ## Keperluan
 
@@ -16,7 +16,7 @@ Pemasang menyemak keserasian Windows dan x64, `tar.exe` terbina dalam, destinasi
 
 ## Pemasangan
 
-1. Jalankan `9NS-Setup-1.4.exe` dan baca lesen.
+1. Jalankan `9NS-Setup-1.4.2.exe` dan baca lesen.
 2. Pilih **Typical** untuk tetapan lalai atau **Custom** untuk memilih folder dan komponen.
 3. Semak pilihan dan tunggu hingga selesai. Aplikasi hanya dibuka apabila anda menekan **Finish** dengan pilihan pelancaran aktif.
 
@@ -41,7 +41,7 @@ Pemasang tidak memulakan perkhidmatan, memulakan semula Windows, mengaktifkan ta
 Buka PowerShell sebagai pentadbir. Pemasangan `/silent` memerlukan `/acceptlicense`. UAC kekal aktif dan aplikasi tidak dilancarkan walaupun dengan `/launch=yes`.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
