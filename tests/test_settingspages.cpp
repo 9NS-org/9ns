@@ -334,7 +334,7 @@ private slots:
     void serverAndPoolSelectionActions();
     void overviewLatencyTransitions();
     void systemLogAppendAndClear();
-    void generalDnsBehavior();
+    void dnsBehaviorInDnsTab();
 };
 
 void TestSettingsPages::pagesRenderAtSmallSizesAndSettingsScroll() {
@@ -1167,10 +1167,14 @@ void TestSettingsPages::systemLogAppendAndClear() {
     page.hide();
 }
 
-void TestSettingsPages::generalDnsBehavior() {
+void TestSettingsPages::dnsBehaviorInDnsTab() {
     SettingsPage page;
     auto* tabs = page.findChild<QTabWidget*>();
-    QVERIFY(tabs && tabs->widget(0));
+    QVERIFY(tabs && tabs->widget(0) && tabs->widget(1));
+    QCOMPARE(tabs->tabText(0), QStringLiteral("General"));
+    QCOMPARE(tabs->tabText(1), QStringLiteral("DNS"));
+    auto* general = tabs->widget(0);
+    auto* dns = tabs->widget(1);
     QSignalSpy save(&page, &SettingsPage::saveRequested);
     const char* names[] = {"clearDnsCacheOnChange", "interceptInjectedDns",
                            "blockSystemDnsTcp", "captivePortalAndLocalBypass"};
@@ -1181,8 +1185,10 @@ void TestSettingsPages::generalDnsBehavior() {
         for (int i = 0; i < 4; ++i) in.*fields[i] = bool(mask & (1 << i));
         page.setValues(in);
         for (int i = 0; i < 4; ++i) {
-            auto* box = tabs->widget(0)->findChild<QCheckBox*>(QString::fromLatin1(names[i]));
+            const auto name = QString::fromLatin1(names[i]);
+            auto* box = dns->findChild<QCheckBox*>(name);
             QVERIFY2(box, names[i]);
+            QVERIFY2(!general->findChild<QCheckBox*>(name), names[i]);
             QCOMPARE(box->isChecked(), in.*fields[i]);
             QVERIFY2(box->isEnabled() == (i == 0), names[i]);
             box->click();

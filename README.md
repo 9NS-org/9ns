@@ -56,6 +56,15 @@ On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) builds the 
 
 The application configuration is stored at `%ProgramData%\9NS\config.json`. Optional proxy settings and a complete example are documented in [`src/config/config.example.json`](src/config/config.example.json).
 
+### DNS behavior options
+
+The DNS behavior section in Settings → DNS includes an opt-in DNS cache setting. The other three DNS behavior settings are unavailable in the UI in this release; their existing values are preserved in `config.json`. All four values default to `false`:
+
+- `clear_dns_cache_on_change` clears the running desktop resolver's reply cache and attempts to clear the Windows DNS client cache after a changed configuration is saved, imported, or reloaded. Draft edits, failed writes, and saves that change nothing do not clear either cache. The Windows service has its own cache and reads saved settings on restart.
+- `intercept_injected_dns` is saved for future driver integration. It does not enable interception in this release.
+- `block_system_dns_tcp` is saved for future Windows Filtering Platform integration. It does not enable TCP blocking or change existing guard behavior in this release.
+- `captive_portal_and_local_bypass` is saved for future integration. The app does not detect captive portals or route local names to the network's DNS server through this setting in this release.
+
 The resolver browser synchronizes with the official [DNSCrypt public resolvers and relays repository](https://github.com/DNSCrypt/dnscrypt-resolvers). User imports accept Markdown (`.md`/`.markdown`), CSV, and TXT files, up to 8 MiB; each record must include a valid `sdns://` stamp.
 
 ## Installation and removal

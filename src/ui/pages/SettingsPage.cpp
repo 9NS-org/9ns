@@ -194,25 +194,6 @@ void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
     appLayout->addWidget(autostartCheck_);
     appLayout->addWidget(closeToTrayCheck_);
 
-    auto* behavior = section(general, tr("DNS behavior"), QStringLiteral("servers"));
-    auto option = [behavior](const QString& name, const QString& text) {
-        auto* box = new QCheckBox(text, behavior->parentWidget());
-        box->setObjectName(name);
-        behavior->addWidget(box);
-        return box;
-    };
-    clearOnChange_ = option(QStringLiteral("clearDnsCacheOnChange"),
-                            tr("Clear DNS cache on configuration change"));
-    injectedDns_ = option(QStringLiteral("interceptInjectedDns"),
-                          tr("Intercept DNS packets injected by third-party filters"));
-    blockResolverTcp_ = option(QStringLiteral("blockSystemDnsTcp"),
-                               tr("Block plain DNS over TCP from the system resolver"));
-    portalAndLocal_ = option(QStringLiteral("captivePortalAndLocalBypass"),
-                             tr("Detect captive portals and bypass local DNS"));
-    for (auto* unavailable : {injectedDns_, blockResolverTcp_, portalAndLocal_}) {
-        unavailable->setEnabled(false);
-    }
-
     auto* logLayout = section(general, tr("Logging"), QStringLiteral("query-log"));
     auto* logBox = logLayout->parentWidget();
     auto* logForm = form(logLayout);
@@ -246,6 +227,25 @@ void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
     negativeTtlSpin_->setToolTip(tr("TTL for negative (NXDOMAIN) replies"));
     listenerForm->addRow(tr("&Negative TTL (s):"), negativeTtlSpin_);
     listenerLayout->addWidget(hint(cacheSpin_->toolTip()));
+
+    auto* behavior = section(dns, tr("DNS behavior"), QStringLiteral("servers"));
+    auto option = [behavior](const QString& name, const QString& text) {
+        auto* box = new QCheckBox(text, behavior->parentWidget());
+        box->setObjectName(name);
+        behavior->addWidget(box);
+        return box;
+    };
+    clearOnChange_ = option(QStringLiteral("clearDnsCacheOnChange"),
+                            tr("Clear DNS cache on configuration change"));
+    injectedDns_ = option(QStringLiteral("interceptInjectedDns"),
+                          tr("Intercept DNS packets injected by third-party filters"));
+    blockResolverTcp_ = option(QStringLiteral("blockSystemDnsTcp"),
+                               tr("Block plain DNS over TCP from the system resolver"));
+    portalAndLocal_ = option(QStringLiteral("captivePortalAndLocalBypass"),
+                             tr("Detect captive portals and bypass local DNS"));
+    for (auto* unavailable : {injectedDns_, blockResolverTcp_, portalAndLocal_}) {
+        unavailable->setEnabled(false);
+    }
 
     auto* securityLayout = section(dns, tr("Security & Privacy"), QStringLiteral("rules"));
     auto* securityBox = securityLayout->parentWidget();

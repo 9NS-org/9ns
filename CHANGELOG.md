@@ -2,6 +2,14 @@
 
 Notable changes to 9NS are recorded here.
 
+## [Unreleased]
+
+## [1.4.2] - 2026-12-15
+
+- Add opt-in DNS cache clearing in Settings → DNS, off by default.
+- When enabled, the desktop app clears its reply cache and attempts to clear the Windows DNS client cache after a changed configuration is saved, imported, or reloaded. The Windows service reads saved settings on restart.
+- Injected-DNS interception and system-resolver TCP blocking are saved but not enforced. Captive portal detection and local DNS bypass are also saved but do not change routing in this release. These three settings cannot be changed in the UI.
+
 ## [1.4] - 2026-12-14
 
 ui: show check for selected pool servers, improve routing, proxy status, and query inspection
