@@ -20,12 +20,16 @@ with open(os.path.join(ROOT_DIR, "VERSION"), encoding="utf-8") as version_file:
     VERSION = version_file.read().strip()
 SETUP_EXE = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.exe")
 
-WINDRES = shutil.which("windres")
-CXX = shutil.which("g++")
-if not WINDRES or not CXX:
-    sys.exit("Error: windres/g++ not found. Run from the MSYS2 UCRT64 shell (ucrt64/bin first on PATH).")
 
 def main():
+    WINDRES = shutil.which("windres")
+    CXX = shutil.which("g++")
+    if not WINDRES or not CXX:
+        sys.exit("Error: windres/g++ not found. Run from the MSYS2 UCRT64 shell (ucrt64/bin first on PATH).")
+    version = subprocess.check_output([CXX, "-dumpfullversion"], text=True).strip()
+    if version.split(".")[:2] != ["16", "2"]:
+        sys.exit(f"9NS setup requires GCC 16.2.x; got {version}")
+
     print("=== 9NS Windows Setup Installer Generator ===")
 
     # 1. Ensure distribution package exists
@@ -58,7 +62,7 @@ def main():
         print("Compiling native Windows Win32 Setup installer with MinGW-w64...")
         cmd = [
             CXX,
-            "-std=c++17",
+            "-std=c++26",
             "-O2",
             "-mwindows",
             "-municode",

@@ -37,7 +37,7 @@
 
 ## बिल्ड
 
-CMake, Ninja, Qt 6.5 या नया संस्करण, OpenSSL, libsodium और nlohmann-json इंस्टॉल करें। MSYS2 UCRT64 शेल में प्रोजेक्ट के मूल फ़ोल्डर से ये कमांड चलाएँ।
+CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium और nlohmann-json इंस्टॉल करें। MSYS2 UCRT64 शेल में प्रोजेक्ट के मूल फ़ोल्डर से ये कमांड चलाएँ।
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

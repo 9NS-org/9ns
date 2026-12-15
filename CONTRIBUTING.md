@@ -23,6 +23,11 @@ toolchain. Install the toolchain packages in an MSYS2 UCRT64 shell:
 pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-svg,qt6-tools,qt6-declarative,openssl,libsodium,nlohmann-json} python
 ```
 
+Native UCRT64 builds require Qt 6.12.1, GCC 16.2.x and CMake with C++26
+support for GCC. Check `qtpaths6 --qt-version` and `g++ -dumpfullversion`
+before configuring. MSYS2 packages roll forward; the install command above
+does not pin these versions.
+
 The optional kernel driver (`src/driver/`) additionally needs Visual Studio
 Build Tools (C++) and the Windows Driver Kit.
 

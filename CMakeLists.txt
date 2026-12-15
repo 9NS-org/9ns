@@ -14,12 +14,23 @@ if(NOT WIN32)
     message(FATAL_ERROR "9ns builds for Windows only. It uses Winsock, WinHTTP and the Windows DNS settings API.")
 endif()
 
-set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_CROSSCOMPILING AND "$ENV{MSYSTEM}" STREQUAL "UCRT64")
+    if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR
+       CMAKE_CXX_COMPILER_VERSION VERSION_LESS 16.2 OR
+       CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16.3)
+        message(FATAL_ERROR "9NS UCRT64 requires GCC 16.2.x; got ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
+    endif()
+    set(CMAKE_CXX_STANDARD 26)
+    set(NS9_QT_REQUIREMENT 6.12.1 EXACT)
+else()
+    set(CMAKE_CXX_STANDARD 17)
+    set(NS9_QT_REQUIREMENT 6.5)
+endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Svg LinguistTools)
+find_package(Qt6 ${NS9_QT_REQUIREMENT} REQUIRED COMPONENTS Widgets Svg LinguistTools)
 find_package(OpenSSL REQUIRED)
 
 # libsodium: vcpkg ships a CMake package. MSYS2 and other MinGW builds ship only

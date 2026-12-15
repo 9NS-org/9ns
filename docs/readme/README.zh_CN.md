@@ -37,7 +37,7 @@
 
 ## 构建
 
-安装 CMake、Ninja、Qt 6.5 或更高版本、OpenSSL、libsodium 和 nlohmann-json 后，在 MSYS2 UCRT64 终端中进入项目根目录并运行以下命令。
+安装 CMake、Ninja、Qt 6.12.1、GCC 16.2.x、C++26、OpenSSL、libsodium 和 nlohmann-json 后，在 MSYS2 UCRT64 终端中进入项目根目录并运行以下命令。
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

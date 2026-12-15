@@ -39,7 +39,7 @@
 
 ## ساخت برنامه
 
-در پوشهٔ اصلی پروژه، دستورهای زیر را در محیط MSYS2 UCRT64 اجرا کنید. ابزارها و کتابخانه‌های لازم عبارت‌اند از CMake، Ninja، Qt 6.5 یا جدیدتر، OpenSSL، libsodium و nlohmann-json.
+در پوشهٔ اصلی پروژه، دستورهای زیر را در محیط MSYS2 UCRT64 اجرا کنید. ابزارها و کتابخانه‌های لازم عبارت‌اند از CMake، Ninja، Qt 6.12.1، GCC 16.2.x، C++26، OpenSSL، libsodium و nlohmann-json.
 
 </div>
 

@@ -314,6 +314,19 @@ private slots:
         QCOMPARE(out, freshText);
     }
 
+    void cacheDirectoryErrorPreservesUtf8() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString name = dir.filePath(QStringLiteral("\u6d4b\u8bd5"));
+        QFile blocker(name);
+        QVERIFY(blocker.open(QIODevice::WriteOnly));
+        blocker.close();
+        const auto path = std::filesystem::path(name.toStdWString()) / "resolvers.md";
+        std::string out, error;
+        QVERIFY(!resolvers::loadList("fixture", path, true, out, error, fetched(markdown(item(0x02)))));
+        QVERIFY(error.find(name.toStdString()) != std::string::npos);
+    }
+
     void cacheReadErrorsAndInvalidData() {
         QTemporaryDir dir;
         QVERIFY(dir.isValid());

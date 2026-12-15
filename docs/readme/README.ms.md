@@ -37,7 +37,7 @@ Rujuk [features.md](../features/features.md) untuk butiran protokol, alat antara
 
 ## Pembinaan
 
-Pasang CMake, Ninja, Qt 6.5+, OpenSSL, libsodium, nlohmann-json. Jalankan arahan berikut dari direktori akar projek dalam shell MSYS2 UCRT64.
+Pasang CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, nlohmann-json. Jalankan arahan berikut dari direktori akar projek dalam shell MSYS2 UCRT64.
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

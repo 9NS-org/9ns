@@ -2,7 +2,7 @@
 # These tests must never touch ProgramData, real adapters, the registry, Windows
 # services or external networks. Proxy integration tests bind fake peers to loopback.
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Test)
+find_package(Qt6 ${NS9_QT_REQUIREMENT} REQUIRED COMPONENTS Test)
 
 # --- Config: parsing, validation, round-trip and legacy NextDNS rejection ---
 add_executable(test_config test_config.cpp

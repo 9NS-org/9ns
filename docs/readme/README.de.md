@@ -37,7 +37,7 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 
 ## Kompilieren
 
-Führen Sie die folgenden Befehle im Projektverzeichnis in einer MSYS2-UCRT64-Shell aus. Sie benötigen CMake, Ninja, Qt 6.5+, OpenSSL, libsodium, nlohmann-json.
+Führen Sie die folgenden Befehle im Projektverzeichnis in einer MSYS2-UCRT64-Shell aus. Sie benötigen CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, nlohmann-json.
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

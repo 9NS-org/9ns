@@ -52,7 +52,11 @@ jobs:
           cmake -S . -B build-win -G Ninja
           -DCMAKE_BUILD_TYPE=Release
           -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"
-          -DBUILD_TESTING=ON
+          -DBUILD_TESTING=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+      - name: Verify C++26 for the application and tests
+        shell: msys2 {0}
+        run: python tests/check_compile_mode.py build-win/compile_commands.json
 
       - name: Build localization, SCM and Inspector tests
         shell: msys2 {0}

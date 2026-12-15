@@ -55,7 +55,7 @@ using HttpHandle = std::unique_ptr<void, HttpCloser>;
 bool readCache(const std::filesystem::path& path, std::string& content, std::string& error) {
     QFile file(QString::fromStdWString(path.wstring()));
     if (!file.open(QIODevice::ReadOnly)) {
-        error = "cannot read cache '" + path.u8string() + "': " + file.errorString().toStdString();
+        error = "cannot read cache '" + narrow(path.native()) + "': " + file.errorString().toStdString();
         return false;
     }
     return readBounded([&](std::string& chunk, bool& eof, std::string& err) {
@@ -75,7 +75,7 @@ bool writeCache(const std::filesystem::path& path, const std::string& content, s
     std::error_code ec;
     std::filesystem::create_directories(path.parent_path(), ec);
     if (ec) {
-        error = "cannot create cache directory '" + path.parent_path().u8string() + "': " + ec.message();
+        error = "cannot create cache directory '" + narrow(path.parent_path().native()) + "': " + ec.message();
         return false;
     }
     QSaveFile file(QString::fromStdWString(path.wstring()));
@@ -83,7 +83,7 @@ bool writeCache(const std::filesystem::path& path, const std::string& content, s
     if (!file.open(QIODevice::WriteOnly) ||
         file.write(content.data(), static_cast<qint64>(content.size())) != static_cast<qint64>(content.size()) ||
         !file.commit()) {
-        error = "cannot replace cache '" + path.u8string() + "': " + file.errorString().toStdString();
+        error = "cannot replace cache '" + narrow(path.native()) + "': " + file.errorString().toStdString();
         return false;
     }
     return true;
@@ -516,7 +516,7 @@ bool loadList(const std::string& url, const std::filesystem::path& cachePath, bo
         std::error_code ec;
         const bool exists = std::filesystem::exists(cachePath, ec);
         if (ec) {
-            error = "cannot inspect cache '" + cachePath.u8string() + "': " + ec.message();
+            error = "cannot inspect cache '" + narrow(cachePath.native()) + "': " + ec.message();
             return false;
         }
         if (exists) {

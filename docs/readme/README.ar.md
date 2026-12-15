@@ -39,7 +39,7 @@
 
 ## بناء التطبيق
 
-نفّذ الأوامر التالية من جذر المشروع في بيئة MSYS2 UCRT64 بعد تثبيت CMake وNinja وQt 6.5 أو أحدث وOpenSSL وlibsodium وnlohmann-json.
+نفّذ الأوامر التالية من جذر المشروع في بيئة MSYS2 UCRT64 بعد تثبيت CMake وNinja وQt 6.12.1 وGCC 16.2.x وC++26 وOpenSSL وlibsodium وnlohmann-json.
 
 </div>
 

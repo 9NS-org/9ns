@@ -37,7 +37,7 @@ Consultez [install.md](../install/install.fr.md) pour installer, mettre à jour,
 
 ## Compilation
 
-À la racine du projet, exécutez ces commandes dans un terminal MSYS2 UCRT64 avec CMake, Ninja, Qt 6.5+, OpenSSL, libsodium, nlohmann-json.
+À la racine du projet, exécutez ces commandes dans un terminal MSYS2 UCRT64 avec CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, nlohmann-json.
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"
