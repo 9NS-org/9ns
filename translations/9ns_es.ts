@@ -2780,22 +2780,19 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Detectar portales cautivos y omitir el DNS local</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>La interceptación requiere un controlador compatible y cubre el puerto UDP 53. El bloqueo TCP excluye el bucle local.</translation>
+        <translation type="vanished">La interceptación requiere un controlador compatible y cubre el puerto UDP 53. El bloqueo TCP excluye el bucle local.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Los nombres locales y, durante el inicio de sesión en el portal, otras consultas DNS pueden enviarse sin cifrar al servidor DNS de la red hasta cinco minutos por sesión de portal.</translation>
+        <translation type="vanished">Los nombres locales y, durante el inicio de sesión en el portal, otras consultas DNS pueden enviarse sin cifrar al servidor DNS de la red hasta cinco minutos por sesión de portal.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>El borrado de caché se ejecuta al guardar cambios. Reinicie el motor o el servicio para aplicar cambios de enrutamiento.</translation>
+        <translation type="vanished">El borrado de caché se ejecuta al guardar cambios. Reinicie el motor o el servicio para aplicar cambios de enrutamiento.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Escucha &amp; caché</translation>
     </message>

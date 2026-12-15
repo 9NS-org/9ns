@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>キャプティブポータルを検出してローカル DNS をバイパス</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>傍受には互換ドライバーが必要で、UDP ポート 53 のみを対象とします。TCP ブロックはループバックを除外します。</translation>
+        <translation type="vanished">傍受には互換ドライバーが必要で、UDP ポート 53 のみを対象とします。TCP ブロックはループバックを除外します。</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>ローカル名や、ポータル サインイン中の他の DNS クエリは、ポータル セッションごとに最大 5 分間、ネットワークの DNS サーバーへ暗号化されずに送信されることがあります。</translation>
+        <translation type="vanished">ローカル名や、ポータル サインイン中の他の DNS クエリは、ポータル セッションごとに最大 5 分間、ネットワークの DNS サーバーへ暗号化されずに送信されることがあります。</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>キャッシュの消去は変更の保存時に実行されます。ルーティングの変更を反映するにはエンジンまたはサービスを再起動してください。</translation>
+        <translation type="vanished">キャッシュの消去は変更の保存時に実行されます。ルーティングの変更を反映するにはエンジンまたはサービスを再起動してください。</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>リスナー &amp; キャッシュ</translation>
     </message>

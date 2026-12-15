@@ -2780,22 +2780,19 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Captive Portals erkennen und lokales DNS umgehen</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>Das Abfangen erfordert einen kompatiblen Treiber und deckt UDP-Port 53 ab. Die TCP-Sperre schließt Loopback aus.</translation>
+        <translation type="vanished">Das Abfangen erfordert einen kompatiblen Treiber und deckt UDP-Port 53 ab. Die TCP-Sperre schließt Loopback aus.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Lokale Namen und während der Portal-Anmeldung auch andere DNS-Abfragen können bis zu fünf Minuten pro Portalsitzung unverschlüsselt an den DNS-Server des Netzwerks gehen.</translation>
+        <translation type="vanished">Lokale Namen und während der Portal-Anmeldung auch andere DNS-Abfragen können bis zu fünf Minuten pro Portalsitzung unverschlüsselt an den DNS-Server des Netzwerks gehen.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>Das Cache-Leeren erfolgt bei gespeicherten Änderungen. Starten Sie die Engine oder den Dienst neu, um Routing-Änderungen anzuwenden.</translation>
+        <translation type="vanished">Das Cache-Leeren erfolgt bei gespeicherten Änderungen. Starten Sie die Engine oder den Dienst neu, um Routing-Änderungen anzuwenden.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Listener &amp; Cache</translation>
     </message>

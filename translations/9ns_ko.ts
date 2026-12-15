@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>캡티브 포털 감지 및 로컬 DNS 우회</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>가로채기에는 호환 드라이버가 필요하며 UDP 53 포트만 지원합니다. TCP 차단은 루프백을 제외합니다.</translation>
+        <translation type="vanished">가로채기에는 호환 드라이버가 필요하며 UDP 53 포트만 지원합니다. TCP 차단은 루프백을 제외합니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>로컬 이름과 포털 로그인 중의 다른 DNS 쿼리는 포털 세션당 최대 5분 동안 네트워크 DNS 서버로 암호화 없이 전송될 수 있습니다.</translation>
+        <translation type="vanished">로컬 이름과 포털 로그인 중의 다른 DNS 쿼리는 포털 세션당 최대 5분 동안 네트워크 DNS 서버로 암호화 없이 전송될 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>캐시 지우기는 변경 내용을 저장할 때만 실행됩니다. 라우팅 변경을 적용하려면 엔진이나 서비스를 재시작하세요.</translation>
+        <translation type="vanished">캐시 지우기는 변경 내용을 저장할 때만 실행됩니다. 라우팅 변경을 적용하려면 엔진이나 서비스를 재시작하세요.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>수신 대기 &amp; 캐시</translation>
     </message>

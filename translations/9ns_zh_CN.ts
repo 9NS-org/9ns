@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>检测强制门户并绕过本地 DNS</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>拦截需要兼容的驱动程序，仅覆盖 UDP 53 端口。TCP 阻止不包含环回。</translation>
+        <translation type="vanished">拦截需要兼容的驱动程序，仅覆盖 UDP 53 端口。TCP 阻止不包含环回。</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>本地名称以及登录门户期间的其他 DNS 查询可能以明文发送到网络 DNS 服务器，每个门户会话最长五分钟。</translation>
+        <translation type="vanished">本地名称以及登录门户期间的其他 DNS 查询可能以明文发送到网络 DNS 服务器，每个门户会话最长五分钟。</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>仅在保存更改时清除缓存。请重启引擎或服务以应用路由更改。</translation>
+        <translation type="vanished">仅在保存更改时清除缓存。请重启引擎或服务以应用路由更改。</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>监听器 &amp; 缓存</translation>
     </message>

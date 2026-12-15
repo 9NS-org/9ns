@@ -1184,11 +1184,13 @@ void TestSettingsPages::generalDnsBehavior() {
             auto* box = tabs->widget(0)->findChild<QCheckBox*>(QString::fromLatin1(names[i]));
             QVERIFY2(box, names[i]);
             QCOMPARE(box->isChecked(), in.*fields[i]);
+            QVERIFY2(box->isEnabled() == (i == 0), names[i]);
             box->click();
         }
         Config out;
         page.applyTo(out);
-        for (int i = 0; i < 4; ++i) QCOMPARE(out.*fields[i], !(in.*fields[i]));
+        QCOMPARE(out.clearDnsCacheOnChange, !in.clearDnsCacheOnChange);
+        for (int i = 1; i < 4; ++i) QCOMPARE(out.*fields[i], in.*fields[i]);
     }
     QCOMPARE(save.count(), 0);
 }

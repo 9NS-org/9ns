@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>اكتشاف بوابات الشبكة المقيدة وتجاوز DNS المحلي</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>يتطلب الاعتراض برنامجًا تشغيليًا متوافقًا ويغطي منفذ UDP 53. حظر TCP يستثني الاسترجاع المحلي (loopback).</translation>
+        <translation type="vanished">يتطلب الاعتراض برنامجًا تشغيليًا متوافقًا ويغطي منفذ UDP 53. حظر TCP يستثني الاسترجاع المحلي (loopback).</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>قد تنتقل الأسماء المحلية، وأثناء تسجيل الدخول إلى البوابة استعلامات DNS أخرى، غير مشفّرة إلى خادم DNS الخاص بالشبكة لمدة تصل إلى خمس دقائق لكل جلسة بوابة.</translation>
+        <translation type="vanished">قد تنتقل الأسماء المحلية، وأثناء تسجيل الدخول إلى البوابة استعلامات DNS أخرى، غير مشفّرة إلى خادم DNS الخاص بالشبكة لمدة تصل إلى خمس دقائق لكل جلسة بوابة.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>يتم مسح الذاكرة المؤقتة عند حفظ التغييرات. أعد تشغيل المحرك أو الخدمة لتطبيق تغييرات التوجيه.</translation>
+        <translation type="vanished">يتم مسح الذاكرة المؤقتة عند حفظ التغييرات. أعد تشغيل المحرك أو الخدمة لتطبيق تغييرات التوجيه.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>المُستمع &amp; وذاكرة التخزين المؤقت</translation>
     </message>

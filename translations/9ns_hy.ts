@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Հայտնաբերել captive portal-ները և շրջանցել տեղային DNS-ը</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>Ընդհատումը պահանջում է համատեղելի վարորդ և ընդգրկում է UDP 53 պորտը։ TCP արգելափակումը բացառում է loopback-ը։</translation>
+        <translation type="vanished">Ընդհատումը պահանջում է համատեղելի վարորդ և ընդգրկում է UDP 53 պորտը։ TCP արգելափակումը բացառում է loopback-ը։</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Տեղային անունները և պորտալ մուտքի ընթացքում այլ DNS հարցումներ կարող են մինչև հինգ րոպե յուրաքանչյուր պորտալ նստաշրջանի համար չգաղտնագրված գնալ ցանցի DNS սերվեր։</translation>
+        <translation type="vanished">Տեղային անունները և պորտալ մուտքի ընթացքում այլ DNS հարցումներ կարող են մինչև հինգ րոպե յուրաքանչյուր պորտալ նստաշրջանի համար չգաղտնագրված գնալ ցանցի DNS սերվեր։</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>Քեշի մաքրումը կատարվում է փոփոխությունները պահպանելիս։ Փոխուղղորդման փոփոխությունները կիրառելու համար վերագործարկեք շարժիչը կամ ծառայությունը։</translation>
+        <translation type="vanished">Քեշի մաքրումը կատարվում է փոփոխությունները պահպանելիս։ Փոխուղղորդման փոփոխությունները կիրառելու համար վերագործարկեք շարժիչը կամ ծառայությունը։</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Լսող &amp; Քեշ</translation>
     </message>

@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>कैप्टिव पोर्टल पहचानें और स्थानीय DNS बायपास करें</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>इंटरसेप्शन के लिए संगत ड्राइवर आवश्यक है और यह UDP पोर्ट 53 को कवर करता है। TCP ब्लॉकिंग लूपबैक को छोड़ती है।</translation>
+        <translation type="vanished">इंटरसेप्शन के लिए संगत ड्राइवर आवश्यक है और यह UDP पोर्ट 53 को कवर करता है। TCP ब्लॉकिंग लूपबैक को छोड़ती है।</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>स्थानीय नाम और पोर्टल साइन-इन के दौरान अन्य DNS क्वेरी, प्रति पोर्टल सत्र पाँच मिनट तक, नेटवर्क के DNS सर्वर पर बिना एन्क्रिप्शन के जा सकती हैं।</translation>
+        <translation type="vanished">स्थानीय नाम और पोर्टल साइन-इन के दौरान अन्य DNS क्वेरी, प्रति पोर्टल सत्र पाँच मिनट तक, नेटवर्क के DNS सर्वर पर बिना एन्क्रिप्शन के जा सकती हैं।</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>कैश साफ़ करना केवल बदलाव सहेजने पर चलता है। रूटिंग बदलाव लागू करने के लिए इंजन या सेवा पुनः आरंभ करें।</translation>
+        <translation type="vanished">कैश साफ़ करना केवल बदलाव सहेजने पर चलता है। रूटिंग बदलाव लागू करने के लिए इंजन या सेवा पुनः आरंभ करें।</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>श्रोता &amp;कैश</translation>
     </message>

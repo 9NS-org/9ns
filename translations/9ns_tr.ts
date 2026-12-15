@@ -1192,7 +1192,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+39"/>
         <source>Select a server to include it. Use Move Up/Down to change priority.</source>
-        <translation>Eklemek için bir sunucu seçin. Önceliği değiştirmek için Yukarı/Aşağı Taşı'yı kullanın.</translation>
+        <translation>Eklemek için bir sunucu seçin. Önceliği değiştirmek için Yukarı/Aşağı Taşı&apos;yı kullanın.</translation>
     </message>
     <message>
         <location line="+21"/>
@@ -2772,30 +2772,27 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+2"/>
         <source>Block plain DNS over TCP from the system resolver</source>
-        <translation>Sistem çözümleyicisinden düz TCP DNS'i engelle</translation>
+        <translation>Sistem çözümleyicisinden düz TCP DNS&apos;i engelle</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Detect captive portals and bypass local DNS</source>
-        <translation>Yakalama portallarını algıla ve yerel DNS'i atla</translation>
+        <translation>Yakalama portallarını algıla ve yerel DNS&apos;i atla</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>Yakalama uyumlu bir sürücü gerektirir ve UDP 53 bağlantı noktasını kapsar. TCP engelleme geri döngüyü hariç tutar.</translation>
+        <translation type="vanished">Yakalama uyumlu bir sürücü gerektirir ve UDP 53 bağlantı noktasını kapsar. TCP engelleme geri döngüyü hariç tutar.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Yerel adlar ve portal oturum açma sırasında diğer DNS sorguları, portal oturumu başına beş dakikaya kadar şifrelenmeden ağın DNS sunucusuna gidebilir.</translation>
+        <translation type="vanished">Yerel adlar ve portal oturum açma sırasında diğer DNS sorguları, portal oturumu başına beş dakikaya kadar şifrelenmeden ağın DNS sunucusuna gidebilir.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>Önbellek temizliği yalnızca değişiklikler kaydedildiğinde çalışır. Yönlendirme değişikliklerini uygulamak için motoru veya hizmeti yeniden başlatın.</translation>
+        <translation type="vanished">Önbellek temizliği yalnızca değişiklikler kaydedildiğinde çalışır. Yönlendirme değişikliklerini uygulamak için motoru veya hizmeti yeniden başlatın.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Dinleyici &amp; Önbellek</translation>
     </message>

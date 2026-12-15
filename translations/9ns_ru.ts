@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Обнаруживать captive-порталы и обходить локальный DNS</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>Перехват требует совместимого драйвера и охватывает UDP-порт 53. Блокировка TCP исключает loopback.</translation>
+        <translation type="vanished">Перехват требует совместимого драйвера и охватывает UDP-порт 53. Блокировка TCP исключает loopback.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Локальные имена и, во время входа на портал, другие DNS-запросы могут до пяти минут на сеанс портала отправляться в DNS-сервер сети без шифрования.</translation>
+        <translation type="vanished">Локальные имена и, во время входа на портал, другие DNS-запросы могут до пяти минут на сеанс портала отправляться в DNS-сервер сети без шифрования.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>Очистка кэша выполняется при сохранении изменений. Перезапустите движок или службу, чтобы применить изменения маршрутизации.</translation>
+        <translation type="vanished">Очистка кэша выполняется при сохранении изменений. Перезапустите движок или службу, чтобы применить изменения маршрутизации.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Прослушивание и &amp;кэш</translation>
     </message>

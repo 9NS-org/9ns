@@ -1187,12 +1187,12 @@ Remplacer la configuration actuelle ?</translation>
     <message>
         <location line="-24"/>
         <source>Select the servers to include . For failover, order below sets priority (top --&gt; first).</source>
-        <translation>Sélectionnez les serveurs à inclure. En bascule, l'ordre ci-dessous définit la priorité (le premier en haut).</translation>
+        <translation>Sélectionnez les serveurs à inclure. En bascule, l&apos;ordre ci-dessous définit la priorité (le premier en haut).</translation>
     </message>
     <message>
         <location line="+39"/>
         <source>Select a server to include it. Use Move Up/Down to change priority.</source>
-        <translation>Sélectionnez un serveur pour l'inclure. Utilisez Monter/Descendre pour changer la priorité.</translation>
+        <translation>Sélectionnez un serveur pour l&apos;inclure. Utilisez Monter/Descendre pour changer la priorité.</translation>
     </message>
     <message>
         <location line="+21"/>
@@ -1796,12 +1796,12 @@ Remplacer la configuration actuelle ?</translation>
     <message>
         <location line="+10"/>
         <source>Export Failed</source>
-        <translation>Échec de l'exportation</translation>
+        <translation>Échec de l&apos;exportation</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Could not write %1</source>
-        <translation>Impossible d'écrire %1</translation>
+        <translation>Impossible d&apos;écrire %1</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -2762,7 +2762,7 @@ Exemples : *.example.com, *.corp.lan, tracker.*, *</translation>
     <message>
         <location line="+8"/>
         <source>Clear DNS cache on configuration change</source>
-        <translation>Vider le cache DNS lors d'un changement de configuration</translation>
+        <translation>Vider le cache DNS lors d&apos;un changement de configuration</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -2780,22 +2780,19 @@ Exemples : *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Détecter les portails captifs et contourner le DNS local</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>L'interception nécessite un pilote compatible et couvre le port UDP 53. Le blocage TCP exclut le bouclage local.</translation>
+        <translation type="vanished">L&apos;interception nécessite un pilote compatible et couvre le port UDP 53. Le blocage TCP exclut le bouclage local.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Les noms locaux et, pendant la connexion au portail, d'autres requêtes DNS peuvent être envoyés en clair au serveur DNS du réseau pendant cinq minutes au plus par session de portail.</translation>
+        <translation type="vanished">Les noms locaux et, pendant la connexion au portail, d&apos;autres requêtes DNS peuvent être envoyés en clair au serveur DNS du réseau pendant cinq minutes au plus par session de portail.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>Le vidage du cache s'exécute à l'enregistrement des modifications. Redémarrez le moteur ou le service pour appliquer les changements de routage.</translation>
+        <translation type="vanished">Le vidage du cache s&apos;exécute à l&apos;enregistrement des modifications. Redémarrez le moteur ou le service pour appliquer les changements de routage.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Écouteur &amp; cache</translation>
     </message>

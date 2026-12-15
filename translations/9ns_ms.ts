@@ -2780,22 +2780,19 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Kesan portal tawanan dan langkau DNS setempat</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>Pintasan memerlukan pemacu serasi dan meliputi port UDP 53. Penyekatan TCP mengecualikan gelung balik.</translation>
+        <translation type="vanished">Pintasan memerlukan pemacu serasi dan meliputi port UDP 53. Penyekatan TCP mengecualikan gelung balik.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>Nama setempat dan, semasa log masuk portal, pertanyaan DNS lain mungkin pergi tanpa penyulitan ke pelayan DNS rangkaian sehingga lima minit setiap sesi portal.</translation>
+        <translation type="vanished">Nama setempat dan, semasa log masuk portal, pertanyaan DNS lain mungkin pergi tanpa penyulitan ke pelayan DNS rangkaian sehingga lima minit setiap sesi portal.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>Pembersihan cache berjalan apabila perubahan disimpan. Mulakan semula enjin atau perkhidmatan untuk menggunakan perubahan penghalaan.</translation>
+        <translation type="vanished">Pembersihan cache berjalan apabila perubahan disimpan. Mulakan semula enjin atau perkhidmatan untuk menggunakan perubahan penghalaan.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>Pendengar &amp; Cache</translation>
     </message>

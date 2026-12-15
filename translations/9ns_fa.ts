@@ -2780,22 +2780,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>تشخیص درگاه‌های اسیر و دور زدن DNS محلی</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.</source>
-        <translation>رهگیری به درایور سازگار نیاز دارد و فقط UDP پورت ۵۳ را پوشش می‌دهد. مسدودسازی TCP حلقهٔ محلی را مستثنی می‌کند.</translation>
+        <translation type="vanished">رهگیری به درایور سازگار نیاز دارد و فقط UDP پورت ۵۳ را پوشش می‌دهد. مسدودسازی TCP حلقهٔ محلی را مستثنی می‌کند.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.</source>
-        <translation>نام‌های محلی و در هنگام ورود به درگاه، برخی پرس‌وجوهای DNS دیگر ممکن است تا پنج دقیقه در هر نشست درگاه، به‌صورت رمزنگاری‌نشده به سرور DNS شبکه فرستاده شوند.</translation>
+        <translation type="vanished">نام‌های محلی و در هنگام ورود به درگاه، برخی پرس‌وجوهای DNS دیگر ممکن است تا پنج دقیقه در هر نشست درگاه، به‌صورت رمزنگاری‌نشده به سرور DNS شبکه فرستاده شوند.</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.</source>
-        <translation>پاک‌سازی کش فقط هنگام ذخیرهٔ تغییرات اجرا می‌شود. برای اعمال تغییرات مسیریابی، موتور یا سرویس را دوباره راه‌اندازی کنید.</translation>
+        <translation type="vanished">پاک‌سازی کش فقط هنگام ذخیرهٔ تغییرات اجرا می‌شود. برای اعمال تغییرات مسیریابی، موتور یا سرویس را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Listener &amp; Cache</source>
         <translation>شنونده &amp; حافظه پنهان</translation>
     </message>

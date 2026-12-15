@@ -209,9 +209,9 @@ void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
                                tr("Block plain DNS over TCP from the system resolver"));
     portalAndLocal_ = option(QStringLiteral("captivePortalAndLocalBypass"),
                              tr("Detect captive portals and bypass local DNS"));
-    behavior->addWidget(hint(tr("Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.")));
-    behavior->addWidget(hint(tr("Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.")));
-    behavior->addWidget(hint(tr("Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.")));
+    for (auto* unavailable : {injectedDns_, blockResolverTcp_, portalAndLocal_}) {
+        unavailable->setEnabled(false);
+    }
 
     auto* logLayout = section(general, tr("Logging"), QStringLiteral("query-log"));
     auto* logBox = logLayout->parentWidget();
