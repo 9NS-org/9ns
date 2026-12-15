@@ -3,6 +3,8 @@
 
 #include <QtTest/QtTest>
 
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 
 #include <filesystem>
@@ -53,6 +55,7 @@ private slots:
     void renameKeepsUnrelatedReferences();
     void interfaceBoundRulesAreRejectedByName();
     void interfaceBoundRulesBlockLoadAndSave();
+    void generalDnsOptions();
 };
 
 void TestConfig::defaultConfigIsValidAndRoundTrips() {
@@ -568,6 +571,35 @@ void TestConfig::interfaceBoundRulesBlockLoadAndSave() {
     rule.interfaceGuid = "{g}";
     config.rules.push_back(rule);
     QVERIFY_EXCEPTION_THROWN(saveConfig(path, config), std::runtime_error);
+}
+
+void TestConfig::generalDnsOptions() {
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    const auto path = std::filesystem::path(tmp.filePath("config.json").toStdWString());
+    const QStringList keys = {"clear_dns_cache_on_change", "intercept_injected_dns",
+                              "block_system_dns_tcp", "captive_portal_and_local_bypass"};
+    saveConfig(path, defaultConfig());
+    auto read = [&] { return QJsonDocument::fromJson(QByteArray::fromStdString(readFile(path))).object(); };
+    auto legacy = read();
+    for (const auto& k : keys) legacy.remove(k);
+    for (int mask = 0; mask < 16; ++mask) {
+        auto input = legacy;
+        if (mask) for (int i = 0; i < keys.size(); ++i) input[keys[i]] = bool(mask & (1 << i));
+        writeFile(path, QJsonDocument(input).toJson().toStdString());
+        saveConfig(path, loadConfig(path));
+        const auto actual = read();
+        for (int i = 0; i < keys.size(); ++i) {
+            QVERIFY2(actual.value(keys[i]).isBool(), qPrintable(keys[i]));
+            QCOMPARE(actual.value(keys[i]).toBool(), bool(mask & (1 << i)));
+        }
+    }
+    for (const auto& k : keys) {
+        auto bad = legacy;
+        bad[k] = QStringLiteral("false");
+        writeFile(path, QJsonDocument(bad).toJson().toStdString());
+        QVERIFY_EXCEPTION_THROWN(loadConfig(path), std::runtime_error);
+    }
 }
 
 QTEST_GUILESS_MAIN(TestConfig)

@@ -22,6 +22,7 @@ ConfigSession::ConfigSession(std::filesystem::path configPath, QObject* parent, 
         // state_/loadError_ already record the problem; the caller decides how
         // to surface it. A genuinely absent file is not an error.
     }
+    initialLoad_ = false;
 }
 
 void ConfigSession::setDraft(Config config) {
@@ -46,6 +47,18 @@ void ConfigSession::setState(State state, QString loadError) {
     loadError_ = std::move(loadError);
 }
 
+void ConfigSession::acceptSaved(const Config& candidate) {
+    const bool clear = !initialLoad_ && candidate.clearDnsCacheOnChange &&
+                       !sameConfiguration(saved_, candidate);
+    saved_ = candidate;
+    dirty_ = false;
+    setState(State::Loaded, QString());
+    if (clear) {
+        emit dnsCacheClearRequested();
+    }
+    emit changed();
+}
+
 bool ConfigSession::save(QString& error) {
     error.clear();
     if (state_ == State::Failed) {
@@ -61,10 +74,7 @@ bool ConfigSession::save(QString& error) {
         error = QString::fromUtf8(e.what());
         return false;
     }
-    saved_ = draft_;
-    dirty_ = false;
-    setState(State::Loaded, QString());
-    emit changed();
+    acceptSaved(draft_);
     return true;
 }
 
@@ -94,10 +104,7 @@ bool ConfigSession::reload(QString& error) {
     try {
         Config loaded = loadConfig(configPath_);
         draft_ = loaded;
-        saved_ = loaded;
-        dirty_ = false;
-        setState(State::Loaded, QString());
-        emit changed();
+        acceptSaved(draft_);
         return true;
     } catch (const std::exception& e) {
         error = QString::fromUtf8(e.what());
@@ -145,9 +152,6 @@ bool ConfigSession::replaceFromFile(const std::filesystem::path& source, QString
     }
 
     draft_ = candidate;
-    saved_ = candidate;
-    dirty_ = false;
-    setState(State::Loaded, QString());
-    emit changed();
+    acceptSaved(draft_);
     return true;
 }

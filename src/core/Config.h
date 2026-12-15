@@ -72,6 +72,10 @@ struct Config {
     bool systemDns = false;
     bool ipv6Loopback = true;
     bool preventDnsLeaks = true;
+    bool clearDnsCacheOnChange = false;
+    bool interceptInjectedDns = false;
+    bool blockSystemDnsTcp = false;
+    bool captivePortalAndLocalBypass = false;
     bool dnssecValidation = true;
     bool autostart = false;
     bool closeToTray = true;
@@ -105,3 +109,6 @@ void renameTargetReferences(Config& config, const std::string& oldName, const st
 // Validates, then writes the file through a temporary file so a failed write keeps the old config.
 // Throws std::runtime_error on failure.
 void saveConfig(const std::filesystem::path& path, const Config& config);
+
+// True when both configurations serialize to the same persisted representation.
+bool sameConfiguration(const Config& a, const Config& b);

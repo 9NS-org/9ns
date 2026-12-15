@@ -76,12 +76,14 @@ uint16_t nextQueryId() {
 
 }  // namespace
 
-Resolver::Resolver(const Config& config, Logger& logger)
+Resolver::Resolver(const Config& config, Logger& logger, NetworkDnsSource source)
     : logger_(logger),
       config_(config),
       rules_(config.rules),
       cache_(config.cacheEntries, config.minTtl, config.maxTtl, config.negativeTtl),
       defaultTarget_(!config.defaultTarget.empty() ? config.defaultTarget : config.defaultUpstream) {
+
+    networkDns_ = std::move(source);
 
     // Instantiate upstreams
     for (const UpstreamConfig& item : config.upstreams) {
@@ -178,6 +180,12 @@ dns::Bytes Resolver::resolveInternal(const dns::Bytes& query, const dns::Query& 
         }
     }
 
+    NetworkDnsSnapshot net;
+    if (config_.captivePortalAndLocalBypass && networkDns_ && !outcome) net = networkDns_();
+    const auto route = net.policy.route(parsed.name, parsed.type, rule != nullptr);
+    const bool direct = route != networkdns::Route::Normal;
+    if (direct) target = "Adapter DNS";
+
     event.target = target;
 
     // Rejects a response whose DNSSEC status is Bogus unless the rule opts out.
@@ -200,7 +208,7 @@ dns::Bytes Resolver::resolveInternal(const dns::Bytes& query, const dns::Query& 
     const std::string key = cacheKey(target, parsed, queryCtx);
     dns::Bytes cachedReply;
     CacheProvenance cachedProvenance;
-    if (cache_.get(key, parsed.id, cachedReply, cachedProvenance)) {
+    if (!direct && cache_.get(key, parsed.id, cachedReply, cachedProvenance)) {
         event.action = "Cached";
         event.usedServer = "Cache";
         event.dnssec = cachedProvenance.status;
@@ -221,7 +229,12 @@ dns::Bytes Resolver::resolveInternal(const dns::Bytes& query, const dns::Query& 
     bool authenticated = false;
 
     auto poolIt = pools_.find(target);
-    if (poolIt != pools_.end()) {
+    if (direct) {
+        if (route == networkdns::Route::Adapter && net.adapter)
+            success = net.adapter->exchange(query, response, error);
+        else
+            error = "No eligible adapter DNS route";
+    } else if (poolIt != pools_.end()) {
         success = poolIt->second->exchange(query, response, error, usedServer);
         // Channel trust follows the pool member that actually answered.
         auto memberIt = upstreams_.find(usedServer);
@@ -265,7 +278,7 @@ dns::Bytes Resolver::resolveInternal(const dns::Bytes& query, const dns::Query& 
     CacheProvenance provenance;
     provenance.authenticatedTransport = authenticated;
     provenance.status = secStatus;
-    cache_.put(key, query, response, provenance);
+    if (!direct) cache_.put(key, query, response, provenance);
     event.action = "Resolved";
     emitEvent(response);
     return response;

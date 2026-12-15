@@ -12,6 +12,7 @@
 #include "core/DnsMessage.h"
 #include "core/DnsSec.h"
 #include "core/Logger.h"
+#include "core/NetworkDnsPolicy.h"
 #include "core/Pool.h"
 #include "core/Rules.h"
 #include "transports/Upstream.h"
@@ -34,12 +35,18 @@ struct ResolveEvent {
 // Outcome of a hostname lookup performed for the local forwarding proxy.
 enum class LookupVerdict { Allowed, PartialAllowed, Blocked, NotFound, Failed };
 
+struct NetworkDnsSnapshot {
+    networkdns::Policy policy;
+    std::shared_ptr<Upstream> adapter;
+};
+using NetworkDnsSource = std::function<NetworkDnsSnapshot()>;
+
 // Answers one DNS query. Coordinates Rules, Pools, Upstreams, Reply Cache, and DNSSEC Validation.
 class Resolver {
 public:
     using EventSink = std::function<void(const ResolveEvent&)>;
 
-    Resolver(const Config& config, Logger& logger);
+    Resolver(const Config& config, Logger& logger, NetworkDnsSource source = {});
     ~Resolver();
 
     Resolver(const Resolver&) = delete;
@@ -74,6 +81,7 @@ private:
     std::unordered_map<std::string, std::unique_ptr<Upstream>> upstreams_;
     std::unordered_map<std::string, std::unique_ptr<Pool>> pools_;
     std::string defaultTarget_;
+    NetworkDnsSource networkDns_;
 
     std::mutex sinkMutex_;
     EventSink eventSink_;

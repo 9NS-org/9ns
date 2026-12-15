@@ -16,6 +16,7 @@
 #include <QHBoxLayout>
 #include <QKeySequence>
 #include <QLabel>
+#include <QLibrary>
 #include <QListWidget>
 #include <QMenu>
 #include <QMenuBar>
@@ -46,6 +47,7 @@
 #include "ui/pages/SettingsPage.h"
 #include "ui/pages/SystemLogPage.h"
 #include "version.h"
+#include "core/CacheClear.h"
 #include "core/Text.h"
 #include "core/SystemDns.h"
 #include "core/WindowsService.h"
@@ -127,6 +129,20 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
     connect(this, &MainWindow::logReceived, this, &MainWindow::appendLog, Qt::QueuedConnection);
     connect(this, &MainWindow::eventReceived, this, &MainWindow::onEventHandled, Qt::QueuedConnection);
     connect(&session_, &ConfigSession::changed, this, &MainWindow::onSessionChanged);
+    connect(&session_, &ConfigSession::dnsCacheClearRequested, this, [this] {
+        const bool ok = clearAfterChange([this] {
+            if (auto* resolver = engine_.resolver()) resolver->cache().flush();
+        }, [] {
+            wchar_t dir[MAX_PATH]{};
+            const UINT n = GetSystemDirectoryW(dir, MAX_PATH);
+            if (!n || n >= MAX_PATH) return false;
+            QLibrary dll(QString::fromWCharArray(dir) + QStringLiteral("/dnsapi.dll"));
+            using Flush = BOOL (WINAPI*)();
+            const auto flush = reinterpret_cast<Flush>(dll.resolve("DnsFlushResolverCache"));
+            return flush && flush() != FALSE;
+        });
+        if (!ok) logger_.log(Logger::Level::Error, "Windows DNS cache flush failed after configuration change");
+    });
 
     logger_.setSink([this](const std::string& line) { emit logReceived(qstr(line)); });
 

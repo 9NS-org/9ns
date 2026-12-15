@@ -194,6 +194,25 @@ void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
     appLayout->addWidget(autostartCheck_);
     appLayout->addWidget(closeToTrayCheck_);
 
+    auto* behavior = section(general, tr("DNS behavior"), QStringLiteral("servers"));
+    auto option = [behavior](const QString& name, const QString& text) {
+        auto* box = new QCheckBox(text, behavior->parentWidget());
+        box->setObjectName(name);
+        behavior->addWidget(box);
+        return box;
+    };
+    clearOnChange_ = option(QStringLiteral("clearDnsCacheOnChange"),
+                            tr("Clear DNS cache on configuration change"));
+    injectedDns_ = option(QStringLiteral("interceptInjectedDns"),
+                          tr("Intercept DNS packets injected by third-party filters"));
+    blockResolverTcp_ = option(QStringLiteral("blockSystemDnsTcp"),
+                               tr("Block plain DNS over TCP from the system resolver"));
+    portalAndLocal_ = option(QStringLiteral("captivePortalAndLocalBypass"),
+                             tr("Detect captive portals and bypass local DNS"));
+    behavior->addWidget(hint(tr("Interception requires a compatible driver and covers UDP port 53. TCP blocking excludes loopback.")));
+    behavior->addWidget(hint(tr("Local names and, during portal sign-in, other DNS queries may go unencrypted to the network DNS server for up to five minutes per portal session.")));
+    behavior->addWidget(hint(tr("Cache clearing runs on saved changes. Restart the engine or service to apply routing changes.")));
+
     auto* logLayout = section(general, tr("Logging"), QStringLiteral("query-log"));
     auto* logBox = logLayout->parentWidget();
     auto* logForm = form(logLayout);
@@ -383,6 +402,10 @@ void SettingsPage::setValues(const Config& config) {
     systemDnsCheck_->setChecked(config.systemDns);
     ipv6Check_->setChecked(config.ipv6Loopback);
     leakPreventCheck_->setChecked(config.preventDnsLeaks);
+    clearOnChange_->setChecked(config.clearDnsCacheOnChange);
+    injectedDns_->setChecked(config.interceptInjectedDns);
+    blockResolverTcp_->setChecked(config.blockSystemDnsTcp);
+    portalAndLocal_->setChecked(config.captivePortalAndLocalBypass);
     dnssecCheck_->setChecked(config.dnssecValidation);
     autostartCheck_->setChecked(config.autostart);
     closeToTrayCheck_->setChecked(config.closeToTray);
@@ -412,6 +435,10 @@ void SettingsPage::applyTo(Config& config) const {
     config.systemDns = systemDnsCheck_->isChecked();
     config.ipv6Loopback = ipv6Check_->isChecked();
     config.preventDnsLeaks = leakPreventCheck_->isChecked();
+    config.clearDnsCacheOnChange = clearOnChange_->isChecked();
+    config.interceptInjectedDns = injectedDns_->isChecked();
+    config.blockSystemDnsTcp = blockResolverTcp_->isChecked();
+    config.captivePortalAndLocalBypass = portalAndLocal_->isChecked();
     config.dnssecValidation = dnssecCheck_->isChecked();
     config.autostart = autostartCheck_->isChecked();
     config.closeToTray = closeToTrayCheck_->isChecked();

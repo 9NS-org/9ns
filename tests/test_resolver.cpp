@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "core/Logger.h"
+#include "core/NetworkDnsPolicy.h"
 #include "core/Resolver.h"
 
 namespace {
@@ -13,7 +14,10 @@ class AddressFallbackUpstream : public Upstream {
 public:
     explicit AddressFallbackUpstream(const UpstreamConfig& config) : Upstream(config.name, config.type) {}
 
+    int calls = 0;
+
     bool exchange(const dns::Bytes& query, dns::Bytes& response, std::string& error) override {
+        ++calls;
         dns::Query parsed;
         if (!dns::parseQuery(query, parsed)) {
             error = "fake upstream received an invalid query";
@@ -36,7 +40,30 @@ public:
     }
 };
 
-}  
+}
+
+dns::Bytes makeTestQuery(const std::string& name) {
+    dns::Bytes q(dns::kHeaderSize, 0);
+    q[1] = 1;
+    q[2] = 1;
+    q[5] = 1;
+    std::size_t start = 0;
+    while (start < name.size()) {
+        std::size_t dot = name.find('.', start);
+        if (dot == std::string::npos) dot = name.size();
+        q.push_back(static_cast<uint8_t>(dot - start));
+        q.insert(q.end(), name.begin() + static_cast<std::ptrdiff_t>(start),
+                 name.begin() + static_cast<std::ptrdiff_t>(dot));
+        start = dot + 1;
+    }
+    q.push_back(0);
+    q.push_back(0);
+    q.push_back(1);
+    q.push_back(0);
+    q.push_back(1);
+    return q;
+}
+
 std::unique_ptr<Upstream> Upstream::create(const UpstreamConfig& config, const UpstreamProxyConfig&) {
     return std::make_unique<AddressFallbackUpstream>(config);
 }
@@ -56,6 +83,8 @@ private slots:
     void mixedBlockModesRemainIndependentAcrossFamilies();
     void transientIpv6FailureAllowsIpv4PartialResult();
     void dnssecBogusIpv6FailureDoesNotAllowIpv4Fallback();
+    void adapterQueriesSkipCache();
+    void networkDnsPolicy();
 };
 
 void TestResolver::familyScopedBlockAllowsTheOtherFamily() {
@@ -227,6 +256,98 @@ void TestResolver::dnssecBogusIpv6FailureDoesNotAllowIpv4Fallback() {
     QCOMPARE(events.size(), size_t(2));
     QCOMPARE(events[0].action, std::string("Resolved"));
     QCOMPARE(events[1].action, std::string("Bogus"));
+}
+
+void TestResolver::adapterQueriesSkipCache() {
+    Config c;
+    c.captivePortalAndLocalBypass = true;
+    Logger logger;
+    UpstreamConfig up;
+    up.name = "adapter";
+    up.type = "plain";
+    NetworkDnsSnapshot s{{true, false, {}}, std::make_shared<AddressFallbackUpstream>(up)};
+    Resolver resolver(c, logger, [&] { return s; });
+    std::vector<ResolveEvent> events;
+    resolver.setEventSink([&](const ResolveEvent& e) { events.push_back(e); });
+    dns::Bytes q = {0,1,1,0,0,1,0,0,0,0,0,0,3,'b','o','x',3,'l','a','n',0,0,1,0,1};
+    dns::Query parsed;
+    QVERIFY(dns::parseQuery(q, parsed));
+    for (int i = 0; i < 2; ++i) {
+        resolver.resolve(q, parsed);
+        QVERIFY(!events.empty());
+        QCOMPARE(events.back().usedServer, std::string("Adapter DNS"));
+        QCOMPARE(events.back().rcode, uint8_t(0));
+    }
+    s.adapter.reset();
+    resolver.resolve(q, parsed);
+    QCOMPARE(events.back().rcode, uint8_t(dns::kRcodeServFail));
+
+    // A cached public answer must not survive a portal toggle, and explicit
+    // rules must still win without adapter traffic.
+    Config cp;
+    cp.captivePortalAndLocalBypass = true;
+    cp.defaultTarget = "fake";
+    UpstreamConfig fakeCfg;
+    fakeCfg.name = "fake";
+    fakeCfg.type = "plain";
+    cp.upstreams.push_back(fakeCfg);
+    RuleConfig block;
+    block.name = "block";
+    block.hostnames = {"blocked.example"};
+    block.action = "block";
+    cp.rules.push_back(block);
+    Logger logger2;
+    auto adapter2 = std::make_shared<AddressFallbackUpstream>(up);
+    NetworkDnsSnapshot snap{{true, false, {}}, adapter2};
+    Resolver r2(cp, logger2, [&] { return snap; });
+    std::vector<ResolveEvent> e2;
+    r2.setEventSink([&](const ResolveEvent& e) { e2.push_back(e); });
+    const dns::Bytes pub = makeTestQuery("example.org");
+    dns::Query parsedPub;
+    QVERIFY(dns::parseQuery(pub, parsedPub));
+    r2.resolve(pub, parsedPub);
+    QCOMPARE(e2.back().usedServer, std::string("fake"));
+    snap.policy.captive = true;
+    r2.resolve(pub, parsedPub);
+    QCOMPARE(e2.back().usedServer, std::string("Adapter DNS"));
+    snap.policy.captive = false;
+    r2.resolve(pub, parsedPub);
+    QCOMPARE(e2.back().usedServer, std::string("Cache"));
+    snap.policy.captive = true;
+    const int before = adapter2->calls;
+    const dns::Bytes blocked = makeTestQuery("blocked.example");
+    dns::Query parsedBlocked;
+    QVERIFY(dns::parseQuery(blocked, parsedBlocked));
+    r2.resolve(blocked, parsedBlocked);
+    QCOMPARE(e2.back().action, std::string("Blocked"));
+    QCOMPARE(adapter2->calls, before);
+}
+
+void TestResolver::networkDnsPolicy() {
+    using namespace networkdns;
+    Policy p;
+    QCOMPARE(int(p.route("printer.lan", 1, false)), int(Route::Normal));
+    p.enabled = true;
+    for (const auto* n : {"printer", "Printer.LAN.", "box.home.arpa", "pc.corp.test"}) {
+        p.suffix = "corp.test";
+        QCOMPARE(int(p.route(n, 1, false)), int(Route::Adapter));
+    }
+    for (const auto* n : {"notcorp.test", "lan.example", "home.arpa.example", "example.org"})
+        QCOMPARE(int(p.route(n, 1, false)), int(Route::Normal));
+    QCOMPARE(int(p.route("printer.local", 1, false)), int(Route::Reject));
+    QCOMPARE(int(p.route("localhost", 1, false)), int(Route::Reject));
+    QCOMPARE(int(p.route("1.0.168.192.in-addr.arpa", 12, false)), int(Route::Adapter));
+    QCOMPARE(int(p.route("1.0.32.172.in-addr.arpa", 12, false)), int(Route::Normal));
+    QCOMPARE(int(p.route("1.0.0.127.in-addr.arpa", 12, false)), int(Route::Reject));
+    std::string zeros;
+    for (int i = 0; i < 30; ++i) zeros += "0.";
+    QCOMPARE(int(p.route(zeros + "d.f.ip6.arpa", 12, false)), int(Route::Adapter));
+    QCOMPARE(int(p.route(zeros + "0.2.ip6.arpa", 12, false)), int(Route::Normal));
+    p.captive = true;
+    QCOMPARE(int(p.route("example.org", 1, false)), int(Route::Adapter));
+    QCOMPARE(int(p.route("example.org", 1, true)), int(Route::Normal));
+    p.captive = false;
+    QCOMPARE(int(p.route("example.org", 1, false)), int(Route::Normal));
 }
 
 QTEST_GUILESS_MAIN(TestResolver)

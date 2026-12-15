@@ -18,6 +18,7 @@
 #include <QSignalSpy>
 #include <QStatusBar>
 #include <QTableWidget>
+#include <QTabWidget>
 #include <QSettings>
 #include <QStringList>
 #include <QFile>
@@ -333,6 +334,7 @@ private slots:
     void serverAndPoolSelectionActions();
     void overviewLatencyTransitions();
     void systemLogAppendAndClear();
+    void generalDnsBehavior();
 };
 
 void TestSettingsPages::pagesRenderAtSmallSizesAndSettingsScroll() {
@@ -1163,6 +1165,32 @@ void TestSettingsPages::systemLogAppendAndClear() {
     level->setCurrentIndex(0);
     QVERIFY(log->toPlainText().isEmpty());
     page.hide();
+}
+
+void TestSettingsPages::generalDnsBehavior() {
+    SettingsPage page;
+    auto* tabs = page.findChild<QTabWidget*>();
+    QVERIFY(tabs && tabs->widget(0));
+    QSignalSpy save(&page, &SettingsPage::saveRequested);
+    const char* names[] = {"clearDnsCacheOnChange", "interceptInjectedDns",
+                           "blockSystemDnsTcp", "captivePortalAndLocalBypass"};
+    bool Config::*fields[] = {&Config::clearDnsCacheOnChange, &Config::interceptInjectedDns,
+                              &Config::blockSystemDnsTcp, &Config::captivePortalAndLocalBypass};
+    for (int mask = 0; mask < 16; ++mask) {
+        Config in;
+        for (int i = 0; i < 4; ++i) in.*fields[i] = bool(mask & (1 << i));
+        page.setValues(in);
+        for (int i = 0; i < 4; ++i) {
+            auto* box = tabs->widget(0)->findChild<QCheckBox*>(QString::fromLatin1(names[i]));
+            QVERIFY2(box, names[i]);
+            QCOMPARE(box->isChecked(), in.*fields[i]);
+            box->click();
+        }
+        Config out;
+        page.applyTo(out);
+        for (int i = 0; i < 4; ++i) QCOMPARE(out.*fields[i], !(in.*fields[i]));
+    }
+    QCOMPARE(save.count(), 0);
 }
 
 QTEST_MAIN(TestSettingsPages)

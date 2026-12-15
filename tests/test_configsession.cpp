@@ -3,12 +3,14 @@
 
 #include <QtTest/QtTest>
 
+#include <QSignalSpy>
 #include <QTemporaryDir>
 
 #include <filesystem>
 #include <fstream>
 #include <string>
 
+#include "core/CacheClear.h"
 #include "ui/ConfigSession.h"
 
 namespace {
@@ -53,6 +55,8 @@ private slots:
     void metadataErrorKeepsDraftAndBlocksWrites();
     void metadataErrorAbortsReplacementBeforeBackup();
     void successfulOperationsClearOldErrors();
+    void flushOnlyAfterChangedCommit();
+    void cacheClearReportsSystemFailure();
 };
 
 void TestConfigSession::missingFileIsCleanSlate() {
@@ -383,6 +387,55 @@ void TestConfigSession::successfulOperationsClearOldErrors() {
     error = QStringLiteral("old import error");
     QVERIFY(session.replaceFromFile(replacement, error));
     QVERIFY(error.isEmpty());
+}
+
+void TestConfigSession::flushOnlyAfterChangedCommit() {
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    const auto path = std::filesystem::path(tmp.filePath("config.json").toStdWString());
+    ConfigSession s(path);
+    QSignalSpy flush(&s, SIGNAL(dnsCacheClearRequested()));
+    QVERIFY(flush.isValid());
+    QString error;
+    auto c = s.saved();
+    c.clearDnsCacheOnChange = true;
+    s.setDraft(c);
+    QCOMPARE(flush.count(), 0);
+    QVERIFY(s.save(error));
+    QCOMPARE(flush.count(), 1);
+    QVERIFY(s.save(error));
+    QVERIFY(s.reload(error));
+    QCOMPARE(flush.count(), 1);
+    c.listenPort = 0;
+    s.setDraft(c);
+    QVERIFY(!s.save(error));
+    QCOMPARE(flush.count(), 1);
+    c = s.saved();
+    c.clearDnsCacheOnChange = false;
+    s.setDraft(c);
+    QVERIFY(s.save(error));
+    QCOMPARE(flush.count(), 1);
+
+    c.clearDnsCacheOnChange = true;
+    saveConfig(path, c);
+    QVERIFY(s.reload(error));
+    QCOMPARE(flush.count(), 2);
+    const auto imported = path.parent_path() / "import.json";
+    ++c.cacheEntries;
+    saveConfig(imported, c);
+    QVERIFY(s.replaceFromFile(imported, error));
+    QCOMPARE(flush.count(), 3);
+    QVERIFY(s.replaceFromFile(imported, error));
+    QCOMPARE(flush.count(), 3);
+}
+
+void TestConfigSession::cacheClearReportsSystemFailure() {
+    int local = 0, system = 0;
+    QVERIFY(!clearAfterChange([&] { ++local; }, [&] { ++system; return false; }));
+    QCOMPARE(local, 1);
+    QCOMPARE(system, 1);
+    QVERIFY(clearAfterChange([] {}, [&] { ++system; return true; }));
+    QCOMPARE(system, 2);
 }
 
 QTEST_GUILESS_MAIN(TestConfigSession)

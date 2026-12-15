@@ -77,8 +77,10 @@ signals:
     // Emitted whenever state, load error, draft, saved values or dirty changed.
     void changed();
 
+    void dnsCacheClearRequested();
 private:
     void setState(State state, QString loadError);
+    void acceptSaved(const Config& candidate);
 
     std::filesystem::path configPath_;
     ExistsProbe existsProbe_;
@@ -87,4 +89,5 @@ private:
     Config draft_;
     Config saved_;
     bool dirty_ = false;
+    bool initialLoad_ = true;
 };

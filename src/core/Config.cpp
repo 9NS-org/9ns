@@ -142,6 +142,17 @@ void checkProxyObject(const json& item, const std::string& name, const std::set<
     }
 }
 
+bool boolValue(const json& root, const char* key, bool fallback) {
+    if (!root.contains(key)) {
+        return fallback;
+    }
+    const auto& value = root.at(key);
+    if (!value.is_boolean()) {
+        throw std::runtime_error(std::string(key) + " must be a boolean");
+    }
+    return value.get<bool>();
+}
+
 uint16_t proxyPort(const json& item, uint16_t fallback, const std::string& name) {
     if (!item.contains("port")) {
         return fallback;
@@ -191,6 +202,11 @@ Config fromJson(const json& root) {
     config.systemDns = root.value("system_dns", defaults.systemDns);
     config.ipv6Loopback = root.value("ipv6_loopback", defaults.ipv6Loopback);
     config.preventDnsLeaks = root.value("prevent_dns_leaks", defaults.preventDnsLeaks);
+    config.clearDnsCacheOnChange = boolValue(root, "clear_dns_cache_on_change", defaults.clearDnsCacheOnChange);
+    config.interceptInjectedDns = boolValue(root, "intercept_injected_dns", defaults.interceptInjectedDns);
+    config.blockSystemDnsTcp = boolValue(root, "block_system_dns_tcp", defaults.blockSystemDnsTcp);
+    config.captivePortalAndLocalBypass =
+        boolValue(root, "captive_portal_and_local_bypass", defaults.captivePortalAndLocalBypass);
     config.dnssecValidation = root.value("dnssec_validation", defaults.dnssecValidation);
     config.autostart = root.value("autostart", defaults.autostart);
     config.closeToTray = root.value("close_to_tray", defaults.closeToTray);
@@ -330,6 +346,10 @@ json toJson(const Config& config) {
         {"system_dns", config.systemDns},
         {"ipv6_loopback", config.ipv6Loopback},
         {"prevent_dns_leaks", config.preventDnsLeaks},
+        {"clear_dns_cache_on_change", config.clearDnsCacheOnChange},
+        {"intercept_injected_dns", config.interceptInjectedDns},
+        {"block_system_dns_tcp", config.blockSystemDnsTcp},
+        {"captive_portal_and_local_bypass", config.captivePortalAndLocalBypass},
         {"dnssec_validation", config.dnssecValidation},
         {"autostart", config.autostart},
         {"close_to_tray", config.closeToTray},
@@ -363,6 +383,10 @@ json toJson(const Config& config) {
 }
 
 }  // namespace
+
+bool sameConfiguration(const Config& a, const Config& b) {
+    return toJson(a) == toJson(b);
+}
 
 std::vector<UpstreamConfig> publicDnsPresets() {
     return {
