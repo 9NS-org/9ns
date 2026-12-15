@@ -71,7 +71,8 @@ class ServerDialog : public QDialog {
     Q_OBJECT
 
 public:
-    explicit ServerDialog(UpstreamConfig& server, QWidget* parent = nullptr);
+    explicit ServerDialog(UpstreamConfig& server, QWidget* parent = nullptr,
+                          const std::string& hostname = "example.com");
     ~ServerDialog() override = default;
 
     // Cancels outstanding probes on every close path (Save, Cancel, window X)

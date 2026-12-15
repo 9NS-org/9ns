@@ -100,6 +100,7 @@ RuleConfig parseRule(const json& item) {
         throw std::runtime_error("each rule must be a JSON object");
     }
     RuleConfig rule;
+    rule.isDefaultRule = item.value("is_default_rule", false);
     rule.name = item.value("name", std::string());
     rule.action = item.value("action", "process");
     rule.blockMode = item.value("block_mode", "nxdomain");
@@ -183,6 +184,15 @@ Config fromJson(const json& root) {
     }
     const Config defaults = defaultConfig();
     Config config;
+    config.firstStartWizard = root.value("First start wizard", false);
+    config.testHostname = root.value("test_hostname", defaults.testHostname);
+    if (root.contains("concurrent_server_checks")) {
+        const auto& count = root.at("concurrent_server_checks");
+        if (!count.is_number_integer() || count < 1 || count > Config::maxConcurrentChecks)
+            throw std::runtime_error("concurrent_server_checks must be an integer from 1 to " +
+                                     std::to_string(Config::maxConcurrentChecks));
+        config.concurrentServerChecks = count.get<int>();
+    }
 
     const long long port = root.value("listen_port", static_cast<long long>(defaults.listenPort));
     if (port < 1 || port > 65535) {
@@ -264,6 +274,7 @@ Config fromJson(const json& root) {
     for (const json& item : rules) {
         config.rules.push_back(parseRule(item));
     }
+    ensureDefaultRule(config);
     return config;
 }
 
@@ -334,10 +345,13 @@ json toJson(const Config& config) {
         if (!rule.hostsFile.empty()) {
             item["hosts_file"] = rule.hostsFile;
         }
+        if (rule.isDefaultRule) item["is_default_rule"] = true;
         rules.push_back(item);
     }
 
     json result = {
+        {"test_hostname", config.testHostname},
+        {"concurrent_server_checks", config.concurrentServerChecks},
         {"listen_port", config.listenPort},
         {"cache_entries", config.cacheEntries},
         {"min_ttl", config.minTtl},
@@ -379,6 +393,7 @@ json toJson(const Config& config) {
     if (!config.upstreamProxy.username.empty()) upstream["username"] = config.upstreamProxy.username;
     if (!config.upstreamProxy.password.empty()) upstream["password"] = config.upstreamProxy.password;
     if (!upstream.empty()) result["upstream_proxy"] = std::move(upstream);
+    if (config.firstStartWizard) result["First start wizard"] = true;
     return result;
 }
 
@@ -400,6 +415,18 @@ std::vector<UpstreamConfig> publicDnsPresets() {
     };
 }
 
+void ensureDefaultRule(Config& config) {
+    if (!config.firstStartWizard) return;
+    for (const auto& rule : config.rules) {
+        if (rule.isDefaultRule) return;
+    }
+    RuleConfig rule;
+    rule.name = "Default";
+    rule.hostnames = {"*"};
+    rule.isDefaultRule = true;
+    config.rules.push_back(std::move(rule));
+}
+
 Config defaultConfig() {
     Config config;
     config.upstreams.push_back({"cloudflare-doh", "doh", "https://cloudflare-dns.com/dns-query", "", 443, {"1.1.1.1", "1.0.0.1"}, "cloudflare-dns.com", true});
@@ -410,6 +437,21 @@ Config defaultConfig() {
 }
 
 void validateConfig(const Config& config) {
+    if (config.concurrentServerChecks < 1 || config.concurrentServerChecks > Config::maxConcurrentChecks)
+        throw std::runtime_error("concurrent_server_checks must be between 1 and " +
+                                 std::to_string(Config::maxConcurrentChecks));
+    const auto& host = config.testHostname;
+    if (host.empty() || host.size() > 253 || host.back() == '.')
+        throw std::runtime_error("test_hostname must be a DNS hostname such as example.com");
+    for (size_t start = 0; start < host.size();) {
+        const auto dot = host.find('.', start);
+        const auto label = host.substr(start, dot - start);
+        if (label.empty() || label.size() > 63 || label.front() == '-' || label.back() == '-' ||
+            label.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-") != std::string::npos)
+            throw std::runtime_error("test_hostname contains an invalid DNS label");
+        if (dot == std::string::npos) break;
+        start = dot + 1;
+    }
     if (config.listenPort == 0) {
         throw std::runtime_error("listen_port must be between 1 and 65535");
     }
@@ -514,7 +556,13 @@ void validateConfig(const Config& config) {
         throw std::runtime_error("default target '" + defaultTarget + "' must name one of the upstreams or pools");
     }
 
+    if (config.firstStartWizard && (config.rules.empty() || !config.rules.back().isDefaultRule)) {
+        throw std::runtime_error("completed setup requires a final default rule");
+    }
     for (const RuleConfig& rule : config.rules) {
+        if (rule.isDefaultRule && &rule != &config.rules.back()) {
+            throw std::runtime_error("only the last rule may be the default rule");
+        }
         if (!rule.interfaceGuid.empty()) {
             throw std::runtime_error("rule '" + ruleLabel(rule) +
                                      "': interface-bound rules are not supported by the loopback proxy");
@@ -530,6 +578,7 @@ void validateConfig(const Config& config) {
         }
         if ((rule.action == "process" || rule.action == "forward")) {
             const std::string target = !rule.target.empty() ? rule.target : rule.upstream;
+            if (rule.isDefaultRule && target.empty()) continue;  // inherit the validated global target
             if (upstreamNames.count(target) == 0 && poolNames.count(target) == 0) {
                 throw std::runtime_error("rule '" + rule.name + "': target needs an existing upstream or pool");
             }

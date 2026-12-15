@@ -228,7 +228,7 @@ void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
     listenerForm->addRow(tr("&Negative TTL (s):"), negativeTtlSpin_);
     listenerLayout->addWidget(hint(cacheSpin_->toolTip()));
 
-    auto* behavior = section(dns, tr("DNS behavior"), QStringLiteral("servers"));
+    auto* behavior = section(dns, tr("Other config"), QStringLiteral("servers"));
     auto option = [behavior](const QString& name, const QString& text) {
         auto* box = new QCheckBox(text, behavior->parentWidget());
         box->setObjectName(name);
@@ -246,6 +246,14 @@ void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
     for (auto* unavailable : {injectedDns_, blockResolverTcp_, portalAndLocal_}) {
         unavailable->setEnabled(false);
     }
+
+    auto* checks = form(behavior);
+    auto* card = behavior->parentWidget();
+    testHostname_ = FormFields::technicalInput(card, QStringLiteral("testHostname"));
+    concurrentChecks_ = numberField(card, 1, Config::maxConcurrentChecks);
+    concurrentChecks_->setObjectName(QStringLiteral("concurrentServerChecks"));
+    checks->addRow(tr("Test hostname:"), testHostname_);
+    checks->addRow(tr("Concurrent server checks:"), concurrentChecks_);
 
     auto* securityLayout = section(dns, tr("Security & Privacy"), QStringLiteral("rules"));
     auto* securityBox = securityLayout->parentWidget();
@@ -402,6 +410,8 @@ void SettingsPage::setValues(const Config& config) {
     systemDnsCheck_->setChecked(config.systemDns);
     ipv6Check_->setChecked(config.ipv6Loopback);
     leakPreventCheck_->setChecked(config.preventDnsLeaks);
+    testHostname_->setText(QString::fromStdString(config.testHostname));
+    concurrentChecks_->setValue(config.concurrentServerChecks);
     clearOnChange_->setChecked(config.clearDnsCacheOnChange);
     injectedDns_->setChecked(config.interceptInjectedDns);
     blockResolverTcp_->setChecked(config.blockSystemDnsTcp);
@@ -435,6 +445,8 @@ void SettingsPage::applyTo(Config& config) const {
     config.systemDns = systemDnsCheck_->isChecked();
     config.ipv6Loopback = ipv6Check_->isChecked();
     config.preventDnsLeaks = leakPreventCheck_->isChecked();
+    config.testHostname = testHostname_->text().trimmed().toStdString();
+    config.concurrentServerChecks = concurrentChecks_->value();
     config.clearDnsCacheOnChange = clearOnChange_->isChecked();
     config.interceptInjectedDns = injectedDns_->isChecked();
     config.blockSystemDnsTcp = blockResolverTcp_->isChecked();

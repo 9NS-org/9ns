@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ko.md)
 
-이 안내서는 모든 Windows 사용자용 기본 설치 프로그램 `9NS-Setup-1.4.2.exe` 를 다룹니다. 선택 사항인 Inno Setup 스크립트는 별도의 마법사와 옵션을 사용합니다.
+이 안내서는 모든 Windows 사용자용 기본 설치 프로그램 `9NS-Setup-1.4.8.exe` 를 다룹니다. 선택 사항인 Inno Setup 스크립트는 별도의 마법사와 옵션을 사용합니다.
 
 ## 요구 사항
 
@@ -16,9 +16,11 @@ Windows와 x64 호환성, 기본 `tar.exe`, 설치 경로, 권한, 여유 공간
 
 ## 설치
 
-1. `9NS-Setup-1.4.2.exe` 파일을 실행하고 라이선스를 검토하세요.
+1. `9NS-Setup-1.4.8.exe` 파일을 실행하고 라이선스를 검토하세요.
 2. 기본 설정은 **Typical**, 경로와 구성 요소를 직접 선택하려면 **Custom** 을 선택하세요.
 3. 선택 내용을 검토하고 기다리세요. 실행 옵션을 켜고 **Finish** 를 누를 때만 앱이 열립니다.
+
+앱의 첫 실행 마법사는 설치 프로그램과 별개입니다. 마법사를 완료하면 설정이 저장되고, 그다음 DNS 엔진을 시작할지 선택할 수 있습니다. 취소하면 설정 파일은 그대로 유지됩니다. 완료 표시가 없는 이전 설정을 바꾸기 전에 앱에서 확인을 요청합니다.
 
 새 설치에서는 바탕 화면과 시작 메뉴 바로 가기가 기본 선택됩니다. 서비스와 드라이버는 기본 해제됩니다. 드라이버에는 호환되는 서명 버전 또는 적절히 설정한 테스트 PC가 필요합니다.
 
@@ -41,7 +43,7 @@ Windows와 x64 호환성, 기본 `tar.exe`, 설치 경로, 권한, 여유 공간
 관리자 PowerShell에서 실행하세요. `/silent` 설치에는 `/acceptlicense` 가 필요합니다. UAC는 유지되고 `/launch=yes` 를 지정해도 앱은 실행되지 않습니다.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

@@ -20,7 +20,7 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 
 - Nutzen Sie verschlüsseltes DNS über DoH, DoT, DoQ, DNSCrypt oder ODoH sowie unverschlüsseltes DNS.
 - Wählen Sie Server und Gruppen nach Antwortzeit, im Wechsel oder zufällig aus oder lassen Sie bei Ausfällen einen Ersatzserver übernehmen.
-- Leiten Sie Anfragen nach Domainmuster, Abfragetyp und Netzwerkschnittstelle weiter oder sperren Sie sie. Importieren Sie Hosts-Dateien und Sperrlisten.
+- Leiten Sie Anfragen nach Domainmuster und Abfragetyp weiter oder sperren Sie sie. Importieren Sie Hosts-Dateien und Sperrlisten.
 - Prüfen Sie Antworten mit DNSSEC. Die Ergebnisse werden als sicher, unsicher, ungültig oder unbestimmt eingestuft.
 - Nutzen Sie IPv4- und IPv6-Loopback und reduzieren Sie DNS-Lecks bei mehreren Netzwerkschnittstellen. Ein Wächter kann nach einem Absturz die DNS-Einstellungen der Adapter wiederherstellen.
 - Durchsuchen und filtern Sie das Live-Protokoll und prüfen Sie Antwortzeiten sowie rohe und dekodierte Pakete.
@@ -49,6 +49,8 @@ Unter Linux erstellt [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.
 ## Konfiguration
 
 Die Konfiguration liegt in `%ProgramData%\9NS\config.json`. Ein vollständiges Beispiel mit optionalen Proxy-Einstellungen finden Sie in [src/config/config.example.json](../../src/config/config.example.json).
+
+Beim ersten Start speichert der Assistent die Konfiguration, bevor er fragt, ob die DNS-Engine gestartet werden soll. Er legt eine bearbeitbare Standardregel an, die immer am Ende der Liste bleibt. In den DNS-Einstellungen können Sie den Hostnamen für manuelle Tests und die Anzahl gleichzeitiger Serverprüfungen festlegen.
 
 Der Resolver-Browser synchronisiert sich mit dem offiziellen Verzeichnis öffentlicher Resolver und Relays von [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers). Er importiert Markdown-Dateien (`.md` oder `.markdown`), CSV und TXT bis 8 MiB. Jeder Eintrag muss einen gültigen `sdns://`-Stamp enthalten.
 

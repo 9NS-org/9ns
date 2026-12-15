@@ -79,7 +79,7 @@ private slots:
     void addRule();
     void editRule();
     void deleteRule();
-    void moveRule(int delta);
+    void moveRule(int row, int delta);
 
     // Wizard & Service
     void runFirstStartWizard();

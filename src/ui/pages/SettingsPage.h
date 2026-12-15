@@ -75,6 +75,8 @@ private:
     QCheckBox* systemDnsCheck_ = nullptr;
     QCheckBox* ipv6Check_ = nullptr;
     QCheckBox* leakPreventCheck_ = nullptr;
+    QLineEdit* testHostname_ = nullptr;
+    QSpinBox* concurrentChecks_ = nullptr;
     QCheckBox* clearOnChange_ = nullptr;
     QCheckBox* injectedDns_ = nullptr;
     QCheckBox* blockResolverTcp_ = nullptr;

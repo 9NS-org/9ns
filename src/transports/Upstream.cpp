@@ -2,7 +2,6 @@
 #include <windows.h>
 #include <winhttp.h>
 
-#include <chrono>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -244,29 +243,6 @@ private:
     INTERNET_PORT port_ = 443;
     std::vector<std::string> bootstrapIps_;
 };
-
-}  // namespace
-
-bool Upstream::ping(uint32_t& rttMs, std::string& error) {
-    // DNS query for "example.com" A record (IN class)
-    dns::Bytes probe = {
-        0x12, 0x34, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-        0x07, 'e', 'x', 'a', 'm', 'p', 'l', 'e',
-        0x03, 'c', 'o', 'm', 0x00,
-        0x00, 0x01, 0x00, 0x01
-    };
-    dns::Bytes reply;
-    const auto start = std::chrono::steady_clock::now();
-    if (!exchange(probe, reply, error)) {
-        return false;
-    }
-    const auto elapsed = std::chrono::steady_clock::now() - start;
-    rttMs = static_cast<uint32_t>(std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count());
-    return true;
-}
-
-namespace {
 
 std::unique_ptr<Upstream> makeUpstream(const UpstreamConfig& config) {
     // The NextDNS protocol was removed. Reject it before stamp expansion so a

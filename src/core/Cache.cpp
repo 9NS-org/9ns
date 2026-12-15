@@ -124,19 +124,25 @@ void Cache::put(const std::string& key, const dns::Bytes& query, const dns::Byte
 
     const Clock::time_point now = Clock::now();
     std::lock_guard<std::mutex> lock(mutex_);
-    if (entries_.find(key) == entries_.end() && entries_.size() >= maxEntries_) {
-        evictIfFull(now);
+    auto [it, inserted] = entries_.try_emplace(key);
+    if (inserted) {
+        it->second.seq = ++nextSeq_;
+        order_.push_back({key, it->second.seq});
     }
-    Entry& entry = entries_[key];
+    Entry& entry = it->second;
     entry.response = response;
     entry.provenance = provenance;
     entry.storedAt = now;
     entry.expiresAt = now + std::chrono::seconds(effectiveTtl);
+    if (inserted) {
+        evictOverflow();
+    }
 }
 
 void Cache::flush() {
     std::lock_guard<std::mutex> lock(mutex_);
     entries_.clear();
+    order_.clear();
 }
 
 size_t Cache::size() {
@@ -144,15 +150,13 @@ size_t Cache::size() {
     return entries_.size();
 }
 
-void Cache::evictIfFull(Clock::time_point now) {
-    for (auto it = entries_.begin(); it != entries_.end();) {
-        if (now >= it->second.expiresAt) {
-            it = entries_.erase(it);
-        } else {
-            ++it;
+void Cache::evictOverflow() {
+    while (entries_.size() > maxEntries_ && !order_.empty()) {
+        const auto record = order_.front();
+        order_.pop_front();
+        const auto it = entries_.find(record.first);
+        if (it != entries_.end() && it->second.seq == record.second) {
+            entries_.erase(it);
         }
-    }
-    while (!entries_.empty() && entries_.size() >= maxEntries_) {
-        entries_.erase(entries_.begin());
     }
 }

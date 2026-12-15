@@ -4,6 +4,14 @@ Notable changes to 9NS are recorded here.
 
 ## [Unreleased]
 
+## [1.4.8] - 2026-12-15
+
+- Save first-start wizard completion in the configuration, confirm before replacing an older configuration, and ask separately whether to start the DNS engine.
+- Add an editable **Default** rule after setup. It stays last, initially matches all names, and inherits the default server or pool unless given an explicit target.
+- Add a saved hostname for manual DNS server tests and a configurable concurrency limit for batched checks in the Public Resolvers browser.
+- Evict DNS replies in insertion order at capacity and release the Fastest pool's latency lock while probing upstreams.
+- Require Qt 6.12.1, GCC 16.2.x, and C++26 for native UCRT64 builds. Compile shared DNS wire, configuration, stamp, and proxy protocol sources once for the app and tests.
+
 ## [1.4.2] - 2026-12-15
 
 - Add opt-in DNS cache clearing in Settings → DNS, off by default.

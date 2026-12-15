@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.zh_CN.md)
 
-本指南适用于面向所有 Windows 用户的原生安装程序 `9NS-Setup-1.4.2.exe`。可选的 Inno Setup 脚本使用独立的向导和命令行选项。
+本指南适用于面向所有 Windows 用户的原生安装程序 `9NS-Setup-1.4.8.exe`。可选的 Inno Setup 脚本使用独立的向导和命令行选项。
 
 ## 系统要求
 
@@ -16,9 +16,11 @@
 
 ## 安装
 
-1. 运行 `9NS-Setup-1.4.2.exe` 并阅读许可协议。
+1. 运行 `9NS-Setup-1.4.8.exe` 并阅读许可协议。
 2. 选择 **Typical** 使用默认设置，或选择 **Custom** 指定目录和组件。
 3. 确认选择并等待安装完成。只有勾选启动选项并单击 **Finish** 时才会启动应用。
+
+应用内的首次启动向导独立于安装程序。完成向导会保存配置，随后可选择是否启动 DNS 引擎。取消向导不会修改配置文件。替换没有完成标记的旧配置前，应用会要求确认。
 
 首次安装默认创建桌面和开始菜单快捷方式。后台服务和内核 DNS 防护驱动默认不选。驱动需要兼容的签名版本或配置正确的测试机。
 
@@ -41,7 +43,7 @@
 以管理员身份打开 PowerShell。使用 `/silent` 安装时必须提供 `/acceptlicense`。静默模式不会绕过 UAC，即使指定 `/launch=yes` 也不会启动应用。
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

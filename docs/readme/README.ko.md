@@ -20,7 +20,7 @@
 
 - DoH, DoT, DoQ, DNSCrypt, ODoH를 통한 암호화 DNS와 평문 DNS를 지원합니다.
 - 장애 조치, 가장 빠른 서버, 순환 또는 무작위 방식으로 상위 서버와 풀을 선택합니다.
-- 도메인 패턴, 쿼리 유형 및 네트워크 인터페이스에 따라 요청을 전달하거나 차단합니다. hosts 파일과 차단 목록도 가져올 수 있습니다.
+- 도메인 패턴과 쿼리 유형에 따라 요청을 전달하거나 차단합니다. hosts 파일과 차단 목록도 가져올 수 있습니다.
 - DNSSEC로 응답을 검증하고 안전, 미보호, 유효하지 않음, 판정 불가 상태를 표시합니다.
 - IPv4 및 IPv6 루프백을 지원하고 여러 인터페이스에서 DNS 유출을 줄입니다. 비정상 종료 시 감시 프로세스가 어댑터 DNS 설정을 복원할 수 있습니다.
 - 실시간 쿼리 기록을 검색하고 필터링하며 원본 패킷, 디코딩 결과, 응답 시간을 확인합니다.
@@ -49,6 +49,8 @@ Linux에서는 [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.sh) �
 ## 설정
 
 설정은 `%ProgramData%\9NS\config.json` 파일에 저장됩니다. 선택적 프록시 설정을 포함한 전체 예시는 [src/config/config.example.json](../../src/config/config.example.json) 파일에서 확인하세요.
+
+첫 실행 마법사는 설정을 저장한 뒤 DNS 엔진을 시작할지 묻습니다. 목록 끝에는 편집할 수 있는 기본 규칙을 추가합니다. DNS 설정에서 수동 테스트에 사용할 호스트 이름과 동시에 검사할 서버 수를 변경할 수 있습니다.
 
 리졸버 브라우저는 [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers) 공식 공개 리졸버 및 릴레이 저장소와 동기화합니다. 최대 8 MiB 크기의 Markdown(`.md` 또는 `.markdown`), CSV, TXT 파일을 가져올 수 있습니다. 각 항목에는 유효한 `sdns://` 스탬프가 필요합니다.
 

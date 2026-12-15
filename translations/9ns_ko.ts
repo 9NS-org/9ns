@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>구성 파일을 불러오지 못했습니다(%1). 저장하기 전에 파일을 복구하거나 대체 파일을 가져오세요.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>구성 &apos;%1&apos;을(를) 검사할 수 없습니다: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>새 DNS 쿼리를 기록하려면 엔진 시작을 클릭하세요.</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>Windows 쿼리를 받으려면 설정 → DNS에서 시스템 DNS를 켜고 엔진을 다시 시작하세요.</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>로그 파일을 열 수 없습니다: %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS 실행 중</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>저장됨</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;파일</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>캐시 비우기</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>DNS 응답 캐시 비우기</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>규칙</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>로그</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1밀리초</translation>
     </message>
@@ -478,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>구성을 저장하지 못했습니다: %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>구성 바꾸기</translation>
     </message>
@@ -663,12 +663,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation>엔진 시작</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ 보호 중지됨</translation>
     </message>
@@ -688,23 +688,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>기본 대상</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>풀 &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>규칙 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>%2에서 사용 중이므로 업스트림 &apos;%1&apos;을(를) 삭제할 수 없습니다.</translation>
     </message>
@@ -714,23 +714,21 @@ Replace the current configuration?</source>
         <translation>테스트 중…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>%2에서 사용 중이므로 풀 &apos;%1&apos;을(를) 삭제할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>설정 마법사를 실행하면 현재 구성이 대체됩니다.</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>마법사가 잘못된 구성을 만들었습니다: %1</translation>
+        <translation type="vanished">마법사가 잘못된 구성을 만들었습니다: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>구성을 저장했습니다. 지금 엔진을 시작할까요?</translation>
     </message>
@@ -1283,7 +1281,7 @@ Replace the current configuration?</source>
         <translation>새 풀의 이름을 입력하세요:</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Replace the current configuration?</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run 레지스트리 키를 열 수 없습니다(오류 %1)</translation>
     </message>
@@ -2208,7 +2206,12 @@ Replace the current configuration?</source>
         <translation>4. 규칙을 저장하고 기본 창에서 Ctrl+S를 눌러 변경 사항을 저장하세요.</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>기본값</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>이 이름을 조회할 서버 또는 서버 그룹을 선택하세요.</translation>
     </message>
@@ -2228,7 +2231,7 @@ Replace the current configuration?</source>
         <translation>Windows가 시스템 DNS 설정으로 이 이름을 조회합니다.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>라우팅 규칙 추가</translation>
     </message>
@@ -2285,7 +2288,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>로컬 고정 IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[풀] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>아래로 이동</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[Hosts 파일]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>기본값</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>DNS 서버 추가</translation>
     </message>
@@ -2725,12 +2733,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>Windows 서비스</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>언어</translation>
     </message>
@@ -2755,12 +2763,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>언어 설정을 저장할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>DNS 동작</translation>
+        <translation type="vanished">DNS 동작</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>설정 변경 시 DNS 캐시 지우기</translation>
     </message>
@@ -2792,7 +2799,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation type="vanished">캐시 지우기는 변경 내용을 저장할 때만 실행됩니다. 라우팅 변경을 적용하려면 엔진이나 서비스를 재시작하세요.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>수신 대기 &amp; 캐시</translation>
     </message>
@@ -2847,7 +2854,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;부정 TTL(초):</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>기타 설정</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>테스트 호스트 이름:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>동시에 확인할 서버 수:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>인바운드 프록시(로컬 애플리케이션 → 대상)</translation>
     </message>
@@ -3017,7 +3039,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC 검증(인증된 리졸버의 AD 신뢰)</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>애플리케이션 &amp; 백그라운드 작동</translation>
     </message>
@@ -3032,7 +3054,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>창을 닫아도 9NS가 트레이에 유지됨</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>Windows 서비스 설치</translation>
     </message>
@@ -3077,7 +3099,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>서비스 작업은 설정 저장과 별개입니다. 자동 시작을 비활성화해도 서비스를 수동으로 시작할 수 있으며, 실행 중인 서비스는 중지되지 않습니다.</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>로깅</translation>
     </message>
@@ -3097,7 +3119,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>로그 &amp;파일:</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>변경 사항 저장</translation>
     </message>
@@ -3267,8 +3289,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>완료</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>적용 &amp; 시작</translation>
+        <translation type="vanished">적용 &amp; 시작</translation>
     </message>
 </context>
 </TS>

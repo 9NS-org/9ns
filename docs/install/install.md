@@ -2,7 +2,7 @@
 
 **English** · [العربية](install.ar.md) · [Deutsch](install.de.md) · [Español](install.es.md) · [فارسی](install.fa.md) · [Français](install.fr.md) · [हिन्दी](install.hi.md) · [Հայերեն](install.hy.md) · [日本語](install.ja.md) · [한국어](install.ko.md) · [Bahasa Melayu](install.ms.md) · [Русский](install.ru.md) · [Türkçe](install.tr.md) · [简体中文](install.zh_CN.md)
 
-This guide covers the native all-users Windows installer, `9NS-Setup-1.4.2.exe`. Its wizard and command-line options are separate from the optional Inno Setup script.
+This guide covers the native all-users Windows installer, `9NS-Setup-1.4.8.exe`. Its wizard and command-line options are separate from the optional Inno Setup script.
 
 ## Requirements
 
@@ -14,11 +14,13 @@ The installer checks Windows/x64 compatibility, the inbox `tar.exe`, destination
 
 ## Install
 
-1. Run `9NS-Setup-1.4.2.exe` and review the license.
+1. Run `9NS-Setup-1.4.8.exe` and review the license.
 2. Choose **Typical** for the current defaults or **Custom** to select the destination and components.
 3. Review the choices and allow setup to finish. The app launches only when you select **Finish** with launch enabled.
 
 Fresh installations select desktop and Start Menu shortcuts by default. The background service and kernel DNS guard are not selected by default. Installing the driver requires a compatible signed driver or an appropriately configured test machine.
+
+The app's first-start wizard is separate from the installer. Select **Finish** in the app to save its configuration, then decide whether to start the DNS engine. Cancel leaves the configuration file unchanged. If a valid configuration was preserved from an older installation but has no completion marker, the app asks before replacing it.
 
 ### Upgrade an existing installation
 
@@ -39,7 +41,7 @@ Setup does not start the background service, reboot Windows, enable test signing
 Run unattended installation from an elevated PowerShell session. `/silent` requires `/acceptlicense` for installation, does not bypass UAC, and never launches the app even if `/launch=yes` is supplied.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

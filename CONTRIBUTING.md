@@ -36,7 +36,7 @@ Build Tools (C++) and the Windows Driver Kit.
 From the MSYS2 UCRT64 shell at the repository root:
 
 ```bash
-cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/ucrt64
+cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"
 cmake --build build-win
 ```
 
@@ -72,10 +72,12 @@ query leaks to the UDP peer. It makes no external network requests. Configure
 with `-DBUILD_TESTING=ON` and run the suite with CTest:
 
 ```bash
-cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/ucrt64 -DBUILD_TESTING=ON
+cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")" -DBUILD_TESTING=ON
 cmake --build build-win
 ctest --test-dir build-win --output-on-failure
 ```
+
+For native UCRT64 build changes, also configure with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` and run `python tests/check_compile_mode.py build-win/compile_commands.json`. The checker verifies C++26 for both application and test commands, and verifies that `ProxyProtocol.cpp`, `DnsMessage.cpp`, `Config.cpp`, and `Stamp.cpp` are each compiled only once. Link the shared CMake targets instead of listing these sources again in an executable.
 
 Add a regression test alongside any behavior fix. Resolver import changes belong
 with the `PublicResolversLoader`/`PublicResolverImport` tests. Preserve coverage
@@ -143,7 +145,7 @@ a 65,535-byte packet stress case. To build those tests and the local-only
 deterministic fake-upstream benchmark in an MSYS2 UCRT64 shell:
 
 ```bash
-cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/ucrt64 -DBUILD_TESTING=ON
+cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")" -DBUILD_TESTING=ON
 cmake --build build-win --target test_windowsserviceinstall test_querydetails benchmark_resolver_packetloss
 ctest --test-dir build-win -R '^(test_windowsserviceinstall|test_querydetails)$' --output-on-failure
 ```

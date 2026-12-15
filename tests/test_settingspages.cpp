@@ -325,6 +325,25 @@ private slots:
     void translationValidatorRejectsCatalogEdgeCases();
     void settingsActionsAreIndependentSignals();
     void rulesSelectionAndMoveSignals();
+    void protectedLastRow() {
+        RulesPage page;
+        RuleConfig ordinary, last;
+        ordinary.name = "Default";
+        last.name = "Renamed";
+        last.hostnames = {"*"};
+        last.isDefaultRule = true;
+        page.setRules({ordinary, last});
+        page.selectRow(1);
+        auto* table = page.findChild<QTableWidget*>();
+        QVERIFY(table && table->item(1, 3));
+        QCOMPARE(table->item(1, 3)->text(), QStringLiteral("Default"));
+        QVERIFY(button(page, QString::fromUtf8("Edit…"))->isEnabled());
+        QVERIFY(!button(page, "Delete")->isEnabled());
+        QVERIFY(!button(page, "Move Up")->isEnabled());
+        page.selectRow(0);
+        QVERIFY(button(page, "Delete")->isEnabled());
+        QVERIFY(!button(page, "Move Down")->isEnabled());
+    }
     void poolMoveButtonsTrackSelectionBoundaries();
     void poolMemberPickerSupportsSearchAndBulkSelection();
     void poolMemberGreenCheckReplacesCheckbox();
@@ -1175,6 +1194,32 @@ void TestSettingsPages::dnsBehaviorInDnsTab() {
     QCOMPARE(tabs->tabText(1), QStringLiteral("DNS"));
     auto* general = tabs->widget(0);
     auto* dns = tabs->widget(1);
+    QWidget* card = nullptr;
+    for (auto* title : page.findChildren<QLabel*>(QStringLiteral("settingsHeading"))) {
+        QVERIFY(title->text() != QStringLiteral("DNS behavior"));
+        if (title->text() == QStringLiteral("Other config")) {
+            QVERIFY(!card && dns->isAncestorOf(title));
+            card = title->parentWidget();
+        }
+    }
+    QVERIFY(card);
+    auto* host = card->findChild<QLineEdit*>(QStringLiteral("testHostname"));
+    auto* count = card->findChild<QSpinBox*>(QStringLiteral("concurrentServerChecks"));
+    QVERIFY(host && count);
+    page.setValues(Config{});
+    QCOMPARE(host->text(), QStringLiteral("example.com"));
+    QCOMPARE(host->layoutDirection(), Qt::LeftToRight);
+    QCOMPARE(count->value(), 10);
+    QCOMPARE(count->minimum(), 1);
+    QCOMPARE(count->maximum(), 64);
+    host->setText(QStringLiteral(" probe.example "));
+    count->setValue(3);
+    Config changed;
+    page.applyTo(changed);
+    page.setValues(Config{});
+    page.setValues(changed);
+    QCOMPARE(host->text(), QStringLiteral("probe.example"));
+    QCOMPARE(count->value(), 3);
     QSignalSpy save(&page, &SettingsPage::saveRequested);
     const char* names[] = {"clearDnsCacheOnChange", "interceptInjectedDns",
                            "blockSystemDnsTcp", "captivePortalAndLocalBypass"};

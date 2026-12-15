@@ -37,6 +37,7 @@
 #include "ui/QueryDetailsDialog.h"
 #include "ui/QueryLogFilterProxyModel.h"
 #include "ui/ResolverJobs.h"
+#include "ui/ServerProbe.h"
 #include "ui/RuleDialog.h"
 #include "ui/ServerDialog.h"
 #include "ui/StatusMetricsWidget.h"
@@ -161,11 +162,9 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
 
     updateState();
 
-    // Onboarding is only for a genuinely absent configuration file, not for a
-    // valid config that happens to be minimal.
-    if (session_.state() == ConfigSession::State::Missing) {
-        QTimer::singleShot(200, this, [this] {
-            runFirstStartWizard();
+    if (session_.needsWizard()) {
+        QTimer::singleShot(0, this, [this] {
+            if (session_.needsWizard() && !QApplication::activeModalWidget()) runFirstStartWizard();
         });
     }
 }
@@ -465,12 +464,7 @@ void MainWindow::buildUi() {
 
     // Background reachability tests. The probe is the real transport; results
     // come back on this thread and are matched by stable upstream identity.
-    resolverJobs_ = new ResolverJobs(
-        [](const UpstreamConfig& config, uint32_t& rttMs, std::string& error) {
-            auto upstream = Upstream::create(config);
-            return upstream->ping(rttMs, error);
-        },
-        this);
+    resolverJobs_ = new ResolverJobs(serverProbe(session_.saved().testHostname), this);
     connect(resolverJobs_, &ResolverJobs::pingFinished, this, [this](const PingResult& result) {
         if (!pingRequests_.accept(result, draft().upstreams)) {
             return;  // superseded request or changed endpoint
@@ -1015,7 +1009,7 @@ void MainWindow::updateFooterMetrics() {
 void MainWindow::addUpstream() {
     if (!guardWrites()) return;
     UpstreamConfig server;
-    ServerDialog dlg(server, this);
+    ServerDialog dlg(server, this, session_.saved().testHostname);
     if (dlg.exec() == QDialog::Accepted) {
         if (server.name.empty()) {
             showError(tr("Every upstream needs a name."));
@@ -1052,7 +1046,7 @@ void MainWindow::editUpstream() {
     int row = serversPoolsPage_->selectedUpstreamRow();
     if (row < 0 || row >= static_cast<int>(draft().upstreams.size())) return;
     UpstreamConfig server = draft().upstreams[static_cast<size_t>(row)];
-    ServerDialog dlg(server, this);
+    ServerDialog dlg(server, this, session_.saved().testHostname);
     if (dlg.exec() == QDialog::Accepted) {
         commitEditedUpstream(server, row);
         refreshUpstreams();
@@ -1098,6 +1092,8 @@ void MainWindow::testSelectedUpstream() {
     if (row < 0 || row >= static_cast<int>(draft().upstreams.size())) return;
     const UpstreamConfig up = draft().upstreams[static_cast<size_t>(row)];
     serversPoolsPage_->setUpstreamStatus(row, tr("Testing…"), false);
+    resolverJobs_->setConcurrentChecks(session_.saved().concurrentServerChecks);
+    resolverJobs_->setProbe(serverProbe(session_.saved().testHostname));
     resolverJobs_->startPing(up, pingRequests_.begin(up));
 }
 
@@ -1152,7 +1148,7 @@ void MainWindow::addRule() {
     RuleConfig rule;
     RuleDialog dlg(rule, draft().upstreams, draft().pools, SystemDns::listInterfaces(), this);
     if (dlg.exec() == QDialog::Accepted) {
-        session_.mutateDraft([&rule](Config& c) { c.rules.push_back(rule); });
+        session_.addRule(rule);
         refreshRules();
     }
 }
@@ -1173,16 +1169,17 @@ void MainWindow::deleteRule() {
     if (!guardWrites()) return;
     int row = rulesPage_->selectedRow();
     if (row < 0 || row >= static_cast<int>(draft().rules.size())) return;
+    if (draft().rules[row].isDefaultRule) return;
     session_.mutateDraft([row](Config& c) { c.rules.erase(c.rules.begin() + row); });
     refreshRules();
 }
 
-void MainWindow::moveRule(int delta) {
+void MainWindow::moveRule(int row, int delta) {
     if (!guardWrites()) return;
-    int row = rulesPage_->selectedRow();
-    if (row < 0) return;
-    int target = row + delta;
-    if (target < 0 || target >= static_cast<int>(draft().rules.size())) return;
+    const int count = static_cast<int>(draft().rules.size());
+    if (row < 0 || row >= count || draft().rules[row].isDefaultRule) return;
+    const int target = row + delta;
+    if (target < 0 || target >= count || draft().rules[target].isDefaultRule) return;
     session_.mutateDraft([row, target](Config& c) { std::swap(c.rules[row], c.rules[target]); });
     refreshRules();
     rulesPage_->selectRow(target);
@@ -1190,32 +1187,17 @@ void MainWindow::moveRule(int delta) {
 
 void MainWindow::runFirstStartWizard() {
     if (!guardWrites()) return;
-    if (!confirmReplacement(tr("The setup wizard replaces your current configuration."))) {
-        return;
-    }
-    if (!confirmDiscardDraft(tr("The setup wizard replaces your current configuration."))) {
-        return;
-    }
     WizardDialog wizard(this);
-    if (wizard.exec() != QDialog::Accepted) {
-        return;
-    }
-    // The wizard produces a validated candidate; it never starts or stops the
-    // engine by itself.
-    Config candidate = wizard.resultConfig();
-    try {
-        validateConfig(candidate);
-    } catch (const std::exception& e) {
-        showError(tr("The wizard produced an invalid configuration: %1").arg(QString::fromUtf8(e.what())));
-        return;
-    }
-    session_.setDraft(candidate);
-    populate();
+    if (wizard.exec() != QDialog::Accepted) return;
+    const auto reason = tr("The setup wizard replaces your current configuration.");
+    if (session_.state() == ConfigSession::State::Loaded && !confirmReplacement(reason)) return;
+    if (!confirmDiscardDraft(reason)) return;
     QString error;
-    if (!session_.save(error)) {
+    if (!session_.finishWizard(wizard.resultConfig(), error)) {
         showError(tr("Could not save the configuration: %1").arg(error));
         return;
     }
+    populate();
     // Save & Start is only offered when the engine is not already running; an
     // already-running engine is never stopped by the wizard.
     if (!engine_.running()) {
@@ -1370,7 +1352,7 @@ void MainWindow::blockDomainFromLog(const QString& domain) {
     rule.blockMode = "nxdomain";
     // Query-derived rules join the same draft workflow as manual edits; nothing
     // is written to disk until the user saves.
-    session_.mutateDraft([&rule](Config& c) { c.rules.push_back(rule); });
+    session_.addRule(rule);
     refreshRules();
     showPlainInfo(tr("Rule Added"),
                   tr("Rule created to block '%1' (mode: NXDOMAIN). It is part of your "
@@ -1383,7 +1365,7 @@ void MainWindow::bypassDomainFromLog(const QString& domain) {
     rule.name = "Bypass " + domain.toStdString();
     rule.hostnames = {"*." + domain.toStdString(), domain.toStdString()};
     rule.action = "bypass";
-    session_.mutateDraft([&rule](Config& c) { c.rules.push_back(rule); });
+    session_.addRule(rule);
     refreshRules();
     showPlainInfo(tr("Rule Added"),
                   tr("Rule created to bypass '%1' through system default adapter. It is "
@@ -1392,7 +1374,7 @@ void MainWindow::bypassDomainFromLog(const QString& domain) {
 
 void MainWindow::openPublicResolversBrowser() {
     if (!guardWrites()) return;
-    PublicResolversDialog dlg(draft(), this);
+    PublicResolversDialog dlg(draft(), session_.saved(), this);
     connect(&dlg, &PublicResolversDialog::configurationModified, this, [this] {
         // The dialog edits the draft through the reference it was given; only
         // the dirty flag and the views need updating. Persistence stays an

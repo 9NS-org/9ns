@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>構成ファイルを読み込めませんでした（%1）。保存する前にファイルを修復するか、別のファイルをインポートしてください。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>構成ファイル &apos;%1&apos; を確認できません: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>新しい DNS 問い合わせを記録するには「エンジンを開始」をクリックしてください。</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>Windows の問い合わせを受け取るには、設定 → DNS でシステム DNS を有効にし、エンジンを再起動してください。</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>ログファイルを開けません: %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS 実行中</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>保存済み</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;ファイル</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>キャッシュを消去</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>DNS応答キャッシュを消去</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>ルール</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>ログ</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -478,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>設定を保存できませんでした: %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>設定を置き換え</translation>
     </message>
@@ -663,12 +663,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation>エンジンを起動</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ 保護停止中</translation>
     </message>
@@ -688,23 +688,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>デフォルトのターゲット</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>プール &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>ルール &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>上流 &apos;%1&apos; は %2 で使用されているため削除できません。</translation>
     </message>
@@ -714,23 +714,21 @@ Replace the current configuration?</source>
         <translation>テスト中…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>プール &apos;%1&apos; は %2 で使用されているため削除できません。</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>セットアップウィザードを実行すると、現在の設定が置き換えられます。</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>ウィザードで無効な設定が作成されました: %1</translation>
+        <translation type="vanished">ウィザードで無効な設定が作成されました: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>設定を保存しました。今すぐエンジンを起動しますか？</translation>
     </message>
@@ -1283,7 +1281,7 @@ Replace the current configuration?</source>
         <translation>新しいプールの名前を入力：</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Replace the current configuration?</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run レジストリキーを開けません（エラー %1）</translation>
     </message>
@@ -2208,7 +2206,12 @@ Replace the current configuration?</source>
         <translation>4．ルールを保存し、メイン画面で Ctrl+S を押して変更を保存します。</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>既定</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>これらの名前を検索するサーバーまたはサーバーグループを選びます。</translation>
     </message>
@@ -2228,7 +2231,7 @@ Replace the current configuration?</source>
         <translation>Windows がシステムの DNS 設定でこれらの名前を検索します。</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>ルーティングルールを追加</translation>
     </message>
@@ -2285,7 +2288,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ローカル静的IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[プール] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>下へ移動</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[Hosts ファイル]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>既定</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>DNSサーバーを追加</translation>
     </message>
@@ -2725,12 +2733,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>Windows サービス</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>言語</translation>
     </message>
@@ -2755,12 +2763,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>言語設定を保存できませんでした。</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>DNS の動作</translation>
+        <translation type="vanished">DNS の動作</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>設定変更時に DNS キャッシュを消去</translation>
     </message>
@@ -2792,7 +2799,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation type="vanished">キャッシュの消去は変更の保存時に実行されます。ルーティングの変更を反映するにはエンジンまたはサービスを再起動してください。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>リスナー &amp; キャッシュ</translation>
     </message>
@@ -2847,7 +2854,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;否定応答のTTL（秒）:</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>その他の設定</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>テスト用ホスト名:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>同時にチェックするサーバー数:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>インバウンドプロキシ（ローカルアプリケーション → 宛先）</translation>
     </message>
@@ -3017,7 +3039,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC検証（認証済みリゾルバーからのADを信頼）</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>アプリケーション &amp; バックグラウンド動作</translation>
     </message>
@@ -3032,7 +3054,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ウィンドウを閉じても9NSをトレイに常駐させる</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>Windowsサービスをインストール</translation>
     </message>
@@ -3077,7 +3099,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>サービスの操作は設定の保存とは独立しています。自動起動を無効にしても、サービスは手動で起動でき、停止もされません。</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>ログ</translation>
     </message>
@@ -3097,7 +3119,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ログ &amp; ファイル：</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>変更を保存</translation>
     </message>
@@ -3267,8 +3289,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>完了</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>適用 &amp; 開始</translation>
+        <translation type="vanished">適用 &amp; 開始</translation>
     </message>
 </context>
 </TS>

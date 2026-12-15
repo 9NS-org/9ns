@@ -29,11 +29,15 @@ Bireysel üst akış sunucularını yapılandırın, bunları havuzlarda gruplan
 
 Servers & Pools arayüzü satır içi üst akış testlerini ve havuz yönetimini destekler.
 
+Elle yapılan testler `test_hostname` için A sorgusu gönderir (varsayılan `example.com`). Sonda nokta içermeyen, herkese açık bir ana bilgisayar adı kullanın. Genel çözümleyici tarayıcısında `concurrent_server_checks` eşzamanlı test sayısını sınırlar (varsayılan 10, aralık 1–64); diğer testler sırada bekler. Testten önce DNS ayarlarını kaydedin. Bu ayarlar en hızlı sunucuyu seçen havuzun otomatik kontrollerini değiştirmez.
+
 ## Kurallar, hosts dosyaları ve filtreleme
 
-Kural motoru kuralları sırayla değerlendirir ve ilk eşleşen kuralı kullanır. Desenler `*.example.com`, `*` ve `ad*.domain.org` gibi joker karakterleri destekler; bir kural virgül, noktalı virgül veya yeni satırlarla ayrılmış birden çok ana bilgisayar adı içerebilir.
+Kural motoru kuralları sırayla değerlendirir ve ilk eşleşen kuralı kullanır. Desenler `*.example.com`, `*` ve `ad*.domain.org` gibi joker karakterleri destekler; kural düzenleyicisinde ana bilgisayar adlarını noktalı virgül veya yeni satırlarla ayırın.
 
-Kurallar DNS sorgu türü (A, AAAA, PTR veya ANY gibi) veya ağ arabirimine göre kısıtlanabilir. Eylemler şunları içerir:
+İlk çalıştırma sihirbazı düzenlenebilir bir varsayılan kural ekler. Kural başlangıçta `*` ile eşleşir ve varsayılan sunucuyu veya havuzu kullanır. Arayüzde bu kural taşınamaz veya silinemez; yeni kurallar onun üstüne eklenir.
+
+Kurallar DNS sorgu türüne (A, AAAA, PTR veya ANY gibi) göre kısıtlanabilir. Geri döngü proxy’si ağ arabirimine bağlı kuralları desteklemez. Eylemler şunları içerir:
 
 - **Process:** Sorguyu seçili bir üst akışa veya havuza yönlendirin.
 - **Block:** NXDOMAIN, boş bir IP (`0.0.0.0` veya `::`), REFUSED döndürün veya isteği sessizce düşürün.

@@ -1,5 +1,7 @@
 {
   "listen_port": 53,
+  "test_hostname": "example.com",
+  "concurrent_server_checks": 10,
   "cache_entries": 4096,
   "min_ttl": 0,
   "max_ttl": 86400,

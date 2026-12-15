@@ -112,6 +112,8 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
 
     // Target (Server or Pool)
     targetCombo_ = new QComboBox(this);
+    targetCombo_->setObjectName(QStringLiteral("ruleTarget"));
+    if (rule_.isDefaultRule) targetCombo_->addItem(tr("Default"), QStringLiteral(""));
     for (const auto& p : pools_) {
         targetCombo_->addItem(tr("[Pool] %1").arg(QString::fromStdString(p.name)), QString::fromStdString(p.name));
     }

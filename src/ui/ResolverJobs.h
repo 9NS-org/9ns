@@ -74,6 +74,8 @@ public:
 
     explicit ResolverJobs(Probe probe, QObject* parent = nullptr);
     ~ResolverJobs() override;
+    void setProbe(const Probe& probe) { probe_ = probe; }
+    void setConcurrentChecks(int count);
 
     ResolverJobs(const ResolverJobs&) = delete;
     ResolverJobs& operator=(const ResolverJobs&) = delete;

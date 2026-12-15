@@ -59,7 +59,25 @@ void ConfigSession::acceptSaved(const Config& candidate) {
     emit changed();
 }
 
+void ConfigSession::addRule(const RuleConfig& rule) {
+    mutateDraft([&](Config& c) {
+        auto where = c.rules.end();
+        if (!c.rules.empty() && c.rules.back().isDefaultRule) --where;
+        c.rules.insert(where, rule);
+    });
+}
+
 bool ConfigSession::save(QString& error) {
+    return persist(draft_, error);
+}
+
+bool ConfigSession::finishWizard(Config candidate, QString& error) {
+    candidate.firstStartWizard = true;
+    ensureDefaultRule(candidate);
+    return persist(candidate, error);
+}
+
+bool ConfigSession::persist(const Config& candidate, QString& error) {
     error.clear();
     if (state_ == State::Failed) {
         error = tr("The configuration file could not be loaded (%1). "
@@ -69,11 +87,12 @@ bool ConfigSession::save(QString& error) {
     }
     try {
         // saveConfig validates and writes through a temporary file.
-        saveConfig(configPath_, draft_);
+        saveConfig(configPath_, candidate);
     } catch (const std::exception& e) {
         error = QString::fromUtf8(e.what());
         return false;
     }
+    draft_ = candidate;
     acceptSaved(draft_);
     return true;
 }

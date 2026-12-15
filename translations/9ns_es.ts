@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>No se pudo cargar el archivo de configuración (%1). Repare el archivo o importe uno de reemplazo antes de guardar.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>No se puede inspeccionar la configuración «%1»: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Pulsa Iniciar motor para registrar nuevas consultas DNS.</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>Para recibir consultas de Windows, activa el DNS del sistema en Configuración → DNS y reinicia el motor.</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>No se puede abrir el archivo de registro: %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS en ejecución</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>Guardado</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>Vaciar caché</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>Vaciar caché de respuestas DNS</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>Reglas</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>Registro</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -478,12 +478,12 @@ Hay cambios de configuración sin guardar. ¿Quieres guardarlos antes de continu
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>No se pudo guardar la configuración: %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>Reemplazar configuración</translation>
     </message>
@@ -663,12 +663,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation>Iniciar motor</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ Protección detenida</translation>
     </message>
@@ -688,23 +688,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>el destino predeterminado</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>grupo &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>regla &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>No se puede eliminar el servidor upstream &apos;%1&apos; porque lo usa %2.</translation>
     </message>
@@ -714,23 +714,21 @@ Replace the current configuration?</source>
         <translation>Probando…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>No se puede eliminar el grupo &apos;%1&apos; porque lo usa %2.</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>El asistente de configuración reemplaza la configuración actual.</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>El asistente generó una configuración no válida: %1</translation>
+        <translation type="vanished">El asistente generó una configuración no válida: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>La configuración se guardó. ¿Iniciar el motor ahora?</translation>
     </message>
@@ -1283,7 +1281,7 @@ Replace the current configuration?</source>
         <translation>Escribe un nombre para el nuevo grupo:</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Replace the current configuration?</source>
         <translation>Cerrar</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>no se puede abrir la clave Run del registro (error %1)</translation>
     </message>
@@ -2208,7 +2206,12 @@ Replace the current configuration?</source>
         <translation>4. Guarda la regla y pulsa Ctrl+S en la ventana principal para guardar los cambios.</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>Elige el servidor o grupo de servidores que buscará estos nombres.</translation>
     </message>
@@ -2228,7 +2231,7 @@ Replace the current configuration?</source>
         <translation>Windows buscará estos nombres con la configuración DNS del sistema.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>Añadir regla de enrutamiento</translation>
     </message>
@@ -2285,7 +2288,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>IP estática local</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[Pool] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Bajar</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[Archivo Hosts]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>Añadir servidor DNS</translation>
     </message>
@@ -2725,12 +2733,12 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>Servicio de Windows</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
@@ -2755,12 +2763,11 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>No se pudo guardar la preferencia de idioma.</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>Comportamiento de DNS</translation>
+        <translation type="vanished">Comportamiento de DNS</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>Borrar la caché DNS al cambiar la configuración</translation>
     </message>
@@ -2792,7 +2799,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation type="vanished">El borrado de caché se ejecuta al guardar cambios. Reinicie el motor o el servicio para aplicar cambios de enrutamiento.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>Escucha &amp; caché</translation>
     </message>
@@ -2847,7 +2854,22 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>TTL &amp; negativo (s):</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>Otros ajustes</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>Nombre de host de prueba:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>Comprobaciones simultáneas de servidores:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>Proxy entrante (aplicaciones locales → destinos)</translation>
     </message>
@@ -3017,7 +3039,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Validación DNSSEC (confiar en AD de resolutores autenticados)</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>Aplicación &amp; en segundo plano</translation>
     </message>
@@ -3032,7 +3054,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Al cerrar la ventana, 9NS permanece en la bandeja del sistema</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>Instalar el servicio de Windows</translation>
     </message>
@@ -3077,7 +3099,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Las acciones del servicio son independientes de guardar la configuración. Desactivar el inicio automático permite iniciar el servicio manualmente y no lo detiene.</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>Registro</translation>
     </message>
@@ -3097,7 +3119,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>&amp;archivo de registro:</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>Guardar cambios</translation>
     </message>
@@ -3267,8 +3289,12 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>Finalizar</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>Aplicar &amp; iniciar</translation>
+        <translation type="vanished">Aplicar &amp; iniciar</translation>
     </message>
 </context>
 </TS>

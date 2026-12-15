@@ -4,9 +4,11 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <utility>
 
 #include "core/DnsMessage.h"
 #include "core/DnsSec.h"
@@ -59,9 +61,10 @@ private:
         CacheProvenance provenance;
         Clock::time_point storedAt;
         Clock::time_point expiresAt;
+        uint64_t seq = 0;
     };
 
-    void evictIfFull(Clock::time_point now);
+    void evictOverflow();
 
     size_t maxEntries_;
     uint32_t minTtl_;
@@ -74,4 +77,6 @@ private:
 
     mutable std::mutex mutex_;
     std::unordered_map<std::string, Entry> entries_;
+    std::deque<std::pair<std::string, uint64_t>> order_;
+    uint64_t nextSeq_ = 0;
 };

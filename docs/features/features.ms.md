@@ -29,11 +29,15 @@ Konfigurasikan pelayan hulu individu, kumpulkannya ke dalam kumpulan, dan pilih 
 
 Antara muka Servers & Pools menyokong ujian hulu sebaris dan pengurusan kumpulan.
 
+Ujian manual menghantar pertanyaan A untuk `test_hostname` (lalai: `example.com`). Gunakan nama hos awam tanpa noktah di hujung. Dalam pelayar penyelesai awam, `concurrent_server_checks` mengehadkan ujian serentak (lalai 10, julat 1–64); ujian lain menunggu giliran. Simpan tetapan DNS sebelum menguji. Tetapan ini tidak mengubah ujian automatik bagi kumpulan yang memilih pelayan terpantas.
+
 ## Peraturan, fail hos dan penapisan
 
-Enjin peraturan menilai peraturan mengikut urutan, menggunakan peraturan pertama yang sepadan. Corak menyokong wildcard seperti `*.example.com`, `*`, dan `ad*.domain.org`; satu peraturan boleh mengandungi berbilang nama hos yang dipisahkan oleh koma, titik bertindih, atau baris baharu.
+Enjin peraturan menilai peraturan mengikut urutan, menggunakan peraturan pertama yang sepadan. Corak menyokong wildcard seperti `*.example.com`, `*`, dan `ad*.domain.org`; dalam penyunting peraturan, pisahkan nama hos dengan koma bernoktah atau baris baharu.
 
-Peraturan boleh dihadkan oleh jenis kuiri DNS (seperti A, AAAA, PTR, atau ANY) atau antara muka rangkaian. Tindakan termasuk:
+Bestari permulaan menambah peraturan lalai yang boleh disunting. Pada mulanya peraturan ini sepadan dengan `*` dan menggunakan pelayan atau kumpulan lalai. Peraturan ini tidak boleh dialihkan atau dipadam melalui antara muka; peraturan baharu dimasukkan di atasnya.
+
+Peraturan boleh dihadkan mengikut jenis pertanyaan DNS (seperti A, AAAA, PTR atau ANY). Proksi gelung balik tidak menyokong peraturan yang terikat pada antara muka rangkaian. Tindakan termasuk:
 
 - **Process:** Hala kuiri ke hulu atau kumpulan yang dipilih.
 - **Block:** Kembalikan NXDOMAIN, IP nol (`0.0.0.0` atau `::`), REFUSED, atau senyap membuang permintaan.

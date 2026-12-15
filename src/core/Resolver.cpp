@@ -10,36 +10,6 @@
 
 namespace {
 
-// Builds a one-question standard query. Kept file-local: the forwarding proxy is the
-// only production caller that needs to synthesise a query from a host name.
-dns::Bytes makeQuery(uint16_t id, const std::string& name, uint16_t type) {
-    dns::Bytes query(dns::kHeaderSize, 0);
-    const auto writeU16 = [&query](size_t offset, uint16_t value) {
-        query[offset] = static_cast<uint8_t>(value >> 8);
-        query[offset + 1] = static_cast<uint8_t>(value & 0xFF);
-    };
-    writeU16(0, id);
-    writeU16(2, 0x0100);  // RD, no error
-    writeU16(4, 1);       // one question
-    size_t start = 0;
-    while (start < name.size()) {
-        size_t dot = name.find('.', start);
-        if (dot == std::string::npos) dot = name.size();
-        const auto length = dot - start;
-        if (length == 0 || length > 63) return {};
-        query.push_back(static_cast<uint8_t>(length));
-        query.insert(query.end(), name.begin() + static_cast<std::ptrdiff_t>(start),
-                     name.begin() + static_cast<std::ptrdiff_t>(dot));
-        start = dot + 1;
-    }
-    query.push_back(0);  // root label
-    query.push_back(static_cast<uint8_t>(type >> 8));
-    query.push_back(static_cast<uint8_t>(type & 0xFF));
-    query.push_back(0);
-    query.push_back(1);  // class IN
-    return query;
-}
-
 // Renders the A/AAAA rdata of a reply. Returns false when any rdata has the wrong length.
 bool collectAddresses(const dns::Bytes& reply, uint16_t type, std::vector<std::string>& out) {
     dns::ParsedMessage message;
@@ -294,7 +264,7 @@ LookupVerdict Resolver::resolveAddresses(const std::string& name, const std::str
     bool blockedFamily = false;
     bool transientIpv6Failure = false;
     for (const uint16_t type : {dns::kTypeA, dns::kTypeAaaa}) {
-        const dns::Bytes query = makeQuery(nextQueryId(), name, type);
+        const dns::Bytes query = dns::makeQuery(nextQueryId(), name, type);
         if (query.empty()) {
             addresses.clear();
             return LookupVerdict::Failed;

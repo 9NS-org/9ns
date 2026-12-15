@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.es.md)
 
-Esta guía cubre `9NS-Setup-1.4.2.exe`, el instalador nativo de Windows para todos los usuarios. El script opcional de Inno Setup tiene su propio asistente y opciones.
+Esta guía cubre `9NS-Setup-1.4.8.exe`, el instalador nativo de Windows para todos los usuarios. El script opcional de Inno Setup tiene su propio asistente y opciones.
 
 ## Requisitos
 
@@ -16,9 +16,11 @@ Se comprueban Windows y x64, `tar.exe` del sistema, la ruta, los permisos, el es
 
 ## Instalación
 
-1. Ejecuta `9NS-Setup-1.4.2.exe` y lee la licencia.
+1. Ejecuta `9NS-Setup-1.4.8.exe` y lee la licencia.
 2. Elige **Typical** para usar los valores predeterminados o **Custom** para elegir la carpeta y los componentes.
 3. Revisa la selección y espera a que termine. La aplicación solo se abre si pulsas **Finish** con el inicio activado.
+
+El asistente de inicio de la aplicación es independiente del instalador. Al terminar el asistente se guarda la configuración; después puedes decidir si quieres iniciar el motor DNS. Si cancelas, el archivo queda intacto. La aplicación pide confirmación antes de sustituir una configuración anterior sin marca de finalización.
 
 Una instalación nueva crea accesos directos en el escritorio y en Inicio. El servicio y el controlador están desactivados por defecto. El controlador requiere una versión firmada compatible o un equipo de pruebas configurado.
 
@@ -41,7 +43,7 @@ El instalador no inicia el servicio, reinicia Windows, activa la firma de prueba
 Usa PowerShell como administrador. Para instalar con `/silent` se requiere `/acceptlicense`. UAC sigue activo y la aplicación no se abre ni con `/launch=yes`.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

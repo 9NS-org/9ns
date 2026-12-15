@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>تعذّر تحميل ملف الإعدادات (%1). أصلح الملف أو استورد ملفًا بديلًا قبل الحفظ.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>تعذّر فحص الإعدادات &apos;%1&apos;: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>اضغط على بدء المحرك لتسجيل استعلامات DNS الجديدة.</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>لاستقبال استعلامات Windows، فعّل DNS النظام في الإعدادات ← DNS ثم أعد تشغيل المحرك.</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>تعذّر فتح ملف السجل: %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS قيد التشغيل</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>تم الحفظ</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;ملف</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>مسح ذاكرة التخزين المؤقت</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>مسح ذاكرة ردود DNS المؤقتة</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>القواعد</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>السجل</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -478,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>تعذّر حفظ الإعدادات: %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>استبدال الإعدادات</translation>
     </message>
@@ -663,12 +663,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation>بدء المحرك</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ الحماية متوقفة</translation>
     </message>
@@ -688,23 +688,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>الهدف الافتراضي</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>المجموعة &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>القاعدة &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>تعذّر حذف خادم المنبع &apos;%1&apos; لأنه مستخدم من قِبل %2.</translation>
     </message>
@@ -714,23 +714,21 @@ Replace the current configuration?</source>
         <translation>جارٍ الاختبار…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>تعذّر حذف المجموعة &apos;%1&apos; لأنها مستخدمة من قِبل %2.</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>سيستبدل معالج الإعداد التكوين الحالي.</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>أنشأ المعالج تكوينًا غير صالح: %1</translation>
+        <translation type="vanished">أنشأ المعالج تكوينًا غير صالح: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>حُفظ التكوين. هل تريد بدء المحرك الآن؟</translation>
     </message>
@@ -1283,7 +1281,7 @@ Replace the current configuration?</source>
         <translation>أدخل اسمًا للمجمّع الجديد:</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Replace the current configuration?</source>
         <translation>إغلاق</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>تعذّر فتح مفتاح Run في السجل (الخطأ %1)</translation>
     </message>
@@ -2208,7 +2206,12 @@ Replace the current configuration?</source>
         <translation>٤. احفظ القاعدة ثم اضغط Ctrl+S في النافذة الرئيسية لحفظ التغييرات.</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>اختر الخادم أو مجموعة الخوادم التي ستبحث عن هذه الأسماء.</translation>
     </message>
@@ -2228,7 +2231,7 @@ Replace the current configuration?</source>
         <translation>سيبحث Windows عن هذه الأسماء باستخدام إعدادات DNS للنظام.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>إضافة قاعدة توجيه</translation>
     </message>
@@ -2285,7 +2288,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>عنوان IP محلي ثابت</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[المجمّع] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>تحريك لأسفل</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[ملف Hosts]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>افتراضي</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>إضافة خادم DNS</translation>
     </message>
@@ -2725,12 +2733,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>خدمة Windows</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>اللغة</translation>
     </message>
@@ -2755,12 +2763,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>تعذر حفظ تفضيل اللغة.</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>سلوك DNS</translation>
+        <translation type="vanished">سلوك DNS</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>مسح ذاكرة DNS المؤقتة عند تغيير الإعدادات</translation>
     </message>
@@ -2792,7 +2799,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation type="vanished">يتم مسح الذاكرة المؤقتة عند حفظ التغييرات. أعد تشغيل المحرك أو الخدمة لتطبيق تغييرات التوجيه.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>المُستمع &amp; وذاكرة التخزين المؤقت</translation>
     </message>
@@ -2847,7 +2854,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>TTL السلبي &amp; (ث):</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>إعدادات أخرى</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>اسم المضيف للاختبار:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>عدد الخوادم التي تُفحص بالتوازي:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>الوكيل الوارد (التطبيقات المحلية → الوجهات)</translation>
     </message>
@@ -3017,7 +3039,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>التحقق من DNSSEC (الوثوق بـ AD من أدوات الحل الموثوقة)</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>التطبيق &amp;والعمل في الخلفية</translation>
     </message>
@@ -3032,7 +3054,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>إغلاق النافذة يُبقي 9NS في علبة النظام</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>تثبيت خدمة Windows</translation>
     </message>
@@ -3077,7 +3099,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>إجراءات الخدمة مستقلة عن حفظ التكوين. يتيح تعطيل البدء التلقائي بدء الخدمة يدويًا ولا يوقفها.</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>التسجيل</translation>
     </message>
@@ -3097,7 +3119,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;ملف السجل:</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>حفظ التغييرات</translation>
     </message>
@@ -3267,8 +3289,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>إنهاء</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>تطبيق &amp; بدء</translation>
+        <translation type="vanished">تطبيق &amp; بدء</translation>
     </message>
 </context>
 </TS>

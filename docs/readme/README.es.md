@@ -20,7 +20,7 @@ Consulta [install.md](../install/install.es.md) para instalar, actualizar, autom
 
 - Usa DNS cifrado con DoH, DoT, DoQ, DNSCrypt y ODoH, o DNS sin cifrar.
 - Configura servidores y grupos con conmutación por error, selección del más rápido, turnos rotativos o selección aleatoria.
-- Dirige o bloquea dominios según el patrón, el tipo de consulta y la interfaz de red. Importa archivos hosts y listas de bloqueo.
+- Dirige o bloquea dominios según el patrón y el tipo de consulta. Importa archivos hosts y listas de bloqueo.
 - Valida las respuestas con DNSSEC y comprueba si son seguras, inseguras, no válidas o indeterminadas.
 - Usa la interfaz de bucle local con IPv4 e IPv6 y reduce las fugas de DNS en equipos con varias interfaces. Un proceso de supervisión puede restaurar el DNS de los adaptadores tras un cierre inesperado.
 - Busca y filtra el historial de consultas en tiempo real, examina paquetes en bruto y decodificados y revisa la latencia.
@@ -49,6 +49,8 @@ En Linux, [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.sh) prepara
 ## Configuración
 
 La configuración se guarda en `%ProgramData%\9NS\config.json`. Encontrarás un ejemplo completo con las opciones del proxy en [src/config/config.example.json](../../src/config/config.example.json).
+
+El asistente de inicio guarda la configuración antes de preguntar si quieres iniciar el motor DNS. También añade una regla predeterminada editable que permanece al final de la lista. En los ajustes de DNS puedes elegir el nombre de host para las pruebas manuales y cuántos servidores se comprueban a la vez.
 
 El navegador se sincroniza con el repositorio oficial de resolutores y retransmisores públicos de [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers). Admite archivos Markdown (`.md` o `.markdown`), CSV y TXT de hasta 8 MiB. Cada registro debe incluir una huella `sdns://` válida.
 

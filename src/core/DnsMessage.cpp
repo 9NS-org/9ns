@@ -207,6 +207,30 @@ std::string rcodeName(uint8_t rcode) {
     }
 }
 
+Bytes makeQuery(uint16_t id, const std::string& name, uint16_t type) {
+    Bytes query(kHeaderSize, 0);
+    writeU16(query, 0, id);
+    writeU16(query, 2, 0x0100);
+    writeU16(query, 4, 1);
+    size_t start = 0;
+    while (start < name.size()) {
+        size_t dot = name.find('.', start);
+        if (dot == std::string::npos) dot = name.size();
+        const auto length = dot - start;
+        if (length == 0 || length > 63) return {};
+        query.push_back(static_cast<uint8_t>(length));
+        query.insert(query.end(), name.begin() + static_cast<std::ptrdiff_t>(start),
+                     name.begin() + static_cast<std::ptrdiff_t>(dot));
+        start = dot + 1;
+    }
+    query.push_back(0);
+    query.push_back(static_cast<uint8_t>(type >> 8));
+    query.push_back(static_cast<uint8_t>(type & 0xFF));
+    query.push_back(0);
+    query.push_back(1);
+    return query;
+}
+
 bool parseQuery(const Bytes& packet, Query& out) {
     if (packet.size() < kHeaderSize) {
         return false;

@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>فایل پیکربندی بارگیری نشد (%1). قبل از ذخیره فایل را تعمیر کنید یا جایگزینی را وارد کنید.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>نمی توان پیکربندی را بررسی &apos;کرد%1&apos;: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>برای ثبت درخواست‌های جدید DNS موتور را راه‌اندازی کنید.</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>برای دریافت درخواست‌های ویندوز، DNS سیستم را در تنظیمات ← DNS فعال و موتور را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>نمی توان فایل گزارش را باز کرد: %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS در حال اجرا</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>ذخیره شد</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;فایل</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>فلاش کش</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>فلاش DNS پاسخ کش</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>قوانین</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>تنظیمات</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>گزارش</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -478,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>پیکربندی ذخیره نشد: %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>پیکربندی را جایگزین کنید</translation>
     </message>
@@ -663,12 +663,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation> اجرا  کنید</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ حفاظت متوقف شد</translation>
     </message>
@@ -688,23 +688,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>هدف پیش فرض</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>استخر%1&apos;&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>قانون%1&apos;&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>نمی توان بالادستی را حذف &apos;کرد%1زیرا&apos; از آن استفاده می شود %2.</translation>
     </message>
@@ -714,23 +714,21 @@ Replace the current configuration?</source>
         <translation>تست…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>استخر حذف نمی شود%1زیرا&apos;&apos; از آن استفاده می شود %2.</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>جادوگر راه اندازی جایگزین پیکربندی فعلی شما می شود.</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>جادوگر یک پیکربندی نامعتبر ایجاد کرد: %1</translation>
+        <translation type="vanished">جادوگر یک پیکربندی نامعتبر ایجاد کرد: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>پیکربندی ذخیره شد.اجرا شود?</translation>
     </message>
@@ -1283,7 +1281,7 @@ Replace the current configuration?</source>
         <translation>یک نام برای استخر جدید وارد کنید:</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Replace the current configuration?</source>
         <translation>بستن</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>نمی تواند کلید Run رجیستری را باز کند (خطا %1)</translation>
     </message>
@@ -2208,7 +2206,12 @@ Replace the current configuration?</source>
         <translation>۴. قانون را ذخیره کنید و در پنجرهٔ اصلی Ctrl+S را بزنید تا تغییرات ذخیره شوند.</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>سرور یا گروه سرورهایی را انتخاب کنید که این نام‌ها را جست‌وجو کنند.</translation>
     </message>
@@ -2228,7 +2231,7 @@ Replace the current configuration?</source>
         <translation>ویندوز برای جست‌وجوی این نام‌ها از تنظیمات DNS سیستم استفاده می‌کند.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>قانون مسیریابی را اضافه کنید</translation>
     </message>
@@ -2285,7 +2288,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>استاتیک محلی IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[استخر] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>حرکت به پایین</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[فایل میزبان ها]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>اضافه کنید DNS سرور</translation>
     </message>
@@ -2725,12 +2733,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>سرویس ویندوز</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>زبان</translation>
     </message>
@@ -2755,12 +2763,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ترجیح زبان ذخیره نشد.</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>رفتار DNS</translation>
+        <translation type="vanished">رفتار DNS</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>پاک‌سازی کش DNS هنگام تغییر پیکربندی</translation>
     </message>
@@ -2792,7 +2799,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation type="vanished">پاک‌سازی کش فقط هنگام ذخیرهٔ تغییرات اجرا می‌شود. برای اعمال تغییرات مسیریابی، موتور یا سرویس را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>شنونده &amp; حافظه پنهان</translation>
     </message>
@@ -2847,7 +2854,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;منفی TTL (ها):</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>سایر تنظیمات</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>نام میزبان آزمایشی:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>تعداد سرورهای قابل بررسی هم‌زمان:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>پروکسی ورودی (برنامه های محلی → مقاصد)</translation>
     </message>
@@ -3017,7 +3039,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC اعتبارسنجی (اعتماد AD از حل کننده های معتبر)</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>برنامه &amp; عملیات پس زمینه</translation>
     </message>
@@ -3032,7 +3054,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>بستن پنجره نگه می دارد 9NS در سینی</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>نصب کنید Windows خدمات</translation>
     </message>
@@ -3077,7 +3099,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>اقدامات سرویس مستقل از ذخیره پیکربندی هستند. غیرفعال کردن راه اندازی خودکار باعث می شود سرویس به صورت دستی راه اندازی شود و آن را متوقف نمی کند.</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>ورود به سیستم</translation>
     </message>
@@ -3097,7 +3119,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ورود به سیستم &amp;فایل:</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>ذخیره تغییرات</translation>
     </message>
@@ -3267,8 +3289,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>پایان</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>درخواست کنید &amp; شروع کنید</translation>
+        <translation type="vanished">درخواست کنید &amp; شروع کنید</translation>
     </message>
 </context>
 </TS>

@@ -18,6 +18,7 @@ private slots:
     void keySeparatesCdDoAndEdnsContext();
     void distinctContextsDoNotShareEntries();
     void mismatchedQuestionIsNotCached();
+    void fullCacheEvictsOldestInsertionsFirst();
 };
 
 void TestCache::transportTrustRoundTrips() {
@@ -192,6 +193,29 @@ void TestCache::mismatchedQuestionIsNotCached() {
     const dns::Bytes responseA = dns::makeNullIpResponse(queryA, parsedA);
     cache.put("key", queryA, responseA, CacheProvenance{});
     QCOMPARE(cache.size(), size_t(1));
+}
+
+void TestCache::fullCacheEvictsOldestInsertionsFirst() {
+    Cache cache(4, 3600, 3600, 3600);
+    const dns::Bytes query = testdns::makeQuery(1, "a.example", dns::kTypeA);
+    dns::Query parsed;
+    QVERIFY(dns::parseQuery(query, parsed));
+    const dns::Bytes response = dns::makeNullIpResponse(query, parsed);
+
+    for (int i = 0; i < 6; ++i) {
+        cache.put("key" + std::to_string(i), query, response, CacheProvenance{});
+    }
+    QCOMPARE(cache.size(), size_t(4));
+
+    dns::Bytes reply;
+    CacheProvenance hit;
+    for (int i = 0; i < 2; ++i) {
+        QVERIFY2(!cache.get("key" + std::to_string(i), 1, reply, hit),
+                 "oldest insertions must be evicted before newer ones");
+    }
+    for (int i = 2; i < 6; ++i) {
+        QVERIFY(cache.get("key" + std::to_string(i), 1, reply, hit));
+    }
 }
 
 QTEST_GUILESS_MAIN(TestCache)

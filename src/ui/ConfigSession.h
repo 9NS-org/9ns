@@ -62,6 +62,9 @@ public:
     // Validates and writes the draft atomically. On success commits saved_ to the
     // draft and clears dirty. On failure the draft and saved state are unchanged.
     bool save(QString& error);
+    bool needsWizard() const { return !writesBlocked() && !saved_.firstStartWizard; }
+    bool finishWizard(Config candidate, QString& error);
+    void addRule(const RuleConfig& rule);
 
     // Re-reads the file. On success replaces draft and saved and clears dirty.
     // On failure keeps the current draft untouched and records the load error.
@@ -80,6 +83,7 @@ signals:
     void dnsCacheClearRequested();
 private:
     void setState(State state, QString loadError);
+    bool persist(const Config& candidate, QString& error);
     void acceptSaved(const Config& candidate);
 
     std::filesystem::path configPath_;

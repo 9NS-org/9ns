@@ -95,7 +95,7 @@ void WizardDialog::buildUi() {
     connect(customRadio_, &QRadioButton::toggled, this, &WizardDialog::onSelectionChanged);
 
     auto* buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
-    buttonBox->button(QDialogButtonBox::Ok)->setText(tr("Apply & Start"));
+    buttonBox->button(QDialogButtonBox::Ok)->setText(tr("Finish"));
     connect(buttonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
     root->addWidget(buttonBox);

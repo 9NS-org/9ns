@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>Չհաջողվեց բեռնել կազմաձևման ֆայլը (%1) Փրկելուց առաջ վերանորոգեք ֆայլը կամ ներմուծեք փոխարինող:</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>Հնարավոր չէ ստուգել կազմաձևումը%1&apos;: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Նոր DNS հարցումները գրանցելու համար գործարկեք շարժիչը։</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>Windows-ի հարցումների համար միացրեք համակարգային DNS-ը Կարգավորումներ → DNS բաժնում և վերագործարկեք շարժիչը։</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>Հնարավոր չէ բացել մատյան ֆայլը՝ %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS Վազում</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>Պահպանված է</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;Ֆայլ</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>Flush Cache</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>ողողել DNS Պատասխանել քեշը</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>Կանոններ</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>Կարգավորումներ</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>Մատյան</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -478,12 +478,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>Չհաջողվեց պահպանել կոնֆիգուրացիան. %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>Փոխարինել կոնֆիգուրացիան</translation>
     </message>
@@ -663,12 +663,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation>Սկսեք շարժիչը</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ Պաշտպանությունը դադարեցվել է</translation>
     </message>
@@ -688,23 +688,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>լռելյայն թիրախը</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>լողավազան%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>կանոն&apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>Հնարավոր չէ ջնջել հոսանքին հակառակ &apos;%1քանի որ այն օգտագործվում է %2.</translation>
     </message>
@@ -714,23 +714,21 @@ Replace the current configuration?</source>
         <translation>Փորձարկում…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>Հնարավոր չէ ջնջել լողավազանը%1քանի որ այն օգտագործվում է %2.</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>Կարգավորման մոգը փոխարինում է ձեր ընթացիկ կոնֆիգուրացիան:</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>Վիզարդը ստեղծել է անվավեր կոնֆիգուրացիա. %1</translation>
+        <translation type="vanished">Վիզարդը ստեղծել է անվավեր կոնֆիգուրացիա. %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>Կազմաձևը պահպանվել է: Միացնե՞լ շարժիչը հիմա:</translation>
     </message>
@@ -1283,7 +1281,7 @@ Replace the current configuration?</source>
         <translation>Մուտքագրեք անունը նոր լողավազանի համար.</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Replace the current configuration?</source>
         <translation>Փակել</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>չի կարող բացել Run registry key (սխալ %1)</translation>
     </message>
@@ -2208,7 +2206,12 @@ Replace the current configuration?</source>
         <translation>4. Պահպանեք կանոնը, ապա գլխավոր պատուհանում սեղմեք Ctrl+S՝ փոփոխությունները պահպանելու համար։</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>Լռելյայն</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>Ընտրեք այս անունները որոնող սերվերը կամ սերվերների խումբը։</translation>
     </message>
@@ -2228,7 +2231,7 @@ Replace the current configuration?</source>
         <translation>Windows-ն այս անունները կփնտրի համակարգի DNS կարգավորումներով։</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>Ավելացնել երթուղիների կանոն</translation>
     </message>
@@ -2285,7 +2288,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Տեղական ստատիկ IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[Լողավազան] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Տեղափոխվել ներքև</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[Hosts File]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>Լռելյայն</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>Ավելացնել DNS Սերվեր</translation>
     </message>
@@ -2725,12 +2733,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>Windows-ի ծառայություն</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>Լեզու</translation>
     </message>
@@ -2755,12 +2763,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Լեզվի նախապատվությունը չհաջողվեց պահել:</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>DNS վարքագիծ</translation>
+        <translation type="vanished">DNS վարքագիծ</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>Մաքրել DNS քեշը կարգավորումների փոփոխության ժամանակ</translation>
     </message>
@@ -2792,7 +2799,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation type="vanished">Քեշի մաքրումը կատարվում է փոփոխությունները պահպանելիս։ Փոխուղղորդման փոփոխությունները կիրառելու համար վերագործարկեք շարժիչը կամ ծառայությունը։</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>Լսող &amp; Քեշ</translation>
     </message>
@@ -2847,7 +2854,22 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;Բացասական TTL (ներ):</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>Այլ կարգավորումներ</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>Փորձարկման հոսթի անունը՝</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>Միաժամանակ ստուգվող սերվերներ՝</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>Ներգնա վստահված անձ (տեղական հավելվածներ → ուղղություններ)</translation>
     </message>
@@ -3017,7 +3039,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSSEC վավերացում (վստահություն AD վավերացված լուծողներից)</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>Դիմում &amp; Ֆոնային գործողություն</translation>
     </message>
@@ -3032,7 +3054,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Պատուհանը փակելը պահում է 9NS սկուտեղի մեջ</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>Տեղադրեք Windows Ծառայություն</translation>
     </message>
@@ -3077,7 +3099,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Ծառայության գործողությունները անկախ են կոնֆիգուրացիան պահպանելուց: Ավտոմատ մեկնարկի անջատումը թույլ է տալիս ծառայությունը ձեռքով սկսել և չի դադարեցնում այն:</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>անտառահատումներ</translation>
     </message>
@@ -3097,7 +3119,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Մատյան &amp;ֆայլ:</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>Պահպանել փոփոխությունները</translation>
     </message>
@@ -3267,8 +3289,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>Ավարտել</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>Դիմել &amp; Սկսել</translation>
+        <translation type="vanished">Դիմել &amp; Սկսել</translation>
     </message>
 </context>
 </TS>

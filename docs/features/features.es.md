@@ -29,11 +29,15 @@ Configure servidores ascendentes individuales, agrúpelos en grupos y elija un d
 
 La interfaz Servidores y grupos (Servers & Pools) admite pruebas de ascendentes en línea y gestión de grupos.
 
+Las pruebas manuales envían una consulta A para `test_hostname` (por defecto, `example.com`). Usa un nombre público sin punto final. En el navegador de resolutores públicos, `concurrent_server_checks` limita las pruebas simultáneas (10 por defecto, de 1 a 64); las demás quedan en cola. Guarda los ajustes de DNS antes de probar. Estos ajustes no cambian las comprobaciones automáticas del grupo que selecciona el servidor más rápido.
+
 ## Reglas, archivos hosts y filtrado
 
-El motor de reglas evalúa las reglas en orden y usa la primera que coincida. Los patrones admiten comodines como `*.example.com`, `*` y `ad*.domain.org`; una regla puede contener varios nombres de host separados por comas, punto y coma o saltos de línea.
+El motor de reglas evalúa las reglas en orden y usa la primera que coincida. Los patrones admiten comodines como `*.example.com`, `*` y `ad*.domain.org`; en el editor de reglas, separa los nombres de host con punto y coma o saltos de línea.
 
-Las reglas se pueden restringir por tipo de consulta DNS (por ejemplo A, AAAA, PTR o ANY) o por interfaz de red. Acciones:
+El asistente de inicio añade una regla predeterminada editable que al principio coincide con `*` y usa el servidor o grupo predeterminado. No se puede mover ni eliminar desde la interfaz; las reglas nuevas se insertan encima.
+
+Las reglas se pueden restringir por tipo de consulta DNS (por ejemplo A, AAAA, PTR o ANY). El proxy de bucle local no admite reglas vinculadas a una interfaz de red. Acciones:
 
 - **Procesar:** Enrutar la consulta a un ascendente o grupo elegido.
 - **Bloquear:** Devolver NXDOMAIN, una IP nula (`0.0.0.0` o `::`), REFUSED, o descartar la solicitud silenciosamente.

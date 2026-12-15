@@ -34,7 +34,7 @@ public:
         std::function<bool(QString&)> poolName;
     };
 
-    PublicResolversDialog(Config& config, QWidget* parent = nullptr);
+    PublicResolversDialog(Config& config, const Config& preferences, QWidget* parent = nullptr);
     // Explicit loader and probe keep this constructor independent of production I/O.
     PublicResolversDialog(Config& config, Services services, QWidget* parent = nullptr);
     ~PublicResolversDialog() override;

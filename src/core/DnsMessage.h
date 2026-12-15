@@ -83,6 +83,7 @@ struct ParsedMessage {
     std::vector<Record> authorities;
     std::vector<Record> additionals;
 };
+Bytes makeQuery(uint16_t id, const std::string& name, uint16_t type);
 
 // Parses a standard query with exactly one question.
 bool parseQuery(const Bytes& packet, Query& out);

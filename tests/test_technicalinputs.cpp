@@ -3,6 +3,8 @@
 #include <QApplication>
 #include <QComboBox>
 #include <QLineEdit>
+#include <QDialogButtonBox>
+#include <QPushButton>
 #include <QPlainTextEdit>
 #include <QSpinBox>
 
@@ -12,20 +14,26 @@
 #include "core/Config.h"
 #include "core/SystemDns.h"
 #include "transports/Upstream.h"
+#include "ui/ConfigSession.h"
 #include "ui/RuleDialog.h"
 #include "ui/ServerDialog.h"
 #include "ui/WizardDialog.h"
 
+#include <QRadioButton>
+#include <QTemporaryDir>
+#include <atomic>
+
+static std::atomic<bool> receivedHost{false};
 std::unique_ptr<Upstream> Upstream::create(const UpstreamConfig&, const UpstreamProxyConfig&) {
-    return nullptr;
-}
-
-std::vector<UpstreamConfig> publicDnsPresets() {
-    return {};
-}
-
-Config defaultConfig() {
-    return {};
+    struct Capture final : Upstream {
+        Capture() : Upstream("fake", "plain") {}
+        bool exchange(const dns::Bytes& bytes, dns::Bytes&, std::string&) override {
+            dns::Query q;
+            receivedHost = dns::parseQuery(bytes, q) && q.name == "probe.example";
+            return true;
+        }
+    };
+    return std::make_unique<Capture>();
 }
 
 namespace {
@@ -49,6 +57,80 @@ class TestTechnicalInputs : public QObject {
 
 private slots:
     void technicalFieldsRemainLeftToRightUnderRtl();
+    void manualProbeUsesPreference() {
+        UpstreamConfig s;
+        s.name = "fixture";
+        s.type = "plain";
+        s.address = "192.0.2.1";
+        receivedHost = false;
+        ServerDialog dialog(s, nullptr, "probe.example");
+        QVERIFY(QMetaObject::invokeMethod(&dialog, "onTestClicked", Qt::DirectConnection));
+        QTRY_VERIFY(receivedHost.load());
+    }
+
+    void inheritedTarget() {
+        RuleConfig r;
+        r.isDefaultRule = true;
+        r.name = "Renamed";
+        r.hostnames = {"*"};
+        std::vector<UpstreamConfig> servers(1);
+        servers[0].name = "Default";
+        std::vector<PoolConfig> pools;
+        RuleDialog dlg(r, servers, pools, {});
+        auto* target = dlg.findChild<QComboBox*>(QStringLiteral("ruleTarget"));
+        QVERIFY(target);
+        QCOMPARE(target->currentText(), QStringLiteral("Default"));
+        QVERIFY(target->currentData().toString().isEmpty());
+        target->setCurrentIndex(target->findData(QStringLiteral("Default")));
+        QVERIFY(QMetaObject::invokeMethod(&dlg, "onSaveClicked", Qt::DirectConnection));
+        QCOMPARE(r.target, std::string("Default"));
+        QVERIFY(r.isDefaultRule);
+        RuleDialog again(r, servers, pools, {});
+        auto* combo = again.findChild<QComboBox*>(QStringLiteral("ruleTarget"));
+        QVERIFY(combo && combo->currentData().toString() == QStringLiteral("Default"));
+        combo->setCurrentIndex(0);
+        QVERIFY(QMetaObject::invokeMethod(&again, "onSaveClicked", Qt::DirectConnection));
+        QVERIFY(r.target.empty() && r.upstream.empty() && r.isDefaultRule);
+    }
+
+    void wizardFinishAndCancel() {
+        WizardDialog w;
+        auto* buttons = w.findChild<QDialogButtonBox*>();
+        QVERIFY(buttons);
+        QCOMPARE(buttons->button(QDialogButtonBox::Ok)->text(), QStringLiteral("Finish"));
+        buttons->button(QDialogButtonBox::Cancel)->click();
+        QCOMPARE(w.result(), int(QDialog::Rejected));
+        WizardDialog accepted;
+        accepted.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok)->click();
+        QCOMPARE(accepted.result(), int(QDialog::Accepted));
+
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto path = std::filesystem::path(dir.path().toStdWString()) / "config.json";
+        ConfigSession session(path);
+        QString error;
+        QVERIFY(session.needsWizard());
+        QVERIFY2(session.finishWizard(accepted.resultConfig(), error), qPrintable(error));
+        ConfigSession reopened(path);
+        QVERIFY(!reopened.needsWizard());
+        QCOMPARE(reopened.saved().defaultTarget, publicDnsPresets().front().name);
+        QCOMPARE(reopened.saved().rules.size(), size_t(1));
+        QVERIFY(reopened.saved().rules.front().isDefaultRule);
+
+        WizardDialog custom;
+        for (auto* option : custom.findChildren<QRadioButton*>()) {
+            if (option->text() == QStringLiteral("Manually configure a DNS server")) option->click();
+        }
+        custom.findChild<QLineEdit*>(QStringLiteral("customUpstreamAddress"))->setText(
+            QStringLiteral("https://resolver.example/dns-query"));
+        custom.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok)->click();
+        QCOMPARE(custom.result(), int(QDialog::Accepted));
+        QVERIFY2(reopened.finishWizard(custom.resultConfig(), error), qPrintable(error));
+        const auto saved = loadConfig(path);
+        QCOMPARE(saved.defaultTarget, std::string("custom"));
+        QCOMPARE(saved.rules.size(), size_t(1));
+        QVERIFY(saved.rules.front().target.empty());
+    }
 };
 
 void TestTechnicalInputs::technicalFieldsRemainLeftToRightUnderRtl() {

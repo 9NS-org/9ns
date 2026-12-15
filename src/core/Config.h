@@ -11,12 +11,12 @@ struct UpstreamConfig {
     std::string name;
     std::string type;
     std::string address;
-    std::string stamp;  // optional sdns:// stamp. When set, it replaces type and address.
+    std::string stamp = {};  
     uint16_t port = 0;  // 0 uses default for the protocol
-    std::vector<std::string> bootstrapIps;
-    std::string sni;
+    std::vector<std::string> bootstrapIps = {};
+    std::string sni = {};
     bool tlsVerify = true;
-    std::string proxy;  // "odoh": optional relay URL the ODoH query is sent through
+    std::string proxy = {};
 };
 
 // A server pool grouping multiple upstreams with a load balancing or redundancy strategy.
@@ -40,6 +40,7 @@ struct RuleConfig {
     std::string queryType;               // optional filter e.g. "A", "AAAA", "PTR"
     std::string dnssecMode = "default";  // "default", "force", "ignore"
     std::string hostsFile;               // path to local hosts file or blocklist
+    bool isDefaultRule = false;          // protected last rule
 };
 
 struct ForwardProxyConfig {
@@ -86,7 +87,13 @@ struct Config {
     std::vector<RuleConfig> rules;     // first match wins
     std::string logFile;               // file name inside the data folder; empty means no log file
     std::string logLevel = "info";     // "error", "info" or "debug"
+    bool firstStartWizard = false;
+    static constexpr int maxConcurrentChecks = 64;
+    std::string testHostname = "example.com";
+    int concurrentServerChecks = 10;
 };
+
+void ensureDefaultRule(Config& config);
 
 // Returns standard public DNS provider presets (Cloudflare, Google, Quad9, AdGuard).
 std::vector<UpstreamConfig> publicDnsPresets();

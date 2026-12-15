@@ -32,12 +32,12 @@
 <context>
     <name>ConfigSession</name>
     <message>
-        <location filename="../src/ui/ConfigSession.cpp" line="+65"/>
+        <location filename="../src/ui/ConfigSession.cpp" line="+83"/>
         <source>The configuration file could not be loaded (%1). Repair the file or import a replacement before saving.</source>
         <translation>Fail konfigurasi tidak dapat dimuatkan (%1). Baiki fail atau import fail gantian sebelum menyimpan.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
         <translation>Tidak dapat memeriksa konfigurasi &apos;%1&apos;: %2</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Klik Mulakan Enjin untuk merekod pertanyaan DNS baharu.</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation>Untuk menerima pertanyaan Windows, aktifkan DNS sistem dalam Tetapan → DNS dan mulakan semula enjin.</translation>
     </message>
     <message>
-        <location line="-742"/>
+        <location line="-735"/>
         <source>Cannot open log file: %1</source>
         <translation>Tidak dapat membuka fail log: %1</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>9NS Running</source>
         <translation>9NS sedang berjalan</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1016"/>
+        <location line="+999"/>
         <source>Saved</source>
         <translation>Disimpan</translation>
     </message>
     <message>
-        <location line="-1005"/>
+        <location line="-988"/>
         <source>&amp;File</source>
         <translation>&amp;Fail</translation>
     </message>
@@ -334,12 +334,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+262"/>
+        <location line="+257"/>
         <source>Flush Cache</source>
         <translation>Kosongkan Cache</translation>
     </message>
     <message>
-        <location line="-261"/>
+        <location line="-256"/>
         <source>Flush DNS Reply Cache</source>
         <translation>Kosongkan Cache Balasan DNS</translation>
     </message>
@@ -394,23 +394,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+88"/>
+        <location line="+83"/>
         <source>Rules</source>
         <translation>Peraturan</translation>
     </message>
     <message>
-        <location line="-87"/>
-        <location line="+88"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Settings</source>
         <translation>Tetapan</translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-82"/>
         <source>Log</source>
         <translation>Log</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+62"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -478,12 +478,12 @@ Anda mempunyai perubahan konfigurasi yang belum disimpan. Simpan perubahan sebel
     </message>
     <message>
         <location line="+8"/>
-        <location line="+576"/>
+        <location line="+563"/>
         <source>Could not save the configuration: %1</source>
         <translation>Tidak dapat menyimpan konfigurasi: %1</translation>
     </message>
     <message>
-        <location line="-564"/>
+        <location line="-551"/>
         <source>Replace Configuration</source>
         <translation>Gantikan Konfigurasi</translation>
     </message>
@@ -663,12 +663,12 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+274"/>
+        <location line="+262"/>
         <source>Start Engine</source>
         <translation>Mulakan Enjin</translation>
     </message>
     <message>
-        <location line="-256"/>
+        <location line="-244"/>
         <source>○ Protection Stopped</source>
         <translation>○ Perlindungan Dihentikan</translation>
     </message>
@@ -688,23 +688,23 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>the default target</source>
         <translation>sasaran lalai</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-58"/>
         <source>pool &apos;%1&apos;</source>
         <translation>kumpulan &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>rule &apos;%1&apos;</source>
         <translation>peraturan &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-53"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>Tidak dapat memadam pelayan hulu &apos;%1&apos; kerana ia digunakan oleh %2.</translation>
     </message>
@@ -714,23 +714,21 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Sedang menguji…</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+43"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>Tidak dapat memadam kumpulan &apos;%1&apos; kerana ia digunakan oleh %2.</translation>
     </message>
     <message>
-        <location line="+52"/>
-        <location line="+3"/>
+        <location line="+55"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>Wizard persediaan akan menggantikan konfigurasi semasa anda.</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>The wizard produced an invalid configuration: %1</source>
-        <translation>Wizard menghasilkan konfigurasi yang tidak sah: %1</translation>
+        <translation type="vanished">Wizard menghasilkan konfigurasi yang tidak sah: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>The configuration was saved. Start the engine now?</source>
         <translation>Konfigurasi telah disimpan. Mulakan enjin sekarang?</translation>
     </message>
@@ -1283,7 +1281,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Masukkan nama untuk kumpulan baharu:</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <location line="+211"/>
         <location line="+6"/>
         <location line="+42"/>
@@ -1569,7 +1567,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>tidak dapat membuka kunci pendaftaran Run (ralat %1)</translation>
     </message>
@@ -2208,7 +2206,12 @@ Gantikan konfigurasi semasa?</translation>
         <translation>4. Simpan peraturan, kemudian tekan Ctrl+S dalam tetingkap utama untuk menyimpan perubahan.</translation>
     </message>
     <message>
-        <location line="+143"/>
+        <location line="+60"/>
+        <source>Default</source>
+        <translation>Lalai</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Choose the server or group of servers that will look up these names.</source>
         <translation>Pilih pelayan atau kumpulan pelayan untuk mencari nama ini.</translation>
     </message>
@@ -2228,7 +2231,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Windows akan mencari nama ini menggunakan tetapan DNS sistem.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-177"/>
         <source>Add Routing Rule</source>
         <translation>Tambah Peraturan Penghalaan</translation>
     </message>
@@ -2285,7 +2288,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>IP Statik Setempat</translation>
     </message>
     <message>
-        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+10"/>
         <source>[Pool] %1</source>
         <translation>[Kumpulan] %1</translation>
     </message>
@@ -2487,15 +2490,20 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Alih ke Bawah</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>[Hosts File]</source>
         <translation>[Fail Hosts]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Default</source>
+        <translation>Lalai</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/ServerDialog.cpp" line="+33"/>
+        <location filename="../src/ui/ServerDialog.cpp" line="+21"/>
         <source>Add DNS Server</source>
         <translation>Tambah Pelayan DNS</translation>
     </message>
@@ -2725,12 +2733,12 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+237"/>
+        <location line="+245"/>
         <source>Windows Service</source>
         <translation>Perkhidmatan Windows</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-197"/>
         <source>Language</source>
         <translation>Bahasa</translation>
     </message>
@@ -2755,12 +2763,11 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Keutamaan bahasa tidak dapat disimpan.</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>DNS behavior</source>
-        <translation>Tingkah laku DNS</translation>
+        <translation type="vanished">Tingkah laku DNS</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+52"/>
         <source>Clear DNS cache on configuration change</source>
         <translation>Kosongkan cache DNS apabila konfigurasi berubah</translation>
     </message>
@@ -2792,7 +2799,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation type="vanished">Pembersihan cache berjalan apabila perubahan disimpan. Mulakan semula enjin atau perkhidmatan untuk menggunakan perubahan penghalaan.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-34"/>
         <source>Listener &amp; Cache</source>
         <translation>Pendengar &amp; Cache</translation>
     </message>
@@ -2847,7 +2854,22 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>TTL &amp;negatif (s):</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+3"/>
+        <source>Other config</source>
+        <translation>Tetapan lain</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Test hostname:</source>
+        <translation>Nama hos ujian:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Concurrent server checks:</source>
+        <translation>Bilangan pelayan yang diperiksa serentak:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>Proksi Masuk (aplikasi setempat → destinasi)</translation>
     </message>
@@ -3017,7 +3039,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Pengesahan DNSSEC (percayai AD daripada resolver yang disahkan)</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-73"/>
         <source>Application &amp; Background Operation</source>
         <translation>Aplikasi &amp; Operasi Latar Belakang</translation>
     </message>
@@ -3032,7 +3054,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Menutup tetingkap akan mengekalkan 9NS dalam dulang sistem</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+186"/>
         <source>Install Windows Service</source>
         <translation>Pasang Perkhidmatan Windows</translation>
     </message>
@@ -3077,7 +3099,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Tindakan perkhidmatan tidak bergantung pada penyimpanan konfigurasi. Menyahdayakan permulaan automatik membolehkan perkhidmatan dimulakan secara manual dan tidak menghentikannya.</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-185"/>
         <source>Logging</source>
         <translation>Pengelogan</translation>
     </message>
@@ -3097,7 +3119,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>&amp;Fail log:</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-55"/>
         <source>Save Changes</source>
         <translation>Simpan Perubahan</translation>
     </message>
@@ -3267,8 +3289,12 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+10"/>
+        <source>Finish</source>
+        <translation>Selesai</translation>
+    </message>
+    <message>
         <source>Apply &amp; Start</source>
-        <translation>Gunakan &amp; Mulakan</translation>
+        <translation type="vanished">Gunakan &amp; Mulakan</translation>
     </message>
 </context>
 </TS>

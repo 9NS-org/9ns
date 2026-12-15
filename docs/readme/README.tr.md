@@ -20,7 +20,7 @@ Kurulum, yükseltme, katılımsız kurulum, onarım ve kaldırma için [install.
 
 - DoH, DoT, DoQ, DNSCrypt ve ODoH ile şifreli DNS ya da düz DNS kullanın.
 - Sunucular ve havuzlar için yedek sunucuya geçiş, en hızlı sunucu, sırayla seçim veya rastgele seçim yöntemlerinden birini belirleyin.
-- Alan adı kalıbına, sorgu türüne ve ağ arabirimine göre yönlendirin veya engelleyin. Hosts dosyalarını ve engelleme listelerini içe aktarın.
+- Alan adı kalıbına ve sorgu türüne göre yönlendirin veya engelleyin. Hosts dosyalarını ve engelleme listelerini içe aktarın.
 - DNSSEC ile yanıtları doğrulayın ve güvenli, güvensiz, geçersiz veya belirsiz sonuçları görüntüleyin.
 - IPv4 ve IPv6 geri döngü arabirimlerini kullanın, birden çok ağ bağlantısında DNS sızıntılarını azaltın. İzleme işlemi, beklenmedik kapanmalardan sonra ağ bağdaştırıcılarının DNS ayarlarını geri yükleyebilir.
 - Canlı sorgu geçmişinde arama ve filtreleme yapın, ham ve çözümlenmiş paketleri inceleyin ve gecikmeyi ölçün.
@@ -49,6 +49,8 @@ Linux üzerinde [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.sh) b
 ## Yapılandırma
 
 Ayarlar `%ProgramData%\9NS\config.json` dosyasına kaydedilir. İsteğe bağlı proxy ayarlarını da içeren eksiksiz örnek [src/config/config.example.json](../../src/config/config.example.json) dosyasındadır.
+
+İlk çalıştırma sihirbazı yapılandırmayı kaydeder, ardından DNS motorunun başlatılıp başlatılmayacağını sorar. Listenin sonunda kalan, düzenlenebilir bir varsayılan kural ekler. DNS ayarlarından elle yapılan testlerde kullanılacak ana bilgisayar adını ve aynı anda sınanacak sunucu sayısını belirleyebilirsiniz.
 
 Tarayıcı, [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers) projesinin resmî genel çözümleyici ve aktarıcı deposuyla eşitlenir. En fazla 8 MiB boyutundaki Markdown (`.md` veya `.markdown`), CSV ve TXT dosyalarını içe aktarabilirsiniz. Her kayıtta geçerli bir `sdns://` damgası bulunmalıdır.
 

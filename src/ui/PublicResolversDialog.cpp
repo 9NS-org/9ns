@@ -125,6 +125,7 @@ PublicResolversDialog::PublicResolversDialog(Config& config, Services services, 
     };
     loadPool_.setMaxThreadCount(1);
     jobs_ = new ResolverJobs(services_.probe, this);
+    jobs_->setConcurrentChecks(config_.concurrentServerChecks);
     connect(jobs_, &ResolverJobs::pingFinished, this, &PublicResolversDialog::onPingFinished);
     buildUi();
     loadData(false);

@@ -1,12 +1,16 @@
 #include <QtTest/QtTest>
 
+#include <atomic>
+#include <chrono>
 #include <memory>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
 #include "core/Logger.h"
 #include "core/NetworkDnsPolicy.h"
+#include "core/Pool.h"
 #include "core/Resolver.h"
 
 namespace {
@@ -74,6 +78,25 @@ bool Upstream::ping(uint32_t& rttMs, std::string& error) {
     return false;
 }
 
+namespace {
+class SlowPingUpstream : public Upstream {
+public:
+    explicit SlowPingUpstream(const std::string& name) : Upstream(name, "plain") {}
+
+    bool exchange(const dns::Bytes&, dns::Bytes&, std::string& error) override {
+        error = "fake upstream refuses queries";
+        return false;
+    }
+
+    bool ping(uint32_t& rttMs, std::string& error) override {
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
+        rttMs = 0;
+        error = "fake ping failure";
+        return false;
+    }
+};
+} 
+
 class TestResolver : public QObject {
     Q_OBJECT
 
@@ -82,6 +105,26 @@ private slots:
     void bothBlockedFamiliesRejectEveryMode();
     void mixedBlockModesRemainIndependentAcrossFamilies();
     void transientIpv6FailureAllowsIpv4PartialResult();
+    void slowLatencyRefreshDoesNotBlockOtherCallers();
+    void defaultRuleFollowsCurrentServer() {
+        Config config;
+        config.upstreams = {{"one", "plain", "192.0.2.1"}, {"two", "plain", "192.0.2.2"}};
+        RuleConfig fallback;
+        fallback.isDefaultRule = true;
+        fallback.hostnames = {"*"};
+        config.rules.push_back(fallback);
+        Logger logger;
+        for (const auto& up : config.upstreams) {
+            config.defaultTarget = up.name;
+            Resolver resolver(config, logger);
+            std::vector<ResolveEvent> events;
+            resolver.setEventSink([&](const ResolveEvent& e) { events.push_back(e); });
+            std::vector<std::string> addresses;
+            resolver.resolveAddresses("partial.example", "127.0.0.1", addresses);
+            QVERIFY(!events.empty());
+            QCOMPARE(events.front().target, up.name);
+        }
+    }
     void dnssecBogusIpv6FailureDoesNotAllowIpv4Fallback();
     void adapterQueriesSkipCache();
     void networkDnsPolicy();
@@ -348,6 +391,33 @@ void TestResolver::networkDnsPolicy() {
     QCOMPARE(int(p.route("example.org", 1, true)), int(Route::Normal));
     p.captive = false;
     QCOMPARE(int(p.route("example.org", 1, false)), int(Route::Normal));
+}
+
+void TestResolver::slowLatencyRefreshDoesNotBlockOtherCallers() {
+    SlowPingUpstream first("first"), second("second");
+    Pool pool("pool", "fastest", {&first, &second});
+    const dns::Bytes query = makeTestQuery("probe.example");
+
+    std::atomic<long long> refresherMs{0};
+    std::thread refresher([&] {
+        const auto start = std::chrono::steady_clock::now();
+        dns::Bytes response;
+        std::string error, used;
+        pool.exchange(query, response, error, used);
+        refresherMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+                          std::chrono::steady_clock::now() - start).count();
+    });
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    const auto start = std::chrono::steady_clock::now();
+    dns::Bytes response;
+    std::string error, used;
+    pool.exchange(query, response, error, used);
+    const long long lateMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+                                 std::chrono::steady_clock::now() - start).count();
+    refresher.join();
+
+    QVERIFY(refresherMs >= 400);
+    QVERIFY(lateMs < 150);
 }
 
 QTEST_GUILESS_MAIN(TestResolver)

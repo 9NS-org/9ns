@@ -20,7 +20,7 @@ Consultez [install.md](../install/install.fr.md) pour installer, mettre à jour,
 
 - Utilisez le DNS chiffré avec DoH, DoT, DoQ, DNSCrypt ou ODoH, ou le DNS en clair.
 - Sélectionnez les serveurs et les groupes par basculement, par temps de réponse, à tour de rôle ou au hasard.
-- Acheminez ou bloquez les requêtes selon le motif du domaine, le type de requête et l’interface réseau. Importez des fichiers hosts et des listes de blocage.
+- Acheminez ou bloquez les requêtes selon le motif du domaine et le type de requête. Importez des fichiers hosts et des listes de blocage.
 - Vérifiez les réponses avec DNSSEC et distinguez les résultats sécurisés, non sécurisés, invalides et indéterminés.
 - Utilisez le bouclage IPv4 et IPv6 et réduisez les fuites DNS sur les machines à plusieurs interfaces. Un processus de surveillance peut restaurer les paramètres DNS des cartes réseau après un arrêt imprévu.
 - Recherchez et filtrez les requêtes en temps réel, consultez les paquets bruts et décodés et mesurez la latence.
@@ -49,6 +49,8 @@ Sous Linux, [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.sh) const
 ## Configuration
 
 La configuration se trouve dans `%ProgramData%\9NS\config.json`. Pour un exemple complet avec les paramètres facultatifs du proxy, consultez [src/config/config.example.json](../../src/config/config.example.json).
+
+Au premier lancement, l’assistant enregistre la configuration avant de demander s’il faut démarrer le moteur DNS. Il ajoute une règle par défaut modifiable qui reste en fin de liste. Les paramètres DNS permettent de choisir le nom d’hôte des tests manuels et le nombre de serveurs testés simultanément.
 
 Le navigateur se synchronise avec le dépôt officiel des résolveurs et relais publics de [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers). Il accepte les fichiers Markdown (`.md` ou `.markdown`), CSV et TXT de 8 Mio maximum. Chaque entrée doit contenir une empreinte `sdns://` valide.
 

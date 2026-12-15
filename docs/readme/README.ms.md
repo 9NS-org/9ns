@@ -20,7 +20,7 @@ Rujuk [install.md](../install/install.ms.md) untuk pemasangan, naik taraf, pemas
 
 - Gunakan DNS yang disulitkan melalui DoH, DoT, DoQ, DNSCrypt atau ODoH. DNS biasa juga tersedia.
 - Pilih pelayan dan kumpulan mengikut masa respons, secara bergilir atau secara rawak, atau beralih ke pelayan sandaran apabila berlaku kegagalan.
-- Halakan atau sekat domain mengikut corak, jenis pertanyaan dan antara muka rangkaian. Import fail hosts dan senarai sekatan.
+- Halakan atau sekat domain mengikut corak dan jenis pertanyaan. Import fail hosts dan senarai sekatan.
 - Sahkan respons pelayan dengan DNSSEC dan lihat sama ada hasilnya selamat, tidak selamat, tidak sah atau tidak dapat ditentukan.
 - Gunakan gelung balik IPv4 dan IPv6 serta kurangkan kebocoran DNS pada sistem dengan beberapa antara muka rangkaian. Proses pemantau boleh memulihkan tetapan DNS penyesuai selepas aplikasi terhenti secara tiba-tiba.
 - Cari dan tapis sejarah pertanyaan secara langsung, periksa paket mentah dan paket yang dinyahkod serta semak kependaman.
@@ -49,6 +49,8 @@ Pada Linux, skrip [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.sh)
 ## Konfigurasi
 
 Konfigurasi disimpan di `%ProgramData%\9NS\config.json`. Contoh lengkap yang merangkumi tetapan proksi pilihan tersedia dalam [src/config/config.example.json](../../src/config/config.example.json).
+
+Bestari permulaan menyimpan konfigurasi sebelum bertanya sama ada enjin DNS patut dimulakan. Ia menambah peraturan lalai yang boleh disunting dan kekal di hujung senarai. Dalam tetapan DNS, anda boleh menentukan nama hos untuk ujian manual dan bilangan pelayan yang diuji serentak.
 
 Pelayar menyegerakkan senarainya dengan repositori rasmi penyelesai dan geganti awam [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers). Anda boleh mengimport fail Markdown (`.md` atau `.markdown`), CSV dan TXT sehingga 8 MiB. Setiap rekod mesti mengandungi cap `sdns://` yang sah.
 

@@ -5,11 +5,31 @@
 
 #include "core/DnsMessage.h"
 #include "DnsFixtures.h"
+#include "transports/Upstream.h"
 
 class TestDnsMessages : public QObject {
     Q_OBJECT
 
 private slots:
+    void probeQuestion() {
+        struct Capture final : Upstream {
+            Capture() : Upstream("fake", "plain") {}
+            dns::Bytes sent;
+            bool exchange(const dns::Bytes& q, dns::Bytes&, std::string&) override {
+                sent = q;
+                return true;
+            }
+        } u;
+        uint32_t rtt = 0;
+        std::string error;
+        dns::Query parsed;
+        QVERIFY(u.ping(rtt, error) && dns::parseQuery(u.sent, parsed));
+        QCOMPARE(parsed.name, std::string("example.com"));
+        u.setTestHostname("probe.example");
+        QVERIFY(u.ping(rtt, error) && dns::parseQuery(u.sent, parsed));
+        QCOMPARE(parsed.name, std::string("probe.example"));
+        QCOMPARE(parsed.type, dns::kTypeA);
+    }
     void nullIpAAnswerIsWellFormed();
     void nullIpAaaaAnswerIsWellFormed();
     void nullIpForOtherTypesFallsBackToEmptyNoError();

@@ -27,13 +27,13 @@ Configure individual upstream servers, group them into pools, and choose a defau
 - **Round robin:** Distribute requests evenly across healthy members.
 - **Random:** Select among active pool members randomly.
 
-The Servers & Pools interface supports inline upstream tests and pool management.
+The Servers & Pools interface supports inline upstream tests and pool management. Manual tests here, in the server editor, and in the Public Resolvers browser send an A query for **Test hostname**. Set it in **Settings → DNS → Other config** (`test_hostname`; default `example.com`). Use a public DNS name without a trailing dot. **Concurrent server checks** (`concurrent_server_checks`) limits how many browser checks run at once: 10 by default, configurable from 1 to 64. Extra checks queue rather than being skipped. Save settings before testing. Automatic **Fastest** pool checks still use `example.com` and do not use the manual concurrency limit.
 
 ## Rules, hosts files, and filtering
 
-The rules engine evaluates rules in order, using the first matching rule. Patterns support wildcards such as `*.example.com`, `*`, and `ad*.domain.org`; a rule can contain multiple hostnames separated by commas, semicolons, or newlines.
+The rules engine evaluates rules in order, using the first matching rule. Patterns support wildcards such as `*.example.com`, `*`, and `ad*.domain.org`; in the rule editor, separate hostnames with semicolons or newlines.
 
-Rules can be constrained by DNS query type (such as A, AAAA, PTR, or ANY) or network interface. Actions include:
+Rules can be constrained by DNS query type (such as A, AAAA, PTR, or ANY). Interface-bound rules are not supported by the loopback proxy. Actions include:
 
 - **Process:** Route the query to a chosen upstream or pool.
 - **Block:** Return NXDOMAIN, a null IP (`0.0.0.0` or `::`), REFUSED, or silently drop the request.
@@ -41,6 +41,8 @@ Rules can be constrained by DNS query type (such as A, AAAA, PTR, or ANY) or net
 - **Local:** Return a configured static IPv4 or IPv6 address.
 
 Hosts-formatted files and blocklists can be imported into the rules workflow.
+
+Finishing the first-start wizard creates a **Default** rule at the bottom. It initially matches `*` and uses the global default server or pool. You can edit the rule and choose an explicit target, but you cannot delete or move it in the Rules UI. New rules, including those created from the Query Log, are inserted above it. In JSON, the wizard stores `"First start wizard": true` and marks the final rule with `"is_default_rule": true`. For a completed configuration missing a marked rule, 9NS adds one when it loads the file.
 
 ## DNSSEC validation
 

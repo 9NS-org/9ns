@@ -9,6 +9,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QSignalSpy>
+#include <QSemaphore>
 #include <QStyleOptionViewItem>
 #include <QTableWidget>
 
@@ -300,6 +301,38 @@ private slots:
         QVERIFY(legend.contains(QStringLiteral("&lt;50 ms")));
         QVERIFY(legend.contains(QStringLiteral("50–149 ms")));
         QVERIFY(legend.contains(QStringLiteral("≥150 ms")));
+    }
+
+    void boundedServerChecks() {
+        for (int cap : {10, 2}) {
+            Config current = config();
+            if (cap != 10) current.concurrentServerChecks = cap;
+            std::atomic<int> probes{0};
+            QStringList warnings;
+            QSemaphore started, release;
+            std::vector<PublicDnsItem> entries;
+            for (int i = 0; i < 13; ++i) entries.push_back(item(0x02, "host" + std::to_string(i)));
+            auto api = services(entries, probes, warnings);
+            api.probe = [&](const UpstreamConfig&, uint32_t& rtt, std::string&) {
+                started.release();
+                if (!release.tryAcquire(1, 5000)) return false;
+                ++probes;
+                rtt = 7;
+                return true;
+            };
+            PublicResolversDialog dialog(current, api);
+            auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+            QVERIFY(table);
+            QTRY_COMPARE(table->rowCount(), 13);
+            selectRows(table, 0, 12);
+            QVERIFY(QMetaObject::invokeMethod(&dialog, "onPingSelected", Qt::DirectConnection));
+            const bool full = started.tryAcquire(cap, 2000);
+            const bool overflow = started.tryAcquire(1, 150);
+            release.release(13);
+            QVERIFY(full && !overflow);
+            QTRY_COMPARE(probes.load(), 13);
+            QTRY_COMPARE(table->item(12, 5)->text(), QStringLiteral("7 ms"));
+        }
     }
 
     void pingUpdatesOnlyTheSelectedDuplicateRow() {

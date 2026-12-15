@@ -56,6 +56,84 @@ private slots:
     void interfaceBoundRulesAreRejectedByName();
     void interfaceBoundRulesBlockLoadAndSave();
     void generalDnsOptions();
+    void completedWizardRoundTrip() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        const auto p = std::filesystem::path(d.path().toStdWString()) / "config.json";
+        saveConfig(p, defaultConfig());
+        auto j = QJsonDocument::fromJson(QByteArray::fromStdString(readFile(p))).object();
+        QVERIFY(!j.value("First start wizard").toBool());
+        j["First start wizard"] = true;
+        writeFile(p, QJsonDocument(j).toJson().toStdString());
+        auto c = loadConfig(p);
+        QCOMPARE(c.rules.size(), size_t(1));
+        QCOMPARE(c.rules.back().name, std::string("Default"));
+        QVERIFY(c.rules.back().hostnames == std::vector<std::string>{"*"});
+        QCOMPARE(c.rules.back().action, std::string("process"));
+        QVERIFY(c.rules.back().target.empty() && c.rules.back().upstream.empty());
+        c.rules.back().name = "My route";
+        saveConfig(p, c);
+        const auto copy = loadConfig(p);
+        QCOMPARE(copy.rules.size(), size_t(1));
+        QCOMPARE(copy.rules.back().name, std::string("My route"));
+        QVERIFY(QJsonDocument::fromJson(QByteArray::fromStdString(readFile(p))).object()
+                    .value("First start wizard").toBool());
+        c.rules.push_back(c.rules.back());
+        QVERIFY_EXCEPTION_THROWN(validateConfig(c), std::runtime_error);
+        c.rules.resize(1);
+        c.rules.insert(c.rules.begin(), RuleConfig{});
+        c.rules.front().hostnames = {"ordinary.test"};
+        QVERIFY_EXCEPTION_THROWN(validateConfig(c), std::runtime_error);
+    }
+
+    void invalidChecks() {
+        auto c = defaultConfig();
+        for (const auto* host : {"", "a..b", "-abc.test", "a-.test", "https://a", "*", "a b"}) {
+            c.testHostname = host;
+            QVERIFY_EXCEPTION_THROWN(validateConfig(c), std::runtime_error);
+        }
+        c.testHostname = std::string(64, 'x') + ".test";
+        QVERIFY_EXCEPTION_THROWN(validateConfig(c), std::runtime_error);
+        c.testHostname = "probe.example";
+        for (int n : {0, -1, 65}) {
+            c.concurrentServerChecks = n;
+            QVERIFY_EXCEPTION_THROWN(validateConfig(c), std::runtime_error);
+        }
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        const auto p = std::filesystem::path(d.path().toStdWString()) / "config.json";
+        saveConfig(p, defaultConfig());
+        auto obj = QJsonDocument::fromJson(QByteArray::fromStdString(readFile(p))).object();
+        obj.remove("concurrent_server_checks");
+        obj.remove("test_hostname");
+        const auto base = QJsonDocument(obj).toJson(QJsonDocument::Compact).toStdString();
+        writeFile(p, base);
+        QCOMPARE(loadConfig(p).concurrentServerChecks, 10);
+        QCOMPARE(loadConfig(p).testHostname, std::string("example.com"));
+        for (auto n : {"2.5", "4294967297", "true", "0"}) {
+            auto raw = base;
+            raw.insert(1, std::string("\"concurrent_server_checks\":") + n + ",");
+            writeFile(p, raw);
+            QVERIFY_EXCEPTION_THROWN(loadConfig(p), std::runtime_error);
+        }
+    }
+
+    void checkPreferences() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        const auto p = std::filesystem::path(d.path().toStdWString()) / "config.json";
+        saveConfig(p, defaultConfig());
+        auto j = QJsonDocument::fromJson(QByteArray::fromStdString(readFile(p))).object();
+        QCOMPARE(j.value("test_hostname").toString(), QStringLiteral("example.com"));
+        QCOMPARE(j.value("concurrent_server_checks").toInt(), 10);
+        j["test_hostname"] = QStringLiteral("probe.example");
+        j["concurrent_server_checks"] = 3;
+        writeFile(p, QJsonDocument(j).toJson().toStdString());
+        auto c = loadConfig(p);
+        QVERIFY(!sameConfiguration(c, defaultConfig()));
+        saveConfig(p, c);
+        QCOMPARE(QJsonDocument::fromJson(QByteArray::fromStdString(readFile(p))).object(), j);
+    }
 };
 
 void TestConfig::defaultConfigIsValidAndRoundTrips() {

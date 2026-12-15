@@ -29,11 +29,15 @@ Configurez des serveurs amont individuels, regroupez-les en pools et choisissez 
 
 L’interface Serveurs et pools (Servers & Pools) prend en charge les tests d’amont intégrés et la gestion des pools.
 
+Les tests manuels envoient une requête A pour `test_hostname` (`example.com` par défaut). Utilisez un nom public sans point final. Dans le navigateur de résolveurs publics, `concurrent_server_checks` limite le nombre de tests simultanés (10 par défaut, de 1 à 64) ; les autres sont mis en attente. Enregistrez les paramètres DNS avant le test. Ces réglages ne modifient pas les tests automatiques de la stratégie « Le plus rapide ».
+
 ## Règles, fichiers hosts et filtrage
 
-Le moteur de règles évalue les règles dans l’ordre et applique la première règle correspondante. Les motifs prennent en charge les jokers comme `*.example.com`, `*` et `ad*.domain.org` ; une règle peut contenir plusieurs noms d’hôte séparés par des virgules, des points-virgules ou des retours à la ligne.
+Le moteur de règles évalue les règles dans l’ordre et applique la première règle correspondante. Les motifs prennent en charge les jokers comme `*.example.com`, `*` et `ad*.domain.org` ; dans l’éditeur de règles, séparez les noms d’hôte par des points-virgules ou des retours à la ligne.
 
-Les règles peuvent être limitées par type de requête DNS (par exemple A, AAAA, PTR ou ANY) ou par interface réseau. Actions :
+L’assistant de premier lancement ajoute une règle par défaut modifiable. Au départ, elle correspond à `*` et utilise le serveur ou le groupe par défaut. L’interface ne permet ni de la déplacer ni de la supprimer ; les nouvelles règles sont insérées au-dessus.
+
+Les règles peuvent être limitées par type de requête DNS (par exemple A, AAAA, PTR ou ANY). Le proxy de bouclage ne prend pas en charge les règles liées à une interface réseau. Actions :
 
 - **Traiter :** Acheminer la requête vers un amont ou un pool choisi.
 - **Bloquer :** Renvoyer NXDOMAIN, une IP nulle (`0.0.0.0` ou `::`), REFUSED, ou ignorer silencieusement la requête.

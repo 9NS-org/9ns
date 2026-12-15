@@ -78,27 +78,33 @@ bool Pool::exchangeRandom(const dns::Bytes& query, dns::Bytes& response, std::st
 }
 
 void Pool::refreshLatencies() {
-    const auto now = std::chrono::steady_clock::now();
-    if (now - lastLatencyCheck_ < std::chrono::seconds(60)) {
-        return;
+    std::vector<Upstream*> snapshot;
+    {
+        std::lock_guard<std::mutex> lock(latencyMutex_);
+        const auto now = std::chrono::steady_clock::now();
+        if (now - lastLatencyCheck_ < std::chrono::seconds(60)) {
+            return;
+        }
+        lastLatencyCheck_ = now;
+        snapshot = upstreams_;
     }
-    lastLatencyCheck_ = now;
-    for (Upstream* u : upstreams_) {
+    std::unordered_map<std::string, uint32_t> fresh;
+    for (Upstream* u : snapshot) {
         uint32_t rtt = 0;
         std::string err;
-        if (u->ping(rtt, err)) {
-            latencies_[u->name()] = rtt;
-        } else {
-            latencies_[u->name()] = 9999;
-        }
+        fresh[u->name()] = u->ping(rtt, err) ? rtt : 9999;
+    }
+    std::lock_guard<std::mutex> lock(latencyMutex_);
+    for (const auto& [name, rtt] : fresh) {
+        latencies_[name] = rtt;
     }
 }
 
 bool Pool::exchangeFastest(const dns::Bytes& query, dns::Bytes& response, std::string& error, std::string& usedUpstream) {
+    refreshLatencies();
     std::vector<Upstream*> sorted;
     {
         std::lock_guard<std::mutex> lock(latencyMutex_);
-        refreshLatencies();
         sorted = upstreams_;
         std::sort(sorted.begin(), sorted.end(), [this](Upstream* a, Upstream* b) {
             return latencies_[a->name()] < latencies_[b->name()];

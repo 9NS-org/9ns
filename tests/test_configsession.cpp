@@ -39,6 +39,57 @@ class TestConfigSession : public QObject {
 
 private slots:
     void missingFileIsCleanSlate();
+    void wizardCommit() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        const auto root = std::filesystem::path(d.path().toStdWString());
+        const auto p = root / "config.json";
+        QString error;
+        ConfigSession fresh(p);
+        QVERIFY(fresh.needsWizard());
+        QVERIFY(!std::filesystem::exists(p));
+        writeConfig(root, "config.json", kValidOne);
+        ConfigSession s(p);
+        QVERIFY(s.needsWizard());
+        auto bad = defaultConfig();
+        bad.listenPort = 0;
+        QVERIFY(!s.finishWizard(bad, error));
+        QVERIFY(!s.isDirty() && s.needsWizard());
+        QCOMPARE(s.draft().defaultTarget, std::string("a"));
+        QCOMPARE(loadConfig(p).defaultTarget, std::string("a"));
+        QVERIFY2(s.finishWizard(defaultConfig(), error), qPrintable(error));
+        ConfigSession reopened(p);
+        QVERIFY(!reopened.needsWizard());
+        QVERIFY(reopened.saved().firstStartWizard && reopened.saved().rules.back().isDefaultRule);
+        QVERIFY(reopened.finishWizard(defaultConfig(), error));
+        QCOMPARE(loadConfig(p).rules.size(), size_t(1));
+        ConfigSession broken(writeConfig(root, "bad.json", kBrokenNextDns));
+        QVERIFY(!broken.needsWizard() && !broken.finishWizard(defaultConfig(), error));
+        ConfigSession unwritable(root / "absent" / "nested.json");
+        QVERIFY(!unwritable.finishWizard(defaultConfig(), error));
+        QVERIFY(!unwritable.draft().firstStartWizard && !unwritable.isDirty());
+    }
+
+    void exceptionsPrecedeWildcard() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        ConfigSession s(std::filesystem::path(d.path().toStdWString()) / "config.json");
+        QString error;
+        auto c = defaultConfig();
+        c.firstStartWizard = true;
+        ensureDefaultRule(c);
+        QVERIFY(s.finishWizard(c, error));
+        RuleConfig r;
+        r.name = "Default";
+        r.action = "block";
+        r.hostnames = {"deny.test"};
+        s.addRule(r);
+        QVERIFY(s.draft().rules.back().isDefaultRule);
+        QVERIFY(!s.draft().rules.front().isDefaultRule);
+        QVERIFY(s.save(error));
+        QVERIFY(s.reload(error));
+        QCOMPARE(s.draft().rules.front().action, std::string("block"));
+    }
     void validFileLoadsWithoutDirty();
     void failedLoadBlocksWritesAndKeepsDraftUsable();
     void failedLoadSurvivesSaveAttempts();

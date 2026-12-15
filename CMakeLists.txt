@@ -59,12 +59,25 @@ if(NOT TARGET nlohmann_json::nlohmann_json)
     FetchContent_MakeAvailable(nlohmann_json)
 endif()
 
+add_library(ns9_proxy_protocol STATIC src/core/ProxyProtocol.cpp)
+target_include_directories(ns9_proxy_protocol PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+add_library(ns9_dns_wire STATIC src/core/DnsMessage.cpp)
+target_include_directories(ns9_dns_wire PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_definitions(ns9_dns_wire PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(ns9_dns_wire PRIVATE ws2_32)
+
+add_library(ns9_config STATIC
+    src/core/Config.cpp
+    src/transports/Stamp.cpp
+)
+target_include_directories(ns9_config PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(ns9_config PRIVATE nlohmann_json::nlohmann_json)
+
 qt_standard_project_setup()
 
 qt_add_executable(9ns WIN32
     src/core/Cache.cpp
-    src/core/Config.cpp
-    src/core/DnsMessage.cpp
     src/core/DnsSec.cpp
     src/core/Engine.cpp
     src/core/ForwardProxy.cpp
@@ -72,7 +85,6 @@ qt_add_executable(9ns WIN32
     src/core/Pool.cpp
     src/core/ProtectedDirectory.cpp
     src/core/Proxy.cpp
-    src/core/ProxyProtocol.cpp
     src/core/Resolver.cpp
     src/core/RuntimeError.cpp
     src/core/Rules.cpp
@@ -85,8 +97,8 @@ qt_add_executable(9ns WIN32
     src/transports/OdohUpstream.cpp
     src/transports/PlainUpstream.cpp
     src/transports/ProxyTunnel.cpp
-    src/transports/Stamp.cpp
     src/transports/Upstream.cpp
+    src/transports/UpstreamPing.cpp
     src/web/PublicResolversLoader.cpp
     src/ui/ConfigSession.cpp
     src/ui/Donate.cpp
@@ -152,6 +164,9 @@ endif()
 target_compile_definitions(9ns PRIVATE UNICODE _UNICODE NOMINMAX)
 
 target_link_libraries(9ns PRIVATE
+    ns9_proxy_protocol
+    ns9_dns_wire
+    ns9_config
     Qt6::Widgets
     Qt6::Svg
     ${NS9_SODIUM_TARGET}

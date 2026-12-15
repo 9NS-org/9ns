@@ -20,7 +20,7 @@
 
 - 支持 DoH、DoT、DoQ、DNSCrypt 和 ODoH 加密传输，也支持明文 DNS。
 - 可为上游服务器和服务器池选择故障转移、最快响应、轮询或随机策略。
-- 根据域名模式、查询类型和网络接口转发或拦截请求。支持导入 hosts 文件和拦截列表。
+- 根据域名模式和查询类型转发或拦截请求。支持导入 hosts 文件和拦截列表。
 - 使用 DNSSEC 验证上游响应，区分安全、不安全、无效和无法确定四种状态。
 - 支持 IPv4 和 IPv6 双栈回环接口，减少多网卡环境下的 DNS 泄漏。程序意外退出后，监控进程可恢复网卡的 DNS 设置。
 - 实时查看、搜索和筛选查询记录，检查原始数据包、解码结果和响应延迟。
@@ -49,6 +49,8 @@ cmake --build build-win
 ## 配置
 
 配置保存在 `%ProgramData%\9NS\config.json`。包含可选代理设置的完整示例见 [src/config/config.example.json](../../src/config/config.example.json)。
+
+首次启动向导会先保存配置，再询问是否启动 DNS 引擎。向导会在列表末尾添加一条可编辑的默认规则。可在 DNS 设置中指定手动测试使用的主机名，以及同时检测的服务器数量。
 
 解析器浏览器与 [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-resolvers) 官方公共解析器及中继仓库同步。支持导入最大为 8 MiB 的 Markdown（`.md` 或 `.markdown`）、CSV 和 TXT 文件。每条记录必须包含有效的 `sdns://` 标记。
 

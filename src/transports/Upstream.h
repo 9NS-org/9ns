@@ -25,6 +25,7 @@ public:
 
     // Tests reachability and measures round-trip time in milliseconds.
     virtual bool ping(uint32_t& rttMs, std::string& error);
+    void setTestHostname(const std::string& host) { testHostname_ = host; }
 
     const std::string& name() const { return name_; }
     const std::string& type() const { return type_; }
@@ -68,6 +69,7 @@ private:
 
     std::string name_;
     std::string type_;
+    std::string testHostname_ = "example.com";
     bool authenticated_ = false;
     UpstreamProxyConfig upstreamProxy_;
 

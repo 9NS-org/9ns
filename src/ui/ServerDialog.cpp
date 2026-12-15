@@ -14,25 +14,13 @@
 #include <QStringList>
 #include <QVBoxLayout>
 
-#include "transports/Upstream.h"
-#include "ui/ResolverJobs.h"
+#include "ui/ServerProbe.h"
 
-namespace {
-
-ResolverJobs::Probe pingProbe() {
-    return [](const UpstreamConfig& config, uint32_t& rttMs, std::string& error) {
-        auto upstream = Upstream::create(config);
-        return upstream->ping(rttMs, error);
-    };
-}
-
-}  // namespace
-
-ServerDialog::ServerDialog(UpstreamConfig& server, QWidget* parent)
+ServerDialog::ServerDialog(UpstreamConfig& server, QWidget* parent, const std::string& hostname)
     : QDialog(parent), server_(server) {
     setWindowTitle(server_.name.empty() ? tr("Add DNS Server") : tr("Edit DNS Server"));
     resize(480, 420);
-    jobs_ = new ResolverJobs(pingProbe(), this);
+    jobs_ = new ResolverJobs(serverProbe(hostname), this);
     connect(jobs_, &ResolverJobs::pingFinished, this, &ServerDialog::onPingFinished);
     buildUi();
     onTypeChanged(typeCombo_->currentText());

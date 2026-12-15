@@ -101,8 +101,11 @@ bool PingRequestTracker::accept(const PingResult& result, const std::vector<Upst
 
 ResolverJobs::ResolverJobs(Probe probe, QObject* parent)
     : QObject(parent), probe_(std::move(probe)) {
-    // The pool only ever runs our short network probes; keep it small.
-    pool_.setMaxThreadCount(4);
+    setConcurrentChecks(Config{}.concurrentServerChecks);
+}
+
+void ResolverJobs::setConcurrentChecks(int count) {
+    pool_.setMaxThreadCount(std::clamp(count, 1, Config::maxConcurrentChecks));
 }
 
 ResolverJobs::~ResolverJobs() {

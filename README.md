@@ -9,8 +9,8 @@
 **English** · [العربية](docs/readme/README.ar.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [فارسی](docs/readme/README.fa.md) · [Français](docs/readme/README.fr.md) · [हिन्दी](docs/readme/README.hi.md) · [Հայերեն](docs/readme/README.hy.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Bahasa Melayu](docs/readme/README.ms.md) · [Русский](docs/readme/README.ru.md) · [Türkçe](docs/readme/README.tr.md) · [简体中文](docs/readme/README.zh_CN.md)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-blue.svg)](#requirements)
-[![C++](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=c%2B%2B)](#build)
-[![Qt](https://img.shields.io/badge/Qt-6.5%2B-41CD52.svg?logo=qt)](#build)
+[![C++](https://img.shields.io/badge/C%2B%2B-26-00599C.svg?logo=c%2B%2B)](#build)
+[![Qt](https://img.shields.io/badge/Qt-6.12.1-41CD52.svg?logo=qt)](#build)
 [![Protocols](https://img.shields.io/badge/Protocols-DoH%20%7C%20DoT%20%7C%20DoQ%20%7C%20ODoH%20%7C%20DNSCrypt-purple.svg)](#features)
 [![License](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
@@ -26,7 +26,7 @@ For installation, upgrades, unattended setup, repair, and removal, see the **[In
 
 - **Encrypted DNS:** DNS over HTTPS (DoH), DNS over TLS (DoT), DNS over QUIC (DoQ), DNSCrypt, and Oblivious DoH (ODoH); plain DNS is also available.
 - **Resolver selection:** Configure upstream servers and pools using failover, fastest-server, round-robin, or random selection.
-- **Rules and filtering:** Route or block domains by pattern, query type, and network interface; import hosts-formatted files and blocklists.
+- **Rules and filtering:** Route or block domains by pattern and query type; import hosts-formatted files and blocklists.
 - **DNSSEC:** Validate secure upstream responses and report secure, insecure, bogus, or indeterminate results.
 - **Privacy controls:** Dual-stack loopback, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown.
 - **Query tools:** Browse live query history, inspect decoded and raw packet details, search and filter results, and review latency.
@@ -56,9 +56,13 @@ On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) builds the 
 
 The application configuration is stored at `%ProgramData%\9NS\config.json`. Optional proxy settings and a complete example are documented in [`src/config/config.example.json`](src/config/config.example.json).
 
-### DNS behavior options
+### First start and DNS settings
 
-The DNS behavior section in Settings → DNS includes an opt-in DNS cache setting. The other three DNS behavior settings are unavailable in the UI in this release; their existing values are preserved in `config.json`. All four values default to `false`:
+Finish the first-start wizard to save `"First start wizard": true` in `config.json`. Cancel leaves the file unchanged and the wizard returns on the next launch. If you already have a configuration without this marker, 9NS asks before replacing it. Saving and starting the engine are separate choices. The wizard adds an editable **Default** rule that starts as a catch-all (`*`) and uses the current default server or pool. It stays last and cannot be deleted in the Rules UI; new rules go above it.
+
+In **Settings → DNS → Other config**, **Test hostname** (`test_hostname`) defaults to `example.com`. The servers you test receive this name, so choose a public hostname. **Concurrent server checks** (`concurrent_server_checks`) defaults to 10 (range 1–64). In the Public Resolvers browser, checks above that limit wait for a free slot. Save before starting new manual tests; these settings do not control automatic Fastest-pool checks.
+
+This section also includes an opt-in DNS cache setting. The other three checkboxes are unavailable in this release; their existing values are preserved in `config.json`. All four values default to `false`:
 
 - `clear_dns_cache_on_change` clears the running desktop resolver's reply cache and attempts to clear the Windows DNS client cache after a changed configuration is saved, imported, or reloaded. Draft edits, failed writes, and saves that change nothing do not clear either cache. The Windows service has its own cache and reads saved settings on restart.
 - `intercept_injected_dns` is saved for future driver integration. It does not enable interception in this release.

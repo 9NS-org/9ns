@@ -97,7 +97,9 @@ void RulesPage::setRules(const std::vector<RuleConfig>& rules) {
     ruleTable_->setRowCount(static_cast<int>(rules.size()));
     for (int i = 0; i < static_cast<int>(rules.size()); ++i) {
         const RuleConfig& r = rules[static_cast<size_t>(i)];
-        ruleTable_->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(r.name)));
+        auto* name = new QTableWidgetItem(QString::fromStdString(r.name));
+        name->setData(Qt::UserRole, r.isDefaultRule);
+        ruleTable_->setItem(i, 0, name);
         QStringList hosts;
         for (const auto& h : r.hostnames) hosts << QString::fromStdString(h);
         if (hosts.isEmpty() && !r.pattern.empty()) hosts << QString::fromStdString(r.pattern);
@@ -107,6 +109,8 @@ void RulesPage::setRules(const std::vector<RuleConfig>& rules) {
         ruleTable_->setItem(i, 1, hostsItem);
         ruleTable_->setItem(i, 2, new QTableWidgetItem(actionLabel(r.action)));
         QString details = QString::fromStdString(!r.target.empty() ? r.target : r.upstream);
+        if (r.isDefaultRule && details.isEmpty() && (r.action == "process" || r.action == "forward"))
+            details = tr("Default");
         if (r.action == "block") details = blockModeLabel(r.blockMode);
         if (r.action == "local") details = QString::fromStdString(r.localIp);
         ruleTable_->setItem(i, 3, new QTableWidgetItem(details));
@@ -129,9 +133,14 @@ void RulesPage::selectRow(int row) {
 
 void RulesPage::updateActionState() {
     const int row = selectedRow();
-    const bool hasSelection = row >= 0;
-    editButton_->setEnabled(hasSelection);
-    deleteButton_->setEnabled(hasSelection);
-    upButton_->setEnabled(hasSelection && row > 0);
-    downButton_->setEnabled(hasSelection && row + 1 < ruleTable_->rowCount());
+    const auto movable = [this](int i) {
+        auto* item = ruleTable_->item(i, 0);
+        return item && !item->data(Qt::UserRole).toBool();
+    };
+    const bool selected = row >= 0 && row < ruleTable_->rowCount();
+    const bool ordinary = selected && movable(row);
+    editButton_->setEnabled(selected);
+    deleteButton_->setEnabled(ordinary);
+    upButton_->setEnabled(ordinary && row > 0 && movable(row - 1));
+    downButton_->setEnabled(ordinary && row + 1 < ruleTable_->rowCount() && movable(row + 1));
 }

@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.fr.md)
 
-Ce guide concerne `9NS-Setup-1.4.2.exe`, le programme Windows natif pour tous les utilisateurs. Le script facultatif Inno Setup dispose de son propre assistant et de ses propres options.
+Ce guide concerne `9NS-Setup-1.4.8.exe`, le programme Windows natif pour tous les utilisateurs. Le script facultatif Inno Setup dispose de son propre assistant et de ses propres options.
 
 ## Prérequis
 
@@ -16,9 +16,11 @@ Le programme vérifie Windows et x64, la présence de `tar.exe` fourni par Windo
 
 ## Installation
 
-1. Lancez `9NS-Setup-1.4.2.exe` et lisez la licence.
+1. Lancez `9NS-Setup-1.4.8.exe` et lisez la licence.
 2. Choisissez **Typical** pour les réglages par défaut ou **Custom** pour sélectionner le dossier et les composants.
 3. Vérifiez vos choix et patientez. L’application démarre uniquement si vous cliquez sur **Finish** avec l’option de lancement activée.
+
+L’assistant de premier lancement de l’application est distinct du programme d’installation. Terminez-le pour enregistrer la configuration, puis choisissez de démarrer ou non le moteur DNS. Une annulation laisse le fichier intact. L’application demande confirmation avant de remplacer une ancienne configuration qui n’indique pas que l’assistant a été terminé.
 
 Une première installation crée par défaut des raccourcis sur le Bureau et dans le menu Démarrer. Le service et le pilote sont facultatifs et décochés. Le pilote nécessite une version signée compatible ou un poste de test configuré.
 
@@ -41,7 +43,7 @@ Le programme ne démarre pas le service, ne redémarre pas Windows, n’active p
 Ouvrez PowerShell en tant qu’administrateur. Pour installer avec `/silent`, ajoutez `/acceptlicense`. Le contrôle UAC reste actif et l’application ne démarre jamais, même avec `/launch=yes`.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.2.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

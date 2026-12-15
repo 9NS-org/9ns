@@ -29,11 +29,15 @@ Konfigurieren Sie einzelne Upstream-Server, gruppieren Sie sie in Pools und wäh
 
 Die Oberfläche „Server & Pools“ unterstützt Inline-Upstream-Tests und Pool-Verwaltung.
 
+Manuelle Tests senden eine A-Abfrage für `test_hostname` (standardmäßig `example.com`). Verwenden Sie einen öffentlichen Namen ohne abschließenden Punkt. Beim Prüfen öffentlicher Resolver begrenzt `concurrent_server_checks` die gleichzeitigen Tests (Standard 10, Bereich 1–64); weitere Tests warten. Speichern Sie die DNS-Einstellungen vor dem Test. Beide Einstellungen ändern die automatischen Tests der Pool-Strategie „Schnellster“ nicht.
+
 ## Regeln, Hosts-Dateien und Filterung
 
-Die Regel-Engine wertet Regeln der Reihe nach aus und verwendet die erste passende Regel. Muster unterstützen Platzhalter wie `*.example.com`, `*` und `ad*.domain.org`; eine Regel kann mehrere Hostnamen getrennt durch Kommas, Semikolons oder Zeilenumbrüche enthalten.
+Die Regel-Engine wertet Regeln der Reihe nach aus und verwendet die erste passende Regel. Muster unterstützen Platzhalter wie `*.example.com`, `*` und `ad*.domain.org`; im Regeleditor trennen Sie Hostnamen durch Semikolons oder Zeilenumbrüche.
 
-Regeln können nach DNS-Abfragetyp (z. B. A, AAAA, PTR oder ANY) oder Netzwerkschnittstelle eingeschränkt werden. Aktionen:
+Der Assistent für den ersten Start fügt eine bearbeitbare Standardregel hinzu. Sie greift zunächst für `*` und verwendet den Standardserver oder -pool. Die Regel lässt sich in der Oberfläche weder verschieben noch löschen; neue Regeln werden darüber eingefügt.
+
+Regeln können nach DNS-Abfragetyp (z. B. A, AAAA, PTR oder ANY) eingeschränkt werden. Der Loopback-Proxy unterstützt keine an Netzwerkschnittstellen gebundenen Regeln. Aktionen:
 
 - **Verarbeiten:** Die Anfrage an einen gewählten Upstream oder Pool weiterleiten.
 - **Blockieren:** NXDOMAIN, eine Null-IP (`0.0.0.0` oder `::`), REFUSED zurückgeben oder die Anfrage still verwerfen.
