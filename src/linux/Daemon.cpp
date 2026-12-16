@@ -8,9 +8,11 @@
 #include <QString>
 
 #include <systemd/sd-daemon.h>
+#include <systemd/sd-login.h>
 
 #include <csignal>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <pthread.h>
@@ -27,6 +29,15 @@ int usage() {
 
 bool isRoot() {
     return geteuid() == 0;
+}
+bool serviceCredential(const std::filesystem::path& path) {
+    const char* directory = std::getenv("CREDENTIALS_DIRECTORY");
+    if (!directory || path != std::filesystem::path(directory) / "config.json") return false;
+    char* unit = nullptr;
+    if (sd_pid_get_unit(0, &unit) < 0) return false;
+    const bool managed = unit && std::strcmp(unit, "9ns.service") == 0;
+    std::free(unit);
+    return managed;
 }
 
 }  // namespace
@@ -60,8 +71,8 @@ int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
     Logger logger;
     try {
-        const Config config = loadConfig(configPath);
-        checkLinuxProfile(config, isRoot());
+        Config config = loadConfig(configPath);
+        checkLinuxProfile(config, isRoot() || serviceCredential(configPath));
         if (mode == "--check") {
             Resolver checked(config, logger);
             std::puts("configuration OK");
@@ -70,6 +81,7 @@ int main(int argc, char** argv) {
 
         std::signal(SIGPIPE, SIG_IGN);
         Engine engine(logger, (configPath.parent_path() / "dns-backup.json").native());
+        config.systemDns = false;  // Host routing belongs exclusively to 9ns-dns.service.
         engine.start(config);
         sd_notify(0, "READY=1");
 

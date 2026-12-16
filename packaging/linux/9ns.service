@@ -1,7 +1,6 @@
 [Unit]
 Description=9NS local DNS resolver
 After=network.target nss-lookup.target
-Wants=9ns-dns.service
 
 [Service]
 Type=notify
