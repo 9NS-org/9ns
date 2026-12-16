@@ -89,7 +89,7 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     upstreamTable_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::ResizeToContents);
     upstreamTable_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
     upstreamTable_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    upstreamTable_->setSelectionMode(QAbstractItemView::SingleSelection);
+    upstreamTable_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     upstreamTable_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     upstreamTable_->setAccessibleName(tr("Upstream servers"));
     connect(upstreamTable_, &QTableWidget::itemSelectionChanged, this, &ServersPoolsPage::updateActionState);
@@ -135,7 +135,7 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     poolTable_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     poolTable_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
     poolTable_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    poolTable_->setSelectionMode(QAbstractItemView::SingleSelection);
+    poolTable_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     poolTable_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     poolTable_->setAccessibleName(tr("Server pools"));
     connect(poolTable_, &QTableWidget::itemSelectionChanged, this, &ServersPoolsPage::updateActionState);
@@ -234,7 +234,10 @@ int ServersPoolsPage::selectedPoolRow() const {
 void ServersPoolsPage::selectUpstreamRow(int row) {
     row = visualRow(upstreamTable_, row);
     if (row >= 0 && row < upstreamTable_->rowCount()) {
-        upstreamTable_->selectRow(row);
+        const auto index = upstreamTable_->model()->index(row, 0);
+        upstreamTable_->selectionModel()->select(
+            index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        upstreamTable_->selectionModel()->setCurrentIndex(index, QItemSelectionModel::NoUpdate);
     }
 }
 

@@ -353,6 +353,7 @@ private slots:
     void defaultTargetPopulationIsSilent();
     void serverAndPoolSelectionActions();
     void sortedRoutingRows();
+    void selectAllRoutingRows();
     void overviewLatencyTransitions();
     void systemLogAppendAndClear();
     void dnsBehaviorInDnsTab();
@@ -1115,6 +1116,31 @@ void TestSettingsPages::sortedRoutingRows() {
     page.setUpstreams({servers[1], servers[0]});
     QCOMPARE(u->item(0, 2)->text(), QStringLiteral("192.0.2.1"));
     QCOMPARE(page.selectedUpstreamRow(), 1);
+}
+
+void TestSettingsPages::selectAllRoutingRows() {
+    ServersPoolsPage page;
+    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
+    page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
+    page.show();
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* p = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(u && p);
+    for (auto* t : {u, p}) {
+        t->setFocus();
+        t->selectRow(0);
+        QTest::keyClick(t, Qt::Key_A, Qt::ControlModifier);
+        QCOMPARE(t->selectionModel()->selectedRows().size(), 2);
+        QCOMPARE(t == u ? page.selectedUpstreamRow() : page.selectedPoolRow(), -1);
+        QVERIFY(!button(*t->parentWidget(), "Delete")->isEnabled());
+        QVERIFY(!button(*t->parentWidget(), QString::fromUtf8("Edit…"))->isEnabled());
+        if (t == u) {
+            QVERIFY(!button(*t->parentWidget(), "Test")->isEnabled());
+            QVERIFY(p->selectionModel()->selectedRows().isEmpty());
+        }
+        t->clearSelection();
+        QCOMPARE(t == u ? page.selectedUpstreamRow() : page.selectedPoolRow(), -1);
+    }
 }
 
 void TestSettingsPages::overviewLatencyTransitions() {
