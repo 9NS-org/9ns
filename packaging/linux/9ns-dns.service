@@ -1,13 +1,14 @@
 [Unit]
 Description=Point system DNS at the 9NS resolver
 After=9ns.service
-Requires=9ns.service
+BindsTo=9ns.service
+PartOf=9ns.service
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/libexec/9ns/9ns-dns start
-ExecStop=/usr/libexec/9ns/9ns-dns stop
+ExecStopPost=/usr/libexec/9ns/9ns-dns stop
 TimeoutStartSec=20
 TimeoutStopSec=20
 
