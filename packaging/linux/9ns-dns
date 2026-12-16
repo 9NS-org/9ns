@@ -4,12 +4,16 @@
 
 import json
 import os
+import stat
 import sys
 import tempfile
 from pathlib import Path
 
 OWNED = Path("/etc/9ns/dns-override.conf")
 RESOLV = Path("/etc/resolv.conf")
+SAVED = OWNED.with_name("resolv.original")
+CONFIG = Path("/etc/9ns/config.json")
+NSS = Path("/etc/nsswitch.conf")
 MARKER = "# managed by 9ns-dns\n"
 
 
@@ -21,38 +25,96 @@ def payload():
     )
 
 
+def present(path):
+    return os.path.lexists(path)
+
+
+def same_entry(a, b):
+    return present(a) and present(b) and os.path.samestat(a.lstat(), b.lstat())
+
+
+def valid_override():
+    return (present(OWNED) and stat.S_ISREG(OWNED.lstat().st_mode)
+            and OWNED.read_bytes() == payload().encode("utf-8"))
+
+
 def restore():
-    if not OWNED.exists():
-        return
-    try:
-        if OWNED.read_text(encoding="utf-8") != payload():
-            raise RuntimeError("9ns-dns override was modified externally")
+    if not present(SAVED):
+        if not present(OWNED):
+            return
+        if not valid_override() or same_entry(RESOLV, OWNED) or (
+                RESOLV.is_symlink() and os.readlink(RESOLV) == str(OWNED)):
+            raise RuntimeError("cannot prove original resolver ownership")
         OWNED.unlink()
-        if RESOLV.is_symlink() and os.readlink(RESOLV) == str(OWNED):
-            RESOLV.unlink()
-    except OSError as error:
-        raise RuntimeError("cannot remove the 9NS DNS override") from error
+        return
+    if same_entry(RESOLV, SAVED):
+        if present(OWNED) and not valid_override():
+            raise RuntimeError("foreign override; retaining backup")
+        SAVED.unlink()
+    elif valid_override() and same_entry(RESOLV, OWNED):
+        os.replace(SAVED, RESOLV)
+    else:
+        raise RuntimeError("resolver changed externally; retaining backup")
+    OWNED.unlink(missing_ok=True)
 
 
 def apply_override():
+    if present(SAVED) and same_entry(RESOLV, OWNED) and valid_override():
+        return
     restore()
-    OWNED.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=OWNED.parent, delete=False
-    ) as handle:
-        handle.write(payload())
-        handle.flush()
-        os.fsync(handle.fileno())
-        temporary = handle.name
-    os.chmod(temporary, 0o644)
-    os.replace(temporary, OWNED)
+    if not RESOLV.is_file() or not (RESOLV.is_symlink() or stat.S_ISREG(RESOLV.lstat().st_mode)):
+        raise RuntimeError("missing or unsupported resolv.conf")
+    OWNED.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    os.link(RESOLV, SAVED, follow_symlinks=False)
+    try:
+        with tempfile.TemporaryDirectory(dir=RESOLV.parent, prefix=".9ns-") as directory:
+            candidate = Path(directory) / "resolver"
+            with candidate.open("xb") as handle:
+                handle.write(payload().encode("utf-8"))
+                handle.flush()
+                os.fchmod(handle.fileno(), 0o644)
+                os.fsync(handle.fileno())
+            os.link(candidate, OWNED)
+            if not same_entry(RESOLV, SAVED):
+                raise RuntimeError("resolver changed while preparing override")
+            os.replace(candidate, RESOLV)
+    except BaseException:
+        if same_entry(RESOLV, SAVED):
+            restore()
+        raise
 
 
 def start():
-    config = json.loads(Path("/etc/9ns/config.json").read_text(encoding="utf-8"))
-    if not config.get("system_dns", False):
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    if config.get("system_dns", False) is not True:
+        restore()
         return
+    if config.get("listen_port", 53) != 53:
+        raise RuntimeError("system DNS needs listen_port 53")
+    lines = NSS.read_text(encoding="utf-8").splitlines()
+    hosts = next((line.split("#", 1)[0].split()[1:] for line in lines
+                  if line.lstrip().startswith("hosts:")), [])
+    if "dns" not in hosts or "resolve" in hosts[:hosts.index("dns")]:
+        raise RuntimeError("host resolver does not use resolv.conf first; refusing override")
     apply_override()
+
+
+def dispatch(action):
+    import fcntl  
+    if action == "stop" and not OWNED.parent.exists():
+        return
+    fd = os.open(OWNED.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if info.st_uid != 0 or info.st_mode & 0o022:
+            raise RuntimeError("unsafe /etc/9ns ownership or permissions")
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        if action == "start":
+            start()
+        else:
+            restore()
+    finally:
+        os.close(fd)
 
 
 def main():
@@ -63,10 +125,7 @@ def main():
         print("usage: 9ns-dns start|stop", file=sys.stderr)
         return 2
     try:
-        if sys.argv[1] == "start":
-            start()
-        else:
-            restore()
+        dispatch(sys.argv[1])
     except (OSError, ValueError, RuntimeError) as error:
         print(f"9ns-dns: {error}", file=sys.stderr)
         return 1
