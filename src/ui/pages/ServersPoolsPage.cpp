@@ -5,12 +5,58 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QItemSelectionModel>
 #include <QLabel>
 #include <QPushButton>
+#include <QSet>
+#include <QSignalBlocker>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
 #include "ui/Theme.h"
+
+namespace {
+int sourceRow(QTableWidget* table) {
+    const auto rows = table->selectionModel()->selectedRows();
+    return rows.size() == 1 ? rows.front().data(Qt::UserRole).toInt() : -1;
+}
+
+int visualRow(QTableWidget* table, int source) {
+    for (int i = 0; i < table->rowCount(); ++i) {
+        auto* name = table->item(i, 0);
+        if (name && name->data(Qt::UserRole).toInt() == source) return i;
+    }
+    return -1;
+}
+
+QSet<QString> beginRows(QTableWidget* table) {
+    QSet<QString> selected;
+    for (const auto& index : table->selectionModel()->selectedRows()) selected.insert(index.data().toString());
+    table->setSortingEnabled(false);
+    table->setRowCount(0);
+    return selected;
+}
+
+void finishRows(QTableWidget* table, const QSet<QString>& selected) {
+    for (int i = 0; i < table->rowCount(); ++i) table->item(i, 0)->setData(Qt::UserRole, i);
+    table->setSortingEnabled(true);
+    for (int i = 0; i < table->rowCount(); ++i) {
+        if (selected.contains(table->item(i, 0)->text()))
+            table->selectionModel()->select(table->model()->index(i, 0),
+                QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    }
+}
+class PortItem final : public QTableWidgetItem {
+public:
+    PortItem(int port, const QString& label) : QTableWidgetItem(label), port_(port) {}
+    bool operator<(const QTableWidgetItem& other) const override {
+        return port_ < static_cast<const PortItem&>(other).port_;
+    }
+private:
+    int port_;
+};
+
+}  // namespace
 
 ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     auto* root = new QVBoxLayout(this);
@@ -36,6 +82,7 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     auto* upstreamLayout = new QVBoxLayout(upstreamBox);
     upstreamTable_ = new QTableWidget(0, 5, upstreamBox);
     upstreamTable_->setHorizontalHeaderLabels({tr("Name"), tr("Protocol"), tr("Address"), tr("Port"), tr("Status")});
+    upstreamTable_->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
     upstreamTable_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     upstreamTable_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     upstreamTable_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
@@ -46,8 +93,8 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     upstreamTable_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     upstreamTable_->setAccessibleName(tr("Upstream servers"));
     connect(upstreamTable_, &QTableWidget::itemSelectionChanged, this, &ServersPoolsPage::updateActionState);
-    connect(upstreamTable_, &QTableWidget::cellDoubleClicked, this, [this](int row, int) {
-        emit editUpstreamRequested(row);
+    connect(upstreamTable_, &QTableWidget::cellDoubleClicked, this, [this](int, int) {
+        if (selectedUpstreamRow() >= 0) emit editUpstreamRequested(selectedUpstreamRow());
     });
     upstreamLayout->addWidget(upstreamTable_);
 
@@ -83,6 +130,7 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     auto* poolLayout = new QVBoxLayout(poolBox);
     poolTable_ = new QTableWidget(0, 3, poolBox);
     poolTable_->setHorizontalHeaderLabels({tr("Name"), tr("Strategy"), tr("Members")});
+    poolTable_->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
     poolTable_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     poolTable_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     poolTable_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
@@ -91,8 +139,8 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     poolTable_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     poolTable_->setAccessibleName(tr("Server pools"));
     connect(poolTable_, &QTableWidget::itemSelectionChanged, this, &ServersPoolsPage::updateActionState);
-    connect(poolTable_, &QTableWidget::cellDoubleClicked, this, [this](int row, int) {
-        emit editPoolRequested(row);
+    connect(poolTable_, &QTableWidget::cellDoubleClicked, this, [this](int, int) {
+        if (selectedPoolRow() >= 0) emit editPoolRequested(selectedPoolRow());
     });
     poolLayout->addWidget(poolTable_);
 
@@ -118,25 +166,25 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
 }
 
 void ServersPoolsPage::setUpstreams(const std::vector<UpstreamConfig>& upstreams) {
-    const int selected = selectedUpstreamRow();
+    const QSignalBlocker block(upstreamTable_);
+    const auto selected = beginRows(upstreamTable_);
     upstreamTable_->setRowCount(static_cast<int>(upstreams.size()));
     for (int i = 0; i < static_cast<int>(upstreams.size()); ++i) {
         const UpstreamConfig& up = upstreams[static_cast<size_t>(i)];
         upstreamTable_->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(up.name)));
         upstreamTable_->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(up.type)));
         upstreamTable_->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(up.address)));
-        upstreamTable_->setItem(i, 3, new QTableWidgetItem(up.port != 0 ? QString::number(up.port) : tr("Default")));
+        upstreamTable_->setItem(i, 3, new PortItem(up.port, up.port != 0 ? QString::number(up.port) : tr("Default")));
         upstreamTable_->setItem(
             i, 4, new QTableWidgetItem(QCoreApplication::translate("OverviewPage", "Not tested")));
     }
-    if (selected >= 0 && selected < upstreamTable_->rowCount()) {
-        upstreamTable_->selectRow(selected);
-    }
+    finishRows(upstreamTable_, selected);
     updateActionState();
 }
 
 void ServersPoolsPage::setPools(const std::vector<PoolConfig>& pools) {
-    const int selected = selectedPoolRow();
+    const QSignalBlocker block(poolTable_);
+    const auto selected = beginRows(poolTable_);
     poolTable_->setRowCount(static_cast<int>(pools.size()));
     for (int i = 0; i < static_cast<int>(pools.size()); ++i) {
         const PoolConfig& p = pools[static_cast<size_t>(i)];
@@ -155,9 +203,7 @@ void ServersPoolsPage::setPools(const std::vector<PoolConfig>& pools) {
         for (const auto& s : p.servers) members << QString::fromStdString(s);
         poolTable_->setItem(i, 2, new QTableWidgetItem(members.join(QStringLiteral(", "))));
     }
-    if (selected >= 0 && selected < poolTable_->rowCount()) {
-        poolTable_->selectRow(selected);
-    }
+    finishRows(poolTable_, selected);
     updateActionState();
 }
 
@@ -178,20 +224,22 @@ std::string ServersPoolsPage::defaultTarget() const {
 }
 
 int ServersPoolsPage::selectedUpstreamRow() const {
-    return upstreamTable_->currentRow();
+    return sourceRow(upstreamTable_);
 }
 
 int ServersPoolsPage::selectedPoolRow() const {
-    return poolTable_->currentRow();
+    return sourceRow(poolTable_);
 }
 
 void ServersPoolsPage::selectUpstreamRow(int row) {
+    row = visualRow(upstreamTable_, row);
     if (row >= 0 && row < upstreamTable_->rowCount()) {
         upstreamTable_->selectRow(row);
     }
 }
 
 void ServersPoolsPage::setUpstreamStatus(int row, const QString& text, bool isFailure) {
+    row = visualRow(upstreamTable_, row);
     if (row < 0 || row >= upstreamTable_->rowCount()) return;
     auto* item = new QTableWidgetItem(text);
     item->setForeground(isFailure ? Theme::danger() : Theme::success());

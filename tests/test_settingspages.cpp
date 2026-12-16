@@ -17,6 +17,7 @@
 #include <QSizePolicy>
 #include <QSignalSpy>
 #include <QStatusBar>
+#include <QItemSelectionModel>
 #include <QTableWidget>
 #include <QTabWidget>
 #include <QSettings>
@@ -351,6 +352,7 @@ private slots:
     void footerForwardProxyStatusShowsBothStates();
     void defaultTargetPopulationIsSilent();
     void serverAndPoolSelectionActions();
+    void sortedRoutingRows();
     void overviewLatencyTransitions();
     void systemLogAppendAndClear();
     void dnsBehaviorInDnsTab();
@@ -1086,6 +1088,33 @@ void TestSettingsPages::serverAndPoolSelectionActions() {
     page.setPools({});
     QVERIFY(!editUpstream->isEnabled() && !deleteUpstream->isEnabled() && !test->isEnabled());
     QVERIFY(!editPool->isEnabled() && !deletePool->isEnabled());
+}
+
+void TestSettingsPages::sortedRoutingRows() {
+    ServersPoolsPage page;
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* p = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(u && p);
+    const std::vector<UpstreamConfig> servers{{"z", "plain", "192.0.2.1", "", 53},
+                                              {"a", "plain", "192.0.2.2", "", 443}};
+    page.setUpstreams(servers);
+    page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
+    for (auto* t : {u, p}) {
+        QVERIFY(t->isSortingEnabled());
+        t->sortItems(0, Qt::AscendingOrder);
+        t->selectRow(0);
+    }
+    QCOMPARE(page.selectedUpstreamRow(), 1);
+    QCOMPARE(page.selectedPoolRow(), 1);
+    page.setUpstreamStatus(1, "7 ms", false);
+    QCOMPARE(u->item(0, 4)->text(), QStringLiteral("7 ms"));
+    page.selectUpstreamRow(0);
+    QCOMPARE(u->selectionModel()->selectedRows().first().row(), 1);
+    u->sortItems(3, Qt::AscendingOrder);
+    QCOMPARE(u->item(0, 0)->text(), QStringLiteral("z"));
+    page.setUpstreams({servers[1], servers[0]});
+    QCOMPARE(u->item(0, 2)->text(), QStringLiteral("192.0.2.1"));
+    QCOMPARE(page.selectedUpstreamRow(), 1);
 }
 
 void TestSettingsPages::overviewLatencyTransitions() {
