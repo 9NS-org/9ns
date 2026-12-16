@@ -18,6 +18,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <unistd.h>
 
 int main(int argc, char** argv) {
     if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
@@ -59,7 +60,7 @@ int main(int argc, char** argv) {
     Theme::apply(app);
 
     Logger logger;
-    Engine engine(logger, std::filesystem::path(dataDir.toStdString()) / "dns-backup.json");
+    Engine engine(logger, (std::filesystem::path(dataDir.toStdString()) / "dns-backup.json").native());
     MainWindow window(logger, engine, std::filesystem::path(dataDir.toStdString()) / "config.json");
     window.show();
     return app.exec();

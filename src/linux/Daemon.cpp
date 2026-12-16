@@ -58,7 +58,7 @@ int main(int argc, char** argv) {
         }
 
         std::signal(SIGPIPE, SIG_IGN);
-        Engine engine(logger, configPath.parent_path() / "dns-backup.json");
+        Engine engine(logger, (configPath.parent_path() / "dns-backup.json").native());
         engine.start(config);
         sd_notify(0, "READY=1");
 
