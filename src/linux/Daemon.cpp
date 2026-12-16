@@ -45,6 +45,17 @@ int main(int argc, char** argv) {
         std::fputs("9nsd: configuration file not found\n", stderr);
         return 1;
     }
+    sigset_t waitSet{};
+    if (mode == "--serve") {
+        sigemptyset(&waitSet);
+        sigaddset(&waitSet, SIGTERM);
+        sigaddset(&waitSet, SIGINT);
+        const int maskResult = pthread_sigmask(SIG_BLOCK, &waitSet, nullptr);
+        if (maskResult != 0) {
+            std::fprintf(stderr, "9nsd: pthread_sigmask: %s\n", std::strerror(maskResult));
+            return 1;
+        }
+    }
 
     QCoreApplication app(argc, argv);
     Logger logger;
@@ -62,16 +73,14 @@ int main(int argc, char** argv) {
         engine.start(config);
         sd_notify(0, "READY=1");
 
-        sigset_t waitSet;
-        sigemptyset(&waitSet);
-        sigaddset(&waitSet, SIGTERM);
-        sigaddset(&waitSet, SIGINT);
-        pthread_sigmask(SIG_BLOCK, &waitSet, nullptr);
         int received = 0;
-        sigwait(&waitSet, &received);
-
+        const int waitResult = sigwait(&waitSet, &received);
         sd_notify(0, "STOPPING=1");
         engine.stop();
+        if (waitResult != 0) {
+            std::fprintf(stderr, "9nsd: sigwait: %s\n", std::strerror(waitResult));
+            return 1;
+        }
         return 0;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "9nsd: %s\n", error.what());

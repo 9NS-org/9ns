@@ -62,6 +62,11 @@ if(NOT WIN32)
     ns9_core_test(test_linuxtrust)
     target_link_libraries(test_linuxtrust PRIVATE OpenSSL::SSL OpenSSL::Crypto)
 
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME test_daemon_shutdown COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_daemon_shutdown.py $<TARGET_FILE:9nsd>)
+    set_tests_properties(test_daemon_shutdown PROPERTIES TIMEOUT 40)
+
     ns9_core_test(test_linuxhttp)
     target_link_libraries(test_linuxhttp PRIVATE Qt6::Network PkgConfig::CURL9)
 
