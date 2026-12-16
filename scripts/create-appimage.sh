@@ -79,6 +79,7 @@ rsvg-convert -w 256 -h 256 "$here/src/resources/9ns-mark.svg" -o "$APPDIR/9ns.pn
 
 export QMAKE="$QT_PREFIX/bin/qmake"
 export PATH="$TOOLS_DIR:$QT_PREFIX/bin:$PATH"
+export LD_LIBRARY_PATH="$QT_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export APPIMAGE_EXTRACT_AND_RUN=1
 export VERSION
 
