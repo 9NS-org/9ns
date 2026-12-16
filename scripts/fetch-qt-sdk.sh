@@ -40,7 +40,19 @@ for module in $MODULES; do
     printf '%s  %s\n' "$expected" "$archive" > "$work/$archive.sum"
     (cd "$work" && sha1sum -c "$archive.sum")
 
-    "$sevenzip" x -y "-o$PREFIX" "$work/$archive" >/dev/null
+    extract_log="$work/extract-$module.log"
+    status=0
+    "$sevenzip" x -y "-o$PREFIX" "$work/$archive" >"$extract_log" 2>&1 || status=$?
+    if [ "$status" -ne 0 ]; then
+        other_errors="$(grep -E '^(ERROR|Error)' "$extract_log" \
+            | grep -v 'Dangerous link via another link was ignored' || true)"
+        if [ -n "$other_errors" ] \
+            || ! grep -q 'Dangerous link via another link was ignored' "$extract_log"; then
+            cat "$extract_log" >&2
+            exit 1
+        fi
+        grep 'Dangerous link via another link was ignored' "$extract_log" >&2
+    fi
 done
 
 python3 "$(dirname "$0")/repair_qt_sdk.py" "$PREFIX"
