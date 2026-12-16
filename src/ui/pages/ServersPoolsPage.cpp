@@ -6,10 +6,14 @@
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QItemSelectionModel>
+#include <QKeyEvent>
 #include <QLabel>
+#include <QMouseEvent>
 #include <QPushButton>
 #include <QSet>
 #include <QSignalBlocker>
+#include <QStyle>
+#include <QStyleOptionViewItem>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
@@ -38,7 +42,12 @@ QSet<QString> beginRows(QTableWidget* table) {
 }
 
 void finishRows(QTableWidget* table, const QSet<QString>& selected) {
-    for (int i = 0; i < table->rowCount(); ++i) table->item(i, 0)->setData(Qt::UserRole, i);
+    for (int i = 0; i < table->rowCount(); ++i) {
+        auto* name = table->item(i, 0);
+        name->setData(Qt::UserRole, i);
+        name->setCheckState(Qt::Unchecked);
+        name->setFlags(name->flags() & ~Qt::ItemIsUserCheckable);
+    }
     table->setSortingEnabled(true);
     for (int i = 0; i < table->rowCount(); ++i) {
         if (selected.contains(table->item(i, 0)->text()))
@@ -54,6 +63,73 @@ public:
     }
 private:
     int port_;
+};
+class RoutingTable final : public QTableWidget {
+public:
+    RoutingTable(int rows, int columns, QWidget* parent) : QTableWidget(rows, columns, parent) {
+        connect(selectionModel(), &QItemSelectionModel::selectionChanged, this,
+                [this](const QItemSelection& added, const QItemSelection& removed) {
+            auto sync = [this](const QItemSelection& ranges) {
+                for (const auto& range : ranges) {
+                    for (int r = range.top(); r <= range.bottom(); ++r) {
+                        if (auto* name = item(r, 0))
+                            name->setCheckState(selectionModel()->isRowSelected(r, QModelIndex()) ? Qt::Checked : Qt::Unchecked);
+                    }
+                }
+            };
+            sync(removed);
+            sync(added);
+        });
+    }
+
+private:
+    bool indicator(QMouseEvent* event) const {
+        const auto index = indexAt(event->position().toPoint());
+        if (event->button() != Qt::LeftButton || !index.isValid() || index.column() != 0) return false;
+        QStyleOptionViewItem opt;
+        initViewItemOption(&opt);
+        opt.rect = visualRect(index);
+        opt.features |= QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay;
+        return style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &opt, this)
+            .contains(event->position().toPoint());
+    }
+
+    void toggle(const QModelIndex& index) {
+        selectionModel()->setCurrentIndex(index, QItemSelectionModel::NoUpdate);
+        selectionModel()->select(index, QItemSelectionModel::Toggle | QItemSelectionModel::Rows);
+    }
+
+    void mousePressEvent(QMouseEvent* event) override {
+        checking_ = indicator(event);
+        if (checking_) toggle(indexAt(event->position().toPoint()));
+        else QTableWidget::mousePressEvent(event);
+    }
+
+    void mouseReleaseEvent(QMouseEvent* event) override {
+        if (checking_) {
+            checking_ = false;
+            return;
+        }
+        QTableWidget::mouseReleaseEvent(event);
+    }
+
+    void mouseDoubleClickEvent(QMouseEvent* event) override {
+        if (indicator(event)) {
+            checking_ = true;
+            return;
+        }
+        QTableWidget::mouseDoubleClickEvent(event);
+    }
+
+    void keyPressEvent(QKeyEvent* event) override {
+        if (event->key() == Qt::Key_Space && event->modifiers() == Qt::NoModifier && currentIndex().isValid()) {
+            toggle(currentIndex());
+            return;
+        }
+        QTableWidget::keyPressEvent(event);
+    }
+
+    bool checking_ = false;
 };
 
 }  // namespace
@@ -80,7 +156,7 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     // Upstreams
     auto* upstreamBox = new QGroupBox(tr("Upstream Servers"), this);
     auto* upstreamLayout = new QVBoxLayout(upstreamBox);
-    upstreamTable_ = new QTableWidget(0, 5, upstreamBox);
+    upstreamTable_ = new RoutingTable(0, 5, upstreamBox);
     upstreamTable_->setHorizontalHeaderLabels({tr("Name"), tr("Protocol"), tr("Address"), tr("Port"), tr("Status")});
     upstreamTable_->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
     upstreamTable_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
@@ -128,7 +204,7 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     // Pools
     auto* poolBox = new QGroupBox(tr("Server Pools"), this);
     auto* poolLayout = new QVBoxLayout(poolBox);
-    poolTable_ = new QTableWidget(0, 3, poolBox);
+    poolTable_ = new RoutingTable(0, 3, poolBox);
     poolTable_->setHorizontalHeaderLabels({tr("Name"), tr("Strategy"), tr("Members")});
     poolTable_->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
     poolTable_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);

@@ -7,6 +7,8 @@
 #include <QGroupBox>
 #include <QLineEdit>
 #include <QSpinBox>
+#include <QStyle>
+#include <QStyleOptionViewItem>
 #include <QImage>
 #include <QLabel>
 #include <QListWidget>
@@ -354,6 +356,7 @@ private slots:
     void serverAndPoolSelectionActions();
     void sortedRoutingRows();
     void selectAllRoutingRows();
+    void checkRoutingRows();
     void overviewLatencyTransitions();
     void systemLogAppendAndClear();
     void dnsBehaviorInDnsTab();
@@ -1140,6 +1143,40 @@ void TestSettingsPages::selectAllRoutingRows() {
         }
         t->clearSelection();
         QCOMPARE(t == u ? page.selectedUpstreamRow() : page.selectedPoolRow(), -1);
+    }
+}
+
+void TestSettingsPages::checkRoutingRows() {
+    ServersPoolsPage page;
+    page.resize(900, 700);
+    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
+    page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
+    page.show();
+    QCoreApplication::processEvents();
+    for (auto* t : page.findChildren<QTableWidget*>()) {
+        auto click = [t](int row) {
+            QStyleOptionViewItem opt;
+            opt.initFrom(t);
+            opt.widget = t;
+            opt.features = QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay;
+            opt.rect = t->visualItemRect(t->item(row, 0));
+            const auto box = t->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &opt, t);
+            QTest::mouseClick(t->viewport(), Qt::LeftButton, Qt::NoModifier, box.center());
+        };
+        QVERIFY(t->item(0, 0)->data(Qt::CheckStateRole).isValid());
+        click(0);
+        click(1);
+        QCOMPARE(t->selectionModel()->selectedRows().size(), 2);
+        for (int i : {0, 1}) QCOMPARE(t->item(i, 0)->checkState(), Qt::Checked);
+        click(0);
+        QCOMPARE(t->selectionModel()->selectedRows().size(), 1);
+        QCOMPARE(t->item(0, 0)->checkState(), Qt::Unchecked);
+        t->sortItems(0, Qt::AscendingOrder);
+        QCOMPARE(t->item(0, 0)->checkState(), Qt::Checked);
+        t->clearSelection();
+        QCOMPARE(t->item(0, 0)->checkState(), Qt::Unchecked);
+        QTest::keyClick(t, Qt::Key_A, Qt::ControlModifier);
+        for (int i : {0, 1}) QCOMPARE(t->item(i, 0)->checkState(), Qt::Checked);
     }
 }
 
