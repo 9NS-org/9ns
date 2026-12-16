@@ -42,7 +42,7 @@
         <translation>无法检查配置“%1”：%2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>导入的文件不是可用的配置：%1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>点击“启动引擎”开始记录新的 DNS 查询。</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>要接收 Windows 查询，请在“设置 → DNS”中启用系统 DNS，然后重启引擎。</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>无法打开日志文件：%1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>已保存</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;文件</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;打开日志&amp;数据文件夹...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;安装 Windows 服务</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;卸载 Windows 服务</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>启用系统服务(&amp;E)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>停用系统服务(&amp;D)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>&amp;最小化到系统托盘</translation>
     </message>
@@ -625,6 +635,22 @@ Replace the current configuration?</source>
         <translation>● 已启用 — 端口 %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>系统服务</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>9NS 系统服务随软件包一起安装。使用“启动服务”来运行它。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>9NS 系统服务随软件包一起移除。请先使用“停止服务”将其停用。</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● 正在运行&lt;/font&gt;，端口 %1</translation>
     </message>
@@ -642,7 +668,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>转发代理：环回端口 %1</translation>
     </message>
@@ -738,7 +764,7 @@ Replace the current configuration?</source>
         <translation>配置已保存。下次启动引擎时将使用该配置。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>服务已安装</translation>
     </message>
@@ -768,52 +794,59 @@ Replace the current configuration?</source>
         <translation>卸载服务失败：</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>启动后台服务前，请先停止桌面 DNS 引擎；两者使用相同的 DNS 监听器。</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>无法启动 9NS 服务：</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>9NS 服务正在运行。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>无法停止 9NS 服务：</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>9NS 服务已停止。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>无法启用自动启动：</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>9NS 服务将在 Windows 启动时自动运行。</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>无法禁用自动启动：</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>自动启动已禁用；仍可手动启动服务。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>服务状态不可用：%1</translation>
     </message>
@@ -888,7 +921,28 @@ Replace the current configuration?</source>
         <translation>Windows 服务：%1 — %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>启动系统服务前请先停止桌面 DNS 引擎；两者使用同一个 DNS 监听器。</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>9NS 服务将在启动时自动运行。</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
@@ -963,7 +1017,7 @@ Replace the current configuration?</source>
         <translation>导出配置失败：</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>关于 9NS</translation>
     </message>
@@ -1567,7 +1621,7 @@ Replace the current configuration?</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>无法打开 Run 注册表项（错误 %1）</translation>
     </message>
@@ -1762,6 +1816,11 @@ Replace the current configuration?</source>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>以后再说</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>自动启动文件不是由 9NS 创建的。</translation>
     </message>
 </context>
 <context>

@@ -6,7 +6,7 @@
 
 <div dir="rtl" lang="ar">
 
-يشرح هذا الدليل استخدام مثبّت Windows الأصلي `9NS-Setup-1.4.8.exe` لجميع المستخدمين. لبرنامج Inno Setup الاختياري معالج وخيارات مستقلة.
+يشرح هذا الدليل استخدام مثبّت Windows الأصلي `9NS-Setup-1.5.1.exe` لجميع المستخدمين. لبرنامج Inno Setup الاختياري معالج وخيارات مستقلة.
 
 ## المتطلبات
 
@@ -18,7 +18,7 @@
 
 ## التثبيت
 
-1. شغّل `9NS-Setup-1.4.8.exe` واقرأ الترخيص.
+1. شغّل `9NS-Setup-1.5.1.exe` واقرأ الترخيص.
 2. اختر **Typical** للإعدادات الافتراضية أو **Custom** لتحديد المجلد والمكونات.
 3. راجع الخيارات وانتظر اكتمال التثبيت. لا يُفتح التطبيق إلا عند تفعيل خيار التشغيل والضغط على **Finish**.
 
@@ -47,7 +47,7 @@
 </div>
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.1.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

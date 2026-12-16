@@ -1,7 +1,12 @@
 #include "transports/OdohUpstream.h"
 
+#ifdef _WIN32
+#include <winsock2.h>
 #include <windows.h>
 #include <winhttp.h>
+#else
+#include "transports/LinuxHttp.h"
+#endif
 
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
@@ -48,6 +53,7 @@ const char kLabelNonce[] = "odoh nonce";
 #define WINHTTP_OPTION_RESOLUTION_HOSTNAME 165
 #endif
 
+#ifdef _WIN32
 // Closes a WinHTTP handle on destruction.
 class WinHttpHandle {
 public:
@@ -71,14 +77,21 @@ public:
 private:
     HINTERNET handle_;
 };
+#endif
 
 struct Url {
     std::wstring host;
     std::wstring path;
     std::string host8;
     std::string path8;
+#ifdef _WIN32
     INTERNET_PORT port = 443;
+#else
+    unsigned short port = 443;
+#endif
 };
+
+#ifdef _WIN32
 
 // Splits an https URL into host, port and path using WinHTTP.
 bool parseUrl(const std::string& url, Url& out, std::string& error) {
@@ -114,6 +127,24 @@ bool parseUrl(const std::string& url, Url& out, std::string& error) {
     out.path8 = std::string(out.path.begin(), out.path.end());
     return true;
 }
+#else
+// Splits an https URL into host, port and path without the Windows URL parser.
+bool parseUrl(const std::string& raw, Url& out, std::string& error) {
+    const QUrl url = lh::parseUrl(raw);
+    if (url.isEmpty()) {
+        error = "ODoH URL '" + raw + "' is not valid";
+        return false;
+    }
+    out.host8 = url.host().toStdString();
+    out.port = static_cast<unsigned short>(url.port(443));
+    out.path8 = url.path(QUrl::FullyEncoded).toStdString();
+    if (out.path8.empty()) out.path8 = "/";
+    if (url.hasQuery()) out.path8 += "?" + url.query(QUrl::FullyEncoded).toStdString();
+    out.host = widen(out.host8);
+    out.path = widen(out.path8);
+    return true;
+}
+#endif
 
 // Percent-encodes a value for use in a query string.
 std::string urlEncode(const std::string& value) {
@@ -133,9 +164,10 @@ std::string urlEncode(const std::string& value) {
 }
 
 // Sends one HTTPS request and reads the reply body.
+#ifdef _WIN32
 bool httpRequest(const Url& url, const std::wstring& method, const std::string& contentType,
                  const std::vector<uint8_t>* body, const std::vector<std::string>& bootstrapIps,
-                 const UpstreamProxyConfig& proxy, DWORD& status, std::vector<uint8_t>& reply,
+                 const UpstreamProxyConfig& proxy, unsigned long& status, std::vector<uint8_t>& reply,
                  std::string& error) {
     std::wstring proxyName;
     const bool proxied = winHttpProxyName(proxy, 8080, proxyName, error);
@@ -247,6 +279,26 @@ bool httpRequest(const Url& url, const std::wstring& method, const std::string& 
     }
     return true;
 }
+#else
+bool httpRequest(const Url& url, const std::wstring& method, const std::string& contentType,
+                 const std::vector<uint8_t>* body, const std::vector<std::string>& bootstrapIps,
+                 const UpstreamProxyConfig& proxy, unsigned long& status, std::vector<uint8_t>& reply,
+                 std::string& error) {
+    if ((method == L"POST") != (body != nullptr)) {
+        error = "invalid ODoH request method";
+        return false;
+    }
+    std::string host = url.host8;
+    if (host.find(':') != std::string::npos) host = "[" + host + "]";
+    const std::string target = "https://" + host + ":" + std::to_string(url.port) + url.path8;
+    lh::Buffer out{{}, kMaxHttpReply};
+    long code = 0;
+    const bool ok = lh::request(target, contentType, body, bootstrapIps, proxy, out, code, error);
+    status = static_cast<unsigned long>(code);
+    reply = std::move(out.bytes);
+    return ok;
+}
+#endif
 
 // Reads bytes of a TLS-style encoding. Every read bounds-checks first.
 class Reader {
@@ -441,7 +493,7 @@ std::shared_ptr<const OdohConfigSnapshot> OdohUpstream::Impl::loadConfig(std::st
     configUrl.path = widen(kConfigPath);
     configUrl.path8 = kConfigPath;
 
-    DWORD status = 0;
+    unsigned long status = 0;
     std::vector<uint8_t> body;
     if (!httpRequest(configUrl, L"GET", kMediaType, nullptr, bootstrapIps, upstreamProxy, status, body, error)) {
         return nullptr;
@@ -602,7 +654,7 @@ bool OdohUpstream::exchange(const dns::Bytes& query, dns::Bytes& response, std::
         endpoint.path = widen(endpoint.path8);
     }
 
-    DWORD status = 0;
+    unsigned long status = 0;
     std::vector<uint8_t> body;
     if (!httpRequest(endpoint, L"POST", kMediaType, &message, impl_->bootstrapIps, impl_->upstreamProxy,
                      status, body, error)) {

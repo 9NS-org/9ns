@@ -1,5 +1,4 @@
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "core/SocketPlatform.h"
 
 #include "core/ForwardProxy.h"
 
@@ -20,7 +19,7 @@
 namespace {
 using Clock = std::chrono::steady_clock;
 using proxyproto::Bytes;
-constexpr uintptr_t kInvalidSocket = static_cast<uintptr_t>(INVALID_SOCKET);
+constexpr SOCKET kInvalidSocket = static_cast<SOCKET>(INVALID_SOCKET);
 
 template <typename Function>
 class ScopeExit {
@@ -39,8 +38,14 @@ template <typename Function>
 ScopeExit(Function) -> ScopeExit<Function>;
 
 bool nonblocking(SOCKET socket) {
+    if (!selectable(socket)) return false;
+#ifdef _WIN32
     u_long enabled = 1;
     return ioctlsocket(socket, FIONBIO, &enabled) == 0;
+#else
+    int enabled = 1;
+    return ioctl(socket, FIONBIO, &enabled) == 0;
+#endif
 }
 
 std::string sanitized(const std::string& text) {
@@ -59,8 +64,8 @@ bool waitSocket(SOCKET socket, bool writing, Clock::time_point deadline,
         FD_SET(socket, &ready);
         const auto left = std::chrono::duration_cast<std::chrono::microseconds>(deadline - Clock::now()).count();
         if (left <= 0) return false;
-        timeval timeout{0, static_cast<long>((std::min)(left, 200000LL))};
-        const int count = select(0, writing ? nullptr : &ready, writing ? &ready : nullptr,
+        timeval timeout{0, static_cast<long>(std::min<long long>(left, 200000))};
+        const int count = select(FD_SETSIZE, writing ? nullptr : &ready, writing ? &ready : nullptr,
                                  nullptr, &timeout);
         if (count > 0) return !stopping;
         if (count < 0) return false;
@@ -103,8 +108,8 @@ bool numericEndpoint(const std::string& ip, uint16_t port, sockaddr_storage& add
 struct ForwardProxy::State {
     struct Client {
         std::mutex mutex;
-        uintptr_t socket = kInvalidSocket;
-        uintptr_t upstream = kInvalidSocket;
+        SOCKET socket = kInvalidSocket;
+        SOCKET upstream = kInvalidSocket;
         std::thread thread;
         std::atomic<bool> done{false};
         std::string ip;
@@ -132,7 +137,7 @@ struct ForwardProxy::State {
     ForwardProxyConfig config;
     std::atomic<bool> stopping{true};
     std::atomic<bool> active{false};
-    std::array<uintptr_t, 2> listeners{kInvalidSocket, kInvalidSocket};
+    std::array<SOCKET, 2> listeners{kInvalidSocket, kInvalidSocket};
     std::thread listener;
     std::mutex clientsMutex;
     std::vector<std::shared_ptr<Client>> clients;
@@ -140,14 +145,18 @@ struct ForwardProxy::State {
     State(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config)
         : resolver(resolver), logger(logger), config(config) {}
 
-    uintptr_t bindListener(int family) {
+    SOCKET bindListener(int family) {
         const SOCKET socket = ::socket(family, SOCK_STREAM, IPPROTO_TCP);
         if (socket == INVALID_SOCKET) return kInvalidSocket;
+#ifdef _WIN32
         const BOOL exclusive = TRUE;
         bool ok = setsockopt(socket, SOL_SOCKET, SO_EXCLUSIVEADDRUSE,
                              reinterpret_cast<const char*>(&exclusive), sizeof(exclusive)) == 0;
+#else
+        bool ok = true;
+#endif
         if (family == AF_INET6) {
-            const DWORD only = 1;
+            const int only = 1;
             ok = ok && setsockopt(socket, IPPROTO_IPV6, IPV6_V6ONLY,
                                   reinterpret_cast<const char*>(&only), sizeof(only)) == 0;
         }
@@ -309,9 +318,9 @@ struct ForwardProxy::State {
             if (nonblocking(socket)) {
                 const int result = connect(socket, reinterpret_cast<const sockaddr*>(&address), length);
                 connected = result == 0;
-                if (!connected && WSAGetLastError() == WSAEWOULDBLOCK && waitSocket(socket, true, deadline, stopping)) {
+                if (!connected && connectPending() && waitSocket(socket, true, deadline, stopping)) {
                     int error = 0;
-                    int size = sizeof(error);
+                    SocketLength size = sizeof(error);
                     connected = getsockopt(socket, SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&error), &size) == 0 && error == 0;
                 }
             }
@@ -332,7 +341,7 @@ struct ForwardProxy::State {
             FD_ZERO(&reads);
             for (size_t i = 0; i < 2; ++i) if (reading[i]) FD_SET(sockets[i], &reads);
             timeval timeout{1, 0};
-            const int ready = select(0, &reads, nullptr, nullptr, &timeout);
+            const int ready = select(FD_SETSIZE, &reads, nullptr, nullptr, &timeout);
             if (ready < 0) return;
             if (ready == 0) continue;
             for (size_t i = 0; i < 2 && !stopping; ++i) {
@@ -432,13 +441,13 @@ struct ForwardProxy::State {
             FD_ZERO(&reads);
             for (const auto socket : listeners) if (socket != kInvalidSocket) FD_SET(socket, &reads);
             timeval timeout{0, 200000};
-            const int ready = select(0, &reads, nullptr, nullptr, &timeout);
+            const int ready = select(FD_SETSIZE, &reads, nullptr, nullptr, &timeout);
             if (ready < 0) break;
             if (ready == 0) continue;
             for (const auto socket : listeners) {
                 if (stopping || socket == kInvalidSocket || !FD_ISSET(socket, &reads)) continue;
                 sockaddr_storage address{};
-                int length = sizeof(address);
+                SocketLength length = sizeof(address);
                 const SOCKET accepted = accept(socket, reinterpret_cast<sockaddr*>(&address), &length);
                 if (accepted == INVALID_SOCKET) continue;
                 std::lock_guard<std::mutex> lock(clientsMutex);

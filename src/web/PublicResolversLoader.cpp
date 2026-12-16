@@ -1,8 +1,13 @@
 #include "web/PublicResolversLoader.h"
 
+#ifdef _WIN32
 #include <winsock2.h>
 #include <windows.h>
 #include <winhttp.h>
+#else
+#include <QStandardPaths>
+#include "transports/LinuxHttp.h"
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -29,6 +34,7 @@ std::string toLower(std::string s) {
     return s;
 }
 
+#ifdef _WIN32
 std::filesystem::path getCacheDir() {
     const DWORD required = GetEnvironmentVariableW(L"ProgramData", nullptr, 0);
     if (required == 0) {
@@ -46,11 +52,23 @@ std::filesystem::path getCacheDir() {
     }
     return root / L"9NS";
 }
+#else
+std::filesystem::path getCacheDir() {
+    const QString cache = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    const std::filesystem::path root(cache.toStdString());
+    if (!root.is_absolute()) {
+        throw std::runtime_error("cache directory is not absolute");
+    }
+    return root / "resolvers";
+}
+#endif
 
+#ifdef _WIN32
 struct HttpCloser {
     void operator()(void* handle) const { WinHttpCloseHandle(handle); }
 };
 using HttpHandle = std::unique_ptr<void, HttpCloser>;
+#endif
 
 bool readCache(const std::filesystem::path& path, std::string& content, std::string& error) {
     QFile file(QString::fromStdWString(path.wstring()));
@@ -332,6 +350,7 @@ bool readBounded(const ReadChunk& read, std::string& content, std::string& error
     }
 }
 
+#ifdef _WIN32
 bool fetchUrl(const std::string& url, std::string& content, std::string& error) {
     error.clear();
     auto fail = [&](const char* operation) {
@@ -414,6 +433,16 @@ bool fetchUrl(const std::string& url, std::string& content, std::string& error) 
     content = std::move(candidate);
     return true;
 }
+#else
+bool fetchUrl(const std::string& url, std::string& content, std::string& error) {
+    error.clear();
+    lh::Buffer out{{}, kMaxListBytes};
+    long status = 0;
+    if (!lh::request(url, "", nullptr, {}, {}, out, status, error)) return false;
+    content.assign(out.bytes.begin(), out.bytes.end());
+    return true;
+}
+#endif
 
 std::vector<PublicDnsItem> parseMarkdown(const std::string& text) {
     std::vector<PublicDnsItem> result;

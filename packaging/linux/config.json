@@ -1,0 +1,15 @@
+{
+  "listen_port": 53,
+  "system_dns": true,
+  "prevent_dns_leaks": true,
+  "default_target": "cloudflare-doh",
+  "upstreams": [
+    {
+      "name": "cloudflare-doh",
+      "type": "doh",
+      "address": "https://cloudflare-dns.com/dns-query",
+      "bootstrap_ips": ["1.1.1.1", "1.0.0.1"]
+    }
+  ],
+  "rules": []
+}

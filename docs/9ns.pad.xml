@@ -9,8 +9,8 @@
 
   <Program_Info>
     <Program_Name>9NS</Program_Name>
-    <Program_Version>1.4</Program_Version>
-    <Program_Release_Date>2026-12-14</Program_Release_Date>
+    <Program_Version>1.5.1</Program_Version>
+    <Program_Release_Date>2026-12-16</Program_Release_Date>
     <Program_Release_Status>New Release</Program_Release_Status>
     <Program_Type>Freeware</Program_Type>
     <Program_Cost_Dollars>0</Program_Cost_Dollars>
@@ -25,8 +25,8 @@
     <Program_Requirements>Windows 10 or Windows 11, 64-bit x64. Administrator rights are required because 9NS manages local DNS and network adapter settings.</Program_Requirements>
     <Program_Site_URL>https://github.com/9NS-org/9ns</Program_Site_URL>
     <Program_Support_URL>https://github.com/9NS-org/9ns/issues</Program_Support_URL>
-    <Program_Change_Info>https://github.com/9NS-org/9ns/releases/tag/v1.4</Program_Change_Info>
-    <Program_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.4/9NS-Setup-1.4.exe</Program_Download_URL>
+    <Program_Change_Info>https://github.com/9NS-org/9ns/releases/tag/v1.5.1</Program_Change_Info>
+    <Program_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.1/9NS-Setup-1.5.1.exe</Program_Download_URL>
     <Program_Icon_URL>https://raw.githubusercontent.com/9NS-org/9ns/master/src/resources/app.ico</Program_Icon_URL>
     <Program_Screenshot_URL></Program_Screenshot_URL>
 
@@ -60,21 +60,21 @@ Optional integrations: Windows service, kernel DNS guard driver, and loopback SO
   </Program_Info>
 
   <File_Info>
-    <Filename>9NS-Setup-1.4.exe</Filename>
-    <Filename_Version>1.4</Filename_Version>
+    <Filename>9NS-Setup-1.5.1.exe</Filename>
+    <Filename_Version>1.5.1</Filename_Version>
     <Filename_Description>Windows x64 setup installer</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.4/9NS-Setup-1.4.exe</Filename_Download_URL>
-    <Filename_Size_Bytes>38131200</Filename_Size_Bytes>
-    <Filename_SHA256>2cbbd7a71f00245c07cb3a0cfb911699b19f4013ca2db6dc114622c8eabe16db</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.1/9NS-Setup-1.5.1.exe</Filename_Download_URL>
+    <Filename_Size_Bytes>38280192</Filename_Size_Bytes>
+    <Filename_SHA256>d6960714390b62ed258ff1d003537f3ea1744db201c869b7b064bc6232614428</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9NS-Setup-1.4.msi</Filename>
-    <Filename_Version>1.4</Filename_Version>
+    <Filename>9NS-Setup-1.5.1.msi</Filename>
+    <Filename_Version>1.5.1</Filename_Version>
     <Filename_Description>Windows x64 MSI installer</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.4/9NS-Setup-1.4.msi</Filename_Download_URL>
-    <Filename_Size_Bytes>39927808</Filename_Size_Bytes>
-    <Filename_SHA256>462e6768b1669b4b5da273850980b0a5761a3961d5fdc394e7faeabecf2347f1</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.1/9NS-Setup-1.5.1.msi</Filename_Download_URL>
+    <Filename_Size_Bytes>40316928</Filename_Size_Bytes>
+    <Filename_SHA256>56c81cc126f27c9259b2f5e95024327f9bbcc0115ba8f6237068d7a2aa5548d6</Filename_SHA256>
   </File_Info>
 
 </PAD>

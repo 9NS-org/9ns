@@ -4,10 +4,12 @@
 #include <array>
 #include <vector>
 
+#ifdef _WIN32
 #include <winhttp.h>
+#include "core/Text.h"
+#endif
 
 #include "core/ProxyProtocol.h"
-#include "core/Text.h"
 
 namespace {
 
@@ -232,13 +234,14 @@ Socket openProxyTunnel(const UpstreamProxyConfig& proxy, const std::string& host
         return Socket(INVALID_SOCKET);
     }
     // The tunnel is open; hand back a blocking socket with the usual network timeouts.
-    const DWORD timeout = static_cast<DWORD>(
-        std::chrono::duration_cast<std::chrono::milliseconds>(kNetTimeout).count());
-    setsockopt(socket.get(), SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
-    setsockopt(socket.get(), SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
+    if (!socketTimeouts(socket.get(), std::chrono::duration_cast<std::chrono::milliseconds>(kNetTimeout).count())) {
+        error = "cannot reset proxy socket timeouts";
+        return Socket(INVALID_SOCKET);
+    }
     return socket;
 }
 
+#ifdef _WIN32
 bool winHttpProxyName(const UpstreamProxyConfig& proxy, uint16_t defaultPort, std::wstring& out,
                       std::string& error) {
     if (!proxy.enabled) return false;
@@ -264,4 +267,5 @@ void applyWinHttpCredentials(void* request, const UpstreamProxyConfig& proxy) {
     WinHttpSetCredentials(static_cast<HINTERNET>(request), WINHTTP_AUTH_TARGET_PROXY,
                           WINHTTP_AUTH_SCHEME_BASIC, user.c_str(), password.c_str(), nullptr);
 }
+#endif
 

@@ -5,7 +5,9 @@
 #include <stdexcept>
 #include <system_error>
 
+#ifdef _WIN32
 #include "core/Text.h"
+#endif
 
 namespace {
 
@@ -55,7 +57,11 @@ void Logger::open(const std::filesystem::path& path, Level minLevel) {
     if (!file_) {
         file_.clear();
         path_.clear();
-        throw std::runtime_error("cannot open log file: " + narrow(path.wstring()));
+#ifdef _WIN32
+        throw std::runtime_error("cannot open log file: " + narrow(path.native()));
+#else
+        throw std::runtime_error("cannot open log file: " + path.native());
+#endif
     }
 }
 
@@ -72,7 +78,11 @@ void Logger::log(Level level, const std::string& message) {
 
     const std::time_t now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     std::tm localTime{};
+#ifdef _WIN32
     localtime_s(&localTime, &now);
+#else
+    if (!localtime_r(&now, &localTime)) return;
+#endif
     char stamp[32];
     std::strftime(stamp, sizeof(stamp), "%Y-%m-%d %H:%M:%S", &localTime);
 
@@ -97,7 +107,7 @@ void Logger::rotate() {
     file_.clear();
 
     std::filesystem::path previous = path_;
-    previous += L".1";
+    previous += ".1";
     std::error_code ec;
     std::filesystem::rename(path_, previous, ec); // replaces an older .1 file on Windows
 

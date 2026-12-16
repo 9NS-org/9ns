@@ -42,7 +42,7 @@
         <translation>Tidak dapat memeriksa konfigurasi &apos;%1&apos;: %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>Fail yang diimport bukan konfigurasi yang boleh digunakan: %1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Klik Mulakan Enjin untuk merekod pertanyaan DNS baharu.</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>Untuk menerima pertanyaan Windows, aktifkan DNS sistem dalam Tetapan → DNS dan mulakan semula enjin.</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>Tidak dapat membuka fail log: %1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>Disimpan</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;Fail</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;Buka Folder Log &amp; Data...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;Pasang Perkhidmatan Windows</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;Nyahpasang Perkhidmatan Windows</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>Aktifkan &amp;Perkhidmatan Sistem</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>Nyahaktifkan &amp;Perkhidmatan Sistem</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>&amp;Minimumkan ke Dulang Sistem</translation>
     </message>
@@ -625,6 +635,22 @@ Gantikan konfigurasi semasa?</translation>
         <translation>● Aktif — Port %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>Perkhidmatan Sistem</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>Perkhidmatan sistem 9NS dipasang bersama pakej. Gunakan "Mula Perkhidmatan" untuk menjalankannya.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>Perkhidmatan sistem 9NS dibuang bersama pakej. Gunakan "Hentikan Perkhidmatan" dahulu untuk menyahaktifkannya.</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● Berjalan&lt;/font&gt; pada port %1</translation>
     </message>
@@ -642,7 +668,7 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>Proksi hadapan: port loopback %1</translation>
     </message>
@@ -738,7 +764,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Konfigurasi telah disimpan. Ia akan digunakan pada kali seterusnya enjin dimulakan.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>Perkhidmatan Dipasang</translation>
     </message>
@@ -768,52 +794,59 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Gagal menyahpasang perkhidmatan: </translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>Hentikan enjin DNS desktop sebelum memulakan perkhidmatan latar belakang; kedua-duanya menggunakan pendengar DNS yang sama.</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>Tidak dapat memulakan perkhidmatan 9NS: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>Perkhidmatan 9NS sedang berjalan.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>Tidak dapat menghentikan perkhidmatan 9NS: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>Perkhidmatan 9NS dihentikan.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>Tidak dapat mengaktifkan permulaan automatik: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>Perkhidmatan 9NS akan bermula secara automatik bersama Windows.</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>Tidak dapat menyahaktifkan permulaan automatik: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>Permulaan automatik dinyahaktifkan; perkhidmatan masih boleh dimulakan secara manual.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>Status perkhidmatan tidak tersedia: %1</translation>
     </message>
@@ -888,7 +921,28 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Perkhidmatan Windows: %1 — %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>Hentikan enjin DNS desktop sebelum memulakan perkhidmatan sistem; kedua-duanya menggunakan pendengar DNS yang sama.</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>Perkhidmatan 9NS akan bermula secara automatik semasa but.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>tidak diketahui</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>Ralat</translation>
     </message>
@@ -963,7 +1017,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Gagal mengeksport konfigurasi: </translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>Perihal 9NS</translation>
     </message>
@@ -1567,7 +1621,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>tidak dapat membuka kunci pendaftaran Run (ralat %1)</translation>
     </message>
@@ -1762,6 +1816,11 @@ Gantikan konfigurasi semasa?</translation>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>Mungkin kemudian</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>Fail mula automatik tidak dicipta oleh 9NS.</translation>
     </message>
 </context>
 <context>

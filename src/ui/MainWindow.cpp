@@ -1,5 +1,9 @@
+#ifdef _WIN32
 #include <winsock2.h>
 #include <windows.h>
+#else
+#include "linux/Desktop.h"
+#endif
 
 #include "ui/MainWindow.h"
 
@@ -12,22 +16,28 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QDesktopServices>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QHBoxLayout>
 #include <QKeySequence>
 #include <QLabel>
+#ifdef _WIN32
 #include <QLibrary>
+#endif
 #include <QListWidget>
 #include <QMenu>
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QPainter>
+#include <QProcess>
 #include <QPushButton>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QStringList>
 #include <QSystemTrayIcon>
 #include <QTimer>
+#include <QUrl>
 #include <QVBoxLayout>
 
 #include "ui/Donate.h"
@@ -51,7 +61,9 @@
 #include "core/CacheClear.h"
 #include "core/Text.h"
 #include "core/SystemDns.h"
+#ifdef _WIN32
 #include "core/WindowsService.h"
+#endif
 #include "ui/WizardDialog.h"
 
 namespace {
@@ -60,7 +72,7 @@ QString qstr(const std::string& text) {
     return QString::fromStdString(text);
 }
 
-std::filesystem::path resolveLogPath(const std::filesystem::path& dataDir, const std::wstring& name) {
+std::filesystem::path resolveLogPath(const std::filesystem::path& dataDir, const std::string& name) {
     if (name.empty()) {
         return {};
     }
@@ -69,7 +81,7 @@ std::filesystem::path resolveLogPath(const std::filesystem::path& dataDir, const
         throw std::runtime_error("log_file must be a file name inside the data folder");
     }
     for (const auto& part : relative) {
-        if (part.native() == L"..") {
+        if (part == "..") {
             throw std::runtime_error("log_file must not leave the data folder");
         }
     }
@@ -91,6 +103,7 @@ QIcon createStatusIcon(const QColor& color) {
     return QIcon(pixmap);
 }
 
+#ifdef _WIN32
 // Returns false and fills error when the Run-key write fails.
 bool setAutostartRegistry(bool enable, QString& error) {
     HKEY hKey = nullptr;
@@ -119,6 +132,7 @@ bool setAutostartRegistry(bool enable, QString& error) {
     }
     return ok;
 }
+#endif
 
 }  // namespace
 
@@ -134,6 +148,7 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
         const bool ok = clearAfterChange([this] {
             if (auto* resolver = engine_.resolver()) resolver->cache().flush();
         }, [] {
+#ifdef _WIN32
             wchar_t dir[MAX_PATH]{};
             const UINT n = GetSystemDirectoryW(dir, MAX_PATH);
             if (!n || n >= MAX_PATH) return false;
@@ -141,6 +156,10 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
             using Flush = BOOL (WINAPI*)();
             const auto flush = reinterpret_cast<Flush>(dll.resolve("DnsFlushResolverCache"));
             return flush && flush() != FALSE;
+#else
+            // nscd is not universally present; the engine cache was already flushed.
+            return true;
+#endif
         });
         if (!ok) logger_.log(Logger::Level::Error, "Windows DNS cache flush failed after configuration change");
     });
@@ -257,8 +276,13 @@ void MainWindow::buildMenuBar() {
     cfgMenu->addSeparator();
 
     // Service actions under Configuration
+#ifdef _WIN32
     cfgMenu->addAction(QIcon(QStringLiteral(":/icons/start.svg")), tr("&Install Windows Service"), this, &MainWindow::installWindowsService);
     cfgMenu->addAction(QIcon(QStringLiteral(":/icons/stop.svg")), tr("&Uninstall Windows Service"), this, &MainWindow::uninstallWindowsService);
+#else
+    cfgMenu->addAction(QIcon(QStringLiteral(":/icons/start.svg")), tr("&Enable System Service"), this, &MainWindow::enableWindowsServiceAutostart);
+    cfgMenu->addAction(QIcon(QStringLiteral(":/icons/stop.svg")), tr("&Disable System Service"), this, &MainWindow::disableWindowsServiceAutostart);
+#endif
     cfgMenu->addSeparator();
 
     // Minimize to System Tray under Configuration
@@ -1214,6 +1238,7 @@ void MainWindow::runFirstStartWizard() {
     }
 }
 
+#ifdef _WIN32
 void MainWindow::installWindowsService() {
     std::string err;
     if (service::installService(err)) {
@@ -1233,7 +1258,25 @@ void MainWindow::uninstallWindowsService() {
     }
     refreshWindowsServiceStatus();
 }
+#else
+void MainWindow::installWindowsService() {
+    showPlainInfo(tr("System Service"), tr("The 9NS system service is installed with the package. Use Start Service to run it."));
+}
 
+void MainWindow::uninstallWindowsService() {
+    showPlainInfo(tr("System Service"), tr("The 9NS system service is removed with the package. Use Stop Service to disable it first."));
+}
+
+static QString runSystemctl(const QStringList& args, bool& ok) {
+    QProcess process;
+    process.start(QStringLiteral("/usr/bin/systemctl"), args);
+    process.waitForFinished(5000);
+    ok = process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
+    return QString::fromUtf8(process.readAllStandardOutput()).trimmed();
+}
+#endif
+
+#ifdef _WIN32
 void MainWindow::startWindowsService() {
     if (engine_.running()) {
         showError(tr("Stop the desktop DNS engine before starting the background service; both use the same DNS listener."));
@@ -1302,6 +1345,52 @@ void MainWindow::refreshWindowsServiceStatus() {
     }
     settingsPage_->setServiceStatus(tr("Windows service: %1 — %2").arg(state, startup));
 }
+#else
+void MainWindow::startWindowsService() {
+    if (engine_.running()) {
+        showError(tr("Stop the desktop DNS engine before starting the system service; both use the same DNS listener."));
+        return;
+    }
+    bool ok = false;
+    const QString output = runSystemctl({QStringLiteral("start"), QStringLiteral("9ns.service")}, ok);
+    if (!ok) showError(tr("Could not start the 9NS service: ") + output);
+    else showStatus(tr("9NS service is running."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::stopWindowsService() {
+    bool ok = false;
+    const QString output = runSystemctl({QStringLiteral("stop"), QStringLiteral("9ns.service")}, ok);
+    if (!ok) showError(tr("Could not stop the 9NS service: ") + output);
+    else showStatus(tr("9NS service is stopped."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::enableWindowsServiceAutostart() {
+    bool ok = false;
+    const QString output = runSystemctl({QStringLiteral("enable"), QStringLiteral("9ns.service")}, ok);
+    if (!ok) showError(tr("Could not enable automatic startup: ") + output);
+    else showStatus(tr("9NS service will start automatically at boot."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::disableWindowsServiceAutostart() {
+    bool ok = false;
+    const QString output = runSystemctl({QStringLiteral("disable"), QStringLiteral("9ns.service")}, ok);
+    if (!ok) showError(tr("Could not disable automatic startup: ") + output);
+    else showStatus(tr("Automatic startup disabled; the service remains manually startable."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::refreshWindowsServiceStatus() {
+    bool active = false;
+    const QString state = runSystemctl({QStringLiteral("is-active"), QStringLiteral("9ns.service")}, active);
+    bool enabled = false;
+    const QString startup = runSystemctl({QStringLiteral("is-enabled"), QStringLiteral("9ns.service")}, enabled);
+    settingsPage_->setServiceStatus(tr("9ns.service: %1 — %2").arg(
+        state.isEmpty() ? tr("unknown") : state, startup.isEmpty() ? tr("unknown") : startup));
+}
+#endif
 
 void MainWindow::appendLog(const QString& line) {
     systemLogPage_->appendLine(line);
@@ -1309,11 +1398,11 @@ void MainWindow::appendLog(const QString& line) {
 
 bool MainWindow::openLog() {
     try {
-        const std::filesystem::path path = resolveLogPath(configPath_.parent_path(), widen(draft().logFile));
+        const std::filesystem::path path = resolveLogPath(configPath_.parent_path(), draft().logFile);
         Logger::Level level = Logger::Level::Info;
         if (draft().logLevel == "error") level = Logger::Level::Error;
         if (draft().logLevel == "debug") level = Logger::Level::Debug;
-        logger_.open(narrow(path.wstring()), level);
+        logger_.open(path, level);
         return true;
     } catch (const std::exception& e) {
         logError_ = QString::fromUtf8(e.what());
@@ -1402,7 +1491,7 @@ void MainWindow::onImportConfig() {
     // Explicit replacement: the session validates the candidate, backs up the
     // rejected original and aborts cleanly if anything fails.
     QString error;
-    if (!session_.replaceFromFile(std::filesystem::path(file.toStdWString()), error)) {
+    if (!session_.replaceFromFile(std::filesystem::path(file.toStdString()), error)) {
         rebuildErrorBanner();
         showError(tr("Failed to import configuration: %1").arg(error));
         return;
@@ -1421,7 +1510,7 @@ void MainWindow::onExportConfig() {
 
     try {
         // Export what the user sees: the current draft plus any unsaved control edits.
-        saveConfig(std::filesystem::path(file.toStdWString()), settingsFromUi());
+        saveConfig(std::filesystem::path(file.toStdString()), settingsFromUi());
         showPlainInfo(tr("Configuration Exported"), tr("Configuration saved to:\n%1").arg(file));
     } catch (const std::exception& e) {
         showError(tr("Failed to export configuration: ") + QString::fromStdString(e.what()));
@@ -1430,7 +1519,11 @@ void MainWindow::onExportConfig() {
 
 void MainWindow::onOpenLogFolder() {
     const std::filesystem::path folder = configPath_.parent_path();
+#ifdef _WIN32
     ShellExecuteW(nullptr, L"open", folder.wstring().c_str(), nullptr, nullptr, SW_SHOW);
+#else
+    QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(folder.string())));
+#endif
 }
 
 void MainWindow::onAbout() {

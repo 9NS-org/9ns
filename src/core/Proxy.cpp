@@ -1,5 +1,5 @@
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "core/SocketPlatform.h"
+#include <chrono>
 #include "core/Proxy.h"
 
 #include <algorithm>
@@ -21,9 +21,9 @@ constexpr size_t kMinUdpPayload = 512;     // limit for a client without an OPT 
 constexpr size_t kMaxUdpPayload = 4096;    // never send more than this over UDP
 constexpr size_t kMaxTcpMessage = 65535;   // the 2-byte TCP length prefix cannot express more
 constexpr long kPollMicroseconds = 200000; // wake up this often to notice stop()
-constexpr DWORD kErrorBackoffMs = 200;     // pause after a select() or accept() failure, so the loop does not spin
-constexpr DWORD kTcpTimeoutMs = 2000;      // limit for one send() or recv() on a TCP connection
-constexpr ULONGLONG kTcpDeadlineMs = 5000; // limit for reading one whole query from a TCP client
+constexpr auto kErrorBackoff = std::chrono::milliseconds(200);
+constexpr int kTcpTimeoutMs = 2000;
+constexpr auto kTcpDeadline = std::chrono::seconds(5);
 constexpr unsigned kWorkerCount = 4;       // threads that run upstream lookups in parallel
 constexpr size_t kMaxQueued = 256;         // queries beyond this are dropped; clients retry
 
@@ -69,8 +69,12 @@ SOCKET openLoopbackSocket(int family, int type, int protocol, uint16_t port) {
         throw std::runtime_error("cannot create " + kind + " socket (error " +
                                  std::to_string(WSAGetLastError()) + ")");
     }
+    if (!selectable(s)) {
+        closesocket(s);
+        throw std::runtime_error("DNS listener descriptor exceeds select limit");
+    }
     if (family == AF_INET6) {
-        const DWORD v6Only = 1;
+        const int v6Only = 1;
         if (setsockopt(s, IPPROTO_IPV6, IPV6_V6ONLY, reinterpret_cast<const char*>(&v6Only), sizeof(v6Only)) ==
             SOCKET_ERROR) {
             const int error = WSAGetLastError();
@@ -113,16 +117,14 @@ SOCKET openLoopbackSocket(int family, int type, int protocol, uint16_t port) {
 }
 
 void setTcpTimeouts(SOCKET s) {
-    const DWORD timeout = kTcpTimeoutMs;
-    setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
-    setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
+    socketTimeouts(s, kTcpTimeoutMs);
 }
 
 // Reads exactly count bytes. Returns false on error, on close by the peer, or after the deadline.
-bool receiveExactly(SOCKET s, uint8_t* out, size_t count, ULONGLONG deadline) {
+bool receiveExactly(SOCKET s, uint8_t* out, size_t count, std::chrono::steady_clock::time_point deadline) {
     size_t done = 0;
     while (done < count) {
-        if (GetTickCount64() > deadline) {
+        if (std::chrono::steady_clock::now() > deadline) {
             return false;
         }
         const int got = recv(s, reinterpret_cast<char*>(out + done), static_cast<int>(count - done), 0);
@@ -263,12 +265,12 @@ void Proxy::receiveLoop() {
         wait.tv_sec = 0;
         wait.tv_usec = kPollMicroseconds;
 
-        const int ready = select(0, &readable, nullptr, nullptr, &wait);
+        const int ready = select(FD_SETSIZE, &readable, nullptr, nullptr, &wait);
         if (ready == SOCKET_ERROR) {
             if (running_) {
                 logger_.log(Logger::Level::Error,
                             "select failed (error " + std::to_string(WSAGetLastError()) + ")");
-                Sleep(kErrorBackoffMs);
+                std::this_thread::sleep_for(kErrorBackoff);
             }
             continue;
         }
@@ -290,7 +292,7 @@ void Proxy::receiveLoop() {
 
 void Proxy::receiveDatagram(std::uintptr_t udpSocket, std::vector<char>& buffer) {
     sockaddr_storage client{};
-    int clientLength = sizeof(client);
+    SocketLength clientLength = sizeof(client);
     const int received = recvfrom(static_cast<SOCKET>(udpSocket), buffer.data(), static_cast<int>(buffer.size()), 0,
                                   reinterpret_cast<sockaddr*>(&client), &clientLength);
     if (received <= 0) {
@@ -316,7 +318,7 @@ void Proxy::acceptConnection(std::uintptr_t tcpSocket) {
         const int error = WSAGetLastError();
         if (error != WSAECONNRESET && running_) {  // a client that left before accept() is not worth a log line
             logger_.log(Logger::Level::Error, "accept failed (error " + std::to_string(error) + ")");
-            Sleep(kErrorBackoffMs);
+            std::this_thread::sleep_for(kErrorBackoff);
         }
         return;
     }
@@ -407,7 +409,7 @@ void Proxy::answerTcp(const Job& job) {
     const SOCKET s = static_cast<SOCKET>(job.connection);
     try {
         setTcpTimeouts(s);
-        const ULONGLONG deadline = GetTickCount64() + kTcpDeadlineMs;
+        const auto deadline = std::chrono::steady_clock::now() + kTcpDeadline;
 
         uint8_t prefix[2] = {0, 0};
         if (!receiveExactly(s, prefix, sizeof(prefix), deadline)) {

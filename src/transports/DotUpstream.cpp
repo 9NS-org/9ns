@@ -1,6 +1,10 @@
+#ifdef _WIN32
 #include <winsock2.h>
 #include <windows.h>
 #include <wincrypt.h>
+#else
+#include "transports/LinuxTrust.h"
+#endif
 
 #include "transports/DotUpstream.h"
 
@@ -15,13 +19,14 @@
 
 #include "core/DnsMessage.h"
 #include "core/Net.h"
-#include "core/Text.h"
+
 #include "transports/ProxyTunnel.h"
 
 namespace {
 
 constexpr size_t kMaxDotReply = 65535;
 
+#ifdef _WIN32
 void loadWindowsRootCerts(SSL_CTX* ctx) {
     HCERTSTORE hStore = CertOpenSystemStoreW(0, L"ROOT");
     if (!hStore) {
@@ -44,6 +49,8 @@ void loadWindowsRootCerts(SSL_CTX* ctx) {
     }
     CertCloseStore(hStore, 0);
 }
+
+#endif
 
 std::string getOpenSslError() {
     char buf[256] = {};
@@ -113,7 +120,7 @@ bool DotUpstream::exchange(const dns::Bytes& query, dns::Bytes& response, std::s
     sockaddr_storage serverAddr{};
     int addrLen = 0;
     try {
-        parseEndpoint(connectTarget + ":" + std::to_string(port_), port_, serverAddr, addrLen);
+        parseEndpoint(connectTarget, port_, serverAddr, addrLen);
     } catch (const std::exception& e) {
         error = std::string("cannot parse endpoint: ") + e.what();
         return false;
@@ -137,7 +144,15 @@ bool DotUpstream::exchange(const dns::Bytes& query, dns::Bytes& response, std::s
 
     if (tlsVerify_) {
         SSL_CTX_set_verify(ctx, SSL_VERIFY_PEER, nullptr);
+#ifdef _WIN32
         loadWindowsRootCerts(ctx);
+#else
+        if (!linuxRoots(ctx)) {
+            SSL_CTX_free(ctx);
+            error = "cannot load system CA certificates";
+            return false;
+        }
+#endif
     } else {
         SSL_CTX_set_verify(ctx, SSL_VERIFY_NONE, nullptr);
     }
@@ -150,12 +165,21 @@ bool DotUpstream::exchange(const dns::Bytes& query, dns::Bytes& response, std::s
     }
 
     SSL_set_fd(ssl, static_cast<int>(sock.get()));
+#ifdef _WIN32
     if (!sni_.empty()) {
         SSL_set_tlsext_host_name(ssl, sni_.c_str());
         if (tlsVerify_) {
             SSL_set1_host(ssl, sni_.c_str());
         }
     }
+#else
+    if (!linuxPeer(ssl, sni_.empty() ? host_ : sni_)) {
+        error = "invalid DoT peer name";
+        SSL_free(ssl);
+        SSL_CTX_free(ctx);
+        return false;
+    }
+#endif
 
     if (SSL_connect(ssl) <= 0) {
         error = "TLS handshake failed: " + getOpenSslError();

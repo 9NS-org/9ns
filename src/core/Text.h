@@ -2,6 +2,7 @@
 
 #include <string>
 
+#ifdef _WIN32
 #include <windows.h>
 
 // UTF-8 <-> UTF-16 helpers. Invalid input is replaced by U+FFFD.
@@ -32,3 +33,14 @@ inline std::string narrow(const std::wstring& text) {
                         out.data(), needed, nullptr, nullptr);
     return out;
 }
+#else
+inline std::wstring widen(const std::string& text) {
+    return std::wstring(text.begin(), text.end());
+}
+inline std::string narrow(const std::wstring& text) {
+    return std::string(text.begin(), text.end());
+}
+inline std::string narrow(const std::string& text) {
+    return text;
+}
+#endif

@@ -42,7 +42,7 @@
         <translation>構成ファイル &apos;%1&apos; を確認できません: %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>インポートしたファイルは使用可能な構成ではありません: %1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>新しい DNS 問い合わせを記録するには「エンジンを開始」をクリックしてください。</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>Windows の問い合わせを受け取るには、設定 → DNS でシステム DNS を有効にし、エンジンを再起動してください。</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>ログファイルを開けません: %1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>保存済み</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;ファイル</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;ログ&amp;データフォルダーを開く...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;Windowsサービスをインストール</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;Windowsサービスをアンインストール</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>システムサービスを有効化(&amp;E)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>システムサービスを無効化(&amp;D)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>&amp;システムトレイに最小化</translation>
     </message>
@@ -625,6 +635,22 @@ Replace the current configuration?</source>
         <translation>● アクティブ — ポート %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>システムサービス</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>9NS のシステムサービスはパッケージとともにインストールされます。実行するには「サービスを開始」を使用してください。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>9NS のシステムサービスはパッケージとともに削除されます。先に「サービスを停止」して無効化してください。</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● 実行中&lt;/font&gt;（ポート %1）</translation>
     </message>
@@ -642,7 +668,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>フォワードプロキシ: ループバックポート %1</translation>
     </message>
@@ -738,7 +764,7 @@ Replace the current configuration?</source>
         <translation>設定を保存しました。次回エンジンを起動したときに適用されます。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>サービスをインストールしました</translation>
     </message>
@@ -768,52 +794,59 @@ Replace the current configuration?</source>
         <translation>サービスのアンインストールに失敗しました: </translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>バックグラウンドサービスを開始する前に、デスクトップDNSエンジンを停止してください。両方とも同じDNSリスナーを使用します。</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>9NSサービスを開始できませんでした: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>9NSサービスは実行中です。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>9NSサービスを停止できませんでした: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>9NSサービスは停止しています。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>自動起動を有効にできませんでした: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>9NSサービスはWindowsの起動時に自動的に開始します。</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>自動起動を無効にできませんでした: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>自動起動を無効にしました。サービスは引き続き手動で開始できます。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>サービスの状態を取得できません: %1</translation>
     </message>
@@ -888,7 +921,28 @@ Replace the current configuration?</source>
         <translation>Windowsサービス: %1 — %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>システムサービスを開始する前にデスクトップ DNS エンジンを停止してください。両方は同じ DNS リスナーを使用します。</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>9NS サービスは起動時に自動的に開始されます。</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
@@ -963,7 +1017,7 @@ Replace the current configuration?</source>
         <translation>設定のエクスポートに失敗しました: </translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>9NSについて</translation>
     </message>
@@ -1567,7 +1621,7 @@ Replace the current configuration?</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run レジストリキーを開けません（エラー %1）</translation>
     </message>
@@ -1762,6 +1816,11 @@ Replace the current configuration?</source>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>また後で</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>自動起動フailは 9NS によって作成されたものではありません。</translation>
     </message>
 </context>
 <context>

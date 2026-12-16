@@ -1,0 +1,28 @@
+[Unit]
+Description=9NS local DNS resolver
+After=network.target nss-lookup.target
+Wants=9ns-dns.service
+
+[Service]
+Type=notify
+DynamicUser=yes
+LoadCredential=config.json:/etc/9ns/config.json
+ExecStart=/usr/libexec/9ns/9nsd --serve %d/config.json
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

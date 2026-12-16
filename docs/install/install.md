@@ -2,7 +2,58 @@
 
 **English** · [العربية](install.ar.md) · [Deutsch](install.de.md) · [Español](install.es.md) · [فارسی](install.fa.md) · [Français](install.fr.md) · [हिन्दी](install.hi.md) · [Հայերեն](install.hy.md) · [日本語](install.ja.md) · [한국어](install.ko.md) · [Bahasa Melayu](install.ms.md) · [Русский](install.ru.md) · [Türkçe](install.tr.md) · [简体中文](install.zh_CN.md)
 
-This guide covers the native all-users Windows installer, `9NS-Setup-1.4.8.exe`. Its wizard and command-line options are separate from the optional Inno Setup script.
+This guide covers the native all-users Windows installer, `9NS-Setup-1.5.1.exe`, and the native Linux packages `9ns_1.5.1-1_amd64.deb` and `9ns-1.5.1-1.x86_64.rpm`. The Windows wizard and command-line options are separate from the optional Inno Setup script.
+
+## Linux packages
+
+The Debian and RPM packages install the same payload:
+
+| Path | Purpose |
+| --- | --- |
+| `/usr/bin/9ns` | Qt desktop application, run as a normal user. |
+| `/usr/libexec/9ns/9nsd` | Headless resolver used by `9ns.service`. |
+| `/usr/libexec/9ns/9ns-dns` | Optional host-DNS override helper, driven by `9ns-dns.service`. |
+| `/usr/lib/systemd/system/9ns.service` | System resolver unit. |
+| `/usr/lib/systemd/system/9ns-dns.service` | Opt-in unit that points host DNS at the resolver. |
+| `/usr/share/9ns/config.json` | Sample service profile. |
+| `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Desktop entry and icon. |
+| `/usr/share/doc/9ns/copyright` | AGPL-3.0 licence text. |
+
+Install with `sudo apt install ./9ns_1.5.1-1_amd64.deb` or `sudo dnf install ./9ns-1.5.1-1.x86_64.rpm`. Installation never enables or starts a unit and never touches `/etc/resolv.conf`.
+
+### Configure and start the system service
+
+```bash
+sudo install -d -m 0700 /etc/9ns
+sudo install -o root -g root -m 0600 /usr/share/9ns/config.json /etc/9ns/config.json
+sudo systemctl enable --now 9ns.service
+systemctl status 9ns.service
+```
+
+The service runs as a dynamic unprivileged user with `CAP_NET_BIND_SERVICE`, reads the profile through a systemd credential, and reports readiness to systemd. It refuses to start without `/etc/9ns/config.json`. Verify a profile without starting anything using `/usr/libexec/9ns/9nsd --check /etc/9ns/config.json`.
+
+The desktop application writes its own preview configuration to `~/.config/9ns/config.json` and listens on port 1053, so it never conflicts with the service. Only `system_dns: true` in the service profile requests system routing.
+
+### Optional host DNS
+
+`9ns-dns.service` is disabled by default. To route host DNS through 9NS:
+
+```bash
+sudo systemctl enable --now 9ns-dns.service
+```
+
+It writes `/etc/9ns/dns-override.conf` and refuses to touch any file it did not create. Stop it to restore the previous resolver behaviour.
+
+### Upgrade and removal
+
+```bash
+sudo apt install ./9ns_1.5.1-1_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.1-1.x86_64.rpm
+sudo apt remove 9ns                        # or: sudo dnf remove 9ns
+```
+
+Upgrades stop the service before replacing the helper and leave it stopped for review. Removal stops both units, removes the override, and leaves `/etc/9ns/` and the desktop application's `~/.config/9ns/` untouched.
+
+## Windows installer
 
 ## Requirements
 
@@ -14,7 +65,7 @@ The installer checks Windows/x64 compatibility, the inbox `tar.exe`, destination
 
 ## Install
 
-1. Run `9NS-Setup-1.4.8.exe` and review the license.
+1. Run `9NS-Setup-1.5.1.exe` and review the license.
 2. Choose **Typical** for the current defaults or **Custom** to select the destination and components.
 3. Review the choices and allow setup to finish. The app launches only when you select **Finish** with launch enabled.
 
@@ -41,7 +92,7 @@ Setup does not start the background service, reboot Windows, enable test signing
 Run unattended installation from an elevated PowerShell session. `/silent` requires `/acceptlicense` for installation, does not bypass UAC, and never launches the app even if `/launch=yes` is supplied.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.1.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

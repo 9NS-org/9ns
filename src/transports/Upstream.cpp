@@ -1,6 +1,10 @@
+#ifdef _WIN32
 #include <winsock2.h>
 #include <windows.h>
 #include <winhttp.h>
+#else
+#include "transports/LinuxHttp.h"
+#endif
 
 #include <memory>
 #include <mutex>
@@ -24,6 +28,7 @@
 
 namespace {
 
+#ifdef _WIN32
 constexpr size_t kMaxDohReply = 65535;
 constexpr int kDohTimeoutMs = 3000;
 
@@ -243,6 +248,41 @@ private:
     INTERNET_PORT port_ = 443;
     std::vector<std::string> bootstrapIps_;
 };
+#else
+class DohUpstream final : public Upstream {
+public:
+    DohUpstream(std::string name, const std::string& url, std::vector<std::string> bootstrapIps = {})
+        : Upstream(std::move(name), "doh"), endpoint_(url), bootstrapIps_(std::move(bootstrapIps)) {
+        if (lh::parseUrl(endpoint_).isEmpty()) {
+            throw std::runtime_error("DoH address '" + url + "' is not a valid https URL");
+        }
+    }
+
+    bool exchange(const dns::Bytes& query, dns::Bytes& response, std::string& error) override {
+        response.clear();
+        if (query.size() < dns::kHeaderSize || query.size() > 65535) {
+            error = "invalid query size for DoH";
+            return false;
+        }
+        lh::Buffer out{{}, 65535};
+        long status = 0;
+        if (!lh::request(endpoint_, "application/dns-message", &query, bootstrapIps_, upstreamProxy(),
+                         out, status, error)) {
+            return false;
+        }
+        if (!dns::isResponseFor(out.bytes, query)) {
+            error = "DoH reply does not match the query";
+            return false;
+        }
+        response = std::move(out.bytes);
+        return true;
+    }
+
+private:
+    std::string endpoint_;
+    std::vector<std::string> bootstrapIps_;
+};
+#endif
 
 std::unique_ptr<Upstream> makeUpstream(const UpstreamConfig& config) {
     // The NextDNS protocol was removed. Reject it before stamp expansion so a

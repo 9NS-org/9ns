@@ -1,0 +1,80 @@
+// Headless 9NS resolver for the systemd service. 
+#include "core/Engine.h"
+#include "core/Logger.h"
+#include "core/Resolver.h"
+#include "linux/Profile.h"
+
+#include <QCoreApplication>
+#include <QString>
+
+#include <systemd/sd-daemon.h>
+
+#include <csignal>
+#include <cstdio>
+#include <cstring>
+#include <filesystem>
+#include <pthread.h>
+#include <string>
+#include <sys/types.h>
+#include <unistd.h>
+
+namespace {
+
+int usage() {
+    std::fputs("usage: 9nsd --check <config.json> | 9nsd --serve <config.json>\n", stderr);
+    return 2;
+}
+
+bool isRoot() {
+    return geteuid() == 0;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
+        std::puts(NS9_VERSION);
+        return 0;
+    }
+    if (argc != 3) return usage();
+    const std::string mode = argv[1];
+    if (mode != "--check" && mode != "--serve") return usage();
+
+    const std::filesystem::path configPath = std::filesystem::path(argv[2]);
+    if (configPath.empty() || !std::filesystem::exists(configPath)) {
+        std::fputs("9nsd: configuration file not found\n", stderr);
+        return 1;
+    }
+
+    QCoreApplication app(argc, argv);
+    Logger logger;
+    try {
+        const Config config = loadConfig(configPath);
+        checkLinuxProfile(config, isRoot());
+        if (mode == "--check") {
+            Resolver checked(config, logger);
+            std::puts("configuration OK");
+            return 0;
+        }
+
+        std::signal(SIGPIPE, SIG_IGN);
+        Engine engine(logger, configPath.parent_path() / "dns-backup.json");
+        engine.start(config);
+        sd_notify(0, "READY=1");
+
+        sigset_t waitSet;
+        sigemptyset(&waitSet);
+        sigaddset(&waitSet, SIGTERM);
+        sigaddset(&waitSet, SIGINT);
+        pthread_sigmask(SIG_BLOCK, &waitSet, nullptr);
+        int received = 0;
+        sigwait(&waitSet, &received);
+
+        sd_notify(0, "STOPPING=1");
+        engine.stop();
+        return 0;
+    } catch (const std::exception& error) {
+        std::fprintf(stderr, "9nsd: %s\n", error.what());
+        return 1;
+    }
+}

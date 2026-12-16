@@ -1,7 +1,6 @@
 #pragma once
 
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "core/SocketPlatform.h"
 
 #include <algorithm>
 #include <chrono>
@@ -83,10 +82,11 @@ inline Socket openConnected(const sockaddr_storage& addr, int length, int type, 
         error = "cannot create socket (error " + std::to_string(WSAGetLastError()) + ")";
         return sock;
     }
-    const DWORD timeoutMs = static_cast<DWORD>(
-        std::chrono::duration_cast<std::chrono::milliseconds>(kNetTimeout).count());
-    setsockopt(sock.get(), SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeoutMs), sizeof(timeoutMs));
-    setsockopt(sock.get(), SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeoutMs), sizeof(timeoutMs));
+    const auto timeoutMs = std::chrono::duration_cast<std::chrono::milliseconds>(kNetTimeout).count();
+    if (!socketTimeouts(sock.get(), timeoutMs)) {
+        error = "cannot set socket timeouts";
+        return Socket(INVALID_SOCKET);
+    }
     if (::connect(sock.get(), reinterpret_cast<const sockaddr*>(&addr), length) == SOCKET_ERROR) {
         error = "cannot connect (error " + std::to_string(WSAGetLastError()) + ")";
         return Socket(INVALID_SOCKET);
@@ -98,8 +98,7 @@ inline Socket openConnected(const sockaddr_storage& addr, int length, int type, 
 inline void setReceiveDeadline(SOCKET s, NetClock::time_point deadline) {
     const long long left =
         std::chrono::duration_cast<std::chrono::milliseconds>(deadline - NetClock::now()).count();
-    const DWORD ms = static_cast<DWORD>((std::max)(1LL, left));
-    setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&ms), sizeof(ms));
+    socketTimeout(s, SO_RCVTIMEO, left);
 }
 
 // Sends or receives exactly size bytes. Returns false on error, timeout or early close.

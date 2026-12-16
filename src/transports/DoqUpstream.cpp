@@ -1,9 +1,13 @@
 #include "transports/DoqUpstream.h"
 
+#ifdef _WIN32
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
 #include <wincrypt.h>
+#else
+#include "transports/LinuxTrust.h"
+#endif
 
 #include <openssl/err.h>
 #include <openssl/quic.h>
@@ -17,13 +21,14 @@
 
 #include "core/DnsMessage.h"
 #include "core/Net.h"
-#include "core/Text.h"
+
 #include "transports/DoqFraming.h"
 
 namespace {
 
 constexpr size_t kAlpnDoq = 3;
 
+#ifdef _WIN32
 void loadWindowsRootCerts(SSL_CTX* ctx) {
     HCERTSTORE hStore = CertOpenSystemStoreW(0, L"ROOT");
     if (!hStore) {
@@ -46,6 +51,8 @@ void loadWindowsRootCerts(SSL_CTX* ctx) {
     }
     CertCloseStore(hStore, 0);
 }
+
+#endif
 
 std::string getOpenSslError() {
     char buf[256] = {};
@@ -89,7 +96,7 @@ bool resolveEndpoint(const std::string& host, uint16_t port, const std::vector<s
                      sockaddr_storage& out, int& outLen, std::string& error) {
     if (!bootstrapIps.empty()) {
         try {
-            parseEndpoint(bootstrapIps.front() + ":" + std::to_string(port), port, out, outLen);
+            parseEndpoint(bootstrapIps.front(), port, out, outLen);
         } catch (const std::exception& e) {
             error = std::string("cannot parse bootstrap IP: ") + e.what();
             return false;
@@ -151,7 +158,14 @@ bool DoqUpstream::exchange(const dns::Bytes& query, dns::Bytes& response, std::s
         return false;
     }
     if (tlsVerify_) {
+#ifdef _WIN32
         loadWindowsRootCerts(ctx.get());
+#else
+        if (!linuxRoots(ctx.get())) {
+            error = "cannot load system CA certificates";
+            return false;
+        }
+#endif
         SSL_CTX_set_verify(ctx.get(), SSL_VERIFY_PEER, nullptr);
     } else {
         SSL_CTX_set_verify(ctx.get(), SSL_VERIFY_NONE, nullptr);
@@ -171,16 +185,31 @@ bool DoqUpstream::exchange(const dns::Bytes& query, dns::Bytes& response, std::s
     SSL_set_bio(ssl.get(), bio, bio);
     SSL_set_blocking_mode(ssl.get(), 1);
 
+#ifdef _WIN32
     SSL_set_tlsext_host_name(ssl.get(), sni_.c_str());
     if (tlsVerify_) {
         SSL_set1_host(ssl.get(), sni_.c_str());
     }
+#else
+    if (!linuxPeer(ssl.get(), sni_.empty() ? host_ : sni_)) {
+        error = "invalid DoQ peer name";
+        return false;
+    }
+#endif
     // ALPN "doq" in wire format (RFC 9250, section 4.1.1).
     const unsigned char alpn[] = {static_cast<unsigned char>(kAlpnDoq), 'd', 'o', 'q'};
     SSL_set_alpn_protos(ssl.get(), alpn, sizeof(alpn));
 
     if (SSL_connect(ssl.get()) != 1) {
         error = "DoQ handshake failed: " + getOpenSslError();
+        return false;
+    }
+
+    const unsigned char* selected = nullptr;
+    unsigned int selectedLength = 0;
+    SSL_get0_alpn_selected(ssl.get(), &selected, &selectedLength);
+    if (selectedLength != kAlpnDoq || std::memcmp(selected, "doq", kAlpnDoq) != 0) {
+        error = "DoQ ALPN mismatch";
         return false;
     }
 

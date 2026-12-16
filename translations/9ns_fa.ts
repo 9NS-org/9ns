@@ -42,7 +42,7 @@
         <translation>نمی توان پیکربندی را بررسی &apos;کرد%1&apos;: %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>فایل وارد شده یک پیکربندی قابل استفاده نیست: %1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>برای ثبت درخواست‌های جدید DNS موتور را راه‌اندازی کنید.</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>برای دریافت درخواست‌های ویندوز، DNS سیستم را در تنظیمات ← DNS فعال و موتور را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>نمی توان فایل گزارش را باز کرد: %1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>ذخیره شد</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;فایل</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;Logs را باز کنید &amp; پوشه داده ...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;نصب کنید Windows خدمات</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;حذف نصب کنید Windows خدمات</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>فعال‌سازی &amp;خدمت سیستم</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>غیرفعال‌سازی &amp;خدمت سیستم</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>&amp;به System Tray کمینه کنید</translation>
     </message>
@@ -625,6 +635,22 @@ Replace the current configuration?</source>
         <translation>● فعال — بندر %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>خدمت سیستم</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>خدمت سیستم 9NS همراه بسته نصب می‌شود. برای اجرای آن از «شروع خدمت» استفاده کنید.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>خدمت سیستم 9NS همراه بسته حذف می‌شود. برای غیرفعال‌سازی ابتدا از «توقف خدمت» استفاده کنید.</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● در حال اجرا&lt;/font&gt; روی درگاه %1</translation>
     </message>
@@ -642,7 +668,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>پروکسی فوروارد: پورت حلقه بک %1</translation>
     </message>
@@ -738,7 +764,7 @@ Replace the current configuration?</source>
         <translation>پیکربندی ذخیره شد. دفعه بعد که  اجرای می شود استفاده می شود.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>سرویس نصب شده است</translation>
     </message>
@@ -768,52 +794,59 @@ Replace the current configuration?</source>
         <translation>حذف نصب نشد: </translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>دسکتاپ را متوقف کنید DNS  قبل از راه اندازی سرویس پس زمینه؛ هر دو ;از یکسان استفاده می کنند DNS شنونده.</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>شروع نشد 9NS خدمات: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>9NS سرویس در حال اجرا است.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>نتوانست جلوی آن را بگیرد 9NS خدمات: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>9NS سرویس متوقف شده است.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>راه اندازی خودکار فعال نشد: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>9NS سرویس به طور خودکار با Windows.</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>راه اندازی خودکار غیرفعال نشد: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>راه اندازی خودکار غیرفعال ;شد. سرویس به صورت دستی راه اندازی می شود</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>وضعیت سرویس در دسترس نیست: %1</translation>
     </message>
@@ -888,7 +921,28 @@ Replace the current configuration?</source>
         <translation>Windows خدمات: %1—  %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>پیش از آغاز خدمت سیستم، محرک DNS رایانه را توقف کنید؛ هر دو از یک گیرنده DNS یکسان استفاده می‌کنند.</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>خدمت 9NS در گام راه‌اندازی به‌صورت خودکار آغاز می‌شود.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>ناشناخته</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>خطا</translation>
     </message>
@@ -963,7 +1017,7 @@ Replace the current configuration?</source>
         <translation>پیکربندی صادر نشد: </translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>درباره 9NS</translation>
     </message>
@@ -1567,7 +1621,7 @@ Replace the current configuration?</source>
         <translation>بستن</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>نمی تواند کلید Run رجیستری را باز کند (خطا %1)</translation>
     </message>
@@ -1762,6 +1816,11 @@ Replace the current configuration?</source>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>شاید بعداً</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>پرونده آغاز خودکار توسط 9NS ساخته نشده است.</translation>
     </message>
 </context>
 <context>

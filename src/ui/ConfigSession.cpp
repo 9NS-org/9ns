@@ -103,7 +103,8 @@ bool ConfigSession::reload(QString& error) {
     const bool exists = existsProbe_(configPath_, ec);
     if (ec) {
         error = tr("Cannot inspect configuration '%1': %2")
-                    .arg(QString::fromStdWString(configPath_.wstring()), QString::fromStdString(ec.message()));
+                    .arg(QString::fromStdString(configPath_.string()),
+                         QString::fromStdString(ec.message()));
         setState(State::Failed, error);
         emit changed();
         return false;
@@ -148,7 +149,7 @@ bool ConfigSession::replaceFromFile(const std::filesystem::path& source, QString
     const bool exists = existsProbe_(configPath_, ec);
     if (ec) {
         error = tr("Cannot inspect existing configuration '%1' (%2); the import was aborted.")
-                    .arg(QString::fromStdWString(configPath_.wstring()), QString::fromStdString(ec.message()));
+                    .arg(QString::fromStdString(configPath_.string()), QString::fromStdString(ec.message()));
         return false;
     }
     if (exists) {

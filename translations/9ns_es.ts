@@ -42,7 +42,7 @@
         <translation>No se puede inspeccionar la configuración «%1»: %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>El archivo importado no es una configuración válida: %1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Pulsa Iniciar motor para registrar nuevas consultas DNS.</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>Para recibir consultas de Windows, activa el DNS del sistema en Configuración → DNS y reinicia el motor.</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>No se puede abrir el archivo de registro: %1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>Guardado</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;Abrir registros &amp; carpeta de datos...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;Instalar servicio de Windows</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;Desinstalar servicio de Windows</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>Activar servicio del s&amp;istema</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>Desactivar servicio del s&amp;istema</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>&amp;Minimizar a la bandeja del sistema</translation>
     </message>
@@ -625,6 +635,22 @@ Replace the current configuration?</source>
         <translation>● Activo — Puerto %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>Servicio del sistema</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>El servicio del sistema 9NS se instala con el paquete. Use «Iniciar servicio» para ejecutarlo.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>El servicio del sistema 9NS se elimina con el paquete. Use primero «Detener servicio» para desactivarlo.</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● En ejecución&lt;/font&gt; en el puerto %1</translation>
     </message>
@@ -642,7 +668,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>Proxy de reenvío: puerto de loopback %1</translation>
     </message>
@@ -738,7 +764,7 @@ Replace the current configuration?</source>
         <translation>La configuración se guardó. Se usará la próxima vez que se inicie el motor.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>Servicio instalado</translation>
     </message>
@@ -768,52 +794,59 @@ Replace the current configuration?</source>
         <translation>No se pudo desinstalar el servicio: </translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>Detén el motor DNS de escritorio antes de iniciar el servicio en segundo plano; ambos usan el mismo puerto de escucha DNS.</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>No se pudo iniciar el servicio de 9NS: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>El servicio de 9NS está en ejecución.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>No se pudo detener el servicio de 9NS: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>El servicio de 9NS está detenido.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>No se pudo habilitar el inicio automático: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>El servicio de 9NS se iniciará automáticamente con Windows.</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>No se pudo deshabilitar el inicio automático: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>Inicio automático deshabilitado; el servicio se puede iniciar manualmente.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>Estado del servicio no disponible: %1</translation>
     </message>
@@ -888,7 +921,28 @@ Replace the current configuration?</source>
         <translation>Servicio de Windows: %1 — %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>Detenga el motor DNS de escritorio antes de iniciar el servicio del sistema; ambos usan el mismo escuchador DNS.</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>El servicio 9NS se iniciará automáticamente al arrancar.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>desconocido</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
@@ -963,7 +1017,7 @@ Replace the current configuration?</source>
         <translation>Error al exportar la configuración: </translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>Acerca de 9NS</translation>
     </message>
@@ -1567,7 +1621,7 @@ Replace the current configuration?</source>
         <translation>Cerrar</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>no se puede abrir la clave Run del registro (error %1)</translation>
     </message>
@@ -1762,6 +1816,11 @@ Replace the current configuration?</source>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>Quizás más tarde</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>El archivo de inicio automático no fue creado por 9NS.</translation>
     </message>
 </context>
 <context>

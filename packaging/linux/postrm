@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    systemctl reset-failed 9ns.service 9ns-dns.service 2>/dev/null || true
+fi
+exit 0

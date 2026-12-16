@@ -42,7 +42,7 @@
         <translation>कॉन्फ़िगरेशन &apos;%1&apos; की जाँच नहीं की जा सकती: %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>आयात की गई फ़ाइल उपयोग योग्य कॉन्फ़िगरेशन नहीं है: %1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>नई DNS क्वेरी रिकॉर्ड करने के लिए इंजन शुरू करें।</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>Windows क्वेरी के लिए सेटिंग → DNS में सिस्टम DNS चालू करें और इंजन फिर से शुरू करें।</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>लॉग फ़ाइल नहीं खोली जा सकती: %1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>सहेजा गया</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;फ़ाइल</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;लॉग और &amp;डेटा फ़ोल्डर खोलें...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;Windows सेवा इंस्टॉल करें</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;Windows सेवा अनइंस्टॉल करें</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>सिस्टम सेवा सक्षम करें(&amp;E)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>सिस्टम सेवा अक्षम करें(&amp;D)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>सिस्टम ट्रे में &amp;छोटा करें</translation>
     </message>
@@ -625,6 +635,22 @@ Replace the current configuration?</source>
         <translation>● सक्रिय — पोर्ट %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>सिस्टम सेवा</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>9NS सिस्टम सेवा पैकेज के साथ स्थापित होती है। इसे चलाने के लिए "सेवा प्रारंभ करें" का उपयोग करें।</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>9NS सिस्टम सेवा पैकेज के साथ हटाई जाती है। इसे पहले बंद करने के लिए "सेवा रोकें" का उपयोग करें।</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">पोर्ट %1 पर &lt;font color=&apos;green&apos;&gt;● चल रहा है&lt;/font&gt;</translation>
     </message>
@@ -642,7 +668,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>फ़ॉरवर्ड प्रॉक्सी: लूपबैक पोर्ट %1</translation>
     </message>
@@ -738,7 +764,7 @@ Replace the current configuration?</source>
         <translation>कॉन्फ़िगरेशन सहेज दिया गया है। इसका उपयोग इंजन अगली बार शुरू होने पर किया जाएगा।</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>सेवा स्थापित</translation>
     </message>
@@ -768,52 +794,59 @@ Replace the current configuration?</source>
         <translation>सेवा अनइंस्टॉल करने में विफल: </translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>बैकग्राउंड सेवा शुरू करने से पहले डेस्कटॉप DNS इंजन रोकें; दोनों एक ही DNS लिसनर का उपयोग करते हैं।</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>9NS सेवा शुरू नहीं हो सकी: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>9NS सेवा चल रही है।</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>9NS सेवा रोकी नहीं जा सकी: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>9NS सेवा रुकी हुई है।</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>स्वचालित स्टार्टअप सक्षम नहीं किया जा सका: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>9NS सेवा Windows के साथ अपने आप शुरू होगी।</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>स्वचालित स्टार्टअप अक्षम नहीं किया जा सका: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>स्वचालित स्टार्टअप अक्षम है; सेवा को मैन्युअल रूप से शुरू किया जा सकता है।</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>सेवा की स्थिति उपलब्ध नहीं है: %1</translation>
     </message>
@@ -888,7 +921,28 @@ Replace the current configuration?</source>
         <translation>Windows सेवा: %1 — %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>सिस्टम सेवा प्रारंभ करने से पहले डेस्कटॉप DNS इंजन रोकें। दोनों ही समाना DNS लिस्नर का उपयोग करते हैं।</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>9NS सेवा बूट पर स्वतः प्रारंभ होगी।</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>अज्ञात</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>त्रुटि</translation>
     </message>
@@ -963,7 +1017,7 @@ Replace the current configuration?</source>
         <translation>कॉन्फ़िगरेशन निर्यात करने में विफल: </translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>9NS के बारे में</translation>
     </message>
@@ -1567,7 +1621,7 @@ Replace the current configuration?</source>
         <translation>बंद करें</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run रजिस्ट्री कुंजी नहीं खोली जा सकती (त्रुटि %1)</translation>
     </message>
@@ -1762,6 +1816,11 @@ Replace the current configuration?</source>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>बाद में</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>स्वतः प्रारंभ फ़ाइल 9NS द्वारा नहीं बनाया गया है।</translation>
     </message>
 </context>
 <context>

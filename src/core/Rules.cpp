@@ -1,5 +1,4 @@
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "core/SocketPlatform.h"
 
 #include "core/Rules.h"
 

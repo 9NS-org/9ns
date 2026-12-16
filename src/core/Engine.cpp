@@ -1,11 +1,14 @@
 #include "core/Engine.h"
 
+#ifdef _WIN32
 #include <ws2tcpip.h>
+#include "core/Text.h"
+#else
+#include "core/SocketPlatform.h"
+#endif
 
 #include <stdexcept>
 #include <utility>
-
-#include "core/Text.h"
 
 namespace {
 
@@ -32,7 +35,14 @@ void warnAboutHostNames(const Config& config, Logger& logger) {
 }  // namespace
 
 Engine::Engine(Logger& logger, const std::string& backupPath)
-    : logger_(logger), systemDns_(widen(backupPath), logger) {}
+    : logger_(logger),
+#ifdef _WIN32
+      systemDns_(widen(backupPath), logger)
+#else
+      systemDns_(std::filesystem::path(backupPath), logger)
+#endif
+{
+}
 
 Engine::~Engine() {
     stop();

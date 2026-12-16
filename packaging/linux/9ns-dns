@@ -1,0 +1,77 @@
+#!/usr/bin/python3 -I
+"""Manage the host DNS override for the 9NS system service.
+"""
+
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+OWNED = Path("/etc/9ns/dns-override.conf")
+RESOLV = Path("/etc/resolv.conf")
+MARKER = "# managed by 9ns-dns\n"
+
+
+def payload():
+    return (
+        MARKER
+        + "# This file is owned by 9NS. Edit /etc/9ns/config.json instead.\n"
+        + "nameserver 127.0.0.1\n"
+    )
+
+
+def restore():
+    if not OWNED.exists():
+        return
+    try:
+        if OWNED.read_text(encoding="utf-8") != payload():
+            raise RuntimeError("9ns-dns override was modified externally")
+        OWNED.unlink()
+        if RESOLV.is_symlink() and os.readlink(RESOLV) == str(OWNED):
+            RESOLV.unlink()
+    except OSError as error:
+        raise RuntimeError("cannot remove the 9NS DNS override") from error
+
+
+def apply_override():
+    restore()
+    OWNED.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=OWNED.parent, delete=False
+    ) as handle:
+        handle.write(payload())
+        handle.flush()
+        os.fsync(handle.fileno())
+        temporary = handle.name
+    os.chmod(temporary, 0o644)
+    os.replace(temporary, OWNED)
+
+
+def start():
+    config = json.loads(Path("/etc/9ns/config.json").read_text(encoding="utf-8"))
+    if not config.get("system_dns", False):
+        return
+    apply_override()
+
+
+def main():
+    if os.geteuid() != 0:
+        print("9ns-dns: must run as root", file=sys.stderr)
+        return 2
+    if len(sys.argv) != 2 or sys.argv[1] not in {"start", "stop"}:
+        print("usage: 9ns-dns start|stop", file=sys.stderr)
+        return 2
+    try:
+        if sys.argv[1] == "start":
+            start()
+        else:
+            restore()
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"9ns-dns: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

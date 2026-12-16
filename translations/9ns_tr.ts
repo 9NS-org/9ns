@@ -42,7 +42,7 @@
         <translation>&apos;%1&apos; yapılandırması incelenemiyor: %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>The imported file is not a usable configuration: %1</source>
         <translation>İçe aktarılan dosya kullanılabilir bir yapılandırma değil: %1</translation>
     </message>
@@ -151,7 +151,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+881"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+905"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Yeni DNS sorgularını kaydetmek için Motoru Başlat’a tıklayın.</translation>
     </message>
@@ -171,7 +171,7 @@
         <translation>Windows sorguları için Ayarlar → DNS altında sistem DNS’ini açın ve motoru yeniden başlatın.</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-740"/>
         <source>Cannot open log file: %1</source>
         <translation>Günlük dosyası açılamıyor: %1</translation>
     </message>
@@ -203,12 +203,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+999"/>
+        <location line="+1004"/>
         <source>Saved</source>
         <translation>Kaydedildi</translation>
     </message>
     <message>
-        <location line="-988"/>
+        <location line="-993"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>&amp;Günlükler &amp; Veri Klasörünü Aç...</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>&amp;Install Windows Service</source>
         <translation>&amp;Windows Hizmetini Yükle</translation>
     </message>
@@ -313,7 +313,17 @@
         <translation>&amp;Windows Hizmetini Kaldır</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>&amp;Enable System Service</source>
+        <translation>&amp;Sistem Hizmetini Etkinleştir</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Disable System Service</source>
+        <translation>&amp;Sistem Hizmetini Devre Dışı Bırak</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Minimize to System Tray</source>
         <translation>&amp;Sistem Tepsisine Küçült</translation>
     </message>
@@ -625,6 +635,22 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>● Etkin — Bağlantı noktası %1</translation>
     </message>
     <message>
+        <location line="+315"/>
+        <location line="+4"/>
+        <source>System Service</source>
+        <translation>Sistem Hizmeti</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
+        <translation>9NS sistem hizmeti paketle birlikte yüklenir. Çalıştırmak için "Hizmeti Başlat" seçeneğini kullanın.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
+        <translation>9NS sistem hizmeti paketle birlikte kaldırılır. Önce devre dışı bırakmak için "Hizmeti Durdur" seçeneğini kullanın.</translation>
+    </message>
+    <message>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
         <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● Çalışıyor&lt;/font&gt; — bağlantı noktası %1</translation>
     </message>
@@ -642,7 +668,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/ui/ForwardProxyStatusWidget.cpp" line="-2"/>
-        <location filename="../src/ui/MainWindow.cpp" line="+9"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-310"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>Yönlendirme proxy&apos;si: loopback bağlantı noktası %1</translation>
     </message>
@@ -738,7 +764,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Yapılandırma kaydedildi. Motor bir sonraki başlatıldığında kullanılacak.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Service Installed</source>
         <translation>Hizmet Yüklendi</translation>
     </message>
@@ -768,52 +794,59 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Hizmet kaldırılamadı: </translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+25"/>
         <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
         <translation>Arka plan hizmetini başlatmadan önce masaüstü DNS motorunu durdurun; ikisi de aynı DNS dinleyicisini kullanıyor.</translation>
     </message>
     <message>
         <location line="+5"/>
+        <location line="+69"/>
         <source>Could not start the 9NS service: </source>
         <translation>9NS hizmeti başlatılamadı: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
+        <location line="+68"/>
         <source>9NS service is running.</source>
         <translation>9NS hizmeti çalışıyor.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-61"/>
+        <location line="+68"/>
         <source>Could not stop the 9NS service: </source>
         <translation>9NS hizmeti durdurulamadı: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-66"/>
+        <location line="+67"/>
         <source>9NS service is stopped.</source>
         <translation>9NS hizmeti durduruldu.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-60"/>
+        <location line="+67"/>
         <source>Could not enable automatic startup: </source>
         <translation>Otomatik başlatma etkinleştirilemedi: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-65"/>
         <source>9NS service will start automatically with Windows.</source>
         <translation>9NS hizmeti Windows ile birlikte otomatik olarak başlayacak.</translation>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+66"/>
         <source>Could not disable automatic startup: </source>
         <translation>Otomatik başlatma devre dışı bırakılamadı: </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-64"/>
+        <location line="+65"/>
         <source>Automatic startup disabled; the service remains manually startable.</source>
         <translation>Otomatik başlatma devre dışı; hizmet yine de elle başlatılabilir.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-57"/>
         <source>Service status unavailable: %1</source>
         <translation>Hizmet durumu kullanılamıyor: %1</translation>
     </message>
@@ -888,7 +921,28 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Windows hizmeti: %1 — %2</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+5"/>
+        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
+        <translation>Sistem hizmetini başlatmadan önce masaüstü DNS motorunu durdurun; ikisi de aynı DNS dinleyicisini kullanır.</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>9NS service will start automatically at boot.</source>
+        <translation>9NS hizmeti açılışta otomatik olarak başlayacak.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>9ns.service: %1 — %2</source>
+        <translation>9ns.service: %1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+0"/>
+        <source>unknown</source>
+        <translation>bilinmiyor</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
@@ -963,7 +1017,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Yapılandırma dışa aktarılamadı: </translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+15"/>
         <source>About 9NS</source>
         <translation>9NS Hakkında</translation>
     </message>
@@ -1567,7 +1621,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1421"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run kayıt defteri anahtarı açılamıyor (hata %1)</translation>
     </message>
@@ -1762,6 +1816,11 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <location line="+1"/>
         <source>Maybe later</source>
         <translation>Daha sonra</translation>
+    </message>
+    <message>
+        <location filename="../src/linux/Desktop.h" line="+23"/>
+        <source>The autostart file was not created by 9NS.</source>
+        <translation>Otomatik başlatma dosyası 9NS tarafından oluşturulmadı.</translation>
     </message>
 </context>
 <context>

@@ -1,6 +1,8 @@
 #include "ui/Theme.h"
 
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 #include <QApplication>
 #include <QFont>
@@ -24,7 +26,11 @@ QColor paletteColor(QPalette::ColorRole role) {
 }  // namespace
 
 QFont uiFont() {
+#ifdef _WIN32
     QFont font(QStringLiteral("Segoe UI"));
+#else
+    QFont font(QStringLiteral("Sans Serif"));
+#endif
     font.setPointSize(9);
     return font;
 }
@@ -36,7 +42,11 @@ QFont titleFont() {
 }
 
 QFont monoFont() {
+#ifdef _WIN32
     QFont font(QStringLiteral("Consolas"));
+#else
+    QFont font(QStringLiteral("Monospace"));
+#endif
     font.setPointSize(9);
     return font;
 }
@@ -52,12 +62,16 @@ QColor warning() { return kWarning; }
 QColor danger() { return kDanger; }
 
 bool isHighContrast() {
+#ifdef _WIN32
     HIGHCONTRASTW hc{};
     hc.cbSize = sizeof(hc);
     if (!SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(hc), &hc, 0)) {
         return false;
     }
     return (hc.dwFlags & HCF_HIGHCONTRASTON) != 0;
+#else
+    return qEnvironmentVariableIsSet("NS9_HIGH_CONTRAST");
+#endif
 }
 
 QString applicationStyleSheet() {

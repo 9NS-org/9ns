@@ -8,7 +8,7 @@
 
 **English** · [العربية](docs/readme/README.ar.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [فارسی](docs/readme/README.fa.md) · [Français](docs/readme/README.fr.md) · [हिन्दी](docs/readme/README.hi.md) · [Հայերեն](docs/readme/README.hy.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Bahasa Melayu](docs/readme/README.ms.md) · [Русский](docs/readme/README.ru.md) · [Türkçe](docs/readme/README.tr.md) · [简体中文](docs/readme/README.zh_CN.md)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-blue.svg)](#requirements)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(x64)-blue.svg)](#requirements)
 [![C++](https://img.shields.io/badge/C%2B%2B-26-00599C.svg?logo=c%2B%2B)](#build)
 [![Qt](https://img.shields.io/badge/Qt-6.12.1-41CD52.svg?logo=qt)](#build)
 [![Protocols](https://img.shields.io/badge/Protocols-DoH%20%7C%20DoT%20%7C%20DoQ%20%7C%20ODoH%20%7C%20DNSCrypt-purple.svg)](#features)
@@ -18,7 +18,7 @@
 
 ## Overview
 
-**9NS** is a DNS client, proxy, and routing engine for Windows 10 and 11 (x64). It handles system DNS requests on local port 53 and routes them through configurable upstreams, encrypted transports, server pools, and filtering rules.
+**9NS** is a DNS client, proxy, and routing engine for Windows 10 and 11 (x64) and Linux (x86_64). It handles system DNS requests on local port 53 and routes them through configurable upstreams, encrypted transports, server pools, and filtering rules.
 
 For installation, upgrades, unattended setup, repair, and removal, see the **[Installation and Uninstallation Guide](docs/install/install.md)**.
 
@@ -37,9 +37,17 @@ See [features.md](docs/features/features.md) for the full feature reference, inc
 
 ## Requirements
 
+### Windows
+
 - Windows 10 or 11, 64-bit x64.
 - Administrator rights to run the application because it manages local DNS and adapter settings.
 - The optional kernel driver requires the Windows Driver Kit and a trusted signing certificate or test-signing configuration.
+
+### Linux
+
+- An x86_64 distribution with systemd (Debian, Ubuntu, Fedora and RHEL are the qualified targets).
+- Qt 6.12.1, OpenSSL 3 with QUIC and HPKE, libsodium, libcurl and libsystemd.
+- Administrator rights to run the packaged `9ns.service` on port 53. The desktop app runs as a normal user and previews on port 1053.
 
 ## Build
 
@@ -50,7 +58,18 @@ cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="
 cmake --build build-win
 ```
 
-On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) builds the MXE Qt dependencies, cross-compiles the application and tests, and runs CTest under Wine. See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and packaging details.
+On Linux, build natively with CMake, Ninja and the same pinned toolchain:
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Build `9ns_1.5.1-1_amd64.deb` or `9ns-1.5.1-1.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full toolchain pin and packaging rules.
+
+On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) is no longer required for a native build; it remains for cross-building the Windows binary from Linux. See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and packaging details.
 
 ## Configuration
 
@@ -73,7 +92,11 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 
 ## Installation and removal
 
-The native setup wizard and command-line installer support installation, upgrades, repair, and uninstall. For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
+On Windows, the native setup wizard and command-line installer support installation, upgrades, repair, and uninstall.
+
+On Linux, install the distribution package with `sudo apt install ./9ns_1.5.1-1_amd64.deb` or `sudo dnf install ./9ns-1.5.1-1.x86_64.rpm`. The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
+
+For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 
 ## Donate
 

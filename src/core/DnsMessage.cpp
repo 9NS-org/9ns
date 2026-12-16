@@ -1,5 +1,4 @@
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "core/SocketPlatform.h"
 
 #include "core/DnsMessage.h"
 
@@ -451,8 +450,8 @@ Bytes makeNullIpResponse(const Bytes& query, const Query& parsed) {
 }
 
 Bytes makeLocalIpResponse(const Bytes& query, const Query& parsed, const std::string& ip) {
-    IN_ADDR v4{};
-    IN6_ADDR v6{};
+    in_addr v4{};
+    in6_addr v6{};
     if (inet_pton(AF_INET, ip.c_str(), &v4) == 1 && parsed.type == kTypeA) {
         const uint16_t queryFlags = readU16(query, 2);
         const uint16_t flags = static_cast<uint16_t>(0x8000 | (queryFlags & 0x0100) | 0x0080 | kRcodeNoError);

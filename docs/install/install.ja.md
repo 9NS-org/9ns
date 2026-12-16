@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ja.md)
 
-このガイドは Windows の全ユーザー向けのネイティブインストーラー `9NS-Setup-1.4.8.exe` を対象とします。オプションの Inno Setup スクリプトには独自のウィザードと引数があります。
+このガイドは Windows の全ユーザー向けのネイティブインストーラー `9NS-Setup-1.5.1.exe` を対象とします。オプションの Inno Setup スクリプトには独自のウィザードと引数があります。
 
 ## 必要な環境
 
@@ -16,7 +16,7 @@ Windows と x64 の互換性、標準の `tar.exe`、保存先、権限、空き
 
 ## インストール
 
-1. `9NS-Setup-1.4.8.exe` を起動し、ライセンスを確認します。
+1. `9NS-Setup-1.5.1.exe` を起動し、ライセンスを確認します。
 2. 既定の設定なら **Typical**、保存先と構成を選ぶなら **Custom** を選択します。
 3. 内容を確認し、完了を待ちます。起動を選択して **Finish** を押したときだけアプリが開きます。
 
@@ -43,7 +43,7 @@ Windows と x64 の互換性、標準の `tar.exe`、保存先、権限、空き
 管理者として PowerShell を開きます。`/silent` でのインストールには `/acceptlicense` が必要です。UAC は有効なままで、`/launch=yes` を指定しても起動しません。
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.4.8.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.1.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

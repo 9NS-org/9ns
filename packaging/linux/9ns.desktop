@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=9NS
+Comment=DNS client and local routing proxy
+Exec=9ns
+Icon=9ns
+Terminal=false
+Categories=Network;
+StartupNotify=true

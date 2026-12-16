@@ -4,6 +4,16 @@ Notable changes to 9NS are recorded here.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-16
+
+- **Linux support:** native x86_64 builds of the desktop app and a new headless `9nsd` resolver daemon, with `9ns_1.5.1-1_amd64.deb` and `9ns-1.5.1-1.x86_64.rpm` packages.
+- Build the shared resolver, transport and catalogue sources once and reuse them for the Qt desktop and the daemon. Windows output is unchanged.
+- Add a verified HTTPS transport for DoH, ODoH and the public-resolver catalogue that pins bootstrap addresses explicitly and fails closed on an unusable upstream proxy.
+- Verify DoT and DoQ peers against the platform trust store and require the `doq` ALPN on QUIC connections.
+- Run the system resolver under systemd (`9ns.service`), with a separate opt-in `9ns-dns.service` that points host DNS at it. Nothing is enabled or started by package installation.
+- Package the Qt desktop entry, scalable icon, sample service profile and AGPL-3.0 licence alongside the binaries.
+- Require Qt 6.12.1, GCC 16.2.x and C++26 on Linux as well as UCRT64.
+
 ## [1.4.8] - 2026-12-15
 
 - Save first-start wizard completion in the configuration, confirm before replacing an older configuration, and ask separately whether to start the DNS engine.

@@ -15,3 +15,5 @@ __pycache__/
 packaging/*
 !packaging/9ns-setup.iss
 !packaging/9ns.wxs
+!packaging/linux
+!packaging/linux/**

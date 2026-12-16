@@ -42,6 +42,62 @@ cmake --build build-win
 
 `build-win/` is a gitignored scratch directory; never commit build outputs.
 
+### Native Linux build
+
+On Linux the project builds natively with the same pin: Qt 6.12.1 EXACT,
+GNU GCC/G++ 16.2.x (>=16.2, <16.3) and ISO C++26 with extensions off. The pin
+lives in `cmake/NativeToolchain.cmake` and is enforced at configure time on
+both platforms; never relax it for a distribution default.
+
+Verify the toolchain before configuring:
+
+```bash
+g++ -dumpfullversion          # must report 16.2.x
+pkg-config --exact-version=6.12.1 Qt6Core Qt6Widgets Qt6Network Qt6Svg Qt6Test
+lupdate -version 2>&1 | grep -E '6[.]12[.]1([^0-9]|$)'
+```
+
+Then configure, build and test outside the source tree:
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+python3 tests/check_compile_mode.py build/compile_commands.json
+```
+
+Three build shapes are supported:
+
+| Shape | Configure flags | Produces |
+| --- | --- | --- |
+| Portable core | `-DNS9_CORE_ONLY=ON -DBUILD_TESTING=ON` | resolver libraries and offline core tests; fastest loop |
+| Full app | (defaults) | `build/9ns` desktop app and `build/9nsd` daemon |
+| Package | `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` | CPack artifact |
+
+`NS9_CORE_ONLY` is sticky in `CMakeCache.txt`; use a fresh build directory or
+reset it explicitly when switching shapes. A core-only tree does not register
+the Linux socket, TLS or HTTPS cases, so a green core run says nothing about
+`test_socketdeadline`, `test_linuxtrust` or `test_linuxhttp`.
+
+Build packages one format at a time and inspect the result, not the filename:
+
+```bash
+cmake -S . -B build -DNS9_FORMAT=DEB -DNS9_CONTACT='Name <email>' -DNS9_RELEASE=1
+cpack --config build/CPackConfig.cmake -G DEB -B build/dist-deb
+cmake -S . -B build -DNS9_FORMAT=RPM -DNS9_CONTACT='Name <email>' -DNS9_RELEASE=1
+cpack --config build/CPackConfig.cmake -G RPM -B build/dist-rpm
+```
+
+`NS9_CONTACT` is the package maintainer identity and must come from the project
+owner. `NS9_RELEASE` is the package revision appended to `VERSION`. RPM output
+is checked with `rpm -qip` and `rpm -qlp`; on a non-Debian host a `.deb` has no
+`dpkg-deb`, so open it with `ar x` and inspect `./control` and the data tarball.
+
+Packaging rules: systemd units are installed but never enabled or started by a
+scriptlet; the sample profile goes to `/usr/share/9ns`, never `/etc`; and the
+toolchain is a build-time requirement only.
+
 ### Linux-to-Windows cross-compilation
 
 On Linux, `scripts/setup-mxe-cross.sh` builds the MXE Qt 6 and project

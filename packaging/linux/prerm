@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if [ -d /run/systemd/system ]; then
+    systemctl stop 9ns-dns.service 9ns.service 2>/dev/null || true
+    /usr/libexec/9ns/9ns-dns stop 2>/dev/null || true
+fi
+exit 0
