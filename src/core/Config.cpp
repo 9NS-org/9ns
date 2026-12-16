@@ -218,6 +218,7 @@ Config fromJson(const json& root) {
     config.captivePortalAndLocalBypass =
         boolValue(root, "captive_portal_and_local_bypass", defaults.captivePortalAndLocalBypass);
     config.dnssecValidation = root.value("dnssec_validation", defaults.dnssecValidation);
+    config.dnssecRootDs = root.value("dnssec_root_ds", defaults.dnssecRootDs);
     config.autostart = root.value("autostart", defaults.autostart);
     config.closeToTray = root.value("close_to_tray", defaults.closeToTray);
     if (root.contains("forward_proxy")) {
@@ -365,6 +366,7 @@ json toJson(const Config& config) {
         {"block_system_dns_tcp", config.blockSystemDnsTcp},
         {"captive_portal_and_local_bypass", config.captivePortalAndLocalBypass},
         {"dnssec_validation", config.dnssecValidation},
+        {"dnssec_root_ds", config.dnssecRootDs},
         {"autostart", config.autostart},
         {"close_to_tray", config.closeToTray},
         {"default_target", config.defaultTarget},

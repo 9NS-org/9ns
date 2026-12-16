@@ -78,6 +78,10 @@ struct Config {
     bool blockSystemDnsTcp = false;
     bool captivePortalAndLocalBypass = false;
     bool dnssecValidation = true;
+    std::vector<std::string> dnssecRootDs = {
+        ". IN DS 19036 8 2 49AAC11D7B6F6446702E54A1607371607A1A41855200FD2CE1CDDE32F24E8FB5",
+        ". IN DS 20326 8 2 E06D44B80B8F1D39A95C0B0D7C65D08458E880409BBC683457104237C7F8EC8D",
+        ". IN DS 38696 8 2 683D2D0ACB8C9B712A1948B27F741219298D0A450D612C483AF444A4C0FB2B16"};
     bool autostart = false;
     bool closeToTray = true;
     std::string defaultTarget;         // default upstream or pool name

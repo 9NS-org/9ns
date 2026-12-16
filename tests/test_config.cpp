@@ -3,6 +3,8 @@
 
 #include <QtTest/QtTest>
 
+#include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QTemporaryDir>
@@ -84,6 +86,35 @@ private slots:
         c.rules.insert(c.rules.begin(), RuleConfig{});
         c.rules.front().hostnames = {"ordinary.test"};
         QVERIFY_EXCEPTION_THROWN(validateConfig(c), std::runtime_error);
+    }
+
+    void rootDsDefaults() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        const auto path = QFile(d.path()).filesystemFileName() / "roots.json";
+        const QJsonArray expected{
+            ". IN DS 19036 8 2 49AAC11D7B6F6446702E54A1607371607A1A41855200FD2CE1CDDE32F24E8FB5",
+            ". IN DS 20326 8 2 E06D44B80B8F1D39A95C0B0D7C65D08458E880409BBC683457104237C7F8EC8D",
+            ". IN DS 38696 8 2 683D2D0ACB8C9B712A1948B27F741219298D0A450D612C483AF444A4C0FB2B16"};
+        auto read = [&] {
+            return QJsonDocument::fromJson(QByteArray::fromStdString(readFile(path))).object();
+        };
+        saveConfig(path, defaultConfig());
+        auto j = read();
+        QCOMPARE(j.value("dnssec_root_ds").toArray(), expected);
+        j.remove("dnssec_root_ds");
+        writeFile(path, QJsonDocument(j).toJson().toStdString());
+        saveConfig(path, loadConfig(path));
+        QCOMPARE(read().value("dnssec_root_ds").toArray(), expected);
+        for (const auto& records : {QJsonArray{}, QJsonArray{expected.at(1)}}) {
+            j["dnssec_root_ds"] = records;
+            writeFile(path, QJsonDocument(j).toJson().toStdString());
+            saveConfig(path, loadConfig(path));
+            QCOMPARE(read().value("dnssec_root_ds").toArray(), records);
+        }
+        j["dnssec_root_ds"] = true;
+        writeFile(path, QJsonDocument(j).toJson().toStdString());
+        QVERIFY_EXCEPTION_THROWN(loadConfig(path), std::runtime_error);
     }
 
     void invalidChecks() {
