@@ -3,6 +3,7 @@
 
 #include <QtTest/QtTest>
 
+#include <QFile>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 
@@ -38,6 +39,27 @@ class TestConfigSession : public QObject {
     Q_OBJECT
 
 private slots:
+    void unicodeConfigurationPaths() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        const QString file = d.filePath(QStringLiteral("تنظیمات-東京-🌐.json"));
+        const auto picked = configFilePath(file);
+        QCOMPARE(configFileName(picked), file);
+#ifdef _WIN32
+        QVERIFY(picked.native() == file.toStdWString());
+#endif
+        auto candidate = defaultConfig();
+        candidate.testHostname = "unicode.example";
+        saveConfig(picked, candidate);
+        QVERIFY(QFile::exists(file));
+        const auto dest = QFile(d.path()).filesystemFileName() / "saved.json";
+        ConfigSession session(dest);
+        QString error;
+        QVERIFY2(session.replaceFromFile(picked, error), qPrintable(error));
+        QCOMPARE(loadConfig(dest).testHostname, candidate.testHostname);
+        QVERIFY(!session.replaceFromFile(QFile(d.path()).filesystemFileName() / "gone.json", error));
+        QCOMPARE(loadConfig(dest).testHostname, candidate.testHostname);
+    }
     void missingFileIsCleanSlate();
     void wizardCommit() {
         QTemporaryDir d;

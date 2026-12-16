@@ -5,10 +5,17 @@
 #include <string>
 #include <system_error>
 
+#include <QFile>
 #include <QObject>
 #include <QString>
 
 #include "core/Config.h"
+inline std::filesystem::path configFilePath(const QString& name) {
+    return QFile(name).filesystemFileName();
+}
+inline QString configFileName(const std::filesystem::path& path) {
+    return QFile(path).fileName();
+}
 
 // GUI-owned working state for the configuration file: the editable draft, the
 // last successfully persisted state, the load-error guard and dirty tracking.

@@ -1,5 +1,6 @@
 #include "ui/ConfigSession.h"
 
+#include <stdexcept>
 #include <system_error>
 #include <utility>
 
@@ -103,7 +104,7 @@ bool ConfigSession::reload(QString& error) {
     const bool exists = existsProbe_(configPath_, ec);
     if (ec) {
         error = tr("Cannot inspect configuration '%1': %2")
-                    .arg(QString::fromStdString(configPath_.string()),
+                    .arg(configFileName(configPath_),
                          QString::fromStdString(ec.message()));
         setState(State::Failed, error);
         emit changed();
@@ -138,6 +139,9 @@ bool ConfigSession::replaceFromFile(const std::filesystem::path& source, QString
     error.clear();
     Config candidate;
     try {
+        if (!std::filesystem::is_regular_file(source)) {
+            throw std::runtime_error("cannot open the config file");
+        }
         candidate = loadConfig(source);
     } catch (const std::exception& e) {
         error = tr("The imported file is not a usable configuration: %1").arg(QString::fromUtf8(e.what()));
@@ -149,7 +153,7 @@ bool ConfigSession::replaceFromFile(const std::filesystem::path& source, QString
     const bool exists = existsProbe_(configPath_, ec);
     if (ec) {
         error = tr("Cannot inspect existing configuration '%1' (%2); the import was aborted.")
-                    .arg(QString::fromStdString(configPath_.string()), QString::fromStdString(ec.message()));
+                    .arg(configFileName(configPath_), QString::fromStdString(ec.message()));
         return false;
     }
     if (exists) {

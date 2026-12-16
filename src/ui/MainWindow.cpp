@@ -1484,14 +1484,14 @@ void MainWindow::onImportConfig() {
         return;
     }
     QString file = QFileDialog::getOpenFileName(this, tr("Import Configuration"),
-                                                QString::fromStdString(configPath_.parent_path().string()),
+                                                configFileName(configPath_.parent_path()),
                                                 tr("JSON Configuration (*.json)"));
     if (file.isEmpty()) return;
 
     // Explicit replacement: the session validates the candidate, backs up the
     // rejected original and aborts cleanly if anything fails.
     QString error;
-    if (!session_.replaceFromFile(std::filesystem::path(file.toStdString()), error)) {
+    if (!session_.replaceFromFile(configFilePath(file), error)) {
         rebuildErrorBanner();
         showError(tr("Failed to import configuration: %1").arg(error));
         return;
@@ -1504,13 +1504,13 @@ void MainWindow::onImportConfig() {
 
 void MainWindow::onExportConfig() {
     QString file = QFileDialog::getSaveFileName(this, tr("Export Configuration"),
-                                                QString::fromStdString((configPath_.parent_path() / "config.backup.json").string()),
+                                                configFileName(configPath_.parent_path() / "config.backup.json"),
                                                 tr("JSON Configuration (*.json)"));
     if (file.isEmpty()) return;
 
     try {
         // Export what the user sees: the current draft plus any unsaved control edits.
-        saveConfig(std::filesystem::path(file.toStdString()), settingsFromUi());
+        saveConfig(configFilePath(file), settingsFromUi());
         showPlainInfo(tr("Configuration Exported"), tr("Configuration saved to:\n%1").arg(file));
     } catch (const std::exception& e) {
         showError(tr("Failed to export configuration: ") + QString::fromStdString(e.what()));
@@ -1522,7 +1522,7 @@ void MainWindow::onOpenLogFolder() {
 #ifdef _WIN32
     ShellExecuteW(nullptr, L"open", folder.wstring().c_str(), nullptr, nullptr, SW_SHOW);
 #else
-    QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(folder.string())));
+    QDesktopServices::openUrl(QUrl::fromLocalFile(configFileName(folder)));
 #endif
 }
 
