@@ -2,7 +2,7 @@
 
 **English** · [العربية](install.ar.md) · [Deutsch](install.de.md) · [Español](install.es.md) · [فارسی](install.fa.md) · [Français](install.fr.md) · [हिन्दी](install.hi.md) · [Հայերեն](install.hy.md) · [日本語](install.ja.md) · [한국어](install.ko.md) · [Bahasa Melayu](install.ms.md) · [Русский](install.ru.md) · [Türkçe](install.tr.md) · [简体中文](install.zh_CN.md)
 
-This guide covers the native all-users Windows installer, `9NS-Setup-1.5.1.exe`, and the native Linux packages `9ns_1.5.1-1_amd64.deb` and `9ns-1.5.1-1.x86_64.rpm`. The Windows wizard and command-line options are separate from the optional Inno Setup script.
+This guide covers the native all-users Windows installer, `9NS-Setup-1.5.2.exe`, and the native Linux packages `9ns_1.5.2_amd64.deb` and `9ns-1.5.2.x86_64.rpm`. The Windows wizard and command-line options are separate from the optional Inno Setup script.
 
 ## Linux packages
 
@@ -19,7 +19,7 @@ The Debian and RPM packages install the same payload:
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Desktop entry and icon. |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 licence text. |
 
-Install with `sudo apt install ./9ns_1.5.1-1_amd64.deb` or `sudo dnf install ./9ns-1.5.1-1.x86_64.rpm`. Installation never enables or starts a unit and never touches `/etc/resolv.conf`.
+Install with `sudo apt install ./9ns_1.5.2_amd64.deb` or `sudo dnf install ./9ns-1.5.2.x86_64.rpm`. Installation never enables or starts a unit and never touches `/etc/resolv.conf`.
 
 ### Configure and start the system service
 
@@ -47,7 +47,7 @@ It writes `/etc/9ns/dns-override.conf` and refuses to touch any file it did not 
 ### Upgrade and removal
 
 ```bash
-sudo apt install ./9ns_1.5.1-1_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.1-1.x86_64.rpm
+sudo apt install ./9ns_1.5.2_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.2.x86_64.rpm
 sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 ```
 
@@ -65,7 +65,7 @@ The installer checks Windows/x64 compatibility, the inbox `tar.exe`, destination
 
 ## Install
 
-1. Run `9NS-Setup-1.5.1.exe` and review the license.
+1. Run `9NS-Setup-1.5.2.exe` and review the license.
 2. Choose **Typical** for the current defaults or **Custom** to select the destination and components.
 3. Review the choices and allow setup to finish. The app launches only when you select **Finish** with launch enabled.
 
@@ -92,7 +92,7 @@ Setup does not start the background service, reboot Windows, enable test signing
 Run unattended installation from an elevated PowerShell session. `/silent` requires `/acceptlicense` for installation, does not bypass UAC, and never launches the app even if `/launch=yes` is supplied.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.1.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.2.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

@@ -67,7 +67,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Build `9ns_1.5.1-1_amd64.deb` or `9ns-1.5.1-1.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full toolchain pin and packaging rules.
+Build `9ns_1.5.2_amd64.deb` or `9ns-1.5.2.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full toolchain pin and packaging rules.
 
 On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) is no longer required for a native build; it remains for cross-building the Windows binary from Linux. See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and packaging details.
 
@@ -94,7 +94,7 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 
 On Windows, the native setup wizard and command-line installer support installation, upgrades, repair, and uninstall.
 
-On Linux, install the distribution package with `sudo apt install ./9ns_1.5.1-1_amd64.deb` or `sudo dnf install ./9ns-1.5.1-1.x86_64.rpm`. The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
+On Linux, install the distribution package with `sudo apt install ./9ns_1.5.2_amd64.deb` or `sudo dnf install ./9ns-1.5.2.x86_64.rpm`. The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
 
 For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 

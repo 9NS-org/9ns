@@ -41,13 +41,15 @@ if(NS9_FORMAT STREQUAL "DEB")
     set(CPACK_DEBIAN_PACKAGE_RELEASE "${NS9_RELEASE}")
     set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
     set(CPACK_DEBIAN_PACKAGE_SECTION net)
-    find_program(NS9_DPKG_SHLIBDEPS dpkg-shlibdeps)
-    if(NS9_DPKG_SHLIBDEPS)
-        set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-    else()
-        # Cross-building a .deb on a non-Debian host: state dependencies explicitly.
-        set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS OFF)
+    option(NS9_DEB_SHLIBDEPS
+           "Derive Debian dependencies with dpkg-shlibdeps (distro Qt only)" OFF)
+    if(NS9_DEB_SHLIBDEPS)
+        find_program(NS9_DPKG_SHLIBDEPS dpkg-shlibdeps)
+        if(NOT NS9_DPKG_SHLIBDEPS)
+            message(FATAL_ERROR "NS9_DEB_SHLIBDEPS requires dpkg-shlibdeps")
+        endif()
     endif()
+    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ${NS9_DEB_SHLIBDEPS})
     set(CPACK_DEBIAN_PACKAGE_DEPENDS
         "ca-certificates, python3, systemd, libqt6svg6, qt6-qpa-plugins")
     set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA

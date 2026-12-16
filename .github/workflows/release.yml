@@ -1,10 +1,5 @@
-# 9NS CI/CD: build the Qt6 app (MSYS2 UCRT64) + the NineNsFlt WDK
-# kernel driver, package a portable zip, a setup installer and an MSI, upload
-# them as artifacts, and (on v* tags) publish a GitHub Release with all three.
-#
-# Supply chain: every `uses:` action below is referenced by mutable major tag.
-# Pin to SHA for release integrity once a verified full commit SHA for each
-# action is available from upstream; never guess a SHA.
+# 9NS CI/CD
+
 name: release
 
 on:
@@ -19,7 +14,103 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  # Linux
+  build-linux:
+    name: Build and package (linux-x86_64)
+    runs-on: ubuntu-latest
+    container: gcc:16.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check VERSION matches the release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          if [ "v${version}" != "$TAG" ]; then
+            echo "::error::VERSION is ${version} but the release tag is ${TAG}"
+            exit 1
+          fi
+
+      - name: Install build and packaging prerequisites
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates curl git p7zip-full python3 \
+            cmake ninja-build pkg-config \
+            libgl1-mesa-dev libxkbcommon-dev libssl-dev libcurl4-openssl-dev \
+            libsystemd-dev libsodium-dev nlohmann-json3-dev \
+            dpkg-dev rpm squashfs-tools desktop-file-utils file librsvg2-bin \
+            fontconfig
+
+      - name: Verify the pinned GCC 16.2.x
+        run: |
+          version="$(g++ -dumpfullversion)"
+          case "$version" in
+            16.2.*) echo "g++ $version" ;;
+            *)
+              echo "::error::9NS requires GCC 16.2.x; this builder provides ${version}"
+              exit 1
+              ;;
+          esac
+      - name: Fetch and verify the pinned Qt 6.12.1 SDK
+        run: bash scripts/fetch-qt-sdk.sh "$HOME/qt-sdk"
+
+      - name: Configure, build and run offline regressions
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          # The workspace is mounted inside the container while the SDK lives
+          # in the runner's HOME, so point CMake at it explicitly.
+          export CMAKE_PREFIX_PATH="$HOME/qt-sdk"
+          cmake -S . -B build-linux -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=ON -DNS9_FORMAT=DEB
+          cmake --build build-linux
+          ctest --test-dir build-linux --no-tests=error --output-on-failure
+
+      - name: Verify the built binary reports the release version
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          built="$(./build-linux/9ns --version | tr -d '[:space:]')"
+          echo "built: $built, VERSION: $version"
+          [ "$built" = "$version" ]
+      - name: Package DEB and RPM
+        run: |
+          export CMAKE_PREFIX_PATH="$HOME/qt-sdk"
+          cpack --config build-linux/CPackConfig.cmake -G DEB -B dist
+          cmake -S . -B build-linux -DNS9_FORMAT=RPM
+          cpack --config build-linux/CPackConfig.cmake -G RPM -B dist
+          python3 scripts/check_package_versions.py VERSION dist/*.deb dist/*.rpm
+
+      - name: Package AppImage
+        run: |
+          bash scripts/create-appimage.sh --build-dir build-linux --output-dir dist --qt "$HOME/qt-sdk"
+
+      - name: Generate checksums
+        run: |
+          cd dist
+          sha256sum 9ns_*.deb 9ns-*.rpm 9ns-*-x86_64.AppImage > SHA256SUMS-linux-x86_64.txt
+          cat SHA256SUMS-linux-x86_64.txt
+          sha256sum -c SHA256SUMS-linux-x86_64.txt
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: 9ns-linux-x86_64
+          path: |
+            dist/9ns_*.deb
+            dist/9ns-*.rpm
+            dist/9ns-*-x86_64.AppImage
+            dist/SHA256SUMS-linux-x86_64.txt
+
+  # Windows --
+  build-windows:
+    name: Build and package (windows-gnu-x64)
     runs-on: windows-2022
     steps:
       - name: Checkout
@@ -119,18 +210,28 @@ jobs:
           python scripts/create_setup.py
           python scripts/create_msi.py
 
+      - name: Generate checksums
+        shell: msys2 {0}
+        run: |
+          cd dist
+          sha256sum 9ns-windows-x64.zip 9NS-Setup-*.exe 9NS-Setup-*.msi > SHA256SUMS-windows-gnu-x64.txt
+          cat SHA256SUMS-windows-gnu-x64.txt
+          sha256sum -c SHA256SUMS-windows-gnu-x64.txt
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4  # pin to SHA for release integrity
         with:
-          name: 9ns-windows-x64
+          name: 9ns-windows-gnu-x64
           path: |
             dist/9ns-windows-x64.zip
             dist/9NS-Setup-*.exe
             dist/9NS-Setup-*.msi
+            dist/SHA256SUMS-windows-gnu-x64.txt
 
   # Publish a GitHub Release only for v* tag pushes.
   release:
-    needs: build
+    name: Publish GitHub Release
+    needs: [build-linux, build-windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -139,8 +240,18 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4  # pin to SHA for release integrity
         with:
-          name: 9ns-windows-x64
+          pattern: '9ns-*'
+          merge-multiple: true
           path: dist
+
+      - name: Verify checksums and build the release manifest
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS-linux-x86_64.txt
+          sha256sum -c SHA256SUMS-windows-gnu-x64.txt
+          cat SHA256SUMS-linux-x86_64.txt SHA256SUMS-windows-gnu-x64.txt | sort -k2 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2  # pin to SHA for release integrity
@@ -153,3 +264,7 @@ jobs:
             dist/9ns-windows-x64.zip
             dist/9NS-Setup-*.exe
             dist/9NS-Setup-*.msi
+            dist/9ns_*.deb
+            dist/9ns-*.rpm
+            dist/9ns-*-x86_64.AppImage
+            dist/SHA256SUMS.txt

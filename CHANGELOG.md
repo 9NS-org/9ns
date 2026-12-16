@@ -4,9 +4,20 @@ Notable changes to 9NS are recorded here.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-16
+
+- Supply the three root DS reference defaults for DNSSEC validation.
+- Allow focused multi-selection in both routing tables and mirror the selected row with additive checkmarks.
+- Map sortable routing rows to their draft indices and keep native Unicode paths in configuration dialogs.
+- Mask stop signals before spawning resolver workers and pass native backup paths to the engine explicitly.
+- Activate, guard and restore the resolver file atomically in `9ns-dns`.
+- Validate the systemd dynamic service credential and keep host DNS opt-in.
+- Build and package Linux `rpm`, `deb` and AppImage plus Windows `zip`, `msi` and `exe` in the release workflow, with SHA-256 checksums for every package and a verified `SHA256SUMS.txt` on the release.
+- Verify package metadata and payload versions against `VERSION` before uploading.
+
 ## [1.5.1] - 2026-12-16
 
-- **Linux support:** native x86_64 builds of the desktop app and a new headless `9nsd` resolver daemon, with `9ns_1.5.1-1_amd64.deb` and `9ns-1.5.1-1.x86_64.rpm` packages.
+- **Linux support:** native x86_64 builds of the desktop app and a new headless `9nsd` resolver daemon, with `9ns_1.5.1_amd64.deb` and `9ns-1.5.1.x86_64.rpm` packages.
 - Build the shared resolver, transport and catalogue sources once and reuse them for the Qt desktop and the daemon. Windows output is unchanged.
 - Add a verified HTTPS transport for DoH, ODoH and the public-resolver catalogue that pins bootstrap addresses explicitly and fails closed on an unusable upstream proxy.
 - Verify DoT and DoQ peers against the platform trust store and require the `doq` ALPN on QUIC connections.
