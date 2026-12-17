@@ -342,6 +342,10 @@ std::unique_ptr<Upstream> makeUpstream(const UpstreamConfig& config) {
     if (config.type == "doq") {
         return std::make_unique<DoqUpstream>(config);
     }
+    if (config.type == "doh3") {
+        throw std::runtime_error("upstream '" + config.name +
+                                 "': DoH3 (HTTP/3) is not implemented in this build; use doh or doq");
+    }
     throw std::runtime_error("upstream '" + config.name + "': unknown type '" + config.type + "'");
 }
 

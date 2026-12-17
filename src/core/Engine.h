@@ -5,8 +5,10 @@
 #include <string>
 
 #include "core/Config.h"
+#include "core/DnsPolicyGuard.h"
 #include "core/Logger.h"
 #include "core/ForwardProxy.h"
+#include "core/NetworkDns.h"
 #include "core/Proxy.h"
 #include "core/Resolver.h"
 #include "core/SystemDns.h"
@@ -47,6 +49,8 @@ private:
     Logger& logger_;
     SystemDns systemDns_;
     Config config_;
+    std::unique_ptr<NetworkDnsMonitor> networkDns_;
+    DnsPolicyGuard dnsPolicyGuard_;
     std::unique_ptr<Resolver> resolver_;  // declared before proxy_, so it is destroyed after it
     std::unique_ptr<Proxy> proxy_;
     std::unique_ptr<ForwardProxy> forwardProxy_;

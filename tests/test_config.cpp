@@ -58,6 +58,10 @@ private slots:
     void interfaceBoundRulesAreRejectedByName();
     void interfaceBoundRulesBlockLoadAndSave();
     void generalDnsOptions();
+    void ednsRoundTripsThroughJson();
+    void configsWithoutEdnsLoadWithDefaults();
+    void saveKeepsUnknownUpstreamData();
+    void validateRejectsBadEdns();
     void completedWizardRoundTrip() {
         QTemporaryDir d;
         QVERIFY(d.isValid());
@@ -709,6 +713,130 @@ void TestConfig::generalDnsOptions() {
         writeFile(path, QJsonDocument(bad).toJson().toStdString());
         QVERIFY_EXCEPTION_THROWN(loadConfig(path), std::runtime_error);
     }
+}
+
+void TestConfig::ednsRoundTripsThroughJson() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto path = std::filesystem::path(dir.path().toStdWString()) / "config.json";
+    Config config = defaultConfig();
+    UpstreamConfig& up = config.upstreams.front();
+    up.edns.enabled = true;
+    up.edns.payloadSize = 1400;
+    up.edns.clientSubnet = true;
+    up.edns.clientSubnetPrefixV4 = 20;
+    up.edns.clientSubnetPrefixV6 = 48;
+    up.edns.nsid = true;
+    up.edns.cookies = true;
+    up.edns.options = {{65001, "cafe"}, {65002, "deadbeef"}};
+    saveConfig(path, config);
+
+    const Config loaded = loadConfig(path);
+    const EdnsConfig& edns = loaded.upstreams.front().edns;
+    QCOMPARE(edns.enabled, true);
+    QCOMPARE(edns.payloadSize, uint16_t(1400));
+    QCOMPARE(edns.clientSubnet, true);
+    QCOMPARE(edns.clientSubnetPrefixV4, 20);
+    QCOMPARE(edns.clientSubnetPrefixV6, 48);
+    QCOMPARE(edns.nsid, true);
+    QCOMPARE(edns.cookies, true);
+    QCOMPARE(edns.options.size(), size_t(2));
+    QCOMPARE(edns.options[0].code, uint16_t(65001));
+    QCOMPARE(edns.options[0].valueHex, std::string("cafe"));
+    QCOMPARE(edns.options[1].code, uint16_t(65002));
+    QCOMPARE(edns.options[1].valueHex, std::string("deadbeef"));
+}
+
+void TestConfig::configsWithoutEdnsLoadWithDefaults() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto path = std::filesystem::path(dir.path().toStdWString()) / "config.json";
+    writeFile(path, R"({
+        "listen_port": 5353,
+        "upstreams": [{"name": "u", "type": "dot", "address": "192.0.2.1"}],
+        "default_target": "u"
+    })");
+    const Config loaded = loadConfig(path);
+    const EdnsConfig& edns = loaded.upstreams.front().edns;
+    QCOMPARE(edns.enabled, false);
+    QCOMPARE(edns.payloadSize, uint16_t(1232));
+    QCOMPARE(edns.clientSubnet, false);
+    QCOMPARE(edns.clientSubnetPrefixV4, 24);
+    QCOMPARE(edns.clientSubnetPrefixV6, 56);
+    QCOMPARE(edns.nsid, false);
+    QCOMPARE(edns.cookies, false);
+    QVERIFY(edns.options.empty());
+}
+
+void TestConfig::saveKeepsUnknownUpstreamData() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto in = std::filesystem::path(dir.path().toStdWString()) / "in.json";
+    const auto out = std::filesystem::path(dir.path().toStdWString()) / "out.json";
+    writeFile(in, R"({
+        "listen_port": 5353,
+        "upstreams": [{"name": "u", "type": "dot", "address": "192.0.2.1"}],
+        "default_target": "u"
+    })");
+    saveConfig(out, loadConfig(in));
+    const auto saved = QJsonDocument::fromJson(QByteArray::fromStdString(readFile(out))).object();
+    const auto upstreams = saved.value("upstreams").toArray();
+    QCOMPARE(upstreams.size(), 1);
+    QVERIFY(!upstreams.at(0).toObject().contains("edns"));
+}
+
+void TestConfig::validateRejectsBadEdns() {
+    const auto expectInvalid = [](Config config, const QString& expected) {
+        try {
+            validateConfig(config);
+        } catch (const std::runtime_error& e) {
+            QVERIFY2(QString::fromStdString(e.what()).contains(expected), e.what());
+            return;
+        }
+        QFAIL("validateConfig accepted an invalid EDNS configuration");
+    };
+    const auto base = [] {
+        Config config = defaultConfig();
+        config.upstreams.front().edns.enabled = true;
+        return config;
+    };
+
+    Config config = base();
+    config.upstreams.front().edns.payloadSize = 511;
+    expectInvalid(config, QStringLiteral("edns.payload_size must be between 512 and 4096"));
+    config = base();
+    config.upstreams.front().edns.payloadSize = 4097;
+    expectInvalid(config, QStringLiteral("edns.payload_size must be between 512 and 4096"));
+    config = base();
+    config.upstreams.front().edns.clientSubnetPrefixV4 = 33;
+    expectInvalid(config, QStringLiteral("edns.client_subnet_v4 must be between 0 and 32"));
+    config = base();
+    config.upstreams.front().edns.clientSubnetPrefixV6 = 129;
+    expectInvalid(config, QStringLiteral("edns.client_subnet_v6 must be between 0 and 128"));
+    config = base();
+    config.upstreams.front().edns.options = {{0, "cafe"}};
+    expectInvalid(config, QStringLiteral("edns option code must be between 1 and 65535"));
+    config = base();
+    config.upstreams.front().edns.options = {{65001, "zz"}};
+    expectInvalid(config, QStringLiteral("edns option 65001 value must be even-length hex"));
+    config = base();
+    config.upstreams.front().edns.options = {{65001, "abc"}};
+    expectInvalid(config, QStringLiteral("edns option 65001 value must be even-length hex"));
+    config = base();
+    config.upstreams.front().edns.options = {{65001, "cafe"}, {65001, "beef"}};
+    expectInvalid(config, QStringLiteral("duplicate edns option code 65001"));
+    config = base();
+    config.upstreams.front().edns.nsid = true;
+    config.upstreams.front().edns.options = {{3, "cafe"}};
+    expectInvalid(config, QStringLiteral("edns option code 3 conflicts with the NSID/COOKIE/ECS setting"));
+    Config doh3 = defaultConfig();
+    doh3.upstreams.front().type = "doh3";
+    doh3.upstreams.front().address = "192.0.2.1";
+    expectInvalid(doh3, QStringLiteral("doh3 requires an https:// URL template"));
+    doh3.upstreams.front().address = "https://dns.example/dns query";
+    expectInvalid(doh3, QStringLiteral("doh3 requires an https:// URL template"));
+    doh3.upstreams.front().address = "https://{dns}.example/dns-query";
+    validateConfig(doh3);
 }
 
 QTEST_GUILESS_MAIN(TestConfig)

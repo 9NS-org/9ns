@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <exception>
+#include <functional>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -32,22 +33,27 @@
 #include <QPainter>
 #include <QProcess>
 #include <QPushButton>
+#include <QSettings>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QStringList>
 #include <QSystemTrayIcon>
+#include <QTabWidget>
 #include <QTimer>
 #include <QUrl>
 #include <QVBoxLayout>
 
 #include "ui/Donate.h"
+#include "ui/DeletionPlan.h"
 #include "ui/ForwardProxyStatusWidget.h"
 #include "ui/PoolDialog.h"
 #include "ui/PublicResolversDialog.h"
 #include "ui/QueryDetailsDialog.h"
 #include "ui/QueryLogFilterProxyModel.h"
+#include "ui/QueryLogSettings.h"
 #include "ui/ResolverJobs.h"
 #include "ui/ServerProbe.h"
+#include "ui/ServerTestSummary.h"
 #include "ui/RuleDialog.h"
 #include "ui/ServerDialog.h"
 #include "ui/StatusMetricsWidget.h"
@@ -101,6 +107,18 @@ QIcon createStatusIcon(const QColor& color) {
     painter.setPen(QPen(Qt::white, 1.5));
     painter.drawEllipse(18, 18, 12, 12);
     return QIcon(pixmap);
+}
+
+bool loadSidebarCollapsed() {
+    const QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
+                             QStringLiteral("9NS"), QStringLiteral("9NS"));
+    return settings.value(QStringLiteral("ui/sidebarCollapsed"), false).toBool();
+}
+
+void saveSidebarCollapsed(bool collapsed) {
+    QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
+                       QStringLiteral("9NS"), QStringLiteral("9NS"));
+    settings.setValue(QStringLiteral("ui/sidebarCollapsed"), collapsed);
 }
 
 #ifdef _WIN32
@@ -265,10 +283,12 @@ void MainWindow::buildMenuBar() {
     // Logs submenu under Configuration
     auto* logsMenu = cfgMenu->addMenu(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("&Logs"));
     queryLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), tr("View &Live Query Log"), QKeySequence(Qt::CTRL | Qt::Key_1), this, [this] {
-        sidebar_->setCurrentRow(0);
+        navigateToForm(0);
+        logsTabs_->setCurrentIndex(0);
     });
-    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View L&og"), QKeySequence(Qt::CTRL | Qt::Key_5), this, [this] {
-        sidebar_->setCurrentRow(4);
+    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View System &Log"), QKeySequence(Qt::CTRL | Qt::Key_6), this, [this] {
+        navigateToForm(0);
+        logsTabs_->setCurrentIndex(1);
     });
     logsMenu->addSeparator();
     logsMenu->addAction(QIcon(QStringLiteral(":/icons/clear.svg")), tr("&Clear Live Query Log"), this, &MainWindow::onClearLog);
@@ -400,13 +420,26 @@ void MainWindow::buildUi() {
     errorBanner_->setVisible(false);
     mainLayout->addWidget(errorBanner_);
 
-    // Sidebar + page stack. Page order matches the sidebar order exactly.
+    // Sidebar + page stack. 
     auto* body = new QHBoxLayout();
     body->setSpacing(Theme::spacingNormal());
 
-    sidebar_ = new QListWidget(central);
+    sidebarPanel_ = new QWidget(central);
+    auto* sidebarLayout = new QVBoxLayout(sidebarPanel_);
+    sidebarLayout->setContentsMargins(0, 0, 0, 0);
+    sidebarLayout->setSpacing(Theme::spacingSmall());
+
+    sidebarToggle_ = new QPushButton(sidebarPanel_);
+    sidebarToggle_->setObjectName(QStringLiteral("sidebarToggle"));
+    sidebarToggle_->setCursor(Qt::PointingHandCursor);
+    sidebarToggle_->setFocusPolicy(Qt::TabFocus);
+    connect(sidebarToggle_, &QPushButton::clicked, this, [this] {
+        setSidebarCollapsed(!sidebarCollapsed_);
+    });
+    sidebarLayout->addWidget(sidebarToggle_);
+
+    sidebar_ = new QListWidget(sidebarPanel_);
     sidebar_->setObjectName(QStringLiteral("sidebar"));
-    sidebar_->setFixedWidth(Theme::sidebarWidth());
     sidebar_->setMovement(QListView::Static);
     sidebar_->setSpacing(2);
     sidebar_->setAccessibleName(tr("Primary navigation"));
@@ -433,35 +466,54 @@ void MainWindow::buildUi() {
     if (Theme::isHighContrast()) {
         sidebar_->setStyleSheet(QString());
     }
+    sidebarLayout->addWidget(sidebar_, 1);
 
     auto addSidebarEntry = [this](const QString& label, const QIcon& icon, const QString& key) {
         auto* item = new QListWidgetItem(icon, label, sidebar_);
         item->setData(Qt::UserRole, key);
+        item->setData(Qt::UserRole + 1, label);
         item->setToolTip(label);
+        item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     };
-    addSidebarEntry(tr("Query Log"), QIcon(QStringLiteral(":/icons/query-log.svg")), QStringLiteral("query-log"));
-    addSidebarEntry(tr("Servers & Pools"), QIcon(QStringLiteral(":/icons/servers.svg")), QStringLiteral("servers-pools"));
-    addSidebarEntry(tr("Rules"), QIcon(QStringLiteral(":/icons/rules.svg")), QStringLiteral("rules"));
+    addSidebarEntry(tr("Logs"), QIcon(QStringLiteral(":/icons/query-log.svg")), QStringLiteral("logs"));
+    addSidebarEntry(tr("DNS"), QIcon(QStringLiteral(":/icons/servers.svg")), QStringLiteral("dns"));
     addSidebarEntry(tr("Settings"), QIcon(QStringLiteral(":/icons/settings.svg")), QStringLiteral("settings"));
-    addSidebarEntry(tr("Log"), QIcon(QStringLiteral(":/icons/system-log.svg")), QStringLiteral("system-log"));
 
     stack_ = new QStackedWidget(central);
-    queryLogPage_ = new QueryLogPage(stack_);
+    logsTabs_ = new QTabWidget(stack_);
+    logsTabs_->setObjectName(QStringLiteral("logsTabs"));
+    logsTabs_->setDocumentMode(true);
+    logsTabs_->setUsesScrollButtons(true);
+    queryLogPage_ = new QueryLogPage(logsTabs_);
+    systemLogPage_ = new SystemLogPage(logsTabs_);
+    logsTabs_->addTab(queryLogPage_, QIcon(QStringLiteral(":/icons/query-log.svg")), tr("Query Log"));
+    logsTabs_->addTab(systemLogPage_, QIcon(QStringLiteral(":/icons/system-log.svg")), tr("System Log"));
     serversPoolsPage_ = new ServersPoolsPage(stack_);
-    rulesPage_ = new RulesPage(stack_);
+    rulesPage_ = serversPoolsPage_->rulesPage();
     settingsPage_ = new SettingsPage(stack_);
-    systemLogPage_ = new SystemLogPage(stack_);
 
-    // Stack index == sidebar row, so navigation is a single mapping.
-    stack_->addWidget(queryLogPage_);
+    stack_->addWidget(logsTabs_);
     stack_->addWidget(serversPoolsPage_);
-    stack_->addWidget(rulesPage_);
     stack_->addWidget(settingsPage_);
-    stack_->addWidget(systemLogPage_);
 
-    connect(sidebar_, &QListWidget::currentRowChanged, stack_, &QStackedWidget::setCurrentIndex);
+    // Sidebar selects the form only; in-form tabs keep their current page.
+    connect(sidebar_, &QListWidget::currentRowChanged, this, [this](int row) {
+        switch (row) {
+            case 0:
+                stack_->setCurrentWidget(logsTabs_);
+                break;
+            case 1:
+                stack_->setCurrentWidget(serversPoolsPage_);
+                break;
+            case 2:
+                stack_->setCurrentWidget(settingsPage_);
+                break;
+            default:
+                break;
+        }
+    });
 
-    body->addWidget(sidebar_);
+    body->addWidget(sidebarPanel_);
     body->addWidget(stack_, 1);
     mainLayout->addLayout(body, 1);
 
@@ -493,54 +545,114 @@ void MainWindow::buildUi() {
         if (!pingRequests_.accept(result, draft().upstreams)) {
             return;  // superseded request or changed endpoint
         }
-        int row = -1;
-        for (int i = 0; i < static_cast<int>(draft().upstreams.size()); ++i) {
-            const auto& up = draft().upstreams[static_cast<size_t>(i)];
+        const QString id = QString::fromStdString(result.config.name);
+        bool exists = false;
+        for (const auto& up : draft().upstreams) {
             if (up.name == result.config.name) {
-                row = i;
+                exists = true;
                 break;
             }
         }
-        if (row < 0) {
+        if (!exists) {
             return;  // the upstream was edited, renamed or deleted while testing
         }
         if (result.ok) {
-            serversPoolsPage_->setUpstreamStatus(row, tr("%1 ms").arg(result.rttMs), false);
+            serversPoolsPage_->setUpstreamStatus(id, tr("%1 ms").arg(result.rttMs), false);
         } else {
-            serversPoolsPage_->setUpstreamStatus(row, tr("Failed"), true);
+            serversPoolsPage_->setUpstreamStatus(id, tr("Failed"), true);
         }
+        if (!bulkTestPending_.remove(id)) return;
+        bulkTestResults_.insert(id, result.ok);
+        if (!bulkTestPending_.isEmpty()) return;
+        QVector<QPair<QString, bool>> summary;
+        summary.reserve(bulkTestResults_.size());
+        for (auto it = bulkTestResults_.cbegin(); it != bulkTestResults_.cend(); ++it) {
+            summary.append({it.key(), it.value()});
+        }
+        QMessageBox::information(this, tr("Server Test"), summarizeTestResults(summary));
     });
 
     wirePages();
+    queryLogPage_->setLogDisplayEnabled(loadQueryLogSettings().enabled);
 
-    // Named page routing for the menu and keyboard shortcuts (Ctrl+1..5).
-    auto addPageAction = [this](const QString& title, const QKeySequence& shortcut, int row) {
+    auto addPageAction = [this](const QString& title, const QKeySequence& shortcut,
+                                int sidebarRow, std::function<void()> showTab) {
         QAction* action = new QAction(title, this);
         action->setShortcut(shortcut);
-        connect(action, &QAction::triggered, this, [this, row] {
-            sidebar_->setCurrentRow(row);
+        connect(action, &QAction::triggered, this, [this, sidebarRow, showTab] {
+            navigateToForm(sidebarRow);
+            showTab();
         });
         addAction(action);
     };
     addAction(queryLogPageAction_);
-    addPageAction(tr("Servers && Pools"), QKeySequence(Qt::CTRL | Qt::Key_2), 1);
-    addPageAction(tr("Rules"), QKeySequence(Qt::CTRL | Qt::Key_3), 2);
-    addPageAction(tr("Settings"), QKeySequence(Qt::CTRL | Qt::Key_4), 3);
+    addPageAction(tr("DNS Servers"), QKeySequence(Qt::CTRL | Qt::Key_2), 1,
+                  [this] { serversPoolsPage_->showDnsServersTab(); });
+    addPageAction(tr("Pools"), QKeySequence(Qt::CTRL | Qt::Key_3), 1,
+                  [this] { serversPoolsPage_->showPoolsTab(); });
+    addPageAction(tr("Rules"), QKeySequence(Qt::CTRL | Qt::Key_4), 1,
+                  [this] { serversPoolsPage_->showRulesTab(); });
+    addPageAction(tr("Settings"), QKeySequence(Qt::CTRL | Qt::Key_5), 2, [] {});
     addAction(systemLogPageAction_);
 
     QAction* findAction = new QAction(tr("Find in Query Log"), this);
     findAction->setShortcut(QKeySequence::Find);
     connect(findAction, &QAction::triggered, this, [this] {
-        if (stack_->currentWidget() == systemLogPage_) {
+        if (stack_->currentWidget() == logsTabs_ && logsTabs_->currentIndex() == 1) {
             systemLogPage_->focusSearch();
             return;
         }
-        sidebar_->setCurrentRow(0);
+        navigateToForm(0);
+        logsTabs_->setCurrentIndex(0);
         queryLogPage_->focusSearch();
     });
     addAction(findAction);
 
+    setSidebarCollapsed(loadSidebarCollapsed());
     sidebar_->setCurrentRow(0);
+}
+
+void MainWindow::setSidebarCollapsed(bool collapsed) {
+    sidebarCollapsed_ = collapsed;
+    const int width = collapsed ? 56 : Theme::sidebarWidth();
+    sidebarPanel_->setFixedWidth(width);
+    sidebar_->setFixedWidth(width);
+    for (int i = 0; i < sidebar_->count(); ++i) {
+        QListWidgetItem* item = sidebar_->item(i);
+        const QString label = item->data(Qt::UserRole + 1).toString();
+        item->setText(collapsed ? QString() : label);
+        item->setToolTip(label);
+        item->setTextAlignment(collapsed ? (Qt::AlignHCenter | Qt::AlignVCenter)
+                                         : (Qt::AlignLeft | Qt::AlignVCenter));
+    }
+    sidebarToggle_->setText(collapsed ? QStringLiteral("\u00bb") : QStringLiteral("\u00ab"));
+    sidebarToggle_->setFixedWidth(width);
+    sidebarToggle_->setToolTip(collapsed ? tr("Expand sidebar labels")
+                                         : tr("Collapse sidebar to icons"));
+    sidebarToggle_->setAccessibleName(collapsed ? tr("Expand sidebar")
+                                                : tr("Collapse sidebar"));
+    saveSidebarCollapsed(collapsed);
+}
+
+void MainWindow::navigateToForm(int sidebarRow) {
+    if (sidebar_->currentRow() != sidebarRow) {
+        sidebar_->setCurrentRow(sidebarRow);
+    } else {
+        // setCurrentRow is a no-op when unchanged; still ensure the form is up.
+        switch (sidebarRow) {
+            case 0:
+                stack_->setCurrentWidget(logsTabs_);
+                break;
+            case 1:
+                stack_->setCurrentWidget(serversPoolsPage_);
+                break;
+            case 2:
+                stack_->setCurrentWidget(settingsPage_);
+                break;
+            default:
+                break;
+        }
+    }
 }
 
 void MainWindow::wirePages() {
@@ -554,15 +666,23 @@ void MainWindow::wirePages() {
     connect(queryLogPage_, &QueryLogPage::blockDomainRequested, this, &MainWindow::blockDomainFromLog);
     connect(queryLogPage_, &QueryLogPage::bypassDomainRequested, this, &MainWindow::bypassDomainFromLog);
     connect(queryLogPage_, &QueryLogPage::clearRequested, this, &MainWindow::onClearLog);
+    // Per-user Query Log display preferences: applied live, persisted immediately.
+    connect(settingsPage_, &SettingsPage::queryLogDisplayChanged, queryLogPage_,
+            &QueryLogPage::setLogDisplayEnabled);
+    connect(queryLogPage_, &QueryLogPage::statusFilterChanged, this, [](const QString& status) {
+        QueryLogSettings settings = loadQueryLogSettings();
+        settings.statusFilter = status;
+        saveQueryLogSettings(settings);
+    });
 
     // Servers & Pools
     connect(serversPoolsPage_, &ServersPoolsPage::addUpstreamRequested, this, &MainWindow::addUpstream);
-    connect(serversPoolsPage_, &ServersPoolsPage::editUpstreamRequested, this, &MainWindow::editUpstream);
-    connect(serversPoolsPage_, &ServersPoolsPage::deleteUpstreamRequested, this, &MainWindow::deleteUpstream);
-    connect(serversPoolsPage_, &ServersPoolsPage::testUpstreamRequested, this, &MainWindow::testSelectedUpstream);
+    connect(serversPoolsPage_, &ServersPoolsPage::editUpstreamRequested, this, &MainWindow::editUpstreamById);
+    connect(serversPoolsPage_, &ServersPoolsPage::deleteUpstreamsRequested, this, &MainWindow::deleteUpstreams);
+    connect(serversPoolsPage_, &ServersPoolsPage::testUpstreamsRequested, this, &MainWindow::testUpstreams);
     connect(serversPoolsPage_, &ServersPoolsPage::addPoolRequested, this, &MainWindow::addPool);
-    connect(serversPoolsPage_, &ServersPoolsPage::editPoolRequested, this, &MainWindow::editPool);
-    connect(serversPoolsPage_, &ServersPoolsPage::deletePoolRequested, this, &MainWindow::deletePool);
+    connect(serversPoolsPage_, &ServersPoolsPage::editPoolRequested, this, &MainWindow::editPoolById);
+    connect(serversPoolsPage_, &ServersPoolsPage::deletePoolsRequested, this, &MainWindow::deletePools);
     connect(serversPoolsPage_, &ServersPoolsPage::openPublicResolversRequested, this, &MainWindow::openPublicResolversBrowser);
     connect(serversPoolsPage_, &ServersPoolsPage::defaultTargetChanged, this, [this](const QString& name) {
         session_.mutateDraft([&name](Config& c) {
@@ -1065,11 +1185,18 @@ void MainWindow::addUpstream() {
     }
 }
 
-void MainWindow::editUpstream() {
+void MainWindow::editUpstreamById(const QString& id) {
     if (!guardWrites()) return;
-    int row = serversPoolsPage_->selectedUpstreamRow();
-    if (row < 0 || row >= static_cast<int>(draft().upstreams.size())) return;
-    UpstreamConfig server = draft().upstreams[static_cast<size_t>(row)];
+    const auto it = std::find_if(draft().upstreams.begin(), draft().upstreams.end(),
+                                [&](const UpstreamConfig& u) {
+                                    return QString::fromStdString(u.name) == id;
+                                });
+    if (it == draft().upstreams.end()) {
+        refreshUpstreams();
+        return;
+    }
+    const int row = static_cast<int>(std::distance(draft().upstreams.begin(), it));
+    UpstreamConfig server = *it;
     ServerDialog dlg(server, this, session_.saved().testHostname);
     if (dlg.exec() == QDialog::Accepted) {
         commitEditedUpstream(server, row);
@@ -1080,45 +1207,64 @@ void MainWindow::editUpstream() {
     }
 }
 
-void MainWindow::deleteUpstream() {
+void MainWindow::deleteUpstreams(const QStringList& ids) {
     if (!guardWrites()) return;
-    int row = serversPoolsPage_->selectedUpstreamRow();
-    if (row < 0 || row >= static_cast<int>(draft().upstreams.size())) return;
-    if (draft().upstreams.size() <= 1) {
-        showError(tr("At least one upstream server is required."));
+    if (ids.isEmpty()) return;
+    const QString question = tr("Delete %n selected item(s)?", nullptr, ids.size());
+    if (QMessageBox::question(this, tr("Delete Servers"), question,
+                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) {
         return;
     }
-    const std::string name = draft().upstreams[static_cast<size_t>(row)].name;
-    // Never silently retarget: identify the dependents and let the user decide.
-    QStringList dependents;
-    if (draft().defaultTarget == name) dependents << tr("the default target");
-    for (const auto& p : draft().pools) {
-        for (const auto& s : p.servers) {
-            if (s == name) dependents << tr("pool '%1'").arg(QString::fromStdString(p.name));
+    const auto plan = planUpstreamDeletion(draft(), ids);
+    QStringList deleted, skipped;
+    for (const auto& candidate : plan) {
+        if (!candidate.dependents.isEmpty()) {
+            skipped << tr("%1 (used by %2)").arg(candidate.id, candidate.dependents.join(QStringLiteral(", ")));
+            continue;
         }
+        if (draft().upstreams.size() <= 1) {
+            skipped << tr("%1 (used by %2)").arg(candidate.id, tr("the last upstream cannot be removed"));
+            continue;
+        }
+        const std::string name = candidate.id.toStdString();
+        session_.mutateDraft([&name](Config& c) {
+            std::erase_if(c.upstreams, [&](const UpstreamConfig& u) { return u.name == name; });
+        });
+        deleted << candidate.id;
     }
-    for (const auto& r : draft().rules) {
-        const std::string target = !r.target.empty() ? r.target : r.upstream;
-        if (target == name) dependents << tr("rule '%1'").arg(QString::fromStdString(r.name));
-    }
-    if (!dependents.isEmpty()) {
-        showError(tr("Cannot delete upstream '%1' because it is used by %2.")
-                      .arg(QString::fromStdString(name), dependents.join(QStringLiteral(", "))));
-        return;
-    }
-    session_.mutateDraft([row](Config& c) { c.upstreams.erase(c.upstreams.begin() + row); });
     refreshUpstreams();
     refreshDefaultTargetCombo();
+    refreshPools();
+    refreshRules();
+    serversPoolsPage_->clearUpstreamSelection();
+    const QString summary = tr("Deleted %1 of %2. Skipped: %3")
+                                .arg(deleted.size())
+                                .arg(ids.size())
+                                .arg(skipped.isEmpty() ? tr("none") : skipped.join(QStringLiteral("; ")));
+    if (deleted.isEmpty()) {
+        showError(summary);
+    } else {
+        footerMessageLabel_->setText(summary);
+        footerMessageTimer_->start(5000);
+    }
 }
 
-void MainWindow::testSelectedUpstream() {
-    int row = serversPoolsPage_->selectedUpstreamRow();
-    if (row < 0 || row >= static_cast<int>(draft().upstreams.size())) return;
-    const UpstreamConfig up = draft().upstreams[static_cast<size_t>(row)];
-    serversPoolsPage_->setUpstreamStatus(row, tr("Testing…"), false);
+void MainWindow::testUpstreams(const QStringList& ids) {
+    if (ids.isEmpty()) return;
     resolverJobs_->setConcurrentChecks(session_.saved().concurrentServerChecks);
     resolverJobs_->setProbe(serverProbe(session_.saved().testHostname));
-    resolverJobs_->startPing(up, pingRequests_.begin(up));
+    bulkTestPending_.clear();
+    bulkTestResults_.clear();
+    for (const QString& id : ids) {
+        const auto it = std::find_if(draft().upstreams.begin(), draft().upstreams.end(),
+                                    [&](const UpstreamConfig& u) {
+                                        return QString::fromStdString(u.name) == id;
+                                    });
+        if (it == draft().upstreams.end()) continue;
+        serversPoolsPage_->setUpstreamStatus(id, tr("Testing…"), false);
+        bulkTestPending_.insert(id);
+        resolverJobs_->startPing(*it, pingRequests_.begin(*it));
+    }
 }
 
 void MainWindow::addPool() {
@@ -1132,11 +1278,18 @@ void MainWindow::addPool() {
     }
 }
 
-void MainWindow::editPool() {
+void MainWindow::editPoolById(const QString& id) {
     if (!guardWrites()) return;
-    int row = serversPoolsPage_->selectedPoolRow();
-    if (row < 0 || row >= static_cast<int>(draft().pools.size())) return;
-    PoolConfig pool = draft().pools[static_cast<size_t>(row)];
+    const auto it = std::find_if(draft().pools.begin(), draft().pools.end(),
+                                [&](const PoolConfig& p) {
+                                    return QString::fromStdString(p.name) == id;
+                                });
+    if (it == draft().pools.end()) {
+        refreshPools();
+        return;
+    }
+    const int row = static_cast<int>(std::distance(draft().pools.begin(), it));
+    PoolConfig pool = *it;
     PoolDialog dlg(pool, draft().upstreams, this);
     if (dlg.exec() == QDialog::Accepted) {
         commitEditedPool(pool, row);
@@ -1146,25 +1299,41 @@ void MainWindow::editPool() {
     }
 }
 
-void MainWindow::deletePool() {
+void MainWindow::deletePools(const QStringList& ids) {
     if (!guardWrites()) return;
-    int row = serversPoolsPage_->selectedPoolRow();
-    if (row < 0 || row >= static_cast<int>(draft().pools.size())) return;
-    const std::string name = draft().pools[static_cast<size_t>(row)].name;
-    QStringList dependents;
-    if (draft().defaultTarget == name) dependents << tr("the default target");
-    for (const auto& r : draft().rules) {
-        const std::string target = !r.target.empty() ? r.target : r.upstream;
-        if (target == name) dependents << tr("rule '%1'").arg(QString::fromStdString(r.name));
-    }
-    if (!dependents.isEmpty()) {
-        showError(tr("Cannot delete pool '%1' because it is used by %2.")
-                      .arg(QString::fromStdString(name), dependents.join(QStringLiteral(", "))));
+    if (ids.isEmpty()) return;
+    const QString question = tr("Delete %n selected item(s)?", nullptr, ids.size());
+    if (QMessageBox::question(this, tr("Delete Pools"), question,
+                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) {
         return;
     }
-    session_.mutateDraft([row](Config& c) { c.pools.erase(c.pools.begin() + row); });
+    const auto plan = planPoolDeletion(draft(), ids);
+    QStringList deleted, skipped;
+    for (const auto& candidate : plan) {
+        if (!candidate.dependents.isEmpty()) {
+            skipped << tr("%1 (used by %2)").arg(candidate.id, candidate.dependents.join(QStringLiteral(", ")));
+            continue;
+        }
+        const std::string name = candidate.id.toStdString();
+        session_.mutateDraft([&name](Config& c) {
+            std::erase_if(c.pools, [&](const PoolConfig& p) { return p.name == name; });
+        });
+        deleted << candidate.id;
+    }
     refreshPools();
     refreshDefaultTargetCombo();
+    refreshRules();
+    serversPoolsPage_->clearPoolSelection();
+    const QString summary = tr("Deleted %1 of %2. Skipped: %3")
+                                .arg(deleted.size())
+                                .arg(ids.size())
+                                .arg(skipped.isEmpty() ? tr("none") : skipped.join(QStringLiteral("; ")));
+    if (deleted.isEmpty()) {
+        showError(summary);
+    } else {
+        footerMessageLabel_->setText(summary);
+        footerMessageTimer_->start(5000);
+    }
 }
 
 void MainWindow::addRule() {

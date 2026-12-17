@@ -141,6 +141,15 @@ target_compile_definitions(test_querypage PRIVATE UNICODE _UNICODE NOMINMAX)
 target_link_libraries(test_querypage PRIVATE Qt6::Test Qt6::Widgets)
 add_test(NAME test_querypage COMMAND test_querypage)
 set_tests_properties(test_querypage PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
+add_executable(test_selectabletable test_selectabletable.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/SelectableTable.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/Theme.cpp
+)
+target_include_directories(test_selectabletable PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_selectabletable PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_selectabletable PRIVATE Qt6::Test Qt6::Widgets)
+add_test(NAME test_selectabletable COMMAND test_selectabletable)
+set_tests_properties(test_selectabletable PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 add_executable(test_querydetails test_querydetails.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/QueryDetailsDialog.cpp
 )
@@ -154,6 +163,7 @@ add_executable(test_settingspages test_settingspages.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/ForwardProxyStatusWidget.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/Localization.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/PoolDialog.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/SelectableTable.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/StatusMetricsWidget.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/Theme.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/pages/OverviewPage.cpp
@@ -211,6 +221,18 @@ target_sources(test_technicalinputs PRIVATE
 target_link_libraries(test_technicalinputs PRIVATE Qt6::Test Qt6::Widgets ns9_dns_wire ns9_config nlohmann_json::nlohmann_json ws2_32)
 add_test(NAME test_technicalinputs COMMAND test_technicalinputs)
 set_tests_properties(test_technicalinputs PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
+add_executable(test_serverdialog test_serverdialog.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/ResolverJobs.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/ServerDialog.cpp
+)
+target_include_directories(test_serverdialog PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_serverdialog PRIVATE UNICODE _UNICODE NOMINMAX)
+target_sources(test_serverdialog PRIVATE
+    ${CMAKE_SOURCE_DIR}/src/transports/UpstreamPing.cpp
+)
+target_link_libraries(test_serverdialog PRIVATE Qt6::Test Qt6::Widgets ns9_dns_wire ns9_config nlohmann_json::nlohmann_json ws2_32)
+add_test(NAME test_serverdialog COMMAND test_serverdialog)
+set_tests_properties(test_serverdialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 
 # Resolver list/download/cache/import seams use fake I/O and explicit temp paths.
 add_executable(test_publicresolvers test_publicresolvers.cpp

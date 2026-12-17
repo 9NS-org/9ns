@@ -1,149 +1,118 @@
 #include "ui/pages/ServersPoolsPage.h"
 
-#include <QCoreApplication>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QGroupBox>
 #include <QHBoxLayout>
-#include <QHeaderView>
-#include <QItemSelectionModel>
-#include <QKeyEvent>
 #include <QLabel>
-#include <QMouseEvent>
 #include <QPushButton>
-#include <QSet>
 #include <QSignalBlocker>
-#include <QStyle>
-#include <QStyleOptionViewItem>
-#include <QTableWidget>
+#include <QTabWidget>
 #include <QVBoxLayout>
+#include <vector>
 
+#include "ui/SelectableTable.h"
 #include "ui/Theme.h"
+#include "ui/pages/RulesPage.h"
 
 namespace {
-int sourceRow(QTableWidget* table) {
-    const auto rows = table->selectionModel()->selectedRows();
-    return rows.size() == 1 ? rows.front().data(Qt::UserRole).toInt() : -1;
+
+QString ednsSummary(const EdnsConfig& edns) {
+    if (!edns.enabled) return QString::fromUtf8("\u2014");
+    QStringList parts{QString::number(edns.payloadSize)};
+    if (edns.clientSubnet) parts << QStringLiteral("ECS/%1").arg(edns.clientSubnetPrefixV4);
+    if (edns.nsid) parts << QStringLiteral("NSID");
+    if (edns.cookies) parts << QStringLiteral("COOKIES");
+    if (!edns.options.empty()) parts << QStringLiteral("+%1").arg(edns.options.size());
+    return parts.join(QStringLiteral(" \u00b7 "));
 }
 
-int visualRow(QTableWidget* table, int source) {
-    for (int i = 0; i < table->rowCount(); ++i) {
-        auto* name = table->item(i, 0);
-        if (name && name->data(Qt::UserRole).toInt() == source) return i;
-    }
-    return -1;
+QString strategyLabel(const PoolConfig& pool) {
+    if (pool.strategy == "failover")
+        return QCoreApplication::translate("PoolDialog", "Failover (Priority order)");
+    if (pool.strategy == "round_robin")
+        return QCoreApplication::translate("PoolDialog", "Round Robin (Balanced load)");
+    if (pool.strategy == "fastest")
+        return QCoreApplication::translate("PoolDialog", "Fastest (Lowest latency)");
+    if (pool.strategy == "random") return QCoreApplication::translate("PoolDialog", "Random");
+    return QString::fromStdString(pool.strategy);
 }
 
-QSet<QString> beginRows(QTableWidget* table) {
-    QSet<QString> selected;
-    for (const auto& index : table->selectionModel()->selectedRows()) selected.insert(index.data().toString());
-    table->setSortingEnabled(false);
-    table->setRowCount(0);
-    return selected;
+QLabel* hint(const QString& text) {
+    auto* label = new QLabel(text);
+    label->setWordWrap(true);
+    label->setProperty("hint", true);
+    label->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
+    return label;
 }
 
-void finishRows(QTableWidget* table, const QSet<QString>& selected) {
-    for (int i = 0; i < table->rowCount(); ++i) {
-        auto* name = table->item(i, 0);
-        name->setData(Qt::UserRole, i);
-        name->setCheckState(Qt::Unchecked);
-        name->setFlags(name->flags() & ~Qt::ItemIsUserCheckable);
+QPushButton* actionButton(QWidget* parent, const QString& text, const QString& objectName,
+                          bool primary = false) {
+    auto* button = new QPushButton(text, parent);
+    button->setObjectName(objectName);
+    button->setCursor(Qt::PointingHandCursor);
+    if (primary) {
+        button->setDefault(true);
+        button->setStyleSheet(QStringLiteral(
+            "QPushButton { background: #0f766e; border-color: #0f766e; color: white; font-weight: 600; padding: 6px 12px; }"
+            "QPushButton:hover { background: #115e59; }"
+            "QPushButton:pressed { background: #134e4a; }"
+            "QPushButton:disabled { background: #94a3b8; border-color: #94a3b8; color: #e2e8f0; }"));
     }
-    table->setSortingEnabled(true);
-    for (int i = 0; i < table->rowCount(); ++i) {
-        if (selected.contains(table->item(i, 0)->text()))
-            table->selectionModel()->select(table->model()->index(i, 0),
-                QItemSelectionModel::Select | QItemSelectionModel::Rows);
-    }
+    return button;
 }
-class PortItem final : public QTableWidgetItem {
-public:
-    PortItem(int port, const QString& label) : QTableWidgetItem(label), port_(port) {}
-    bool operator<(const QTableWidgetItem& other) const override {
-        return port_ < static_cast<const PortItem&>(other).port_;
-    }
-private:
-    int port_;
-};
-class RoutingTable final : public QTableWidget {
-public:
-    RoutingTable(int rows, int columns, QWidget* parent) : QTableWidget(rows, columns, parent) {
-        connect(selectionModel(), &QItemSelectionModel::selectionChanged, this,
-                [this](const QItemSelection& added, const QItemSelection& removed) {
-            auto sync = [this](const QItemSelection& ranges) {
-                for (const auto& range : ranges) {
-                    for (int r = range.top(); r <= range.bottom(); ++r) {
-                        if (auto* name = item(r, 0))
-                            name->setCheckState(selectionModel()->isRowSelected(r, QModelIndex()) ? Qt::Checked : Qt::Unchecked);
-                    }
-                }
-            };
-            sync(removed);
-            sync(added);
-        });
-    }
 
-private:
-    bool indicator(QMouseEvent* event) const {
-        const auto index = indexAt(event->position().toPoint());
-        if (event->button() != Qt::LeftButton || !index.isValid() || index.column() != 0) return false;
-        QStyleOptionViewItem opt;
-        initViewItemOption(&opt);
-        opt.rect = visualRect(index);
-        opt.features |= QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay;
-        return style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &opt, this)
-            .contains(event->position().toPoint());
+QHBoxLayout* actionRow(const std::vector<QPushButton*>& primary,
+                       const std::vector<QPushButton*>& secondary,
+                       const std::vector<QPushButton*>& tertiary, QLabel* selection) {
+    auto* row = new QHBoxLayout();
+    row->setSpacing(Theme::spacingSmall());
+    for (size_t i = 0; i < primary.size(); ++i) {
+        if (i) row->addSpacing(4);
+        row->addWidget(primary[i]);
     }
-
-    void toggle(const QModelIndex& index) {
-        selectionModel()->setCurrentIndex(index, QItemSelectionModel::NoUpdate);
-        selectionModel()->select(index, QItemSelectionModel::Toggle | QItemSelectionModel::Rows);
+    if (!secondary.empty()) {
+        row->addSpacing(Theme::spacingLarge());
+        for (auto* button : secondary) row->addWidget(button);
     }
-
-    void mousePressEvent(QMouseEvent* event) override {
-        checking_ = indicator(event);
-        if (checking_) toggle(indexAt(event->position().toPoint()));
-        else QTableWidget::mousePressEvent(event);
+    if (!tertiary.empty()) {
+        row->addSpacing(Theme::spacingLarge());
+        for (auto* button : tertiary) row->addWidget(button);
     }
-
-    void mouseReleaseEvent(QMouseEvent* event) override {
-        if (checking_) {
-            checking_ = false;
-            return;
-        }
-        QTableWidget::mouseReleaseEvent(event);
-    }
-
-    void mouseDoubleClickEvent(QMouseEvent* event) override {
-        if (indicator(event)) {
-            checking_ = true;
-            return;
-        }
-        QTableWidget::mouseDoubleClickEvent(event);
-    }
-
-    void keyPressEvent(QKeyEvent* event) override {
-        if (event->key() == Qt::Key_Space && event->modifiers() == Qt::NoModifier && currentIndex().isValid()) {
-            toggle(currentIndex());
-            return;
-        }
-        QTableWidget::keyPressEvent(event);
-    }
-
-    bool checking_ = false;
-};
+    row->addStretch(1);
+    selection->setStyleSheet(QStringLiteral("color: #64748B;"));
+    row->addWidget(selection);
+    return row;
+}
 
 }  // namespace
 
 ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal());
-    root->setSpacing(Theme::spacingNormal());
+    root->setContentsMargins(0, 0, 0, 0);
+    root->setSpacing(0);
 
-    // Default target
+    tabs_ = new QTabWidget(this);
+    tabs_->setObjectName(QStringLiteral("serversPoolsTabs"));
+    tabs_->setDocumentMode(true);
+    tabs_->setUsesScrollButtons(true);
+    root->addWidget(tabs_, 1);
+    auto* serversPage = new QWidget(tabs_);
+    auto* serversLayout = new QVBoxLayout(serversPage);
+    serversLayout->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(),
+                                       Theme::spacingNormal(), Theme::spacingNormal());
+    serversLayout->setSpacing(Theme::spacingNormal());
+
+    auto* routing = new QGroupBox(tr("Default Target"), serversPage);
+    routing->setObjectName(QStringLiteral("routingCard"));
+    auto* routingLayout = new QVBoxLayout(routing);
+    routingLayout->setSpacing(Theme::spacingSmall());
     auto* targetRow = new QHBoxLayout();
-    auto* targetLabel = new QLabel(tr("Default &target:"), this);
-    defaultTargetCombo_ = new QComboBox(this);
+    auto* targetLabel = new QLabel(tr("Default &target:"), routing);
+    defaultTargetCombo_ = new QComboBox(routing);
+    defaultTargetCombo_->setObjectName(QStringLiteral("defaultTarget"));
     defaultTargetCombo_->setAccessibleName(tr("Default upstream or pool"));
+    defaultTargetCombo_->setMinimumWidth(240);
     targetLabel->setBuddy(defaultTargetCombo_);
     connect(defaultTargetCombo_, &QComboBox::currentIndexChanged, this, [this] {
         emit defaultTargetChanged(defaultTargetCombo_->currentData().toString());
@@ -151,135 +120,175 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     targetRow->addWidget(targetLabel);
     targetRow->addWidget(defaultTargetCombo_, 1);
     targetRow->addStretch(2);
-    root->addLayout(targetRow);
+    routingLayout->addLayout(targetRow);
+    routingLayout->addWidget(hint(tr(
+        "Queries without a matching rule use this upstream or pool. Rules always win first.")));
+    serversLayout->addWidget(routing);
 
-    // Upstreams
-    auto* upstreamBox = new QGroupBox(tr("Upstream Servers"), this);
+    auto* upstreamBox = new QGroupBox(tr("DNS Servers"), serversPage);
+    upstreamBox->setObjectName(QStringLiteral("dnsServersGroup"));
     auto* upstreamLayout = new QVBoxLayout(upstreamBox);
-    upstreamTable_ = new RoutingTable(0, 5, upstreamBox);
-    upstreamTable_->setHorizontalHeaderLabels({tr("Name"), tr("Protocol"), tr("Address"), tr("Port"), tr("Status")});
-    upstreamTable_->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
-    upstreamTable_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
-    upstreamTable_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
-    upstreamTable_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
-    upstreamTable_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::ResizeToContents);
-    upstreamTable_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
-    upstreamTable_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    upstreamTable_->setSelectionMode(QAbstractItemView::ExtendedSelection);
-    upstreamTable_->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    upstreamTable_->setAccessibleName(tr("Upstream servers"));
-    connect(upstreamTable_, &QTableWidget::itemSelectionChanged, this, &ServersPoolsPage::updateActionState);
-    connect(upstreamTable_, &QTableWidget::cellDoubleClicked, this, [this](int, int) {
-        if (selectedUpstreamRow() >= 0) emit editUpstreamRequested(selectedUpstreamRow());
-    });
-    upstreamLayout->addWidget(upstreamTable_);
+    upstreamLayout->setSpacing(Theme::spacingNormal());
 
-    auto* upstreamActions = new QHBoxLayout();
-    auto* addUpstreamButton = new QPushButton(tr("Add Server…"), upstreamBox);
-    connect(addUpstreamButton, &QPushButton::clicked, this, &ServersPoolsPage::addUpstreamRequested);
-    editUpstreamButton_ = new QPushButton(tr("Edit…"), upstreamBox);
-    connect(editUpstreamButton_, &QPushButton::clicked, this, [this] {
-        emit editUpstreamRequested(selectedUpstreamRow());
-    });
-    deleteUpstreamButton_ = new QPushButton(tr("Delete"), upstreamBox);
-    connect(deleteUpstreamButton_, &QPushButton::clicked, this, [this] {
-        emit deleteUpstreamRequested(selectedUpstreamRow());
-    });
-    testUpstreamButton_ = new QPushButton(tr("Test"), upstreamBox);
-    connect(testUpstreamButton_, &QPushButton::clicked, this, [this] {
-        emit testUpstreamRequested(selectedUpstreamRow());
-    });
-    auto* resolversButton = new QPushButton(tr("Public Resolvers…"), upstreamBox);
+    auto* upstreamHeader = new QHBoxLayout();
+    auto* upstreamTitle = new QLabel(tr("Encrypted or plain resolvers that answer queries"), upstreamBox);
+    upstreamTitle->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
+    upstreamHeader->addWidget(upstreamTitle, 1);
+    auto* resolversButton = actionButton(upstreamBox, tr("Public Resolvers\u2026"),
+                                         QStringLiteral("openPublicResolversButton"));
     connect(resolversButton, &QPushButton::clicked, this, &ServersPoolsPage::openPublicResolversRequested);
-    upstreamActions->addWidget(addUpstreamButton);
-    upstreamActions->addWidget(editUpstreamButton_);
-    upstreamActions->addWidget(deleteUpstreamButton_);
-    upstreamActions->addSpacing(Theme::spacingLarge());
-    upstreamActions->addWidget(testUpstreamButton_);
-    upstreamActions->addStretch(1);
-    upstreamActions->addWidget(resolversButton);
-    upstreamLayout->addLayout(upstreamActions);
-    root->addWidget(upstreamBox, 3);
+    upstreamHeader->addWidget(resolversButton);
+    upstreamLayout->addLayout(upstreamHeader);
 
-    // Pools
-    auto* poolBox = new QGroupBox(tr("Server Pools"), this);
+    upstreamTable_ = new SelectableTable(QStringLiteral("serversPools/upstream"),
+                                         tr("Upstream servers"), upstreamBox);
+    upstreamTable_->setColumns({{tr("Name")}, {tr("Protocol")}, {tr("Address")},
+                                {tr("Port"), /*numeric=*/true}, {tr("EDNS")}, {tr("Status")}});
+    connect(upstreamTable_, &SelectableTable::selectionChanged, this, &ServersPoolsPage::updateActionState);
+    connect(upstreamTable_, &SelectableTable::rowActivated, this, [this](const QString& id) {
+        upstreamTable_->setSelectedIds({id});
+        emit editUpstreamRequested(id);
+    });
+    upstreamLayout->addWidget(upstreamTable_, 1);
+
+    auto* addUpstreamButton = actionButton(upstreamBox, tr("Add DNS Server\u2026"),
+                                          QStringLiteral("addUpstreamButton"), /*primary=*/true);
+    connect(addUpstreamButton, &QPushButton::clicked, this, &ServersPoolsPage::addUpstreamRequested);
+    editUpstreamButton_ = actionButton(upstreamBox, tr("Edit\u2026"), QStringLiteral("editUpstreamButton"));
+    connect(editUpstreamButton_, &QPushButton::clicked, this, [this] {
+        const QStringList ids = upstreamTable_->selectedIds();
+        if (ids.size() == 1) emit editUpstreamRequested(ids.front());
+    });
+    deleteUpstreamButton_ = actionButton(upstreamBox, tr("Delete"), QStringLiteral("deleteUpstreamButton"));
+    connect(deleteUpstreamButton_, &QPushButton::clicked, this, [this] {
+        const QStringList ids = upstreamTable_->selectedIds();
+        if (!ids.isEmpty()) emit deleteUpstreamsRequested(ids);
+    });
+    testUpstreamButton_ = actionButton(upstreamBox, tr("Test"), QStringLiteral("testUpstreamButton"));
+    connect(testUpstreamButton_, &QPushButton::clicked, this, [this] {
+        const QStringList ids = upstreamTable_->selectedIds();
+        if (!ids.isEmpty()) emit testUpstreamsRequested(ids);
+    });
+    clearUpstreamButton_ = actionButton(upstreamBox, tr("Clear selection"),
+                                        QStringLiteral("clearUpstreamSelectionButton"));
+    connect(clearUpstreamButton_, &QPushButton::clicked, upstreamTable_, &SelectableTable::clearSelection);
+    upstreamSelectionLabel_ = new QLabel(this);
+    upstreamSelectionLabel_->setObjectName(QStringLiteral("upstreamSelectionCount"));
+    upstreamLayout->addLayout(actionRow({addUpstreamButton, editUpstreamButton_, deleteUpstreamButton_},
+                                        {testUpstreamButton_}, {clearUpstreamButton_},
+                                        upstreamSelectionLabel_));
+    serversLayout->addWidget(upstreamBox, 1);
+    auto* poolsPage = new QWidget(tabs_);
+    auto* poolsLayout = new QVBoxLayout(poolsPage);
+    poolsLayout->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(),
+                                    Theme::spacingNormal(), Theme::spacingNormal());
+    poolsLayout->setSpacing(Theme::spacingNormal());
+
+    auto* poolIntro = hint(tr(
+        "Pools group DNS servers and pick one per query using a balancing strategy. "
+        "Use a pool as the default target or from a rule."));
+    poolsLayout->addWidget(poolIntro);
+
+    auto* poolBox = new QGroupBox(tr("Pools"), poolsPage);
+    poolBox->setObjectName(QStringLiteral("poolsGroup"));
     auto* poolLayout = new QVBoxLayout(poolBox);
-    poolTable_ = new RoutingTable(0, 3, poolBox);
-    poolTable_->setHorizontalHeaderLabels({tr("Name"), tr("Strategy"), tr("Members")});
-    poolTable_->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
-    poolTable_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
-    poolTable_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
-    poolTable_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
-    poolTable_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    poolTable_->setSelectionMode(QAbstractItemView::ExtendedSelection);
-    poolTable_->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    poolTable_->setAccessibleName(tr("Server pools"));
-    connect(poolTable_, &QTableWidget::itemSelectionChanged, this, &ServersPoolsPage::updateActionState);
-    connect(poolTable_, &QTableWidget::cellDoubleClicked, this, [this](int, int) {
-        if (selectedPoolRow() >= 0) emit editPoolRequested(selectedPoolRow());
-    });
-    poolLayout->addWidget(poolTable_);
+    poolLayout->setSpacing(Theme::spacingNormal());
 
-    auto* poolActions = new QHBoxLayout();
-    auto* addPoolButton = new QPushButton(tr("Add Pool…"), poolBox);
+    auto* poolHeader = new QHBoxLayout();
+    auto* poolTitle = new QLabel(tr("Balancing groups of DNS servers"), poolBox);
+    poolTitle->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
+    poolHeader->addWidget(poolTitle, 1);
+    poolLayout->addLayout(poolHeader);
+
+    poolTable_ = new SelectableTable(QStringLiteral("serversPools/pool"), tr("Server pools"), poolBox);
+    poolTable_->setColumns({{tr("Name")}, {tr("Strategy")}, {tr("Members")}});
+    connect(poolTable_, &SelectableTable::selectionChanged, this, &ServersPoolsPage::updateActionState);
+    connect(poolTable_, &SelectableTable::rowActivated, this, [this](const QString& id) {
+        poolTable_->setSelectedIds({id});
+        emit editPoolRequested(id);
+    });
+    poolLayout->addWidget(poolTable_, 1);
+
+    auto* addPoolButton = actionButton(poolBox, tr("Add Pool\u2026"), QStringLiteral("addPoolButton"),
+                                       /*primary=*/true);
     connect(addPoolButton, &QPushButton::clicked, this, &ServersPoolsPage::addPoolRequested);
-    editPoolButton_ = new QPushButton(tr("Edit…"), poolBox);
+    editPoolButton_ = actionButton(poolBox, tr("Edit\u2026"), QStringLiteral("editPoolButton"));
     connect(editPoolButton_, &QPushButton::clicked, this, [this] {
-        emit editPoolRequested(selectedPoolRow());
+        const QStringList ids = poolTable_->selectedIds();
+        if (ids.size() == 1) emit editPoolRequested(ids.front());
     });
-    deletePoolButton_ = new QPushButton(tr("Delete"), poolBox);
+    deletePoolButton_ = actionButton(poolBox, tr("Delete"), QStringLiteral("deletePoolButton"));
     connect(deletePoolButton_, &QPushButton::clicked, this, [this] {
-        emit deletePoolRequested(selectedPoolRow());
+        const QStringList ids = poolTable_->selectedIds();
+        if (!ids.isEmpty()) emit deletePoolsRequested(ids);
     });
-    poolActions->addWidget(addPoolButton);
-    poolActions->addWidget(editPoolButton_);
-    poolActions->addWidget(deletePoolButton_);
-    poolActions->addStretch(1);
-    poolLayout->addLayout(poolActions);
-    root->addWidget(poolBox, 2);
+    clearPoolButton_ = actionButton(poolBox, tr("Clear selection"),
+                                    QStringLiteral("clearPoolSelectionButton"));
+    connect(clearPoolButton_, &QPushButton::clicked, poolTable_, &SelectableTable::clearSelection);
+    poolSelectionLabel_ = new QLabel(this);
+    poolSelectionLabel_->setObjectName(QStringLiteral("poolSelectionCount"));
+    poolLayout->addLayout(actionRow({addPoolButton, editPoolButton_, deletePoolButton_},
+                                    {}, {clearPoolButton_}, poolSelectionLabel_));
+    poolsLayout->addWidget(poolBox, 1);
+
+    tabs_->addTab(serversPage, QIcon(QStringLiteral(":/icons/servers.svg")), tr("DNS Servers"));
+    tabs_->addTab(poolsPage, QIcon(QStringLiteral(":/icons/rules.svg")), tr("Pools"));
+    rulesPage_ = new RulesPage(tabs_);
+    tabs_->addTab(rulesPage_, QIcon(QStringLiteral(":/icons/rules.svg")), tr("Rules"));
+    tabs_->setObjectName(QStringLiteral("serversPoolsTabs"));
 
     updateActionState();
 }
 
+void ServersPoolsPage::showDnsServersTab() {
+    tabs_->setCurrentIndex(0);
+}
+
+void ServersPoolsPage::showPoolsTab() {
+    tabs_->setCurrentIndex(1);
+}
+
+void ServersPoolsPage::showRulesTab() {
+    tabs_->setCurrentIndex(2);
+}
+
+int ServersPoolsPage::currentTab() const {
+    return tabs_->currentIndex();
+}
+
+RulesPage* ServersPoolsPage::rulesPage() const {
+    return rulesPage_;
+}
+
 void ServersPoolsPage::setUpstreams(const std::vector<UpstreamConfig>& upstreams) {
-    const QSignalBlocker block(upstreamTable_);
-    const auto selected = beginRows(upstreamTable_);
-    upstreamTable_->setRowCount(static_cast<int>(upstreams.size()));
-    for (int i = 0; i < static_cast<int>(upstreams.size()); ++i) {
-        const UpstreamConfig& up = upstreams[static_cast<size_t>(i)];
-        upstreamTable_->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(up.name)));
-        upstreamTable_->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(up.type)));
-        upstreamTable_->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(up.address)));
-        upstreamTable_->setItem(i, 3, new PortItem(up.port, up.port != 0 ? QString::number(up.port) : tr("Default")));
-        upstreamTable_->setItem(
-            i, 4, new QTableWidgetItem(QCoreApplication::translate("OverviewPage", "Not tested")));
+    std::vector<SelectableRow> rows;
+    rows.reserve(upstreams.size());
+    for (const UpstreamConfig& up : upstreams) {
+        rows.push_back({QString::fromStdString(up.name),
+                        {QString::fromStdString(up.name), QString::fromStdString(up.type),
+                         QString::fromStdString(up.address),
+                         up.port != 0 ? QString::number(up.port) : tr("Default"),
+                         ednsSummary(up.edns),
+                         QCoreApplication::translate("OverviewPage", "Not tested")},
+                        {QVariant(), QVariant(), QVariant(),
+                         QVariant(static_cast<double>(up.port)), QVariant(), QVariant()}});
     }
-    finishRows(upstreamTable_, selected);
+    upstreamTable_->setRows(rows);
     updateActionState();
 }
 
 void ServersPoolsPage::setPools(const std::vector<PoolConfig>& pools) {
-    const QSignalBlocker block(poolTable_);
-    const auto selected = beginRows(poolTable_);
-    poolTable_->setRowCount(static_cast<int>(pools.size()));
-    for (int i = 0; i < static_cast<int>(pools.size()); ++i) {
-        const PoolConfig& p = pools[static_cast<size_t>(i)];
-        poolTable_->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(p.name)));
-        QString strategy = QString::fromStdString(p.strategy);
-        if (p.strategy == "failover")
-            strategy = QCoreApplication::translate("PoolDialog", "Failover (Priority order)");
-        else if (p.strategy == "round_robin")
-            strategy = QCoreApplication::translate("PoolDialog", "Round Robin (Balanced load)");
-        else if (p.strategy == "fastest")
-            strategy = QCoreApplication::translate("PoolDialog", "Fastest (Lowest latency)");
-        else if (p.strategy == "random")
-            strategy = QCoreApplication::translate("PoolDialog", "Random");
-        poolTable_->setItem(i, 1, new QTableWidgetItem(strategy));
+    std::vector<SelectableRow> rows;
+    rows.reserve(pools.size());
+    for (const PoolConfig& pool : pools) {
         QStringList members;
-        for (const auto& s : p.servers) members << QString::fromStdString(s);
-        poolTable_->setItem(i, 2, new QTableWidgetItem(members.join(QStringLiteral(", "))));
+        for (const auto& server : pool.servers) members << QString::fromStdString(server);
+        rows.push_back({QString::fromStdString(pool.name),
+                        {QString::fromStdString(pool.name), strategyLabel(pool),
+                         members.join(QStringLiteral(", "))},
+                        {QVariant(), QVariant(), QVariant()}});
     }
-    finishRows(poolTable_, selected);
+    poolTable_->setRows(rows);
     updateActionState();
 }
 
@@ -299,41 +308,41 @@ std::string ServersPoolsPage::defaultTarget() const {
     return defaultTargetCombo_->currentData().toString().toStdString();
 }
 
-int ServersPoolsPage::selectedUpstreamRow() const {
-    return sourceRow(upstreamTable_);
+QStringList ServersPoolsPage::selectedUpstreamIds() const {
+    return upstreamTable_->selectedIds();
 }
 
-int ServersPoolsPage::selectedPoolRow() const {
-    return sourceRow(poolTable_);
+QStringList ServersPoolsPage::selectedPoolIds() const {
+    return poolTable_->selectedIds();
 }
 
-void ServersPoolsPage::selectUpstreamRow(int row) {
-    row = visualRow(upstreamTable_, row);
-    if (row >= 0 && row < upstreamTable_->rowCount()) {
-        const auto index = upstreamTable_->model()->index(row, 0);
-        upstreamTable_->selectionModel()->select(
-            index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
-        upstreamTable_->selectionModel()->setCurrentIndex(index, QItemSelectionModel::NoUpdate);
-    }
+void ServersPoolsPage::selectUpstream(const QString& id) {
+    upstreamTable_->setSelectedIds({id});
 }
 
-void ServersPoolsPage::setUpstreamStatus(int row, const QString& text, bool isFailure) {
-    row = visualRow(upstreamTable_, row);
-    if (row < 0 || row >= upstreamTable_->rowCount()) return;
-    auto* item = new QTableWidgetItem(text);
-    item->setForeground(isFailure ? Theme::danger() : Theme::success());
-    upstreamTable_->setItem(row, 4, item);
+void ServersPoolsPage::clearUpstreamSelection() {
+    upstreamTable_->clearSelection();
+}
+
+void ServersPoolsPage::clearPoolSelection() {
+    poolTable_->clearSelection();
+}
+
+void ServersPoolsPage::setUpstreamStatus(const QString& id, const QString& text, bool isFailure) {
+    upstreamTable_->setCellText(id, 5, text, isFailure ? Theme::danger() : Theme::success());
 }
 
 void ServersPoolsPage::updateActionState() {
-    const int upRow = selectedUpstreamRow();
-    const bool hasUpstream = upRow >= 0;
-    editUpstreamButton_->setEnabled(hasUpstream);
-    deleteUpstreamButton_->setEnabled(hasUpstream);
-    testUpstreamButton_->setEnabled(hasUpstream);
+    const int upstreams = upstreamTable_ ? upstreamTable_->selectedCount() : 0;
+    editUpstreamButton_->setEnabled(upstreams == 1);
+    deleteUpstreamButton_->setEnabled(upstreams >= 1);
+    testUpstreamButton_->setEnabled(upstreams >= 1);
+    clearUpstreamButton_->setEnabled(upstreams >= 1);
+    upstreamSelectionLabel_->setText(tr("%n row(s) selected", nullptr, upstreams));
 
-    const int poolRow = selectedPoolRow();
-    const bool hasPool = poolRow >= 0;
-    editPoolButton_->setEnabled(hasPool);
-    deletePoolButton_->setEnabled(hasPool);
+    const int pools = poolTable_ ? poolTable_->selectedCount() : 0;
+    editPoolButton_->setEnabled(pools == 1);
+    deletePoolButton_->setEnabled(pools >= 1);
+    clearPoolButton_->setEnabled(pools >= 1);
+    poolSelectionLabel_->setText(tr("%n row(s) selected", nullptr, pools));
 }

@@ -10,12 +10,15 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
+#include <QSignalBlocker>
 #include <QSortFilterProxyModel>
 #include <QStackedLayout>
 #include <QTableView>
 #include <QVBoxLayout>
 
+#include "ui/QueryLogFilterProxyModel.h"
 #include "ui/QueryLogModel.h"
+#include "ui/QueryLogSettings.h"
 #include "ui/Theme.h"
 
 QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
@@ -133,6 +136,16 @@ void QueryLogPage::setModels(QAbstractItemModel* source, QSortFilterProxyModel* 
         connect(proxy_, &QAbstractItemModel::layoutChanged, this, &QueryLogPage::updateEmptyState);
     }
     tableView_->setModel(proxy_);
+    const QueryLogSettings settings = loadQueryLogSettings();
+    {
+        const QSignalBlocker block(statusFilter_);
+        const int index = statusFilter_->findData(settings.statusFilter);
+        statusFilter_->setCurrentIndex(index >= 0 ? index : 0);
+    }
+    if (proxy_) {
+        if (auto* filter = qobject_cast<QueryLogFilterProxyModel*>(proxy_))
+            filter->setStatusFilter(settings.statusFilter);
+    }
     if (source_) {
         // A filtered-out arrival changes history without inserting a proxy row.
         connect(source_, &QAbstractItemModel::rowsInserted, this, &QueryLogPage::updateEmptyState);
@@ -183,7 +196,17 @@ void QueryLogPage::setEmptyHint(const QString& hint) {
     updateEmptyState();
 }
 
+void QueryLogPage::setLogDisplayEnabled(bool enabled) {
+    logDisplayEnabled_ = enabled;
+    updateEmptyState();
+}
+
 void QueryLogPage::showNoResults(bool noResults) {
+    if (!logDisplayEnabled_) {
+        emptyLabel_->setText(tr("Query log display is disabled in Settings."));
+        contentStack_->setCurrentWidget(emptyLabel_);
+        return;
+    }
     if (noResults) {
         const bool noHistory = !proxy_ || !proxy_->sourceModel() || proxy_->sourceModel()->rowCount() == 0;
         emptyLabel_->setText(noHistory

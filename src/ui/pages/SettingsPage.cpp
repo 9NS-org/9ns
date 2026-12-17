@@ -9,6 +9,7 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QTabBar>
 #include <QTabWidget>
@@ -16,6 +17,7 @@
 
 #include "ui/FormFields.h"
 #include "ui/Localization.h"
+#include "ui/QueryLogSettings.h"
 #include "ui/Theme.h"
 
 namespace {
@@ -100,6 +102,19 @@ QLabel* hint(const QString& text) {
     label->setWordWrap(true);
     label->setProperty("hint", true);
     return label;
+}
+QCheckBox* optionRow(QVBoxLayout* parent, const QString& name, const QString& title,
+                     const QString& detail, const QString& tip, QWidget* card) {
+    auto* box = new QCheckBox(title, card);
+    box->setObjectName(name);
+    box->setToolTip(tip);
+    parent->addWidget(box);
+    if (!detail.isEmpty()) {
+        auto* note = hint(detail);
+        note->setContentsMargins(24, 0, 0, 0);
+        parent->addWidget(note);
+    }
+    return box;
 }
 
 }  // namespace
@@ -205,66 +220,117 @@ void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
     logFileEdit_->setToolTip(tr("Log file name inside the data folder (empty disables the log file)"));
     logForm->addRow(tr("Log &file:"), logFileEdit_);
     logLayout->addWidget(hint(logFileEdit_->toolTip()));
+    auto* queryLogLayout = section(general, tr("Query Log"), QStringLiteral("query-log"));
+    auto* queryLogBox = queryLogLayout->parentWidget();
+    auto* queryLogForm = form(queryLogLayout);
+    queryLogCheck_ = new QCheckBox(tr("Show query log"), queryLogBox);
+    queryLogCheck_->setAccessibleName(tr("Show query log"));
+    queryLogForm->addRow(queryLogCheck_);
+    queryLogFilterCombo_ = new QComboBox(queryLogBox);
+    queryLogFilterCombo_->setAccessibleName(tr("Default status filter"));
+    queryLogFilterCombo_->addItem(tr("All"), QString());
+    queryLogFilterCombo_->addItem(tr("Resolved"), QStringLiteral("Resolved"));
+    queryLogFilterCombo_->addItem(tr("Cached"), QStringLiteral("Cached"));
+    queryLogFilterCombo_->addItem(tr("Blocked"), QStringLiteral("Blocked"));
+    queryLogFilterCombo_->addItem(tr("Local"), QStringLiteral("Local"));
+    queryLogFilterCombo_->addItem(tr("Error"), QStringLiteral("Error"));
+    queryLogFilterCombo_->addItem(tr("Bogus"), QStringLiteral("Bogus"));
+    queryLogForm->addRow(tr("Default status &filter:"), queryLogFilterCombo_);
+    const auto persistQueryLog = [this] {
+        QueryLogSettings settings;
+        settings.enabled = queryLogCheck_->isChecked();
+        settings.statusFilter = queryLogFilterCombo_->currentData().toString();
+        saveQueryLogSettings(settings);
+    };
+    connect(queryLogCheck_, &QCheckBox::toggled, this, [this, persistQueryLog](bool on) {
+        persistQueryLog();
+        emit queryLogDisplayChanged(on);
+    });
+    connect(queryLogFilterCombo_, &QComboBox::currentIndexChanged, this, persistQueryLog);
 }
 
 void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
     auto* listenerLayout = section(dns, tr("Listener & Cache"), QStringLiteral("servers"));
     auto* listenerBox = listenerLayout->parentWidget();
     auto* listenerForm = form(listenerLayout);
-    portSpin_ = numberField(listenerBox, 1, 65535);
-    portSpin_->setToolTip(tr("UDP/TCP port 9NS listens on (53 for system DNS)"));
+    portSpin_ = numberField(listenerBox, 1, 65535, QStringLiteral("listenPort"));
+    portSpin_->setToolTip(tr("UDP/TCP port 9NS listens on. Use 53 when 9NS is the system DNS."));
     listenerForm->addRow(tr("Listen &port:"), portSpin_);
-    cacheSpin_ = numberField(listenerBox, 0, 1000000);
-    cacheSpin_->setToolTip(tr("Maximum cached replies (0 turns the cache off)"));
+    cacheSpin_ = numberField(listenerBox, 0, 1000000, QStringLiteral("cacheEntries"));
+    cacheSpin_->setToolTip(tr("Maximum cached replies. 0 turns the reply cache off."));
     listenerForm->addRow(tr("&Cache entries:"), cacheSpin_);
-    minTtlSpin_ = numberField(listenerBox, 0, 86400);
-    minTtlSpin_->setToolTip(tr("Minimum TTL applied to upstream replies (0 keeps upstream TTL)"));
-    listenerForm->addRow(tr("Minimum &TTL (s):"), minTtlSpin_);
-    maxTtlSpin_ = numberField(listenerBox, 0, 86400);
-    maxTtlSpin_->setToolTip(tr("Maximum TTL applied to upstream replies"));
-    listenerForm->addRow(tr("Ma&ximum TTL (s):"), maxTtlSpin_);
-    negativeTtlSpin_ = numberField(listenerBox, 0, 86400);
-    negativeTtlSpin_->setToolTip(tr("TTL for negative (NXDOMAIN) replies"));
-    listenerForm->addRow(tr("&Negative TTL (s):"), negativeTtlSpin_);
-    listenerLayout->addWidget(hint(cacheSpin_->toolTip()));
-
-    auto* behavior = section(dns, tr("Other config"), QStringLiteral("servers"));
-    auto option = [behavior](const QString& name, const QString& text) {
-        auto* box = new QCheckBox(text, behavior->parentWidget());
-        box->setObjectName(name);
-        behavior->addWidget(box);
-        return box;
-    };
-    clearOnChange_ = option(QStringLiteral("clearDnsCacheOnChange"),
-                            tr("Clear DNS cache on configuration change"));
-    injectedDns_ = option(QStringLiteral("interceptInjectedDns"),
-                          tr("Intercept DNS packets injected by third-party filters"));
-    blockResolverTcp_ = option(QStringLiteral("blockSystemDnsTcp"),
-                               tr("Block plain DNS over TCP from the system resolver"));
-    portalAndLocal_ = option(QStringLiteral("captivePortalAndLocalBypass"),
-                             tr("Detect captive portals and bypass local DNS"));
-    for (auto* unavailable : {injectedDns_, blockResolverTcp_, portalAndLocal_}) {
-        unavailable->setEnabled(false);
-    }
-
-    auto* checks = form(behavior);
-    auto* card = behavior->parentWidget();
-    testHostname_ = FormFields::technicalInput(card, QStringLiteral("testHostname"));
-    concurrentChecks_ = numberField(card, 1, Config::maxConcurrentChecks);
-    concurrentChecks_->setObjectName(QStringLiteral("concurrentServerChecks"));
-    checks->addRow(tr("Test hostname:"), testHostname_);
-    checks->addRow(tr("Concurrent server checks:"), concurrentChecks_);
-
-    auto* securityLayout = section(dns, tr("Security & Privacy"), QStringLiteral("rules"));
-    auto* securityBox = securityLayout->parentWidget();
-    systemDnsCheck_ = new QCheckBox(tr("Set 9NS as the Windows system DNS"), securityBox);
-    ipv6Check_ = new QCheckBox(tr("Redirect IPv6 loopback (::1) as well as 127.0.0.1"), securityBox);
-    leakPreventCheck_ = new QCheckBox(tr("Prevent DNS leaks (disable Smart Multi-Homed Resolution)"), securityBox);
-    dnssecCheck_ = new QCheckBox(tr("DNSSEC validation (trust AD from authenticated resolvers)"), securityBox);
-    securityLayout->addWidget(systemDnsCheck_);
-    securityLayout->addWidget(ipv6Check_);
-    securityLayout->addWidget(leakPreventCheck_);
-    securityLayout->addWidget(dnssecCheck_);
+    auto* ttlTitle = hint(tr("Reply TTL"));
+    ttlTitle->setStyleSheet(QStringLiteral("font-weight: 600; color: #0f172a; margin-top: 4px;"));
+    listenerLayout->addWidget(ttlTitle);
+    auto* ttlForm = form(listenerLayout);
+    minTtlSpin_ = numberField(listenerBox, 0, 86400, QStringLiteral("minTtl"));
+    minTtlSpin_->setToolTip(tr("Minimum TTL applied to upstream replies. 0 keeps the upstream TTL."));
+    minTtlSpin_->setSuffix(tr(" s"));
+    ttlForm->addRow(tr("Minimum:"), minTtlSpin_);
+    maxTtlSpin_ = numberField(listenerBox, 0, 86400, QStringLiteral("maxTtl"));
+    maxTtlSpin_->setToolTip(tr("Upper bound for upstream reply TTLs."));
+    maxTtlSpin_->setSuffix(tr(" s"));
+    ttlForm->addRow(tr("Maximum:"), maxTtlSpin_);
+    negativeTtlSpin_ = numberField(listenerBox, 0, 86400, QStringLiteral("negativeTtl"));
+    negativeTtlSpin_->setToolTip(tr("TTL used for negative (NXDOMAIN) replies."));
+    negativeTtlSpin_->setSuffix(tr(" s"));
+    ttlForm->addRow(tr("Negative:"), negativeTtlSpin_);
+    listenerLayout->addWidget(hint(tr("TTLs apply to replies served from cache and to freshly resolved answers.")));
+    auto* systemLayout = section(dns, tr("System Integration"), QStringLiteral("dashboard"));
+    auto* systemBox = systemLayout->parentWidget();
+    systemDnsCheck_ = new QCheckBox(tr("Set 9NS as the Windows system DNS"), systemBox);
+    systemDnsCheck_->setObjectName(QStringLiteral("systemDns"));
+    systemDnsCheck_->setToolTip(
+        tr("Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53."));
+    systemLayout->addWidget(systemDnsCheck_);
+    ipv6Check_ = new QCheckBox(tr("Also redirect IPv6 loopback (::1)"), systemBox);
+    ipv6Check_->setObjectName(QStringLiteral("ipv6Loopback"));
+    ipv6Check_->setToolTip(tr("Advertise 127.0.0.1 and ::1 on adapters. Leave on for full dual-stack coverage."));
+    systemLayout->addWidget(ipv6Check_);
+    leakPreventCheck_ = new QCheckBox(tr("Prevent DNS leaks (disable Smart Multi-Homed Resolution)"), systemBox);
+    leakPreventCheck_->setObjectName(QStringLiteral("preventDnsLeaks"));
+    leakPreventCheck_->setToolTip(
+        tr("Blocks Windows from sending queries to every adapter at once. Keep enabled when 9NS is the system DNS."));
+    systemLayout->addWidget(leakPreventCheck_);
+    systemLayout->addWidget(hint(tr("System DNS changes apply when the engine starts. Stop the engine to restore adapter settings.")));
+    auto* policyLayout = section(dns, tr("DNS Protection"), QStringLiteral("rules"));
+    auto* policyBox = policyLayout->parentWidget();
+    clearOnChange_ = optionRow(policyLayout, QStringLiteral("clearDnsCacheOnChange"),
+                               tr("Clear DNS cache when the configuration is saved"),
+                               tr("Flushes 9NS and the Windows resolver cache after Save Changes."),
+                               tr("Runs on saved changes only. Useful after editing rules or upstreams."),
+                               policyBox);
+    injectedDns_ = optionRow(policyLayout, QStringLiteral("interceptInjectedDns"),
+                             tr("Intercept DNS packets injected by third-party filters"),
+                             tr("Forces UDP port 53 through 9NS. Requires the NineNsFlt kernel DNS guard."),
+                             tr("Covers UDP port 53. Needs administrator rights and the optional DNS guard driver."),
+                             policyBox);
+    blockResolverTcp_ = optionRow(policyLayout, QStringLiteral("blockSystemDnsTcp"),
+                                  tr("Block plain DNS over TCP from the system resolver"),
+                                  tr("Blocks TCP port 53 to remote resolvers. Loopback stays allowed."),
+                                  tr("Excludes loopback so 9NS keeps working. Requires the NineNsFlt DNS guard."),
+                                  policyBox);
+    portalAndLocal_ = optionRow(policyLayout, QStringLiteral("captivePortalAndLocalBypass"),
+                                tr("Detect captive portals and bypass local DNS"),
+                                tr("Local names and portal sign-in traffic use the adapter DNS directly."),
+                                tr("During portal sign-in, queries may go unencrypted to the network DNS for up to five minutes."),
+                                policyBox);
+    auto* checksLayout = section(dns, tr("Validation & Diagnostics"), QStringLiteral("query-log"));
+    auto* checksBox = checksLayout->parentWidget();
+    dnssecCheck_ = new QCheckBox(tr("DNSSEC validation (trust AD from authenticated resolvers)"), checksBox);
+    dnssecCheck_->setObjectName(QStringLiteral("dnssecValidation"));
+    dnssecCheck_->setToolTip(
+        tr("Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL."));
+    checksLayout->addWidget(dnssecCheck_);
+    auto* checksForm = form(checksLayout);
+    testHostname_ = FormFields::technicalInput(checksBox, QStringLiteral("testHostname"));
+    testHostname_->setToolTip(tr("Hostname used by server latency tests. Use a public name without a trailing dot."));
+    concurrentChecks_ = numberField(checksBox, 1, Config::maxConcurrentChecks,
+                                    QStringLiteral("concurrentServerChecks"));
+    concurrentChecks_->setToolTip(tr("How many browser latency checks run at once. Extra checks queue."));
+    checksForm->addRow(tr("Test hostname:"), testHostname_);
+    checksForm->addRow(tr("Concurrent server checks:"), concurrentChecks_);
+    checksLayout->addWidget(hint(tr("Save settings before running server tests so these values are in effect.")));
 }
 
 void SettingsPage::buildInboundProxy(QVBoxLayout* proxies) {
@@ -421,6 +487,14 @@ void SettingsPage::setValues(const Config& config) {
     closeToTrayCheck_->setChecked(config.closeToTray);
     logLevelCombo_->setCurrentText(QString::fromStdString(config.logLevel));
     logFileEdit_->setText(QString::fromStdString(config.logFile));
+    const QueryLogSettings queryLog = loadQueryLogSettings();
+    {
+        const QSignalBlocker blockCheck(queryLogCheck_);
+        const QSignalBlocker blockFilter(queryLogFilterCombo_);
+        queryLogCheck_->setChecked(queryLog.enabled);
+        const int index = queryLogFilterCombo_->findData(queryLog.statusFilter);
+        queryLogFilterCombo_->setCurrentIndex(index >= 0 ? index : 0);
+    }
 }
 
 void SettingsPage::applyTo(Config& config) const {

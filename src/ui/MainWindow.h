@@ -6,7 +6,9 @@
 #include <vector>
 
 #include <QCloseEvent>
+#include <QHash>
 #include <QMainWindow>
+#include <QSet>
 #include <QString>
 
 #include "core/Config.h"
@@ -24,6 +26,7 @@ class QPushButton;
 class QueryLogFilterProxyModel;
 class QStackedWidget;
 class QSystemTrayIcon;
+class QTabWidget;
 class QTimer;
 class QVBoxLayout;
 class StatusMetricsWidget;
@@ -34,9 +37,6 @@ class ServersPoolsPage;
 class SettingsPage;
 class SystemLogPage;
 
-// Main window: sidebar shell (Query Log, Servers & Pools, Rules, Settings,
-// Log), footer metrics, system tray integration, and configuration lifecycle
-// (ConfigSession draft/saved/running coordination).
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
@@ -67,13 +67,13 @@ private slots:
 
     // Servers & Pools
     void addUpstream();
-    void editUpstream();
-    void deleteUpstream();
-    void testSelectedUpstream();
+    void editUpstreamById(const QString& id);
+    void deleteUpstreams(const QStringList& ids);
+    void testUpstreams(const QStringList& ids);
 
     void addPool();
-    void editPool();
-    void deletePool();
+    void editPoolById(const QString& id);
+    void deletePools(const QStringList& ids);
 
     // Rules
     void addRule();
@@ -113,6 +113,8 @@ private:
     void buildHeaderCard(QVBoxLayout* mainLayout);
     void wirePages();
     void setupTrayIcon();
+    void setSidebarCollapsed(bool collapsed);
+    void navigateToForm(int sidebarRow);
 
     void loadConfigFile();
     void populate();
@@ -159,8 +161,11 @@ private:
     // the draft: edits take effect on the next start only.
     Config runtimeConfig_;
 
-    // Navigation: named sidebar entries mapped 1:1 onto the page stack.
+
     QListWidget* sidebar_ = nullptr;
+    QWidget* sidebarPanel_ = nullptr;
+    QPushButton* sidebarToggle_ = nullptr;
+    bool sidebarCollapsed_ = false;
     QStackedWidget* stack_ = nullptr;
     QAction* queryLogPageAction_ = nullptr;
     QAction* systemLogPageAction_ = nullptr;
@@ -186,8 +191,8 @@ private:
     // Tray
     QSystemTrayIcon* trayIcon_ = nullptr;
 
-    // Pages. They are display-only: MainWindow owns the Engine, the draft and
-    // all persistence.
+
+    QTabWidget* logsTabs_ = nullptr;
     QueryLogPage* queryLogPage_ = nullptr;
     ServersPoolsPage* serversPoolsPage_ = nullptr;
     RulesPage* rulesPage_ = nullptr;
@@ -201,6 +206,8 @@ private:
     // Background reachability tests for the Servers & Pools page.
     ResolverJobs* resolverJobs_ = nullptr;
     PingRequestTracker pingRequests_;
+    QSet<QString> bulkTestPending_;
+    QHash<QString, bool> bulkTestResults_;
 
     QTimer* metricsTimer_ = nullptr;
     uint64_t totalQueries_ = 0;

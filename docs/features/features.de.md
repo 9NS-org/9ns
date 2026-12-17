@@ -60,10 +60,10 @@ Ein isolierter Watchdog zur Absturzwiederherstellung überwacht den Haupt-Proxy 
 
 Die Anwendung bietet über die Seitenleiste (`Ctrl+1`–`Ctrl+5`) diese Hauptansichten:
 
-- **Abfrageprotokoll (Query Log):** Begrenzter Abfrageverlauf mit Domänensuche (`Ctrl+F`), Statusfilter, numerischer Latenzsortierung und Kontextmenüaktionen zum Blockieren, Umgehen oder Inspizieren.
-- **Server & Pools:** Upstream-Server, Pools, Standardziel und Inline-Latenztests. Pool-Mitglieder nach Name oder Protokoll suchen sowie alle Mitglieder gleichzeitig auswählen oder abwählen.
+- **Abfrageprotokoll (Query Log):** Begrenzter Abfrageverlauf mit Domänensuche (`Ctrl+F`), Statusfilter, numerischer Latenzsortierung und Kontextmenüaktionen zum Blockieren, Umgehen oder Inspizieren. Die Anzeige des Protokolls und der Standard-Statusfilter lassen sich unter **Einstellungen → Allgemein → Abfrageprotokoll** ändern.
+- **Server & Pools:** Upstream-Server, Pools, Standardziel und Inline-Latenztests. Pool-Mitglieder nach Name oder Protokoll suchen sowie alle Mitglieder gleichzeitig auswählen oder abwählen. Auswahl per Kontrollkästchen mit dreiwertigem „Alle auswählen“-Kopf, Sammellöschen und -test mit Ergebnis pro Zeile sowie EDNS/HTTP/3-Optionen pro Server.
 - **Regeln:** Routing- und Blockierungsregeln mit First-Match-Auswertung und Tastatur-Neuordnung.
-- **Einstellungen:** Listener- und Cache-Optionen, Sicherheit, Hintergrundbetrieb, Protokollierung und optionale Einstellungen für den lokalen Weiterleitungs-Proxy.
+- **Einstellungen:** Listener- und Cache-Optionen, Sicherheit, Hintergrundbetrieb, Protokollierung und optionaler lokaler Forwarding-Proxy. Der **DNS**-Reiter ist in *Listener & Cache*, *Systemintegration*, *DNS-Schutz* (Cache-Leeren beim Speichern, abfangen eingeschleuster DNS-Pakete, blockieren von System-TCP-DNS, Captive-Portal-umgehung) und *Validierung & Diagnose* (DNSSEC, Testhostname, gleichzeitige Prüfungen) gegliedert., Sicherheit, Hintergrundbetrieb, Protokollierung und optionale Einstellungen für den lokalen Weiterleitungs-Proxy.
 - **Protokoll (Log):** Die letzten 5.000 Diagnosemeldungen mit Ctrl+F durchsuchen, nach Stufe filtern und passende Einträge kopieren. Nach oben scrollen pausiert das automatische Scrollen; **Neueste** setzt es fort. **Protokoll leeren** löscht nur den Verlauf im Arbeitsspeicher.
 
 Die Statusleiste zeigt laufende Abfragesummen, blockierte Abfragen, Abfragen pro Sekunde und die Cache-Trefferquote.
@@ -119,3 +119,11 @@ Port `0` wählt `1080` für SOCKS5 oder `8080` für HTTP. DoH und ODoH verwenden
 ## Konfiguration
 
 Die Konfiguration wird in `%ProgramData%\9NS\config.json` gespeichert. Die optionalen Blöcke `forward_proxy` und `upstream_proxy` sind standardmäßig deaktiviert; ihr Weglassen bewahrt das reine DNS-Verhalten. Ein vollständiges Beispiel finden Sie in [`src/config/config.example.json`](../../src/config/config.example.json).
+
+## DNS-Richtlinienoptionen
+
+**Einstellungen → DNS → DNS-Schutz** enthält drei optionale Richtlinien (nur Windows):
+
+- **Von Filtern Dritter eingeschleuste DNS-Pakete abfangen** (`intercept_injected_dns`) — erzwingt UDP-Port 53 über 9NS; durch den optionalen NineNsFlt-Treiber erzwungen.
+- **Einfaches DNS über TCP vom Systemresolver blockieren** (`block_system_dns_tcp`) — blockiert TCP-Port 53 zu Nicht-Loopback-Zielen (Loopback bleibt erlaubt).
+- **Captive Portals erkennen und lokales DNS umgehen** (`captive_portal_and_local_bypass`) — lokale Namen und Portalanmeldung nutzen den Adapter-DNS bis zu fünf Minuten pro Portalsitzung.

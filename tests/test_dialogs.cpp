@@ -125,6 +125,14 @@ void TestDialogs::upstreamFieldsSurviveRoundTrip() {
     u.sni = "sni.example.com";
     u.proxy = "https://relay.example.net/oh";
     u.tlsVerify = false;
+    u.edns.enabled = true;
+    u.edns.payloadSize = 1400;
+    u.edns.clientSubnet = true;
+    u.edns.clientSubnetPrefixV4 = 20;
+    u.edns.clientSubnetPrefixV6 = 48;
+    u.edns.nsid = true;
+    u.edns.cookies = true;
+    u.edns.options = {{65001, "cafe"}};
 
     // A no-op edit through the dialog fields must reproduce the config.
     const ServerFields fields = serverFieldsFromUpstream(u);
@@ -138,6 +146,16 @@ void TestDialogs::upstreamFieldsSurviveRoundTrip() {
     QCOMPARE(out.sni, u.sni);
     QCOMPARE(out.proxy, u.proxy);
     QCOMPARE(out.tlsVerify, u.tlsVerify);
+    QCOMPARE(out.edns.enabled, u.edns.enabled);
+    QCOMPARE(out.edns.payloadSize, u.edns.payloadSize);
+    QCOMPARE(out.edns.clientSubnet, u.edns.clientSubnet);
+    QCOMPARE(out.edns.clientSubnetPrefixV4, u.edns.clientSubnetPrefixV4);
+    QCOMPARE(out.edns.clientSubnetPrefixV6, u.edns.clientSubnetPrefixV6);
+    QCOMPARE(out.edns.nsid, u.edns.nsid);
+    QCOMPARE(out.edns.cookies, u.edns.cookies);
+    QCOMPARE(out.edns.options.size(), u.edns.options.size());
+    QCOMPARE(out.edns.options.at(0).code, u.edns.options.at(0).code);
+    QCOMPARE(out.edns.options.at(0).valueHex, u.edns.options.at(0).valueHex);
 
     // Editing a form field keeps the fields the form does not expose (the
     // stamp): the old round-trip silently dropped it.

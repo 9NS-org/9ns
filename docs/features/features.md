@@ -27,7 +27,7 @@ Configure individual upstream servers, group them into pools, and choose a defau
 - **Round robin:** Distribute requests evenly across healthy members.
 - **Random:** Select among active pool members randomly.
 
-The Servers & Pools interface supports inline upstream tests and pool management. Manual tests here, in the server editor, and in the Public Resolvers browser send an A query for **Test hostname**. Set it in **Settings → DNS → Other config** (`test_hostname`; default `example.com`). Use a public DNS name without a trailing dot. **Concurrent server checks** (`concurrent_server_checks`) limits how many browser checks run at once: 10 by default, configurable from 1 to 64. Extra checks queue rather than being skipped. Save settings before testing. Automatic **Fastest** pool checks still use `example.com` and do not use the manual concurrency limit.
+The Servers & Pools interface supports inline upstream tests and pool management. Manual tests here, in the server editor, and in the Public Resolvers browser send an A query for **Test hostname**. Set it in **Settings → DNS → Validation & Diagnostics** (`test_hostname`; default `example.com`). Use a public DNS name without a trailing dot. **Concurrent server checks** (`concurrent_server_checks`) limits how many browser checks run at once: 10 by default, configurable from 1 to 64. Extra checks queue rather than being skipped. Save settings before testing. Automatic **Fastest** pool checks still use `example.com` and do not use the manual concurrency limit.
 
 ## Rules, hosts files, and filtering
 
@@ -54,14 +54,23 @@ For supported secure upstream responses, 9NS validates the Authenticated Data (A
 
 An isolated crash-recovery watchdog monitors the main proxy and can restore original adapter DNS settings after an unexpected termination. The application also provides an explicit DNS restoration command, `9ns.exe --restore-dns`.
 
+## DNS policy options
+
+**Settings → DNS → DNS Protection** includes three opt-in policy options (all Windows-only):
+
+- **Intercept DNS packets injected by third-party filters** (`intercept_injected_dns`) — forces UDP port 53 through 9NS so filters cannot inject DNS toward remote resolvers. Enforced by the optional NineNsFlt kernel DNS guard driver.
+- **Block plain DNS over TCP from the system resolver** (`block_system_dns_tcp`) — blocks TCP port 53 to non-loopback destinations (loopback is excluded so 9NS itself keeps working). Also enforced by the NineNsFlt driver.
+- **Detect captive portals and bypass local DNS** (`captive_portal_and_local_bypass`) — local names and, during portal sign-in, other DNS queries go to the active adapter’s DNS server (unencrypted) for up to five minutes per portal session, without touching configured upstreams or the reply cache.
+
 ## Interface and diagnostics
 
-The application provides these primary views through the sidebar (`Ctrl+1`–`Ctrl+5`):
+The application provides these primary views through the sidebar (`Ctrl+1`–`Ctrl+6`):
 
-- **Query Log:** Bounded query history with domain search (`Ctrl+F`), status filtering, numeric latency sorting, and right-click actions to block, bypass, or inspect.
-- **Servers & Pools:** Upstream servers, pools, default target, and inline latency tests. Search pool members by name or protocol and select or clear all members at once.
+- **Query Log:** Bounded query history with domain search (`Ctrl+F`), status filtering, numeric latency sorting, and right-click actions to block, bypass, or inspect. The log display and its default status filter can be changed in **Settings → General → Query Log**.
+- **DNS Servers:** Upstream resolvers, default target, and inline latency tests. Checkbox selection with a tri-state select-all header, bulk delete and test with per-row results, and EDNS/HTTP/3 options per server. **Public Resolvers** opens the browser for search, benchmark, and import.
+- **Pools:** Groups of DNS servers with failover, fastest-server, round-robin, or random strategies. Search pool members by name or protocol and select or clear all members at once.
 - **Rules:** First-match routing and blocking rules, with keyboard reordering.
-- **Settings:** Listener and cache options, security, background operation, logging, and optional local forwarding proxy settings.
+- **Settings:** Listener and cache options, security, background operation, logging, and optional local forwarding proxy settings. The **DNS** tab is grouped as *Listener & Cache*, *System Integration*, *DNS Protection* (cache flush on save, intercept third-party injected DNS, block system TCP DNS, captive-portal local bypass), and *Validation & Diagnostics* (DNSSEC, test hostname, concurrent checks).
 - **Log:** Search the latest 5,000 diagnostic messages with Ctrl+F, filter by level, and copy matching entries. Scroll up to pause automatic scrolling or select **Latest** to resume. **Clear Log** clears the in-memory history only.
 
 The status bar shows live query totals, blocked queries, queries per second, and the cache hit rate.

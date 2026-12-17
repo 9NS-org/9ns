@@ -56,13 +56,24 @@ void Engine::start(const Config& config, Resolver::EventSink sink) {
     stop();
     config_ = config;
 
-    auto resolver = std::make_unique<Resolver>(config, logger_);
+    NetworkDnsSource netSource = makeNetworkDnsSource(config, logger_, networkDns_);
+    auto resolver = std::make_unique<Resolver>(config, logger_, std::move(netSource));
     resolver->setEventSink(std::move(sink));
     auto proxy = std::make_unique<Proxy>(*resolver, logger_, config.listenPort);
     proxy->start();
     resolver_ = std::move(resolver);
     proxy_ = std::move(proxy);
     port_ = config.listenPort;
+    std::string policyError;
+    if (!dnsPolicyGuard_.apply(config.interceptInjectedDns, config.blockSystemDnsTcp, policyError)) {
+        logger_.log(Logger::Level::Error, "DNS policy filters not applied: " + policyError);
+    } else if (config.interceptInjectedDns || config.blockSystemDnsTcp) {
+        logger_.log(Logger::Level::Info,
+                    std::string("DNS policy active (") +
+                        (config.interceptInjectedDns ? "intercept injected UDP/53" : "") +
+                        (config.interceptInjectedDns && config.blockSystemDnsTcp ? ", " : "") +
+                        (config.blockSystemDnsTcp ? "block system DNS over TCP" : "") + ")");
+    }
 
     if (config.forwardProxy.enabled) {
         try {
@@ -87,10 +98,12 @@ void Engine::start(const Config& config, Resolver::EventSink sink) {
 }
 
 void Engine::stop() {
+    dnsPolicyGuard_.clear();
     systemDns_.restore();
     forwardProxy_.reset();
     proxy_.reset();
     resolver_.reset();
+    networkDns_.reset();
 }
 
 bool Engine::applySystemDns() {

@@ -42,6 +42,20 @@ cmake --build build-win
 
 `build-win/` is a gitignored scratch directory; never commit build outputs.
 
+### Qt Creator (Windows)
+
+The repository ships `CMakePresets.json` so Qt Creator can configure the same UCRT64 toolchain without copying the command line by hand.
+
+1. Install the **MSYS2 UCRT64** packages listed above (Qt **6.12.1**, GCC **16.2.x**, Ninja, CMake, OpenSSL, libsodium, nlohmann-json).
+2. Register the UCRT64 CMake in Qt Creator: **Edit → Preferences → Kits → CMake → Add…** and select `…/ucrt64/bin/cmake.exe` (for example `C:\Users\<you>\scoop\apps\msys2\<ver>\ucrt64\bin\cmake.exe`). Without this, preset setup reports *“No CMake Tool available”*.
+3. Optionally add the same `ucrt64/bin` directory to a custom kit’s compiler (`gcc.exe` / `c++.exe`) and Qt 6.12.1 from that prefix.
+4. Copy or edit **`CMakeUserPresets.json`** so `MSYSTEM_PREFIX` and the `CMAKE_*_COMPILER` / `CMAKE_MAKE_PROGRAM` cache entries point at your UCRT64 prefix. That file is gitignored. The checked-in `local-ucrt64` sample already uses absolute paths for a scoop MSYS2 layout.
+5. **File → Open File or Project…** → `CMakeLists.txt` (or `CMakePresets.json`).
+6. Choose preset **Local UCRT64 (this machine)** or **Windows UCRT64 (Qt 6.12.1 / GCC 16.2 / C++26)**. Build directory defaults to `build-win/`.
+7. Build target **9ns**. Run tests with the matching test preset (`ctest`) or the Tests panel.
+
+If configure still fails with the GCC 16.2 pin or Qt 6.12.1 `EXACT` error, Qt Creator is using a different compiler or Qt than MSYS2 UCRT64 — point the preset cache variables at `ucrt64/bin/c++.exe` and that prefix’s Qt, and keep `MSYSTEM=UCRT64` in the preset environment (required by `cmake/NativeToolchain.cmake`).
+
 ### Native Linux build
 
 On Linux the project builds natively with the same pin: Qt 6.12.1 EXACT,

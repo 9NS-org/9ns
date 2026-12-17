@@ -1,7 +1,7 @@
 #include "core/Config.h"
 #include "transports/Stamp.h"
 
-#include <cstdint>
+#include <cctype>
 #include <fstream>
 #include <set>
 #include <stdexcept>
@@ -14,7 +14,7 @@ using json = nlohmann::json;
 
 namespace {
 
-const std::set<std::string> kUpstreamTypes = {"plain", "doh", "dot", "dnscrypt", "odoh", "doq"};
+const std::set<std::string> kUpstreamTypes = {"plain", "doh", "doh3", "dot", "dnscrypt", "odoh", "doq"};
 const std::set<std::string> kActions = {"block", "forward", "process", "bypass", "local"};
 const std::set<std::string> kBlockModes = {"nxdomain", "null_ip", "refused", "drop"};
 const std::set<std::string> kPoolStrategies = {"failover", "round_robin", "fastest", "random"};
@@ -47,6 +47,30 @@ std::string ruleLabel(const RuleConfig& rule) {
     return "(unnamed)";
 }
 
+EdnsConfig parseEdns(const json& item) {
+    EdnsConfig edns;
+    if (!item.is_object()) {
+        return edns;
+    }
+    edns.enabled = item.value("enabled", false);
+    edns.payloadSize = static_cast<uint16_t>(item.value("payload_size", 1232));
+    edns.clientSubnet = item.value("client_subnet", false);
+    edns.clientSubnetPrefixV4 = item.value("client_subnet_v4", 24);
+    edns.clientSubnetPrefixV6 = item.value("client_subnet_v6", 56);
+    edns.nsid = item.value("nsid", false);
+    edns.cookies = item.value("cookies", false);
+    if (item.contains("options") && item["options"].is_array()) {
+        for (const auto& opt : item["options"]) {
+            if (!opt.is_object()) continue;
+            EdnsOptionConfig option;
+            option.code = static_cast<uint16_t>(opt.value("code", 0));
+            option.valueHex = opt.value("hex", std::string());
+            edns.options.push_back(std::move(option));
+        }
+    }
+    return edns;
+}
+
 UpstreamConfig parseUpstream(const json& item) {
     if (!item.is_object()) {
         throw std::runtime_error("each upstream must be a JSON object");
@@ -64,6 +88,7 @@ UpstreamConfig parseUpstream(const json& item) {
     up.port = static_cast<uint16_t>(item.value("port", 0));
     up.sni = item.value("sni", std::string());
     up.tlsVerify = item.value("tls_verify", true);
+    up.edns = parseEdns(item.value("edns", json::object()));
     if (up.type == "nextdns") {
         throw std::runtime_error("upstream '" + up.name + "': " + kNextDnsRemoved);
     }
@@ -130,6 +155,39 @@ RuleConfig parseRule(const json& item) {
         rule.name = !rule.hostnames.empty() ? rule.hostnames.front() : "Rule";
     }
     return rule;
+}
+
+bool isEvenLengthHex(const std::string& value) {
+    if (value.size() % 2 != 0) return false;
+    for (const char c : value) {
+        if (!std::isxdigit(static_cast<unsigned char>(c))) return false;
+    }
+    return true;
+}
+
+void validateEdns(const UpstreamConfig& up) {
+    const EdnsConfig& edns = up.edns;
+    if (!edns.enabled) return;
+    if (edns.payloadSize < 512 || edns.payloadSize > 4096)
+        throw std::runtime_error("edns.payload_size must be between 512 and 4096");
+    if (edns.clientSubnetPrefixV4 < 0 || edns.clientSubnetPrefixV4 > 32)
+        throw std::runtime_error("edns.client_subnet_v4 must be between 0 and 32");
+    if (edns.clientSubnetPrefixV6 < 0 || edns.clientSubnetPrefixV6 > 128)
+        throw std::runtime_error("edns.client_subnet_v6 must be between 0 and 128");
+    std::set<uint16_t> codes;
+    for (const EdnsOptionConfig& option : edns.options) {
+        if (option.code == 0)
+            throw std::runtime_error("edns option code must be between 1 and 65535");
+        if (!isEvenLengthHex(option.valueHex) || option.valueHex.size() > 4096)
+            throw std::runtime_error("edns option " + std::to_string(option.code) +
+                                     " value must be even-length hex");
+        if (!codes.insert(option.code).second)
+            throw std::runtime_error("duplicate edns option code " + std::to_string(option.code));
+        if ((option.code == 3 && edns.nsid) || (option.code == 8 && edns.clientSubnet) ||
+            (option.code == 10 && edns.cookies))
+            throw std::runtime_error("edns option code " + std::to_string(option.code) +
+                                     " conflicts with the NSID/COOKIE/ECS setting");
+    }
 }
 
 void checkProxyObject(const json& item, const std::string& name, const std::set<std::string>& keys) {
@@ -300,6 +358,27 @@ json toJson(const Config& config) {
         }
         if (!up.tlsVerify) {
             item["tls_verify"] = false;
+        }
+        const EdnsConfig& edns = up.edns;
+        const bool ednsNonDefault = edns.enabled || edns.payloadSize != 1232 || edns.clientSubnet ||
+                                    edns.clientSubnetPrefixV4 != 24 || edns.clientSubnetPrefixV6 != 56 ||
+                                    edns.nsid || edns.cookies || !edns.options.empty();
+        if (ednsNonDefault) {
+            json ednsJson = {{"enabled", edns.enabled}};
+            if (edns.payloadSize != 1232) ednsJson["payload_size"] = edns.payloadSize;
+            if (edns.clientSubnet) ednsJson["client_subnet"] = true;
+            if (edns.clientSubnetPrefixV4 != 24) ednsJson["client_subnet_v4"] = edns.clientSubnetPrefixV4;
+            if (edns.clientSubnetPrefixV6 != 56) ednsJson["client_subnet_v6"] = edns.clientSubnetPrefixV6;
+            if (edns.nsid) ednsJson["nsid"] = true;
+            if (edns.cookies) ednsJson["cookies"] = true;
+            if (!edns.options.empty()) {
+                json options = json::array();
+                for (const EdnsOptionConfig& option : edns.options) {
+                    options.push_back({{"code", option.code}, {"hex", option.valueHex}});
+                }
+                ednsJson["options"] = std::move(options);
+            }
+            item["edns"] = std::move(ednsJson);
         }
         upstreams.push_back(item);
     }
@@ -524,12 +603,25 @@ void validateConfig(const Config& config) {
         if (up.stamp.empty()) {
             if (kUpstreamTypes.count(up.type) == 0) {
                 throw std::runtime_error("upstream '" + up.name +
-                                         "': type must be plain, doh, dot, dnscrypt, odoh or doq");
+                                         "': type must be plain, doh, doh3, dot, dnscrypt, odoh or doq");
             }
             if (up.address.empty()) {
                 throw std::runtime_error("upstream '" + up.name + "': address is required");
             }
+            if (up.type == "doh3") {
+                const std::string& address = up.address;
+                const bool https = address.rfind("https://", 0) == 0;
+                std::string rest = https ? address.substr(8) : std::string();
+                const auto slash = rest.find('/');
+                if (slash != std::string::npos) rest.resize(slash);
+                const bool whitespace = address.find_first_of(" \t\r\n") != std::string::npos;
+                if (!https || whitespace || rest.empty()) {
+                    throw std::runtime_error("upstream '" + up.name +
+                                             "': doh3 requires an https:// URL template");
+                }
+            }
         }
+        validateEdns(up);
     }
 
     std::set<std::string> poolNames;

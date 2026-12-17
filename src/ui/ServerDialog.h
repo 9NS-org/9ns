@@ -17,6 +17,7 @@ struct ServerFields {
     std::string sni;
     std::string proxy;
     bool tlsVerify = true;
+    EdnsConfig edns;
 };
 
 // Inline so the offline dialog tests can use the mapping without linking the
@@ -31,6 +32,7 @@ inline ServerFields serverFieldsFromUpstream(const UpstreamConfig& upstream) {
     fields.sni = upstream.sni;
     fields.proxy = upstream.proxy;
     fields.tlsVerify = upstream.tlsVerify;
+    fields.edns = upstream.edns;
     return fields;
 }
 
@@ -46,6 +48,7 @@ inline UpstreamConfig upstreamFromServerFields(const UpstreamConfig& base, const
     out.sni = fields.sni;
     out.proxy = fields.proxy;
     out.tlsVerify = fields.tlsVerify;
+    out.edns = fields.edns;
     return out;
 }
 
@@ -61,6 +64,7 @@ inline UpstreamConfig upstreamFromServerFields(const UpstreamConfig& base, const
 class QCheckBox;
 class QComboBox;
 class QFormLayout;
+class QGroupBox;
 class QLabel;
 class QLineEdit;
 class QPushButton;
@@ -106,6 +110,15 @@ private:
     QLineEdit* sniEdit_ = nullptr;
     QLineEdit* proxyEdit_ = nullptr;
     QCheckBox* tlsVerifyCheck_ = nullptr;
+    QGroupBox* ednsGroup_ = nullptr;
+    QCheckBox* ednsEnabledCheck_ = nullptr;
+    QSpinBox* ednsPayloadSpin_ = nullptr;
+    QCheckBox* ednsClientSubnetCheck_ = nullptr;
+    QSpinBox* ednsPrefixV4Spin_ = nullptr;
+    QSpinBox* ednsPrefixV6Spin_ = nullptr;
+    QCheckBox* ednsNsidCheck_ = nullptr;
+    QCheckBox* ednsCookiesCheck_ = nullptr;
+    QLineEdit* ednsOptionsEdit_ = nullptr;
 
     QPushButton* testButton_ = nullptr;
     QLabel* testResultLabel_ = nullptr;

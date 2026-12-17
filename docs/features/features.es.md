@@ -60,8 +60,8 @@ Un vigilante de recuperación ante fallos aislado supervisa el proxy principal y
 
 La aplicación ofrece estas vistas principales en la barra lateral (`Ctrl+1`–`Ctrl+5`):
 
-- **Registro de consultas (Query Log):** Historial acotado de consultas con búsqueda de dominios (`Ctrl+F`), filtro por estado, ordenación numérica de latencia y acciones de clic derecho para bloquear, omitir o inspeccionar.
-- **Servidores y grupos (Servers & Pools):** Servidores ascendentes, grupos, destino predeterminado y pruebas de latencia en línea. Buscar miembros del grupo por nombre o protocolo y seleccionar o deseleccionar todos a la vez.
+- **Registro de consultas (Query Log):** Historial acotado de consultas con búsqueda de dominios (`Ctrl+F`), filtro por estado, ordenación numérica de latencia y acciones de clic derecho para bloquear, omitir o inspeccionar. La visualización del registro y su filtro de estado predeterminado se pueden cambiar en **Configuración → General → Registro de consultas**.
+- **Servidores y grupos (Servers & Pools):** Servidores ascendentes, grupos, destino predeterminado y pruebas de latencia en línea. Buscar miembros del grupo por nombre o protocolo y seleccionar o deseleccionar todos a la vez. Selección con casillas y encabezado de selección total de tres estados, eliminación y prueba masivas con resultados por fila, y opciones EDNS/HTTP/3 por servidor.
 - **Reglas (Rules):** Reglas de enrutamiento y bloqueo por primera coincidencia, con reordenación por teclado.
 - **Configuración (Settings):** Opciones de escucha y caché, seguridad, funcionamiento en segundo plano, registro y ajustes opcionales del proxy de reenvío local.
 - **Registro (Log):** Buscar con Ctrl+F en los últimos 5.000 mensajes de diagnóstico, filtrar por nivel y copiar las entradas coincidentes. Desplazarse hacia arriba pausa el desplazamiento automático; **Más reciente** lo reanuda. **Borrar registro** borra solo el historial en memoria.

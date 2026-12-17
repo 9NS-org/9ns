@@ -9,8 +9,8 @@
 
   <Program_Info>
     <Program_Name>9NS</Program_Name>
-    <Program_Version>1.5.2</Program_Version>
-    <Program_Release_Date>2026-12-16</Program_Release_Date>
+    <Program_Version>1.5.4</Program_Version>
+    <Program_Release_Date>2026-12-17</Program_Release_Date>
     <Program_Release_Status>New Release</Program_Release_Status>
     <Program_Type>Freeware</Program_Type>
     <Program_Cost_Dollars>0</Program_Cost_Dollars>
@@ -25,8 +25,8 @@
     <Program_Requirements>Windows 10 or Windows 11, 64-bit x64. Administrator rights are required because 9NS manages local DNS and network adapter settings. Linux: 64-bit x86_64 on a systemd-based distribution, installed from the DEB or RPM package; root rights are required to manage DNS on port 53.</Program_Requirements>
     <Program_Site_URL>https://github.com/9NS-org/9ns</Program_Site_URL>
     <Program_Support_URL>https://github.com/9NS-org/9ns/issues</Program_Support_URL>
-    <Program_Change_Info>https://github.com/9NS-org/9ns/releases/tag/v1.5.2</Program_Change_Info>
-    <Program_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.2/9NS-Setup-1.5.2.exe</Program_Download_URL>
+    <Program_Change_Info>https://github.com/9NS-org/9ns/releases/tag/v1.5.4</Program_Change_Info>
+    <Program_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9NS-Setup-1.5.4.exe</Program_Download_URL>
     <Program_Icon_URL>https://raw.githubusercontent.com/9NS-org/9ns/master/src/resources/app.ico</Program_Icon_URL>
     <Program_Screenshot_URL></Program_Screenshot_URL>
 
@@ -34,7 +34,7 @@
       <English>
         <Char_Desc_45>Encrypted DNS client for Windows and Linux</Char_Desc_45>
         <Char_Desc_80>Advanced encrypted DNS client and routing engine for Windows and Linux</Char_Desc_80>
-        <Char_Desc_250>9NS is an open-source DNS client, proxy, and routing engine for Windows 10/11 and Linux. It supports encrypted DNS, resolver pools, DNSSEC validation, domain filtering, leak mitigation, and query inspection.</Char_Desc_250>
+        <Char_Desc_250>9NS is an open-source DNS client, proxy, and routing engine for Windows 10/11 and Linux. It supports encrypted DNS, resolver pools, DNSSEC validation, domain filtering, leak mitigation, captive-portal bypass, and query inspection.</Char_Desc_250>
         <Short_Desc>Advanced system DNS client, proxy, and routing engine for Windows and Linux.</Short_Desc>
         <Long_Desc><![CDATA[9NS is an advanced system DNS client, proxy, and routing engine for Windows 10 and 11 and for Linux on x86_64. It handles system DNS requests on local port 53 and routes them through configurable upstream resolvers, encrypted transports, server pools, and filtering rules.
 
@@ -42,7 +42,7 @@
 
 The application provides flexible domain routing and blocking rules based on domain patterns, query types, and network interfaces. Users can import hosts-format files and blocklists. DNSSEC validation reports whether an upstream response is secure, insecure, bogus, or indeterminate.
 
-Privacy features include dual-stack loopback operation, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown. The built-in query tools display live history, decoded and raw packet details, searches, filters, and latency information.
+Privacy features include dual-stack loopback operation, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown. Optional DNS policy controls intercept DNS packets injected by third-party filters, block plain DNS over TCP from the system resolver, and detect captive portals with local-DNS bypass. The built-in query tools display live history, decoded and raw packet details, searches, filters, and latency information.
 
 A resolver browser can search public resolvers and relays, benchmark latency, sort and filter entries, and import resolver lists in Markdown, CSV, or TXT format. Optional integrations include a Windows background service, a kernel DNS guard driver, a Linux systemd resolver daemon, and a loopback-only SOCKS or HTTP CONNECT forwarding proxy.
 
@@ -52,6 +52,7 @@ Resolver selection: failover, fastest-server, round-robin, and random strategies
 Routing and filtering: route or block domains by pattern, query type, and network interface.
 DNSSEC: validate secure upstream responses and report their security status.
 Privacy controls: dual-stack loopback, multi-homed leak mitigation, and DNS restoration watchdog.
+DNS policy: intercept third-party injected DNS, block system TCP DNS, and captive-portal local bypass.
 Query inspection: live history, decoded fields, raw packets, filtering, searching, and latency review.
 Resolver browser: search, benchmark, sort, filter, and import public resolvers and relays.
 Optional integrations: Windows service, kernel DNS guard driver, Linux systemd resolver, and loopback SOCKS/HTTP CONNECT proxy.]]></Feature_List>
@@ -59,52 +60,51 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     </Program_Descriptions>
   </Program_Info>
 
-  <!-- Filename_Size_Bytes and Filename_SHA256 must be filled from the
-       published v1.5.2 release assets (see the release SHA256SUMS.txt) before
-       this PAD is submitted; the v1.5.2 packages do not exist yet. -->
+  <!-- Release asset sizes and SHA256 hashes are recorded from the local
+       dist/ build of v1.5.4 (Windows and Linux packages). -->
   <File_Info>
-    <Filename>9NS-Setup-1.5.2.exe</Filename>
-    <Filename_Version>1.5.2</Filename_Version>
+    <Filename>9NS-Setup-1.5.4.exe</Filename>
+    <Filename_Version>1.5.4</Filename_Version>
     <Filename_Description>Windows x64 setup installer</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.2/9NS-Setup-1.5.2.exe</Filename_Download_URL>
-    <Filename_Size_Bytes></Filename_Size_Bytes>
-    <Filename_SHA256></Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9NS-Setup-1.5.4.exe</Filename_Download_URL>
+    <Filename_Size_Bytes>38444544</Filename_Size_Bytes>
+    <Filename_SHA256>a1a599368244a049aa47f15f48bee71081b385e1afea88da2b042de844377bee</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9NS-Setup-1.5.2.msi</Filename>
-    <Filename_Version>1.5.2</Filename_Version>
+    <Filename>9NS-Setup-1.5.4.msi</Filename>
+    <Filename_Version>1.5.4</Filename_Version>
     <Filename_Description>Windows x64 MSI installer</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.2/9NS-Setup-1.5.2.msi</Filename_Download_URL>
-    <Filename_Size_Bytes></Filename_Size_Bytes>
-    <Filename_SHA256></Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9NS-Setup-1.5.4.msi</Filename_Download_URL>
+    <Filename_Size_Bytes>40894464</Filename_Size_Bytes>
+    <Filename_SHA256>585546b1fe0b0a0f546791c60983649b7720138516e22ce1b1bfd3ffa2ea426d</Filename_SHA256>
   </File_Info>
 
   <File_Info>
     <Filename>9ns-windows-x64.zip</Filename>
-    <Filename_Version>1.5.2</Filename_Version>
+    <Filename_Version>1.5.4</Filename_Version>
     <Filename_Description>Windows x64 portable archive</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.2/9ns-windows-x64.zip</Filename_Download_URL>
-    <Filename_Size_Bytes></Filename_Size_Bytes>
-    <Filename_SHA256></Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-windows-x64.zip</Filename_Download_URL>
+    <Filename_Size_Bytes>36986122</Filename_Size_Bytes>
+    <Filename_SHA256>a2e948f52eeec268f94437daca04c946f857b9a0408f56f2f982f2e6eb61420b</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9ns_1.5.2_amd64.deb</Filename>
-    <Filename_Version>1.5.2</Filename_Version>
+    <Filename>9ns_1.5.4_amd64.deb</Filename>
+    <Filename_Version>1.5.4</Filename_Version>
     <Filename_Description>Linux x86_64 Debian/Ubuntu package</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.2/9ns_1.5.2_amd64.deb</Filename_Download_URL>
-    <Filename_Size_Bytes></Filename_Size_Bytes>
-    <Filename_SHA256></Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns_1.5.4_amd64.deb</Filename_Download_URL>
+    <Filename_Size_Bytes>1732334</Filename_Size_Bytes>
+    <Filename_SHA256>63947436a11dea70d68fec9ed526d149382dc878064bbd011c74eb870c963d24</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9ns-1.5.2.x86_64.rpm</Filename>
-    <Filename_Version>1.5.2</Filename_Version>
+    <Filename>9ns-1.5.4.x86_64.rpm</Filename>
+    <Filename_Version>1.5.4</Filename_Version>
     <Filename_Description>Linux x86_64 Fedora/RHEL package</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.2/9ns-1.5.2.x86_64.rpm</Filename_Download_URL>
-    <Filename_Size_Bytes></Filename_Size_Bytes>
-    <Filename_SHA256></Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-1.5.4.x86_64.rpm</Filename_Download_URL>
+    <Filename_Size_Bytes>1158909</Filename_Size_Bytes>
+    <Filename_SHA256>90e9bb3a62b7f210d228f6816a0fd71039a0234a08c535fd43e862c694dc31c8</Filename_SHA256>
   </File_Info>
 
 </PAD>

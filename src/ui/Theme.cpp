@@ -144,6 +144,12 @@ QString applicationStyleSheet() {
             color: #1E293B;
             selection-background-color: #0D9488;
         }
+        QSpinBox::up-button, QSpinBox::down-button,
+        QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+            width: 0;
+            height: 0;
+            border: none;
+        }
         QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border-color: #0D9488; }
         QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled {
             background-color: #F1F5F9;

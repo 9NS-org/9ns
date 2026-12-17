@@ -6,7 +6,24 @@
 #include <string>
 #include <vector>
 
-// One upstream DNS server. Type is "plain", "doh", "dot", "dnscrypt", "odoh" or "doq".
+struct EdnsOptionConfig {
+    uint16_t code = 0;
+    std::string valueHex;
+};
+
+
+struct EdnsConfig {
+    bool enabled = false;
+    uint16_t payloadSize = 1232;
+    bool clientSubnet = false;
+    int clientSubnetPrefixV4 = 24;
+    int clientSubnetPrefixV6 = 56;
+    bool nsid = false;
+    bool cookies = false;
+    std::vector<EdnsOptionConfig> options;
+};
+
+// One upstream DNS server. Type is "plain", "doh", "doh3", "dot", "dnscrypt", "odoh" or "doq".
 struct UpstreamConfig {
     std::string name;
     std::string type;
@@ -17,6 +34,7 @@ struct UpstreamConfig {
     std::string sni = {};
     bool tlsVerify = true;
     std::string proxy = {};
+    EdnsConfig edns = {};
 };
 
 // A server pool grouping multiple upstreams with a load balancing or redundancy strategy.

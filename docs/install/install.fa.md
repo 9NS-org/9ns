@@ -6,7 +6,7 @@
 
 <div dir="rtl" lang="fa">
 
-این راهنما برای نصب‌کنندهٔ بومی ویندوز `9NS-Setup-1.5.2.exe` است که برنامه را برای همهٔ کاربران نصب می‌کند. اسکریپت اختیاری Inno Setup رابط و گزینه‌های جداگانه‌ای دارد.
+این راهنما برای نصب‌کنندهٔ بومی ویندوز `9NS-Setup-1.5.4.exe` است که برنامه را برای همهٔ کاربران نصب می‌کند. اسکریپت اختیاری Inno Setup رابط و گزینه‌های جداگانه‌ای دارد.
 
 ## پیش‌نیازها
 
@@ -18,7 +18,7 @@
 
 ## نصب
 
-1. `9NS-Setup-1.5.2.exe` را اجرا کنید و مجوز را بخوانید.
+1. `9NS-Setup-1.5.4.exe` را اجرا کنید و مجوز را بخوانید.
 2. برای تنظیمات پیش‌فرض **Typical** و برای انتخاب مسیر و اجزا **Custom** را انتخاب کنید.
 3. انتخاب‌ها را مرور کنید و تا پایان نصب منتظر بمانید. برنامه تنها با فعال بودن گزینهٔ اجرا و کلیک روی **Finish** باز می‌شود.
 
@@ -47,7 +47,7 @@ PowerShell را با دسترسی مدیر باز کنید. نصب با `/silent
 </div>
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.2.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.4.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

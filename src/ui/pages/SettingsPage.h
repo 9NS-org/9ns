@@ -37,6 +37,7 @@ signals:
     void disableServiceAutostartRequested();
     void refreshServiceStatusRequested();
     void openDataFolderRequested();
+    void queryLogDisplayChanged(bool enabled);
 
 public slots:
     void setServiceStatus(const QString& text);
@@ -86,5 +87,7 @@ private:
     QCheckBox* closeToTrayCheck_ = nullptr;
     QComboBox* logLevelCombo_ = nullptr;
     QLineEdit* logFileEdit_ = nullptr;
+    QCheckBox* queryLogCheck_ = nullptr;
+    QComboBox* queryLogFilterCombo_ = nullptr;
     QLabel* serviceStatus_ = nullptr;
 };

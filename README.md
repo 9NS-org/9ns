@@ -67,7 +67,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Build `9ns_1.5.2_amd64.deb` or `9ns-1.5.2.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full toolchain pin and packaging rules.
+Build `9ns_1.5.4_amd64.deb` or `9ns-1.5.4.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full toolchain pin and packaging rules.
 
 On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) is no longer required for a native build; it remains for cross-building the Windows binary from Linux. See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and packaging details.
 
@@ -79,14 +79,14 @@ The application configuration is stored at `%ProgramData%\9NS\config.json`. Opti
 
 Finish the first-start wizard to save `"First start wizard": true` in `config.json`. Cancel leaves the file unchanged and the wizard returns on the next launch. If you already have a configuration without this marker, 9NS asks before replacing it. Saving and starting the engine are separate choices. The wizard adds an editable **Default** rule that starts as a catch-all (`*`) and uses the current default server or pool. It stays last and cannot be deleted in the Rules UI; new rules go above it.
 
-In **Settings → DNS → Other config**, **Test hostname** (`test_hostname`) defaults to `example.com`. The servers you test receive this name, so choose a public hostname. **Concurrent server checks** (`concurrent_server_checks`) defaults to 10 (range 1–64). In the Public Resolvers browser, checks above that limit wait for a free slot. Save before starting new manual tests; these settings do not control automatic Fastest-pool checks.
+In **Settings → DNS → Validation & Diagnostics**, **Test hostname** (`test_hostname`) defaults to `example.com`. The servers you test receive this name, so choose a public hostname. **Concurrent server checks** (`concurrent_server_checks`) defaults to 10 (range 1–64). In the Public Resolvers browser, checks above that limit wait for a free slot. Save before starting new manual tests; these settings do not control automatic Fastest-pool checks.
 
-This section also includes an opt-in DNS cache setting. The other three checkboxes are unavailable in this release; their existing values are preserved in `config.json`. All four values default to `false`:
+The **DNS Protection** group holds four opt-in settings (all default to `false`):
 
 - `clear_dns_cache_on_change` clears the running desktop resolver's reply cache and attempts to clear the Windows DNS client cache after a changed configuration is saved, imported, or reloaded. Draft edits, failed writes, and saves that change nothing do not clear either cache. The Windows service has its own cache and reads saved settings on restart.
-- `intercept_injected_dns` is saved for future driver integration. It does not enable interception in this release.
-- `block_system_dns_tcp` is saved for future Windows Filtering Platform integration. It does not enable TCP blocking or change existing guard behavior in this release.
-- `captive_portal_and_local_bypass` is saved for future integration. The app does not detect captive portals or route local names to the network's DNS server through this setting in this release.
+- `intercept_injected_dns` forces UDP port 53 through 9NS so third-party filters cannot inject DNS toward remote resolvers. Enforced by the optional NineNsFlt kernel DNS guard.
+- `block_system_dns_tcp` blocks plain DNS over TCP from the system resolver to non-loopback destinations. Loopback stays allowed. Also enforced by the NineNsFlt driver.
+- `captive_portal_and_local_bypass` detects captive portals and routes local names (and portal sign-in traffic) to the adapter's DNS for up to five minutes per portal session.
 
 The resolver browser synchronizes with the official [DNSCrypt public resolvers and relays repository](https://github.com/DNSCrypt/dnscrypt-resolvers). User imports accept Markdown (`.md`/`.markdown`), CSV, and TXT files, up to 8 MiB; each record must include a valid `sdns://` stamp.
 
@@ -94,7 +94,7 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 
 On Windows, the native setup wizard and command-line installer support installation, upgrades, repair, and uninstall.
 
-On Linux, install the distribution package with `sudo apt install ./9ns_1.5.2_amd64.deb` or `sudo dnf install ./9ns-1.5.2.x86_64.rpm`. The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
+On Linux, install the distribution package with `sudo apt install ./9ns_1.5.4_amd64.deb` or `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
 
 For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 

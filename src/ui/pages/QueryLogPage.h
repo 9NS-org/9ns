@@ -30,6 +30,7 @@ public:
 
     // Row currently selected in the view, or -1.
     int selectedSourceRow() const;
+    void setLogDisplayEnabled(bool enabled);
 
 signals:
     void searchChanged(const QString& pattern);
@@ -53,4 +54,5 @@ private:
     QStackedLayout* contentStack_ = nullptr;
     QAbstractItemModel* source_ = nullptr;
     QSortFilterProxyModel* proxy_ = nullptr;
+    bool logDisplayEnabled_ = true;
 };

@@ -42,7 +42,17 @@
       "port": 443,
       "bootstrap_ips": ["1.1.1.1", "1.0.0.1"],
       "sni": "cloudflare-dns.com",
-      "tls_verify": true
+      "tls_verify": true,
+      "edns": {
+        "enabled": true,
+        "payload_size": 1232,
+        "client_subnet": true,
+        "client_subnet_v4": 24,
+        "client_subnet_v6": 56,
+        "nsid": true,
+        "cookies": true,
+        "options": [{ "code": 65001, "hex": "cafe" }]
+      }
     },
     {
       "name": "cloudflare-dot",

@@ -60,8 +60,8 @@ Une surveillance de récupération après plantage isolée surveille le proxy pr
 
 L’application propose ces vues principales via la barre latérale (`Ctrl+1`–`Ctrl+5`) :
 
-- **Journal des requêtes (Query Log) :** Historique borné des requêtes avec recherche de domaine (`Ctrl+F`), filtrage par statut, tri numérique de la latence et actions par clic droit pour bloquer, contourner ou inspecter.
-- **Serveurs et pools (Servers & Pools) :** Serveurs amont, pools, cible par défaut et tests de latence intégrés. Rechercher les membres du pool par nom ou protocole et sélectionner ou désélectionner tous les membres d’un coup.
+- **Journal des requêtes (Query Log) :** Historique borné des requêtes avec recherche de domaine (`Ctrl+F`), filtrage par statut, tri numérique de la latence et actions par clic droit pour bloquer, contourner ou inspecter. L’affichage du journal et son filtre de statut par défaut se règlent dans **Paramètres → Général → Journal des requêtes**.
+- **Serveurs et pools (Servers & Pools) :** Serveurs amont, pools, cible par défaut et tests de latence intégrés. Rechercher les membres du pool par nom ou protocole et sélectionner ou désélectionner tous les membres d’un coup. Sélection par cases à cocher avec en-tête de sélection globale à trois états, suppression et test groupés avec résultat par ligne, et options EDNS/HTTP/3 par serveur.
 - **Règles (Rules) :** Règles de routage et de blocage par première correspondance, avec réorganisation au clavier.
 - **Paramètres (Settings) :** Options d’écoute et de cache, sécurité, fonctionnement en arrière-plan, journalisation et paramètres facultatifs du proxy de transfert local.
 - **Journal (Log) :** Rechercher avec Ctrl+F dans les 5 000 derniers messages de diagnostic, filtrer par niveau et copier les entrées correspondantes. Faire défiler vers le haut met en pause le défilement automatique ; **Dernier** le reprend. **Effacer le journal** ne vide que l’historique en mémoire.

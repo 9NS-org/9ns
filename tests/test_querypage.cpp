@@ -6,11 +6,14 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
+#include <QSettings>
 #include <QTableView>
+#include <QTemporaryDir>
 #include <QTimer>
 
 #include "ui/QueryLogFilterProxyModel.h"
 #include "ui/QueryLogModel.h"
+#include "ui/QueryLogSettings.h"
 #include "ui/pages/QueryLogPage.h"
 
 namespace {
@@ -26,7 +29,10 @@ ResolveEvent makeEvent(const char* domain, const char* action = "Resolved", uint
 
 QLabel* emptyLabel(QueryLogPage& page) {
     for (auto* label : page.findChildren<QLabel*>()) {
-        if (label->text().startsWith(QStringLiteral("No queries"))) return label;
+        if (label->text().startsWith(QStringLiteral("No queries")) ||
+            label->text().startsWith(QStringLiteral("Query log display"))) {
+            return label;
+        }
     }
     return nullptr;
 }
@@ -42,6 +48,7 @@ class TestQueryPage : public QObject {
     Q_OBJECT
 
 private slots:
+    void initTestCase();
     void constructsBeforeModelIsAttached();
     void arrivingRowsReplaceEmptyState();
     void filtersAndClearUpdateEmptyState();
@@ -53,7 +60,18 @@ private slots:
     void rebindingDisconnectsPreviousModel();
     void filteredFirstArrivalUpdatesEmptyMessage();
     void proxyWithoutSourceRemainsEmpty();
+    void logDisplayCanBeDisabled();
+    void persistedStatusFilterAppliesOnOpen();
+
+private:
+    QTemporaryDir settingsDir_;
 };
+
+void TestQueryPage::initTestCase() {
+    QVERIFY(settingsDir_.isValid());
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, settingsDir_.path());
+}
 
 void TestQueryPage::constructsBeforeModelIsAttached() {
     QueryLogModel model;
@@ -262,6 +280,45 @@ void TestQueryPage::proxyWithoutSourceRemainsEmpty() {
     QVERIFY(!table->isSortingEnabled());
     QVERIFY(table->isHidden());
     QCOMPARE(page.selectedSourceRow(), -1);
+}
+
+void TestQueryPage::logDisplayCanBeDisabled() {
+    QueryLogModel model;
+    QueryLogFilterProxyModel proxy;
+    QueryLogPage page;
+    model.addEvent(makeEvent("blocked.example", "Blocked"));
+    page.setModels(&model, &proxy);
+    auto* table = page.findChild<QTableView*>();
+    QVERIFY(table);
+    QVERIFY(!table->isHidden());
+
+    page.setLogDisplayEnabled(false);
+    QVERIFY(table->isHidden());
+    QVERIFY(emptyLabel(page));
+    QCOMPARE(emptyLabel(page)->text(), QStringLiteral("Query log display is disabled in Settings."));
+    page.setLogDisplayEnabled(true);
+    QVERIFY(!table->isHidden());
+}
+
+void TestQueryPage::persistedStatusFilterAppliesOnOpen() {
+    {
+        QueryLogSettings settings;
+        settings.statusFilter = QStringLiteral("Blocked");
+        saveQueryLogSettings(settings);
+    }
+    QueryLogModel model;
+    QueryLogFilterProxyModel proxy;
+    QueryLogPage page;
+    model.addEvent(makeEvent("resolved.example"));
+    model.addEvent(makeEvent("blocked.example", "Blocked"));
+    page.setModels(&model, &proxy);
+    auto* status = page.findChild<QComboBox*>();
+    QVERIFY(status);
+    QCOMPARE(status->currentData().toString(), QStringLiteral("Blocked"));
+    QCOMPARE(proxy.rowCount(), 1);
+    QCOMPARE(proxy.index(0, QueryLogModel::ColDomain).data().toString(),
+             QStringLiteral("blocked.example"));
+    saveQueryLogSettings(QueryLogSettings{});
 }
 
 QTEST_MAIN(TestQueryPage)

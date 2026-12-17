@@ -26,6 +26,11 @@ include(cmake/NativeToolchain.cmake)
 set(CMAKE_AUTORCC ON)
 
 option(BUILD_TESTING "Build the offline regression tests" OFF)
+# Prefer an explicit Qt6_DIR (Qt Creator / presets) so MSYS2 UCRT64 is not
+# rejected when a helper toolchain briefly probes the wrong package version.
+if(DEFINED ENV{QT6_DIR} AND NOT Qt6_DIR)
+    set(Qt6_DIR "$ENV{QT6_DIR}")
+endif()
 if(NS9_CORE_ONLY)
     find_package(Qt6 ${NS9_QT_REQUIREMENT} REQUIRED COMPONENTS Core)
 else()
@@ -99,10 +104,12 @@ endif()
 
 set(NS9_ENGINE_SOURCES
     src/core/Cache.cpp
+    src/core/DnsPolicyGuard.cpp
     src/core/DnsSec.cpp
     src/core/Engine.cpp
     src/core/ForwardProxy.cpp
     src/core/Logger.cpp
+    src/core/NetworkDns.cpp
     src/core/Pool.cpp
     src/core/Proxy.cpp
     src/core/Resolver.cpp
@@ -133,6 +140,7 @@ set(NS9_UI_SOURCES
     src/ui/Localization.cpp
     src/ui/ResolverJobs.cpp
     src/ui/RuleDialog.cpp
+    src/ui/SelectableTable.cpp
     src/ui/ServerDialog.cpp
     src/ui/StatusMetricsWidget.cpp
     src/ui/Theme.cpp
@@ -200,6 +208,7 @@ if(WIN32)
         winhttp
         advapi32
         iphlpapi
+        fwpuclnt
         shell32
         crypt32
         secur32

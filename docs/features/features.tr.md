@@ -60,8 +60,8 @@ Desteklenen güvenli üst akış yanıtları için 9NS, Authenticated Data (AD) 
 
 Uygulama, kenar çubuğu üzerinden şu temel görünümleri sunar (`Ctrl+1`–`Ctrl+5`):
 
-- **Sorgu Günlüğü (Query Log):** Etki alanı araması (`Ctrl+F`), durum filtresi, sayısal gecikme sıralaması ve engelleme, baypas etme veya inceleme için sağ tıklama eylemleriyle sınırlı sorgu geçmişi.
-- **Servers & Pools:** Üst akış sunucuları, havuzlar, varsayılan hedef ve satır içi gecikme testleri. Havuz üyelerini ada veya protokole göre arayın ve tüm üyeleri bir kerede seçin veya temizleyin.
+- **Sorgu Günlüğü (Query Log):** Etki alanı araması (`Ctrl+F`), durum filtresi, sayısal gecikme sıralaması ve engelleme, baypas etme veya inceleme için sağ tıklama eylemleriyle sınırlı sorgu geçmişi. Günlük görünümü ve varsayılan durum filtresi **Ayarlar → Genel → Sorgu Günlüğü** bölümünden değiştirilebilir.
+- **Servers & Pools:** Üst akış sunucuları, havuzlar, varsayılan hedef ve satır içi gecikme testleri. Havuz üyelerini ada veya protokole göre arayın ve tüm üyeleri bir kerede seçin veya temizleyin. Üç durumlu tümünü seç başlığıyla onay kutusu seçimi, satır başına sonuçla toplu silme ve test, sunucu başına EDNS/HTTP/3 seçenekleri.
 - **Kurallar (Rules):** İlk eşleşen yönlendirme ve engelleme kuralları, klavye ile yeniden sıralama ile.
 - **Ayarlar (Settings):** Dinleyici ve önbellek seçenekleri, güvenlik, arka plan çalışması, günlük kaydı ve isteğe bağlı yerel iletme vekil sunucusu ayarları.
 - **Günlük (Log):** En son 5.000 tanılama iletisini Ctrl+F ile arayın, düzeye göre filtreleyin ve eşleşen girdileri kopyalayın. Otomatik kaydırmayı duraklatmak için yukarı kaydırın veya sürdürmek için **En son** öğesini seçin. **Günlüğü Temizle** yalnızca bellek içindeki geçmişi temizler.

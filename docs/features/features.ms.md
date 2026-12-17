@@ -60,8 +60,8 @@ Pengawas pemulihan ranap terasing memantau proksi utama dan boleh memulihkan tet
 
 Aplikasi menyediakan paparan utama ini melalui bar sisi (`Ctrl+1`–`Ctrl+5`):
 
-- **Log Kuiri (Query Log):** Sejarah kuiri terhad dengan carian domain (`Ctrl+F`), penapisan status, pengisihan kependaman berangka, dan tindakan klik kanan untuk menyekat, memintas, atau memeriksa.
-- **Servers & Pools:** Pelayan hulu, kumpulan, sasaran lalai, dan ujian kependaman sebaris. Cari ahli kumpulan mengikut nama atau protokol dan pilih atau kosongkan semua ahli sekali gus.
+- **Log Kuiri (Query Log):** Sejarah kuiri terhad dengan carian domain (`Ctrl+F`), penapisan status, pengisihan kependaman berangka, dan tindakan klik kanan untuk menyekat, memintas, atau memeriksa. Paparan log dan penapis status lalai boleh diubah dalam **Tetapan → Umum → Log Kuiri**.
+- **Servers & Pools:** Pelayan hulu, kumpulan, sasaran lalai, dan ujian kependaman sebaris. Cari ahli kumpulan mengikut nama atau protokol dan pilih atau kosongkan semua ahli sekali gus. Pemilihan kotak semak dengan pengepala pilih-semua triadaan, pemadaman dan ujian pukal dengan hasil setiap baris, serta pilihan EDNS/HTTP/3 setiap pelayan.
 - **Peraturan (Rules):** Peraturan penghalaan dan penyekatan yang sepadan pertama, dengan penyusunan semula papan kekunci.
 - **Tetapan (Settings):** Pilihan pendengar dan cache, keselamatan, operasi latar belakang, pengelogan, dan tetapan proksi pemajuan setempat pilihan.
 - **Log:** Cari 5,000 mesej diagnostik terkini dengan Ctrl+F, tapis mengikut tahap, dan salin entri yang sepadan. Tatal ke atas untuk menjeda penatalan automatik atau pilih **Terkini** untuk menyambung. **Kosongkan Log** hanya mengosongkan sejarah dalam memori.

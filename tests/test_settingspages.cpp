@@ -37,6 +37,9 @@
 #include <utility>
 
 #include "core/Config.h"
+#include "ui/DeletionPlan.h"
+#include "ui/QueryLogSettings.h"
+#include "ui/ServerTestSummary.h"
 #include "ui/Theme.h"
 #include "ui/ForwardProxyStatusWidget.h"
 #include "ui/Localization.h"
@@ -45,6 +48,7 @@
 #include "ui/pages/OverviewPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
+#include "ui/SelectableTable.h"
 #include "ui/pages/SettingsPage.h"
 #include "ui/pages/SystemLogPage.h"
 
@@ -75,6 +79,27 @@ public:
 
 private:
     Qt::LayoutDirection original_;
+};
+
+// Click point for a row's checkbox, derived from the style's check-indicator rect
+// over the item's visual rect (project pitfall: never hardcode pixels).
+QPoint checkIndicatorPoint(QTableWidget* view, int row) {
+    QStyleOptionViewItem opt;
+    opt.initFrom(view);
+    opt.widget = view;
+    opt.features = QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay;
+    opt.rect = view->visualItemRect(view->item(row, 0));
+    return view->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &opt, view).center();
+}
+
+// SelectableTable persists column state in per-user QSettings; keep every test's writes
+// inside a throwaway directory instead of the Windows registry (project pitfall).
+struct SettingsIsolation {
+    QTemporaryDir dir;
+    SettingsIsolation() {
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, dir.path());
+    }
 };
 
 Config routingConfig() {
@@ -353,16 +378,24 @@ private slots:
     void footerMetricsAdaptToNarrowWidths();
     void footerForwardProxyStatusShowsBothStates();
     void defaultTargetPopulationIsSilent();
-    void serverAndPoolSelectionActions();
+    void serverAndPoolSelection();
+    void serversFormIncludesRulesTab();
+    void editPrefersTheSelectedRecord();
     void sortedRoutingRows();
-    void selectAllRoutingRows();
-    void checkRoutingRows();
+    void selectAllShortcut();
+    void checkboxSelectionUsesAssetAndSurvivesSort();
+    void bulkDeletePlanReportsDependents();
+    void bulkDeleteFlowEmitsWithIdsAndResets();
+    void bulkTestKeepsSelectionAndReportsPerRow();
+    void bulkTestSummaryAggregatesFailures();
+    void queryLogSettingPersistsAndApplies();
     void overviewLatencyTransitions();
     void systemLogAppendAndClear();
     void dnsBehaviorInDnsTab();
 };
 
 void TestSettingsPages::pagesRenderAtSmallSizesAndSettingsScroll() {
+    const SettingsIsolation isolation;
     OverviewPage overview;
     SettingsPage settings;
     RulesPage rules;
@@ -1012,6 +1045,7 @@ void TestSettingsPages::footerMetricsAdaptToNarrowWidths() {
 }
 
 void TestSettingsPages::defaultTargetPopulationIsSilent() {
+    const SettingsIsolation isolation;
     ServersPoolsPage page;
     auto* combo = accessibleChild<QComboBox>(page, "Default upstream or pool");
     QVERIFY(combo);
@@ -1038,63 +1072,167 @@ void TestSettingsPages::defaultTargetPopulationIsSilent() {
     QCOMPARE(changed.count(), 1);
 }
 
-void TestSettingsPages::serverAndPoolSelectionActions() {
+void TestSettingsPages::serverAndPoolSelection() {
+    const SettingsIsolation isolation;
     ServersPoolsPage page;
     auto* upstreams = accessibleChild<QTableWidget>(page, "Upstream servers");
     auto* pools = accessibleChild<QTableWidget>(page, "Server pools");
     QVERIFY(upstreams && pools);
-    auto* editUpstream = button(*upstreams->parentWidget(), QString::fromUtf8("Edit…"));
-    auto* deleteUpstream = button(*upstreams->parentWidget(), "Delete");
-    auto* test = button(*upstreams->parentWidget(), "Test");
-    auto* editPool = button(*pools->parentWidget(), QString::fromUtf8("Edit…"));
-    auto* deletePool = button(*pools->parentWidget(), "Delete");
-    QVERIFY(editUpstream && deleteUpstream && test && editPool && deletePool);
-    QVERIFY(!editUpstream->isEnabled() && !deleteUpstream->isEnabled() && !test->isEnabled());
+    auto* editUpstream = page.findChild<QPushButton*>("editUpstreamButton");
+    auto* deleteUpstream = page.findChild<QPushButton*>("deleteUpstreamButton");
+    auto* testUpstream = page.findChild<QPushButton*>("testUpstreamButton");
+    auto* clearUpstream = page.findChild<QPushButton*>("clearUpstreamSelectionButton");
+    auto* editPool = page.findChild<QPushButton*>("editPoolButton");
+    auto* deletePool = page.findChild<QPushButton*>("deletePoolButton");
+    auto* upstreamCount = page.findChild<QLabel*>("upstreamSelectionCount");
+    QVERIFY(editUpstream && deleteUpstream && testUpstream && clearUpstream && editPool &&
+            deletePool && upstreamCount);
+    // Nothing selected: every action disabled and the counter reads 0 (rule 7).
+    QVERIFY(!editUpstream->isEnabled() && !deleteUpstream->isEnabled() && !testUpstream->isEnabled());
+    QVERIFY(!clearUpstream->isEnabled());
     QVERIFY(!editPool->isEnabled() && !deletePool->isEnabled());
+    QCOMPARE(upstreamCount->text(), QStringLiteral("0 row(s) selected"));
+
     const Config config = routingConfig();
     page.setUpstreams(config.upstreams);
     page.setPools(config.pools);
-    QCOMPARE(upstreams->item(0, 4)->text(), QStringLiteral("Not tested"));
-    page.setUpstreamStatus(0, QStringLiteral("21 ms"), false);
-    QCOMPARE(upstreams->item(0, 4)->text(), QStringLiteral("21 ms"));
+    QCOMPARE(upstreams->item(0, 6)->text(), QStringLiteral("Not tested"));
+    page.setUpstreamStatus(QStringLiteral("offline"), QStringLiteral("21 ms"), false);
+    QCOMPARE(upstreams->item(0, 6)->text(), QStringLiteral("21 ms"));
     page.setUpstreams(config.upstreams);
-    QCOMPARE(upstreams->item(0, 4)->text(), QStringLiteral("Not tested"));
-    QCOMPARE(pools->item(0, 1)->text(),
+    QCOMPARE(upstreams->item(0, 6)->text(), QStringLiteral("Not tested"));
+    UpstreamConfig withEdns = config.upstreams.front();
+    withEdns.edns.enabled = true;
+    withEdns.edns.payloadSize = 1400;
+    withEdns.edns.clientSubnet = true;
+    withEdns.edns.clientSubnetPrefixV4 = 20;
+    withEdns.edns.nsid = true;
+    withEdns.edns.options = {{65001, "cafe"}};
+    page.setUpstreams({withEdns});
+    QCOMPARE(upstreams->item(0, 5)->text(), QStringLiteral("1400 · ECS/20 · NSID · +1"));
+    page.setUpstreams(config.upstreams);
+    QCOMPARE(upstreams->item(0, 5)->text(), QString::fromUtf8("—"));
+    QCOMPARE(pools->item(0, 2)->text(),
              QCoreApplication::translate("PoolDialog", "Failover (Priority order)"));
-    QCOMPARE(page.selectedUpstreamRow(), -1);
-    QCOMPARE(page.selectedPoolRow(), -1);
-    QVERIFY(!editUpstream->isEnabled() && !editPool->isEnabled());
+
     QSignalSpy edits(&page, &ServersPoolsPage::editUpstreamRequested);
-    QSignalSpy deletes(&page, &ServersPoolsPage::deleteUpstreamRequested);
-    QSignalSpy tests(&page, &ServersPoolsPage::testUpstreamRequested);
+    QSignalSpy deletes(&page, &ServersPoolsPage::deleteUpstreamsRequested);
+    QSignalSpy tests(&page, &ServersPoolsPage::testUpstreamsRequested);
     QSignalSpy poolEdits(&page, &ServersPoolsPage::editPoolRequested);
-    QSignalSpy poolDeletes(&page, &ServersPoolsPage::deletePoolRequested);
-    QVERIFY(edits.isValid() && deletes.isValid() && tests.isValid()
-            && poolEdits.isValid() && poolDeletes.isValid());
-    page.selectUpstreamRow(0);
-    QVERIFY(editUpstream->isEnabled() && deleteUpstream->isEnabled() && test->isEnabled());
+    QSignalSpy poolDeletes(&page, &ServersPoolsPage::deletePoolsRequested);
+    QVERIFY(edits.isValid() && deletes.isValid() && tests.isValid() &&
+            poolEdits.isValid() && poolDeletes.isValid());
+
+    page.selectUpstream(QStringLiteral("offline"));
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("offline")});
+    QCOMPARE(upstreamCount->text(), QStringLiteral("1 row(s) selected"));
+    QVERIFY(editUpstream->isEnabled() && deleteUpstream->isEnabled() && testUpstream->isEnabled());
+    QVERIFY(clearUpstream->isEnabled());
     QVERIFY(!editPool->isEnabled() && !deletePool->isEnabled());
     editUpstream->click();
     deleteUpstream->click();
-    test->click();
+    testUpstream->click();
+    QCOMPARE(edits.count(), 1);
+    QCOMPARE(edits.at(0).at(0).toString(), QStringLiteral("offline"));
+    QCOMPARE(deletes.count(), 1);
+    QCOMPARE(deletes.at(0).at(0).toStringList(), QStringList{QStringLiteral("offline")});
+    QCOMPARE(tests.count(), 1);
+    QCOMPARE(tests.at(0).at(0).toStringList(), QStringList{QStringLiteral("offline")});
+
     pools->selectRow(0);
-    QCOMPARE(page.selectedPoolRow(), 0);
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("priority")});
     QVERIFY(editPool->isEnabled() && deletePool->isEnabled());
     editPool->click();
     deletePool->click();
-    for (const auto* spy : {&edits, &deletes, &tests, &poolEdits, &poolDeletes}) {
-        QCOMPARE(spy->count(), 1);
-        QCOMPARE(spy->at(0).at(0).toInt(), 0);
-    }
-    QCOMPARE(upstreams->rowCount(), 1);
-    QCOMPARE(pools->rowCount(), 1);
+    QCOMPARE(poolEdits.at(0).at(0).toString(), QStringLiteral("priority"));
+    QCOMPARE(poolDeletes.at(0).at(0).toStringList(), QStringList{QStringLiteral("priority")});
+
+    clearUpstream->click();
+    QCOMPARE(page.selectedUpstreamIds(), QStringList());
+    QVERIFY(!editUpstream->isEnabled() && !deleteUpstream->isEnabled() && !testUpstream->isEnabled());
+    QCOMPARE(upstreamCount->text(), QStringLiteral("0 row(s) selected"));
+
     page.setUpstreams({});
     page.setPools({});
-    QVERIFY(!editUpstream->isEnabled() && !deleteUpstream->isEnabled() && !test->isEnabled());
+    QVERIFY(!editUpstream->isEnabled() && !deleteUpstream->isEnabled() && !testUpstream->isEnabled());
     QVERIFY(!editPool->isEnabled() && !deletePool->isEnabled());
 }
 
+void TestSettingsPages::serversFormIncludesRulesTab() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    auto* tabs = page.findChild<QTabWidget*>(QStringLiteral("serversPoolsTabs"));
+    QVERIFY(tabs);
+    QCOMPARE(tabs->count(), 3);
+    QCOMPARE(tabs->tabText(0), QStringLiteral("DNS Servers"));
+    QCOMPARE(tabs->tabText(1), QStringLiteral("Pools"));
+    QCOMPARE(tabs->tabText(2), QStringLiteral("Rules"));
+    QVERIFY(page.rulesPage());
+
+    page.showDnsServersTab();
+    QCOMPARE(page.currentTab(), 0);
+    page.showPoolsTab();
+    QCOMPARE(page.currentTab(), 1);
+    page.showRulesTab();
+    QCOMPARE(page.currentTab(), 2);
+
+    RuleConfig work;
+    work.name = "work";
+    work.hostnames = {"work.example"};
+    work.action = "block";
+    work.blockMode = "nxdomain";
+    page.rulesPage()->setRules({work});
+    QSignalSpy edits(page.rulesPage(), &RulesPage::editRequested);
+    QVERIFY(edits.isValid());
+    auto* ruleTable = page.rulesPage()->findChild<QTableWidget*>();
+    QVERIFY(ruleTable);
+    QCOMPARE(ruleTable->rowCount(), 1);
+    ruleTable->selectRow(0);
+    ruleTable->cellDoubleClicked(0, 0);
+    QCOMPARE(edits.count(), 1);
+    QCOMPARE(edits.at(0).at(0).toInt(), 0);
+}
+
+void TestSettingsPages::editPrefersTheSelectedRecord() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.resize(900, 700);
+    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "dot", "192.0.2.2", "", 853}});
+    page.show();
+    QCoreApplication::processEvents();
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* edit = page.findChild<QPushButton*>("editUpstreamButton");
+    QVERIFY(u && edit);
+    QSignalSpy edits(&page, &ServersPoolsPage::editUpstreamRequested);
+    QVERIFY(edits.isValid());
+    auto lastEdit = [&edits] { return edits.last().at(0).toString(); };
+    page.selectUpstream(QStringLiteral("a"));
+    edit->click();
+    QCOMPARE(lastEdit(), QStringLiteral("a"));
+    u->sortItems(1, Qt::AscendingOrder);
+    u->selectRow(0);
+    edit->click();
+    QCOMPARE(lastEdit(), QStringLiteral("a"));
+    page.clearUpstreamSelection();
+    QTest::mouseClick(u->viewport(), Qt::LeftButton, Qt::NoModifier, checkIndicatorPoint(u, 0));
+    QTest::mouseClick(u->viewport(), Qt::LeftButton, Qt::NoModifier, checkIndicatorPoint(u, 1));
+    QCOMPARE(page.selectedUpstreamIds(), (QStringList{QStringLiteral("a"), QStringLiteral("z")}));
+    QVERIFY(!edit->isEnabled());  // two selected: Edit is for exactly one
+    QTest::mouseClick(u->viewport(), Qt::LeftButton, Qt::NoModifier, checkIndicatorPoint(u, 0));
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("z")});
+    edit->click();
+    QCOMPARE(lastEdit(), QStringLiteral("z"));
+    page.setUpstreamStatus(QStringLiteral("z"), QStringLiteral("12 ms"), false);
+    edit->click();
+    QCOMPARE(lastEdit(), QStringLiteral("z"));
+    page.setUpstreams({{"a", "dot", "192.0.2.2", "", 853}, {"z", "plain", "192.0.2.1"}});
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("z")});
+    edit->click();
+    QCOMPARE(lastEdit(), QStringLiteral("z"));
+}
+
 void TestSettingsPages::sortedRoutingRows() {
+    const SettingsIsolation isolation;
     ServersPoolsPage page;
     auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
     auto* p = accessibleChild<QTableWidget>(page, "Server pools");
@@ -1105,55 +1243,66 @@ void TestSettingsPages::sortedRoutingRows() {
     page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
     for (auto* t : {u, p}) {
         QVERIFY(t->isSortingEnabled());
-        t->sortItems(0, Qt::AscendingOrder);
+        t->sortItems(1, Qt::AscendingOrder);
         t->selectRow(0);
     }
-    QCOMPARE(page.selectedUpstreamRow(), 1);
-    QCOMPARE(page.selectedPoolRow(), 1);
-    page.setUpstreamStatus(1, "7 ms", false);
-    QCOMPARE(u->item(0, 4)->text(), QStringLiteral("7 ms"));
-    page.selectUpstreamRow(0);
-    QCOMPARE(u->selectionModel()->selectedRows().first().row(), 1);
-    u->sortItems(3, Qt::AscendingOrder);
-    QCOMPARE(u->item(0, 0)->text(), QStringLiteral("z"));
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("a")});
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("apool")});
+    page.setUpstreamStatus(QStringLiteral("a"), QStringLiteral("7 ms"), false);
+    QCOMPARE(u->item(0, 6)->text(), QStringLiteral("7 ms"));
+    page.selectUpstream(QStringLiteral("z"));
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("z")});
+    u->sortItems(4, Qt::AscendingOrder);
+    QCOMPARE(u->item(0, 1)->text(), QStringLiteral("z"));
     page.setUpstreams({servers[1], servers[0]});
-    QCOMPARE(u->item(0, 2)->text(), QStringLiteral("192.0.2.1"));
-    QCOMPARE(page.selectedUpstreamRow(), 1);
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("z")});
 }
 
-void TestSettingsPages::selectAllRoutingRows() {
-    ServersPoolsPage page;
-    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
-    page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
-    page.show();
-    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
-    auto* p = accessibleChild<QTableWidget>(page, "Server pools");
-    QVERIFY(u && p);
-    for (auto* t : {u, p}) {
-        t->setFocus();
-        t->selectRow(0);
-        QTest::keyClick(t, Qt::Key_A, Qt::ControlModifier);
-        QCOMPARE(t->selectionModel()->selectedRows().size(), 2);
-        QCOMPARE(t == u ? page.selectedUpstreamRow() : page.selectedPoolRow(), -1);
-        QVERIFY(!button(*t->parentWidget(), "Delete")->isEnabled());
-        QVERIFY(!button(*t->parentWidget(), QString::fromUtf8("Edit…"))->isEnabled());
-        if (t == u) {
-            QVERIFY(!button(*t->parentWidget(), "Test")->isEnabled());
-            QVERIFY(p->selectionModel()->selectedRows().isEmpty());
-        }
-        t->clearSelection();
-        QCOMPARE(t == u ? page.selectedUpstreamRow() : page.selectedPoolRow(), -1);
-    }
-}
-
-void TestSettingsPages::checkRoutingRows() {
+void TestSettingsPages::selectAllShortcut() {
+    const SettingsIsolation isolation;
     ServersPoolsPage page;
     page.resize(900, 700);
     page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
     page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
     page.show();
     QCoreApplication::processEvents();
-    for (auto* t : page.findChildren<QTableWidget*>()) {
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* p = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(u && p);
+    for (auto* t : {u, p}) {
+        t->setFocus();
+        QTRY_VERIFY(t->hasFocus());
+        QTest::keyClick(t, Qt::Key_A, Qt::ControlModifier);
+        QCOMPARE(t == u ? page.selectedUpstreamIds().size() : page.selectedPoolIds().size(), 2);
+        auto* edit = page.findChild<QPushButton*>(t == u ? "editUpstreamButton" : "editPoolButton");
+        auto* remove = page.findChild<QPushButton*>(t == u ? "deleteUpstreamButton" : "deletePoolButton");
+        QVERIFY(edit && remove);
+        QVERIFY(!edit->isEnabled());
+        QVERIFY(remove->isEnabled());
+        if (t == u) {
+            QVERIFY(page.findChild<QPushButton*>("testUpstreamButton")->isEnabled());
+            QVERIFY(page.selectedPoolIds().isEmpty());
+        }
+        QTest::keyClick(t, Qt::Key_Escape);
+        QVERIFY((t == u ? page.selectedUpstreamIds() : page.selectedPoolIds()).isEmpty());
+    }
+}
+
+void TestSettingsPages::checkboxSelectionUsesAssetAndSurvivesSort() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.resize(900, 700);
+    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
+    page.setPools({{"zpool", "failover", {"z"}}, {"apool", "random", {"a"}}});
+    page.show();
+    QCoreApplication::processEvents();
+    // Only SelectableTable views use the asset checkbox. RulesPage's plain
+    // QTableWidget is also a child of the DNS form and is out of scope.
+    const auto selectableTables = page.findChildren<SelectableTable*>();
+    QCOMPARE(selectableTables.size(), 2);
+    for (auto* selectable : selectableTables) {
+        auto* t = selectable->tableWidget();
+        QVERIFY(t);
         auto click = [t](int row) {
             QStyleOptionViewItem opt;
             opt.initFrom(t);
@@ -1163,7 +1312,9 @@ void TestSettingsPages::checkRoutingRows() {
             const auto box = t->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &opt, t);
             QTest::mouseClick(t->viewport(), Qt::LeftButton, Qt::NoModifier, box.center());
         };
+        QVERIFY(t->styleSheet().contains(QStringLiteral(":/icons/resolver-checked.svg")));
         QVERIFY(t->item(0, 0)->data(Qt::CheckStateRole).isValid());
+        QVERIFY(!(t->item(0, 0)->flags() & Qt::ItemIsUserCheckable));
         click(0);
         click(1);
         QCOMPARE(t->selectionModel()->selectedRows().size(), 2);
@@ -1171,13 +1322,129 @@ void TestSettingsPages::checkRoutingRows() {
         click(0);
         QCOMPARE(t->selectionModel()->selectedRows().size(), 1);
         QCOMPARE(t->item(0, 0)->checkState(), Qt::Unchecked);
-        t->sortItems(0, Qt::AscendingOrder);
-        QCOMPARE(t->item(0, 0)->checkState(), Qt::Checked);
-        t->clearSelection();
-        QCOMPARE(t->item(0, 0)->checkState(), Qt::Unchecked);
+        const QString checkedId = t->item(1, 0)->data(Qt::UserRole).toString();
+        t->sortItems(1, Qt::AscendingOrder);
+        int checkedRow = -1;
+        for (int r = 0; r < t->rowCount(); ++r) {
+            if (t->item(r, 0)->data(Qt::UserRole).toString() == checkedId) checkedRow = r;
+        }
+        QVERIFY(checkedRow >= 0);
+        QCOMPARE(t->item(checkedRow, 0)->checkState(), Qt::Checked);
+        for (int r = 0; r < t->rowCount(); ++r) {
+            if (r != checkedRow) QCOMPARE(t->item(r, 0)->checkState(), Qt::Unchecked);
+        }
+        t->setFocus();
+        QTRY_VERIFY(t->hasFocus());
         QTest::keyClick(t, Qt::Key_A, Qt::ControlModifier);
         for (int i : {0, 1}) QCOMPARE(t->item(i, 0)->checkState(), Qt::Checked);
     }
+}
+
+void TestSettingsPages::bulkDeletePlanReportsDependents() {
+    Config config = routingConfig();
+    config.upstreams.push_back({"backup", "plain", "192.0.2.9", "", 53});
+    auto plan = planUpstreamDeletion(config, {QStringLiteral("offline")});
+    QCOMPARE(plan.size(), size_t(1));
+    QCOMPARE(plan.front().id, QStringLiteral("offline"));
+    QVERIFY(plan.front().dependents.contains(QStringLiteral("pool 'priority'")));
+    QVERIFY(!plan.front().dependents.contains(QStringLiteral("the default target")));
+    config.defaultTarget = "offline";
+    plan = planUpstreamDeletion(config, {QStringLiteral("offline")});
+    QVERIFY(plan.front().dependents.contains(QStringLiteral("the default target")));
+    Config single = config;
+    single.upstreams.resize(1);
+    plan = planUpstreamDeletion(single, {QStringLiteral("offline")});
+    QVERIFY(plan.front().dependents.contains(
+        QStringLiteral("the last upstream cannot be removed")));
+    Config poolConfig = routingConfig();
+    const auto poolPlan = planPoolDeletion(poolConfig, {QStringLiteral("priority")});
+    QCOMPARE(poolPlan.size(), size_t(1));
+    QVERIFY(poolPlan.front().dependents.contains(QStringLiteral("the default target")));
+    QVERIFY(poolPlan.front().dependents.contains(QStringLiteral("rule 'route'")));
+}
+
+void TestSettingsPages::bulkDeleteFlowEmitsWithIdsAndResets() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* remove = page.findChild<QPushButton*>("deleteUpstreamButton");
+    QVERIFY(u && remove);
+    QSignalSpy deletes(&page, &ServersPoolsPage::deleteUpstreamsRequested);
+    QVERIFY(deletes.isValid());
+    u->selectionModel()->select(u->model()->index(0, 0),
+                                QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    u->selectionModel()->select(u->model()->index(1, 0),
+                                QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    QCOMPARE(page.selectedUpstreamIds(), (QStringList{QStringLiteral("z"), QStringLiteral("a")}));
+    remove->click();
+    QCOMPARE(deletes.count(), 1);
+    QCOMPARE(deletes.at(0).at(0).toStringList(),
+             (QStringList{QStringLiteral("z"), QStringLiteral("a")}));
+    page.clearUpstreamSelection();
+    QCOMPARE(page.selectedUpstreamIds(), QStringList());
+    QVERIFY(!remove->isEnabled());
+}
+
+void TestSettingsPages::bulkTestKeepsSelectionAndReportsPerRow() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.setUpstreams({{"z", "plain", "192.0.2.1"}, {"a", "plain", "192.0.2.2"}});
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* test = page.findChild<QPushButton*>("testUpstreamButton");
+    QVERIFY(u && test);
+    QSignalSpy tests(&page, &ServersPoolsPage::testUpstreamsRequested);
+    QVERIFY(tests.isValid());
+    u->selectRow(0);
+    u->selectionModel()->select(u->model()->index(1, 0),
+                                QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    test->click();
+    QCOMPARE(tests.count(), 1);
+    QCOMPARE(tests.at(0).at(0).toStringList(), (QStringList{QStringLiteral("z"), QStringLiteral("a")}));
+    page.setUpstreamStatus(QStringLiteral("z"), QStringLiteral("Testing…"), false);
+    u->sortItems(1, Qt::DescendingOrder);
+    int zRow = -1;
+    for (int r = 0; r < u->rowCount(); ++r) {
+        if (u->item(r, 0)->data(Qt::UserRole).toString() == QStringLiteral("z")) zRow = r;
+    }
+    QVERIFY(zRow >= 0);
+    QCOMPARE(u->item(zRow, 6)->text(), QStringLiteral("Testing…"));
+    QCOMPARE(page.selectedUpstreamIds().size(), 2);
+}
+
+void TestSettingsPages::bulkTestSummaryAggregatesFailures() {
+    const QVector<QPair<QString, bool>> results{
+        {QStringLiteral("alpha"), true},
+        {QStringLiteral("beta"), false},
+        {QStringLiteral("gamma"), true}};
+    const QString summary = summarizeTestResults(results);
+    QVERIFY(summary.contains(QStringLiteral("Tested 3: 2 passed, 1 failed")));
+    QVERIFY(summary.contains(QStringLiteral("beta")));
+}
+
+void TestSettingsPages::queryLogSettingPersistsAndApplies() {
+    const SettingsIsolation isolation;
+    SettingsPage page;
+    auto* show = accessibleChild<QCheckBox>(page, "Show query log");
+    auto* filter = accessibleChild<QComboBox>(page, "Default status filter");
+    QVERIFY(show && filter);
+    QSignalSpy display(&page, &SettingsPage::queryLogDisplayChanged);
+    QVERIFY(display.isValid());
+    page.setValues(Config{});
+    QVERIFY(show->isChecked());
+    QCOMPARE(filter->currentData().toString(), QString());
+    show->setChecked(false);
+    QCOMPARE(display.count(), 1);
+    QCOMPARE(display.at(0).at(0).toBool(), false);
+    QCOMPARE(loadQueryLogSettings().enabled, false);
+    filter->setCurrentIndex(filter->findData(QStringLiteral("Blocked")));
+    QCOMPARE(loadQueryLogSettings().statusFilter, QStringLiteral("Blocked"));
+    SettingsPage reopened;
+    reopened.setValues(Config{});
+    QVERIFY(!accessibleChild<QCheckBox>(reopened, "Show query log")->isChecked());
+    QCOMPARE(accessibleChild<QComboBox>(reopened, "Default status filter")->currentData().toString(),
+             QStringLiteral("Blocked"));
+    saveQueryLogSettings(QueryLogSettings{});  // do not leak into later tests
 }
 
 void TestSettingsPages::overviewLatencyTransitions() {
@@ -1286,17 +1553,25 @@ void TestSettingsPages::dnsBehaviorInDnsTab() {
     QCOMPARE(tabs->tabText(1), QStringLiteral("DNS"));
     auto* general = tabs->widget(0);
     auto* dns = tabs->widget(1);
-    QWidget* card = nullptr;
-    for (auto* title : page.findChildren<QLabel*>(QStringLiteral("settingsHeading"))) {
-        QVERIFY(title->text() != QStringLiteral("DNS behavior"));
-        if (title->text() == QStringLiteral("Other config")) {
-            QVERIFY(!card && dns->isAncestorOf(title));
-            card = title->parentWidget();
+
+    auto findCard = [&](const QString& heading) -> QWidget* {
+        for (auto* title : page.findChildren<QLabel*>(QStringLiteral("settingsHeading"))) {
+            if (title->text() == heading) {
+                if (!dns->isAncestorOf(title)) return nullptr;
+                return title->parentWidget();
+            }
         }
-    }
-    QVERIFY(card);
-    auto* host = card->findChild<QLineEdit*>(QStringLiteral("testHostname"));
-    auto* count = card->findChild<QSpinBox*>(QStringLiteral("concurrentServerChecks"));
+        return nullptr;
+    };
+    QWidget* policyCard = findCard(QStringLiteral("DNS Protection"));
+    QWidget* checksCard = findCard(QStringLiteral("Validation & Diagnostics"));
+    QVERIFY(policyCard);
+    QVERIFY(checksCard);
+    QVERIFY(findCard(QStringLiteral("Listener & Cache")));
+    QVERIFY(findCard(QStringLiteral("System Integration")));
+
+    auto* host = checksCard->findChild<QLineEdit*>(QStringLiteral("testHostname"));
+    auto* count = checksCard->findChild<QSpinBox*>(QStringLiteral("concurrentServerChecks"));
     QVERIFY(host && count);
     page.setValues(Config{});
     QCOMPARE(host->text(), QStringLiteral("example.com"));
@@ -1326,14 +1601,14 @@ void TestSettingsPages::dnsBehaviorInDnsTab() {
             auto* box = dns->findChild<QCheckBox*>(name);
             QVERIFY2(box, names[i]);
             QVERIFY2(!general->findChild<QCheckBox*>(name), names[i]);
+            QVERIFY2(policyCard->isAncestorOf(box) || box->parentWidget() == policyCard, names[i]);
             QCOMPARE(box->isChecked(), in.*fields[i]);
-            QVERIFY2(box->isEnabled() == (i == 0), names[i]);
+            QVERIFY2(box->isEnabled(), names[i]);
             box->click();
         }
         Config out;
         page.applyTo(out);
-        QCOMPARE(out.clearDnsCacheOnChange, !in.clearDnsCacheOnChange);
-        for (int i = 1; i < 4; ++i) QCOMPARE(out.*fields[i], in.*fields[i]);
+        for (int i = 0; i < 4; ++i) QCOMPARE(out.*fields[i], !(in.*fields[i]));
     }
     QCOMPARE(save.count(), 0);
 }
