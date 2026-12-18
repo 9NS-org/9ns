@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · **Deutsch** · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS ist ein Windows-System-DNS-Client, Proxy und Routing-Engine. Er lauscht auf dem lokalen Port 53 auf System-DNS-Verkehr und leitet Anfragen über konfigurierte Upstreams, Pools, Regeln und optionale Sicherheitsintegrationen weiter. Diese Seite beschreibt die wichtigsten Funktionen der Anwendung; eine Projektübersicht bietet [README.md](../../README.md), Anweisungen zu Installation, Reparatur und Entfernung stehen in [install.md](../install/install.md).
+9NS ist ein System-DNS-Client, Proxy und Routing-Engine für Windows und Linux. Er lauscht auf dem lokalen Port 53 auf System-DNS-Verkehr und leitet Anfragen über konfigurierte Upstreams, Pools, Regeln und optionale Sicherheitsintegrationen weiter. Diese Seite beschreibt die wichtigsten Funktionen der Anwendung; eine Projektübersicht bietet [README.md](../../README.md), Anweisungen zu Installation, Reparatur und Entfernung stehen in [install.md](../install/install.de.md).
 
 ## DNS-Protokolle und Resolver-Stamps
 
@@ -10,7 +10,8 @@
 
 - **Einfaches DNS:** Traditionelles UDP und TCP auf Port 53 mit Fallback- und Timeout-Steuerung.
 - **DNS over HTTPS (DoH):** Verschlüsseltes DNS über HTTP/2. Konfigurierbare Bootstrap-IPs vermeiden eine DNS-Bootstrap-Abhängigkeit, wenn ein Resolver über einen Hostnamen erreicht wird.
-- **DNS over TLS (DoT):** TLS über TCP-Port 853 mit Server Name Indication (SNI) und Verifikation über den Windows-Zertifikatsspeicher.
+- **DNS over HTTPS 3 (DoH3):** DoH über HTTP/3. Der Typ `doh3` wird validiert und gespeichert, meldet aber „not implemented in this build“, bis ein HTTP/3-Client ausgeliefert wird; verwenden Sie bis dahin `doh` oder `doq`.
+- **DNS over TLS (DoT):** TLS über TCP-Port 853 mit Server Name Indication (SNI) und Verifikation über den Plattform-Truststore.
 - **DNSCrypt v2:** Authentifiziertes, verschlüsseltes DNS mit DNSCrypt v2.
 - **Anonymisiertes DNSCrypt:** Zweistufiges DNSCrypt-Routing über Relays. DNS-Stamps verwenden die Protokollkennung `0x81`.
 - **Oblivious DoH (ODoH):** HPKE-verschlüsselte Anfragen über ODoH-Relays, sodass Ziel und Relay das Wissen über Client und Anfrage aufteilen. Stamps verwenden die Kennung `0x85`; direkter Betrieb zum Ziel wird ebenfalls unterstützt, sofern konfiguriert.
@@ -27,15 +28,24 @@ Konfigurieren Sie einzelne Upstream-Server, gruppieren Sie sie in Pools und wäh
 - **Round Robin:** Anfragen gleichmäßig auf gesunde Mitglieder verteilen.
 - **Zufällig:** Zufällig unter aktiven Pool-Mitgliedern auswählen.
 
-Die Oberfläche „Server & Pools“ unterstützt Inline-Upstream-Tests und Pool-Verwaltung.
+Die Reiter **DNS-Server** und **Pools** unterstützen Inline-Upstream-Tests und Pool-Verwaltung. Beide Tabellen teilen sich eine Kontrollkästchen-Spalte mit dreiwertigem „Alle auswählen“-Kopf, typisiertem Sortieren und Größenänderung der Spalten, deren Breiten und Reihenfolge gespeichert werden. Die Auswahl ist an stabile Fach-IDs gebunden und übersteht Sortierungen und Neuaufbau. Sammel-**Löschen** (mit Bestätigung, abhängigkeitsbewusster Übersprungliste und Ergebnisbericht) steht in beiden Tabellen zur Verfügung. Sammel-**Testen** gibt es in der Tabelle **DNS-Server** (Fortschritt pro Zeile, erhaltene Auswahl und eine Zusammenfassung, die jeden Fehler benennt). Manuelle Tests hier, im Servereditor und im Browser für öffentliche Resolver senden eine A-Abfrage für den **Testhostnamen**. Legen Sie ihn unter **Einstellungen → DNS → Validierung & Diagnose** fest (`test_hostname`; Standard `example.com`). Verwenden Sie einen öffentlichen DNS-Namen ohne abschließenden Punkt. **Gleichzeitige Serverprüfungen** (`concurrent_server_checks`) begrenzt, wie viele Browser-Prüfungen gleichzeitig laufen: standardmäßig 10, konfigurierbar von 1 bis 64. Zusätzliche Prüfungen werden eingereiht statt übersprungen. Speichern Sie die Einstellungen vor dem Test. Automatische **Schnellster**-Pool-Prüfungen verwenden weiterhin `example.com` und berücksichtigen nicht das manuelle Parallelitätslimit.
 
-Manuelle Tests senden eine A-Abfrage für `test_hostname` (standardmäßig `example.com`). Verwenden Sie einen öffentlichen Namen ohne abschließenden Punkt. Beim Prüfen öffentlicher Resolver begrenzt `concurrent_server_checks` die gleichzeitigen Tests (Standard 10, Bereich 1–64); weitere Tests warten. Speichern Sie die DNS-Einstellungen vor dem Test. Beide Einstellungen ändern die automatischen Tests der Pool-Strategie „Schnellster“ nicht.
+### EDNS-Optionen pro Upstream
+
+Jeder DNS-Server kann eigene EDNS-Einstellungen tragen (JSON-Schlüssel `edns`):
+
+- **EDNS-Optionen aktivieren** (`enabled`) — schaltet den Block für diesen Upstream ein.
+- **UDP-Payload-Größe** (`payload_size`) — 512–4096, Standard 1232.
+- **Client-Subnetz (ECS)** (`client_subnet`) — mit IPv4-Präfixlänge 0–32 (Standard 24) und IPv6-Präfixlänge 0–128 (Standard 56).
+- **NSID** (`nsid`) — fordert die Server-Identitätsoption an.
+- **Cookies** (`cookies`) — aktiviert DNS-Cookies.
+- **Eigene Optionen** (`options`) — eine Liste von Einträgen `{ "code": 1–65535, "hex": "..." }`.
+
+Die Validierung verwirft Payload-Größen außerhalb 512–4096, Präfixlängen außerhalb ihrer Bereiche, Optionscodes außerhalb 1–65535, doppelte Optionscodes und eigene Codes, die mit den dedizierten Schaltern NSID (3), ECS (8) oder Cookie (10) kollidieren. EDNS-Payload-Größe und Optionen gehen in den Schlüssel des Antwort-Caches ein.
 
 ## Regeln, Hosts-Dateien und Filterung
 
 Die Regel-Engine wertet Regeln der Reihe nach aus und verwendet die erste passende Regel. Muster unterstützen Platzhalter wie `*.example.com`, `*` und `ad*.domain.org`; im Regeleditor trennen Sie Hostnamen durch Semikolons oder Zeilenumbrüche.
-
-Der Assistent für den ersten Start fügt eine bearbeitbare Standardregel hinzu. Sie greift zunächst für `*` und verwendet den Standardserver oder -pool. Die Regel lässt sich in der Oberfläche weder verschieben noch löschen; neue Regeln werden darüber eingefügt.
 
 Regeln können nach DNS-Abfragetyp (z. B. A, AAAA, PTR oder ANY) eingeschränkt werden. Der Loopback-Proxy unterstützt keine an Netzwerkschnittstellen gebundenen Regeln. Aktionen:
 
@@ -45,6 +55,8 @@ Regeln können nach DNS-Abfragetyp (z. B. A, AAAA, PTR oder ANY) eingeschränkt 
 - **Lokal:** Eine konfigurierte statische IPv4- oder IPv6-Adresse zurückgeben.
 
 Dateien im Hosts-Format und Blocklisten können in den Regel-Workflow importiert werden.
+
+Der Abschluss des Assistenten für den ersten Start erzeugt eine **Standard**-Regel am Ende. Sie greift zunächst für `*` und verwendet den globalen Standardserver oder -pool. Sie können die Regel bearbeiten und ein explizites Ziel wählen, aber in der Regeln-Oberfläche weder löschen noch verschieben. Neue Regeln, auch solche aus dem Abfrageprotokoll, werden darüber eingefügt. Im JSON speichert der Assistent `"First start wizard": true` und markiert die letzte Regel mit `"is_default_rule": true`. Fehlt einer abgeschlossenen Konfiguration eine markierte Regel, fügt 9NS beim Laden der Datei eine hinzu.
 
 ## DNSSEC-Validierung
 
@@ -56,15 +68,34 @@ Für unterstützte sichere Upstream-Antworten validiert 9NS das Authenticated Da
 
 Ein isolierter Watchdog zur Absturzwiederherstellung überwacht den Haupt-Proxy und kann nach einem unerwarteten Beenden die ursprünglichen Adapter-DNS-Einstellungen wiederherstellen. Die Anwendung bietet außerdem einen expliziten DNS-Wiederherstellungsbefehl: `9ns.exe --restore-dns`.
 
+## DNS-Richtlinienoptionen
+
+**Einstellungen → DNS → DNS-Schutz** enthält vier optionale Einstellungen (alle standardmäßig `false`). Die erste ist ein Cache-Verhalten; die anderen drei sind Windows-spezifische Richtlinienoptionen:
+
+- **DNS-Cache leeren, wenn die Konfiguration gespeichert wird** (`clear_dns_cache_on_change`) — leert den Antwort-Cache des laufenden Desktop-Resolvers und versucht, den Windows-DNS-Client-Cache zu leeren, nachdem eine geänderte Konfiguration gespeichert, importiert oder neu geladen wurde.
+- **Von Filtern Dritter eingeschleuste DNS-Pakete abfangen** (`intercept_injected_dns`) — erzwingt UDP-Port 53 über 9NS, damit Filter kein DNS zu entfernten Resolvern einschleusen können. Durchgesetzt vom optionalen NineNsFlt-Kernel-DNS-Guard-Treiber.
+- **Einfaches DNS über TCP vom Systemresolver blockieren** (`block_system_dns_tcp`) — blockiert TCP-Port 53 zu Nicht-Loopback-Zielen (Loopback ist ausgenommen, damit 9NS selbst weiterarbeitet). Ebenfalls vom NineNsFlt-Treiber durchgesetzt.
+- **Captive Portals erkennen und lokales DNS umgehen** (`captive_portal_and_local_bypass`) — lokale Namen und während der Portalanmeldung auch andere DNS-Anfragen gehen bis zu fünf Minuten pro Portalsitzung an den DNS-Server des aktiven Adapters (unverschlüsselt), ohne konfigurierte Upstreams oder den Antwort-Cache anzutasten.
+
 ## Oberfläche und Diagnose
 
-Die Anwendung bietet über die Seitenleiste (`Ctrl+1`–`Ctrl+5`) diese Hauptansichten:
+Die Hauptnavigation ist eine einklappbare Seitenleiste mit drei Zielen: **Logs**, **DNS** und **Einstellungen**. Der Umschalter wechselt zwischen Symbol+Titel und nur Symbolen und wird über Sitzungen hinweg gemerkt. Jedes Ziel fasst verwandte Arbeit hinter Formularreitern zusammen. Tastenkürzel springen direkt zu einem Reiter (`Ctrl+1`–`Ctrl+6`):
 
-- **Abfrageprotokoll (Query Log):** Begrenzter Abfrageverlauf mit Domänensuche (`Ctrl+F`), Statusfilter, numerischer Latenzsortierung und Kontextmenüaktionen zum Blockieren, Umgehen oder Inspizieren. Die Anzeige des Protokolls und der Standard-Statusfilter lassen sich unter **Einstellungen → Allgemein → Abfrageprotokoll** ändern.
-- **Server & Pools:** Upstream-Server, Pools, Standardziel und Inline-Latenztests. Pool-Mitglieder nach Name oder Protokoll suchen sowie alle Mitglieder gleichzeitig auswählen oder abwählen. Auswahl per Kontrollkästchen mit dreiwertigem „Alle auswählen“-Kopf, Sammellöschen und -test mit Ergebnis pro Zeile sowie EDNS/HTTP/3-Optionen pro Server.
-- **Regeln:** Routing- und Blockierungsregeln mit First-Match-Auswertung und Tastatur-Neuordnung.
-- **Einstellungen:** Listener- und Cache-Optionen, Sicherheit, Hintergrundbetrieb, Protokollierung und optionaler lokaler Forwarding-Proxy. Der **DNS**-Reiter ist in *Listener & Cache*, *Systemintegration*, *DNS-Schutz* (Cache-Leeren beim Speichern, abfangen eingeschleuster DNS-Pakete, blockieren von System-TCP-DNS, Captive-Portal-umgehung) und *Validierung & Diagnose* (DNSSEC, Testhostname, gleichzeitige Prüfungen) gegliedert., Sicherheit, Hintergrundbetrieb, Protokollierung und optionale Einstellungen für den lokalen Weiterleitungs-Proxy.
-- **Protokoll (Log):** Die letzten 5.000 Diagnosemeldungen mit Ctrl+F durchsuchen, nach Stufe filtern und passende Einträge kopieren. Nach oben scrollen pausiert das automatische Scrollen; **Neueste** setzt es fort. **Protokoll leeren** löscht nur den Verlauf im Arbeitsspeicher.
+| Kürzel | Ziel | Reiter |
+| --- | --- | --- |
+| `Ctrl+1` | Logs | Abfrageprotokoll |
+| `Ctrl+2` | DNS | DNS-Server |
+| `Ctrl+3` | DNS | Pools |
+| `Ctrl+4` | DNS | Regeln |
+| `Ctrl+5` | Einstellungen | (aktueller Einstellungen-Reiter) |
+| `Ctrl+6` | Logs | Systemprotokoll |
+
+- **Logs → Abfrageprotokoll:** Begrenzter Abfrageverlauf mit Domänensuche (`Ctrl+F`), Statusfilter, numerischer Latenzsortierung und Kontextmenüaktionen zum Blockieren, Umgehen oder Inspizieren. Die Anzeige des Protokolls und der Standard-Statusfilter lassen sich unter **Einstellungen → Allgemein → Abfrageprotokoll** ändern.
+- **Logs → Systemprotokoll:** Die letzten 5.000 Diagnosemeldungen mit Ctrl+F durchsuchen, nach Stufe filtern und passende Einträge kopieren. Nach oben scrollen pausiert das automatische Scrollen; **Neueste** setzt es fort. **Protokoll leeren** löscht nur den Verlauf im Arbeitsspeicher.
+- **DNS → DNS-Server:** Upstream-Resolver, Standardziel und Inline-Latenztests. Auswahl per Kontrollkästchen mit dreiwertigem „Alle auswählen“-Kopf, Sammellöschen (beide Tabellen) und Sammeltest (Server) mit Ergebnis pro Zeile sowie EDNS- und DoH3-Optionen pro Server. **Öffentliche Resolver** öffnet den Browser für Suche, Benchmark und Import.
+- **DNS → Pools:** Gruppen von DNS-Servern mit Failover-, Schnellster-, Round-Robin- oder Zufallsstrategie. Pool-Mitglieder nach Name oder Protokoll suchen sowie alle Mitglieder gleichzeitig auswählen oder abwählen.
+- **DNS → Regeln:** Routing- und Blockierungsregeln mit First-Match-Auswertung und Tastatur-Neuordnung.
+- **Einstellungen:** Vier Reiter — *Allgemein* (Sprache, Hintergrundbetrieb, Protokollierung, Anzeige des Abfrageprotokolls), *DNS* (gegliedert in *Listener & Cache*, *Systemintegration*, *DNS-Schutz* und *Validierung & Diagnose*), *Proxies* (lokaler Weiterleitungs-Proxy und ausgehender DNS-Proxy) und *Windows-Dienst*.
 
 Die Statusleiste zeigt laufende Abfragesummen, blockierte Abfragen, Abfragen pro Sekunde und die Cache-Trefferquote.
 
@@ -94,7 +125,16 @@ Lese- und Parsefehler verwenden stabile `ListErrorCode`-Werte, statt dass die UI
 9ns.exe --service
 ```
 
-Das Deaktivieren des automatischen Starts ändert den Dienst auf „Manuell“; es stoppt keinen bereits laufenden Dienst und verhindert keinen späteren expliziten Start. Start- und Stoppbefehle warten, bis der Dienststeuerungs-Manager den angeforderten Zustand bestätigt. Zu Installationskomponenten und Dienst-Upgrade-Verhalten siehe [install.md](../install/install.md).
+Das Deaktivieren des automatischen Starts ändert den Dienst auf „Manuell“; es stoppt keinen bereits laufenden Dienst und verhindert keinen späteren expliziten Start. Start- und Stoppbefehle warten, bis der Dienststeuerungs-Manager den angeforderten Zustand bestätigt. Zu Installationskomponenten und Dienst-Upgrade-Verhalten siehe [install.md](../install/install.de.md).
+
+## Linux-Resolver-Daemon und systemd-Units
+
+Unter Linux enthält das Paket einen Headless-Resolver (`9nsd`) und zwei systemd-Units. Bei der Paketinstallation wird nichts aktiviert oder gestartet.
+
+- **`9ns.service`** führt `9nsd` als dynamischen unprivilegierten Benutzer mit `CAP_NET_BIND_SERVICE` aus und liest `/etc/9ns/config.json` über einen systemd-Credential. Validieren Sie ein Profil mit `9nsd --check /etc/9ns/config.json`.
+- **`9ns-dns.service`** ist optional und zeigt den Host-DNS auf den Resolver, indem er `/etc/9ns/dns-override.conf` schreibt. Er fasst keine Datei an, die er nicht selbst erstellt hat; stoppen Sie ihn, um das frühere Resolver-Verhalten wiederherzustellen.
+
+Die Desktop-Anwendung schreibt ihre eigene Vorschau-Konfiguration nach `~/.config/9ns/config.json` und lauscht auf Port 1053, kollidiert also nie mit dem Dienst. Nur `system_dns: true` im Dienstprofil fordert System-Routing an.
 
 ## Optionaler Kernel-DNS-Guard-Treiber
 
@@ -108,7 +148,7 @@ Der optionale lokale Weiterleitungs-Proxy akzeptiert **SOCKS5**, **SOCKS4/4a** u
 
 Verwenden Sie die SOCKS5-Remote-Hostnamenauflösung (oft `socks5h` genannt) oder SOCKS4a, um Hostnamen durch 9NS statt durch den Client auflösen zu lassen. Diese Lookups folgen den normalen DNS-Regeln, dem Cache, den Pools und der DNSSEC-Pipeline und erscheinen im Abfrageprotokoll. Blockierungsregeln lehnen Verbindungen ab; lokale Regeln verwenden die konfigurierte statische Adresse. Eine Umgehungsregel umgeht die DNS-Auflösung für Weiterleitungsziele nicht, und numerische Adressen können einen bereits vom Client aufgelösten Hostnamen nicht wiederherstellen.
 
-Optionale Benutzername/Passwort-Authentifizierung unterstützt SOCKS5 und HTTP Basic; beide Anmeldedaten müssen zusammen konfiguriert werden. SOCKS4/4a wird abgelehnt, wenn Authentifizierung aktiviert ist. Anmeldedaten werden in der geschützten Konfigurationsdatei gespeichert, aber nicht separat verschlüsselt. Der Proxy unterstützt nur TCP CONNECT – nicht SOCKS BIND, UDP ASSOCIATE oder gewöhnliche HTTP-Weiterleitung. Verbindungen sind auf 128 begrenzt, mit 120 Sekunden Leerlauf-Timeout für die Weiterleitung.
+Optionale Benutzername/Passwort-Authentifizierung unterstützt SOCKS5 und HTTP Basic; beide Anmeldedaten müssen zusammen konfiguriert werden. SOCKS4/4a wird abgelehnt, wenn Authentifizierung aktiviert ist. Anmeldedaten werden in der geschützten Konfigurationsdatei gespeichert, aber nicht separat verschlüsselt. Der Proxy unterstützt TCP-CONNECT-Tunnel und – wenn **Auch einfache HTTP-Anfragen weiterleiten** aktiviert ist (Standard, `allow_plain_http`) – die Weiterleitung einfacher HTTP-Anfragen in absoluter Form. Er unterstützt weder SOCKS BIND noch UDP ASSOCIATE. Verbindungen sind auf 128 begrenzt, mit 120 Sekunden Leerlauf-Timeout für die Weiterleitung.
 
 ## Ausgehender DNS-Upstream-Proxy
 
@@ -118,12 +158,4 @@ Port `0` wählt `1080` für SOCKS5 oder `8080` für HTTP. DoH und ODoH verwenden
 
 ## Konfiguration
 
-Die Konfiguration wird in `%ProgramData%\9NS\config.json` gespeichert. Die optionalen Blöcke `forward_proxy` und `upstream_proxy` sind standardmäßig deaktiviert; ihr Weglassen bewahrt das reine DNS-Verhalten. Ein vollständiges Beispiel finden Sie in [`src/config/config.example.json`](../../src/config/config.example.json).
-
-## DNS-Richtlinienoptionen
-
-**Einstellungen → DNS → DNS-Schutz** enthält drei optionale Richtlinien (nur Windows):
-
-- **Von Filtern Dritter eingeschleuste DNS-Pakete abfangen** (`intercept_injected_dns`) — erzwingt UDP-Port 53 über 9NS; durch den optionalen NineNsFlt-Treiber erzwungen.
-- **Einfaches DNS über TCP vom Systemresolver blockieren** (`block_system_dns_tcp`) — blockiert TCP-Port 53 zu Nicht-Loopback-Zielen (Loopback bleibt erlaubt).
-- **Captive Portals erkennen und lokales DNS umgehen** (`captive_portal_and_local_bypass`) — lokale Namen und Portalanmeldung nutzen den Adapter-DNS bis zu fünf Minuten pro Portalsitzung.
+Unter Windows wird die Konfiguration in `%ProgramData%\9NS\config.json` gespeichert. Unter Linux liegt das Dienstprofil unter `/etc/9ns/config.json` und die Desktop-Vorschau unter `~/.config/9ns/config.json`. Die optionalen Blöcke `forward_proxy` und `upstream_proxy` sind standardmäßig deaktiviert; ihr Weglassen bewahrt das reine DNS-Verhalten. Ein vollständiges Beispiel finden Sie in [`src/config/config.example.json`](../../src/config/config.example.json).

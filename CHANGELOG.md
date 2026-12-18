@@ -5,7 +5,7 @@ Notable changes to 9NS are recorded here.
 ## [1.5.4] - 2026-12-17
 
 - Rework the Servers & Pools tables on one shared `SelectableTable`: a leading checkbox column with a tri-state select-all header, id-bound selection that survives sorting and rebuilds, typed sorting, resizable columns whose widths and order persist, and accessible selection/sort state.
-- Add bulk Delete (with confirmation, dependent-aware skip list and a result report) and bulk Test (per-row progress, kept selection, aggregated summary naming every failure) to the servers and pools tables.
+- Add bulk Delete (with confirmation, dependent-aware skip list and a result report) to the servers and pools tables, and bulk Test (per-row progress, kept selection, aggregated summary naming every failure) to the servers table.
 - Add per-upstream EDNS options (payload size, client subnet with prefixes, NSID, cookies, custom options) with validation and persistence, plus the `doh3` (DoH over HTTP/3) transport type; DoH3 is validated and saved but reports "not implemented in this build" until an HTTP/3 client exists.
 - Add a per-user Query Log display setting (show/hide and default status filter) under Settings → General → Query Log.
 - Fix the empty DNS server edit form: the tables now carry stable business ids instead of positional indexes, so editing always resolves the selected record (or refuses when it is stale) instead of opening the wrong/empty dialog.

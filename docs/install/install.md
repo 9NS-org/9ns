@@ -2,7 +2,7 @@
 
 **English** · [العربية](install.ar.md) · [Deutsch](install.de.md) · [Español](install.es.md) · [فارسی](install.fa.md) · [Français](install.fr.md) · [हिन्दी](install.hi.md) · [Հայերեն](install.hy.md) · [日本語](install.ja.md) · [한국어](install.ko.md) · [Bahasa Melayu](install.ms.md) · [Русский](install.ru.md) · [Türkçe](install.tr.md) · [简体中文](install.zh_CN.md)
 
-This guide covers the native all-users Windows installer, `9NS-Setup-1.5.4.exe`, and the native Linux packages `9ns_1.5.4_amd64.deb` and `9ns-1.5.4.x86_64.rpm`. The Windows wizard and command-line options are separate from the optional Inno Setup script.
+This guide covers the native all-users Windows installer, `9NS-Setup-1.5.4.exe`, the MSI package `9NS-Setup-1.5.4.msi`, the portable archive `9ns-windows-x64.zip`, and the native Linux packages `9ns_1.5.4_amd64.deb`, `9ns-1.5.4.x86_64.rpm`, and the AppImage. The Windows wizard and command-line options are separate from the optional Inno Setup script.
 
 ## Linux packages
 
@@ -53,7 +53,13 @@ sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 
 Upgrades stop the service before replacing the helper and leave it stopped for review. Removal stops both units, removes the override, and leaves `/etc/9ns/` and the desktop application's `~/.config/9ns/` untouched.
 
+### Other Linux artifacts
+
+An AppImage (`9ns-1.5.4-x86_64.AppImage`) is also published for distributions without a matching DEB/RPM. Mark it executable and run it directly; it is not registered with systemd. The portable Windows archive `9ns-windows-x64.zip` is a build artifact used by the setup generator and for manual deployment; prefer the native installer for normal use.
+
 ## Windows installer
+
+Two native packages are published: `9NS-Setup-1.5.4.exe` (the wizard and command-line installer described below) and `9NS-Setup-1.5.4.msi` (an MSI wrapper for enterprise deployment). The MSI exposes `INSTALLSERVICE` and `INSTALLDRIVER` properties and follows the same component defaults as the EXE. Prefer the EXE for interactive installs and the MSI when your deployment tooling requires MSI.
 
 ## Requirements
 

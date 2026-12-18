@@ -4,16 +4,20 @@
 
 # 9NS
 
-**Advanced System DNS Client for Windows**
+**Advanced System DNS Client for Windows and Linux**
 
 **English** · [العربية](docs/readme/README.ar.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [فارسی](docs/readme/README.fa.md) · [Français](docs/readme/README.fr.md) · [हिन्दी](docs/readme/README.hi.md) · [Հայերեն](docs/readme/README.hy.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Bahasa Melayu](docs/readme/README.ms.md) · [Русский](docs/readme/README.ru.md) · [Türkçe](docs/readme/README.tr.md) · [简体中文](docs/readme/README.zh_CN.md)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(x64)-blue.svg)](#requirements)
 [![C++](https://img.shields.io/badge/C%2B%2B-26-00599C.svg?logo=c%2B%2B)](#build)
 [![Qt](https://img.shields.io/badge/Qt-6.12.1-41CD52.svg?logo=qt)](#build)
-[![Protocols](https://img.shields.io/badge/Protocols-DoH%20%7C%20DoT%20%7C%20DoQ%20%7C%20ODoH%20%7C%20DNSCrypt-purple.svg)](#features)
+[![Protocols](https://img.shields.io/badge/Protocols-DoH%20%7C%20DoH3%20%7C%20DoT%20%7C%20DoQ%20%7C%20ODoH%20%7C%20DNSCrypt-purple.svg)](#features)
 [![License](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
+</div>
+
+<div align="center">
+  <img src="docs/Main.png" alt="9NS main window with the Logs, DNS, and Settings sidebar and the DNS Servers table" width="900">
 </div>
 
 ## Overview
@@ -24,14 +28,14 @@ For installation, upgrades, unattended setup, repair, and removal, see the **[In
 
 ## Features
 
-- **Encrypted DNS:** DNS over HTTPS (DoH), DNS over TLS (DoT), DNS over QUIC (DoQ), DNSCrypt, and Oblivious DoH (ODoH); plain DNS is also available.
-- **Resolver selection:** Configure upstream servers and pools using failover, fastest-server, round-robin, or random selection.
+- **Encrypted DNS:** DNS over HTTPS (DoH), DoH over HTTP/3 (DoH3 type is saved but not yet implemented), DNS over TLS (DoT), DNS over QUIC (DoQ), DNSCrypt, and Oblivious DoH (ODoH); plain DNS is also available.
+- **Resolver selection:** Configure upstream servers and pools using failover, fastest-server, round-robin, or random selection. Per-upstream EDNS options cover payload size, client subnet prefixes, NSID, cookies, and custom options.
 - **Rules and filtering:** Route or block domains by pattern and query type; import hosts-formatted files and blocklists.
 - **DNSSEC:** Validate secure upstream responses and report secure, insecure, bogus, or indeterminate results.
-- **Privacy controls:** Dual-stack loopback, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown.
+- **Privacy controls:** Dual-stack loopback, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown. Optional DNS policy controls intercept injected DNS, block system TCP DNS, and bypass local DNS during captive-portal sign-in.
 - **Query tools:** Browse live query history, inspect decoded and raw packet details, search and filter results, and review latency.
 - **Resolver browser:** Search public resolvers and relays, benchmark latency, sort and filter entries, and import Markdown, CSV, or TXT lists. Imported lists replace the displayed catalog until refreshed from the web.
-- **Optional integrations:** Run a Windows background service, enable the kernel DNS guard driver, or provide a loopback-only SOCKS/HTTP CONNECT forwarding proxy.
+- **Optional integrations:** Run a Windows background service or Linux systemd resolver, enable the kernel DNS guard driver, or provide a loopback-only SOCKS/HTTP CONNECT forwarding proxy.
 
 See [features.md](docs/features/features.md) for the full feature reference, including protocol details, interface tools, resolver imports, and proxy limitations.
 
@@ -73,7 +77,7 @@ On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) is no longe
 
 ## Configuration
 
-The application configuration is stored at `%ProgramData%\9NS\config.json`. Optional proxy settings and a complete example are documented in [`src/config/config.example.json`](src/config/config.example.json).
+On Windows, the application configuration is stored at `%ProgramData%\9NS\config.json`. On Linux, the service profile is `/etc/9ns/config.json` and the desktop preview is `~/.config/9ns/config.json`. Optional proxy settings and a complete example are documented in [`src/config/config.example.json`](src/config/config.example.json).
 
 ### First start and DNS settings
 
@@ -88,13 +92,15 @@ The **DNS Protection** group holds four opt-in settings (all default to `false`)
 - `block_system_dns_tcp` blocks plain DNS over TCP from the system resolver to non-loopback destinations. Loopback stays allowed. Also enforced by the NineNsFlt driver.
 - `captive_portal_and_local_bypass` detects captive portals and routes local names (and portal sign-in traffic) to the adapter's DNS for up to five minutes per portal session.
 
+**Settings → General → Query Log** holds per-user display preferences (show/hide the Query Log and a default status filter). They are stored in user settings, not in `config.json`.
+
 The resolver browser synchronizes with the official [DNSCrypt public resolvers and relays repository](https://github.com/DNSCrypt/dnscrypt-resolvers). User imports accept Markdown (`.md`/`.markdown`), CSV, and TXT files, up to 8 MiB; each record must include a valid `sdns://` stamp.
 
 ## Installation and removal
 
-On Windows, the native setup wizard and command-line installer support installation, upgrades, repair, and uninstall.
+On Windows, the native setup wizard (`9NS-Setup-1.5.4.exe`) and the MSI package (`9NS-Setup-1.5.4.msi`) support installation, upgrades, repair, and uninstall. A portable ZIP is also published.
 
-On Linux, install the distribution package with `sudo apt install ./9ns_1.5.4_amd64.deb` or `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
+On Linux, install the distribution package with `sudo apt install ./9ns_1.5.4_amd64.deb` or `sudo dnf install ./9ns-1.5.4.x86_64.rpm` (an AppImage is available for other distributions). The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
 
 For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 

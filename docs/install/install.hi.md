@@ -4,7 +4,64 @@
 
 [9NS · README](../readme/README.hi.md)
 
-यह गाइड सभी Windows उपयोगकर्ताओं के लिए मूल इंस्टॉलर `9NS-Setup-1.5.4.exe` की है। वैकल्पिक Inno Setup स्क्रिप्ट के अपने विज़ार्ड और विकल्प हैं।
+यह गाइड सभी Windows उपयोगकर्ताओं के लिए मूल इंस्टॉलर `9NS-Setup-1.5.4.exe`, MSI पैकेज `9NS-Setup-1.5.4.msi`, पोर्टेबल आर्काइव `9ns-windows-x64.zip`, और मूल Linux पैकेज `9ns_1.5.4_amd64.deb`, `9ns-1.5.4.x86_64.rpm` तथा AppImage की है। Windows विज़ार्ड और कमांड-लाइन विकल्प वैकल्पिक Inno Setup स्क्रिप्ट से अलग हैं।
+
+## Linux पैकेज
+
+Debian और RPM पैकेज एक ही पेलोड इंस्टॉल करते हैं:
+
+| पथ | उद्देश्य |
+| --- | --- |
+| `/usr/bin/9ns` | Qt डेस्कटॉप ऐप्लिकेशन, सामान्य उपयोगकर्ता के रूप में चलाया जाता है। |
+| `/usr/libexec/9ns/9nsd` | हेडलेस रिज़ॉल्वर, जिसे `9ns.service` इस्तेमाल करता है। |
+| `/usr/libexec/9ns/9ns-dns` | वैकल्पिक होस्ट-DNS ओवरराइड हेल्पर, जिसे `9ns-dns.service` चलाता है। |
+| `/usr/lib/systemd/system/9ns.service` | सिस्टम रिज़ॉल्वर यूनिट। |
+| `/usr/lib/systemd/system/9ns-dns.service` | वैकल्पिक यूनिट जो होस्ट DNS को रिज़ॉल्वर की ओर इंगित करती है। |
+| `/usr/share/9ns/config.json` | नमूना सेवा प्रोफ़ाइल। |
+| `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | डेस्कटॉप प्रविष्टि और आइकन। |
+| `/usr/share/doc/9ns/copyright` | AGPL-3.0 लाइसेंस पाठ। |
+
+`sudo apt install ./9ns_1.5.4_amd64.deb` या `sudo dnf install ./9ns-1.5.4.x86_64.rpm` से इंस्टॉल करें। इंस्टॉलेशन किसी यूनिट को सक्षम या शुरू नहीं करता और `/etc/resolv.conf` को नहीं छूता।
+
+### सिस्टम सेवा कॉन्फ़िगर करें और शुरू करें
+
+```bash
+sudo install -d -m 0700 /etc/9ns
+sudo install -o root -g root -m 0600 /usr/share/9ns/config.json /etc/9ns/config.json
+sudo systemctl enable --now 9ns.service
+systemctl status 9ns.service
+```
+
+सेवा `CAP_NET_BIND_SERVICE` के साथ गतिशील गैर-विशेषाधिकार उपयोगकर्ता के रूप में चलती है, प्रोफ़ाइल को systemd क्रेडेंशियल से पढ़ती है और systemd को तैयारी की सूचना देती है। `/etc/9ns/config.json` के बिना शुरू नहीं होती। बिना कुछ शुरू किए प्रोफ़ाइल सत्यापित करने के लिए `/usr/libexec/9ns/9nsd --check /etc/9ns/config.json` इस्तेमाल करें।
+
+डेस्कटॉप ऐप अपनी प्रीव्यू कॉन्फ़िगरेशन `~/.config/9ns/config.json` में लिखता है और पोर्ट 1053 पर सुनता है, इसलिए यह सेवा से कभी टकराता नहीं। केवल सेवा प्रोफ़ाइल में `system_dns: true` सिस्टम रूटिंग का अनुरोध करता है।
+
+### वैकल्पिक होस्ट DNS
+
+`9ns-dns.service` डिफ़ॉल्ट रूप से अक्षम है। होस्ट DNS को 9NS से होकर भेजने के लिए:
+
+```bash
+sudo systemctl enable --now 9ns-dns.service
+```
+
+यह `/etc/9ns/dns-override.conf` लिखता है और उस फ़ाइल को छूने से मना करता है जो उसने स्वयं नहीं बनाई। पिछला रिज़ॉल्वर व्यवहार बहाल करने के लिए इसे रोकें।
+
+### अपग्रेड और हटाना
+
+```bash
+sudo apt install ./9ns_1.5.4_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt remove 9ns                        # or: sudo dnf remove 9ns
+```
+
+अपग्रेड हेल्पर बदलने से पहले सेवा रोकते हैं और समीक्षा के लिए उसे रोका ही छोड़ देते हैं। हटाने पर दोनों यूनिट रुकती हैं, ओवरराइड हटता है, और `/etc/9ns/` तथा डेस्कटॉप ऐप का `~/.config/9ns/` अछूता रहता है।
+
+### अन्य Linux आर्टिफ़ैक्ट
+
+बिना मेल खाते DEB/RPM वाले वितरणों के लिए AppImage भी जारी होता है। उसे एक्ज़िक्यूटेबल बनाएँ और सीधे चलाएँ; यह systemd में पंजीकृत नहीं होता। पोर्टेबल Windows आर्काइव `9ns-windows-x64.zip` एक बिल्ड आर्टिफ़ैक्ट है, जिसे सेटअप जनरेटर और मैन्युअल तैनाती के लिए इस्तेमाल किया जाता है; सामान्य उपयोग के लिए मूल इंस्टॉलर बेहतर है।
+
+## Windows इंस्टॉलर
+
+दो मूल पैकेज जारी होते हैं: `9NS-Setup-1.5.4.exe` (नीचे वर्णित विज़ार्ड और कमांड-लाइन इंस्टॉलर) और `9NS-Setup-1.5.4.msi` (एंटरप्राइज़ तैनाती के लिए MSI रैपर)। MSI में `INSTALLSERVICE` और `INSTALLDRIVER` प्रॉपर्टी होती हैं और यह EXE जैसे ही घटक डिफ़ॉल्ट अपनाता है। इंटरैक्टिव इंस्टॉल के लिए EXE और जहाँ आपके डिप्लॉयमेंट टूल को MSI चाहिए, वहाँ MSI चुनें।
 
 ## ज़रूरी शर्तें
 

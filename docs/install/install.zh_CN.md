@@ -4,7 +4,64 @@
 
 [9NS · README](../readme/README.zh_CN.md)
 
-本指南适用于面向所有 Windows 用户的原生安装程序 `9NS-Setup-1.5.4.exe`。可选的 Inno Setup 脚本使用独立的向导和命令行选项。
+本指南涵盖面向所有 Windows 用户的原生安装程序 `9NS-Setup-1.5.4.exe`、MSI 包 `9NS-Setup-1.5.4.msi`、便携归档 `9ns-windows-x64.zip`、原生 Linux 包 `9ns_1.5.4_amd64.deb`、`9ns-1.5.4.x86_64.rpm` 以及 AppImage。Windows 向导和命令行选项与可选的 Inno Setup 脚本相互独立。
+
+## Linux 软件包
+
+Debian 和 RPM 软件包安装相同的内容：
+
+| 路径 | 用途 |
+| --- | --- |
+| `/usr/bin/9ns` | Qt 桌面应用，以普通用户运行。 |
+| `/usr/libexec/9ns/9nsd` | `9ns.service` 使用的无界面解析器。 |
+| `/usr/libexec/9ns/9ns-dns` | 由 `9ns-dns.service` 驱动的可选主机 DNS 覆盖辅助程序。 |
+| `/usr/lib/systemd/system/9ns.service` | 系统解析器单元。 |
+| `/usr/lib/systemd/system/9ns-dns.service` | 可选启用的单元，用于将主机 DNS 指向解析器。 |
+| `/usr/share/9ns/config.json` | 服务配置文件示例。 |
+| `/usr/share/applications/9ns.desktop`、`/usr/share/icons/hicolor/scalable/apps/9ns.svg` | 桌面项和图标。 |
+| `/usr/share/doc/9ns/copyright` | AGPL-3.0 许可证文本。 |
+
+使用 `sudo apt install ./9ns_1.5.4_amd64.deb` 或 `sudo dnf install ./9ns-1.5.4.x86_64.rpm` 安装。安装过程不会启用或启动任何单元，也不会触碰 `/etc/resolv.conf`。
+
+### 配置并启动系统服务
+
+```bash
+sudo install -d -m 0700 /etc/9ns
+sudo install -o root -g root -m 0600 /usr/share/9ns/config.json /etc/9ns/config.json
+sudo systemctl enable --now 9ns.service
+systemctl status 9ns.service
+```
+
+服务以带有 `CAP_NET_BIND_SERVICE` 的动态非特权用户运行，通过 systemd 凭据读取配置文件，并向 systemd 报告就绪状态。缺少 `/etc/9ns/config.json` 时拒绝启动。可在不启动任何内容的情况下使用 `/usr/libexec/9ns/9nsd --check /etc/9ns/config.json` 验证配置文件。
+
+桌面应用会将自己的预览配置写入 `~/.config/9ns/config.json` 并监听 1053 端口，因此不会与服务冲突。只有服务配置中的 `system_dns: true` 才会请求系统路由。
+
+### 可选的主机 DNS
+
+`9ns-dns.service` 默认禁用。要将主机 DNS 路由到 9NS：
+
+```bash
+sudo systemctl enable --now 9ns-dns.service
+```
+
+它会写入 `/etc/9ns/dns-override.conf`，并拒绝触碰并非由自己创建的文件。停止它即可恢复之前的解析器行为。
+
+### 升级与移除
+
+```bash
+sudo apt install ./9ns_1.5.4_amd64.deb   # 或: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt remove 9ns                        # 或: sudo dnf remove 9ns
+```
+
+升级会在替换辅助程序前停止服务，并将其保持在停止状态以便检查。移除会停止两个单元、删除覆盖配置，并保留 `/etc/9ns/` 和桌面应用的 `~/.config/9ns/` 不变。
+
+### 其他 Linux 制品
+
+对于没有匹配 DEB/RPM 的发行版，还发布 AppImage（`9ns-1.5.4-x86_64.AppImage`）。将其标记为可执行并直接运行；它不会注册到 systemd。Windows 便携归档 `9ns-windows-x64.zip` 是供安装生成器和手动部署使用的构建产物；日常使用请优先选择原生安装程序。
+
+## Windows 安装程序
+
+发布两个原生包：`9NS-Setup-1.5.4.exe`（下文所述的向导和命令行安装程序）和 `9NS-Setup-1.5.4.msi`（用于企业部署的 MSI 封装）。MSI 暴露 `INSTALLSERVICE` 和 `INSTALLDRIVER` 属性，并遵循与 EXE 相同的组件默认值。交互式安装请优先使用 EXE；当部署工具要求 MSI 时使用 MSI。
 
 ## 系统要求
 
@@ -20,9 +77,9 @@
 2. 选择 **Typical** 使用默认设置，或选择 **Custom** 指定目录和组件。
 3. 确认选择并等待安装完成。只有勾选启动选项并单击 **Finish** 时才会启动应用。
 
-应用内的首次启动向导独立于安装程序。完成向导会保存配置，随后可选择是否启动 DNS 引擎。取消向导不会修改配置文件。替换没有完成标记的旧配置前，应用会要求确认。
+首次安装默认创建桌面和开始菜单快捷方式。后台服务和内核 DNS 防护驱动默认不选。安装驱动需要兼容的签名驱动或正确配置的测试机。
 
-首次安装默认创建桌面和开始菜单快捷方式。后台服务和内核 DNS 防护驱动默认不选。驱动需要兼容的签名版本或配置正确的测试机。
+应用内的首次启动向导独立于安装程序。在应用中选择 **Finish** 保存配置，然后决定是否启动 DNS 引擎。取消不会修改配置文件。如果从旧安装保留了有效配置但没有完成标记，替换前应用会要求确认。
 
 ### 升级现有安装
 
@@ -66,13 +123,13 @@ $setup.ExitCode
 | `/service=yes\|no` | 注册后台服务。 (默认值 `no`) |
 | `/driver=yes\|no` | 安装内核 DNS 防护驱动。 (默认值 `no`) |
 | `/launch=yes\|no` | 完成后启动应用。静默模式始终禁用。 (默认值 `yes`) |
-| `/help`, `/?` | 显示帮助。`/silent /help` 直接输出帮助，不显示对话框。 |
+| `/help` 或 `/?` | 显示帮助。`/silent /help` 直接输出帮助，不显示对话框。 |
 
 包含空格的参数需整体加引号，例如 `"/dir=C:\Program Files\9NS"`。
 
 默认日志 `%TEMP%\9NS-Setup-<random>.log` 使用唯一文件名，记录安装阶段、预检错误和组件警告。完成页面和控制台会显示其路径。
 
-### 安装程序退出代码
+安装程序退出代码：
 
 | 代码 | 说明 |
 | --- | --- |
@@ -108,7 +165,7 @@ $remove.ExitCode
 
 恢复 DNS 或移除驱动失败会产生警告。请查看日志确认网卡 DNS 和驱动状态。文件删除失败时会保留 ARP 条目以便重试。
 
-### 卸载程序退出代码
+卸载程序退出代码：
 
 | 代码 | 说明 |
 | --- | --- |
@@ -129,11 +186,11 @@ $remove.ExitCode
 
 ## 构建原生安装程序
 
-在 MSYS2 UCRT64 终端中先构建便携包，再生成安装程序。
+在 MSYS2 UCRT64 终端中先构建便携包，再运行：
 
 ```bash
 python scripts/package_windows.py
 python scripts/create_setup.py
 ```
 
-生成器会复用现有的便携版 ZIP，修改应用后请重新构建 ZIP。上述向导和命令行选项仅适用于原生安装程序。可选的 Inno Setup 脚本有独立的配置。
+生成器会复用现有的便携版 ZIP，修改应用后请重新构建 ZIP。上述向导和命令行选项适用于原生安装程序，不适用于单独的可选 Inno Setup 脚本。

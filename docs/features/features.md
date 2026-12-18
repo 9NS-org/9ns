@@ -2,7 +2,7 @@
 
 **English** · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · [Français](features.fr.md) · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS is a Windows system DNS client, proxy, and routing engine. It listens for system DNS traffic on local port 53 and routes requests through configured upstreams, pools, rules, and optional security integrations. This page describes the application’s main capabilities; see [README.md](../../README.md) for the project overview and [install.md](../install/install.md) for installation, repair, and removal instructions.
+9NS is a system DNS client, proxy, and routing engine for Windows and Linux. It listens for system DNS traffic on local port 53 and routes requests through configured upstreams, pools, rules, and optional security integrations. This page describes the application’s main capabilities; see [README.md](../../README.md) for the project overview and [install.md](../install/install.md) for installation, repair, and removal instructions.
 
 ## DNS protocols and resolver stamps
 
@@ -10,7 +10,8 @@
 
 - **Plain DNS:** Traditional UDP and TCP on port 53, with fallback and timeout controls.
 - **DNS over HTTPS (DoH):** Encrypted DNS over HTTP/2. Configurable bootstrap IPs can avoid a DNS bootstrap dependency when reaching a resolver by hostname.
-- **DNS over TLS (DoT):** TLS on TCP port 853, with Server Name Indication (SNI) and Windows Root Certificate Store verification.
+- **DNS over HTTPS 3 (DoH3):** DoH over HTTP/3. The `doh3` type is validated and saved, but reports "not implemented in this build" until an HTTP/3 client ships; use `doh` or `doq` until then.
+- **DNS over TLS (DoT):** TLS on TCP port 853, with Server Name Indication (SNI) and platform trust-store verification.
 - **DNSCrypt v2:** Authenticated, encrypted DNS using DNSCrypt v2.
 - **Anonymized DNSCrypt:** Two-hop DNSCrypt routing through relays. DNS stamps use protocol identifier `0x81`.
 - **Oblivious DoH (ODoH):** HPKE-encrypted queries sent through ODoH relays so the target and relay divide knowledge of the client and query. Stamps use identifier `0x85`; direct-to-target operation is also supported where configured.
@@ -27,7 +28,20 @@ Configure individual upstream servers, group them into pools, and choose a defau
 - **Round robin:** Distribute requests evenly across healthy members.
 - **Random:** Select among active pool members randomly.
 
-The Servers & Pools interface supports inline upstream tests and pool management. Manual tests here, in the server editor, and in the Public Resolvers browser send an A query for **Test hostname**. Set it in **Settings → DNS → Validation & Diagnostics** (`test_hostname`; default `example.com`). Use a public DNS name without a trailing dot. **Concurrent server checks** (`concurrent_server_checks`) limits how many browser checks run at once: 10 by default, configurable from 1 to 64. Extra checks queue rather than being skipped. Save settings before testing. Automatic **Fastest** pool checks still use `example.com` and do not use the manual concurrency limit.
+The DNS Servers and Pools tabs support inline upstream tests and pool management. Both tables share a checkbox column with a tri-state select-all header, typed sorting, and resizable columns whose widths and order persist. Selection is bound to stable business ids, so it survives sorting and rebuilds. Bulk **Delete** (with confirmation, a dependent-aware skip list, and a result report) is available on both tables. Bulk **Test** is available on the DNS Servers table (per-row progress, kept selection, and a summary naming every failure). Manual tests here, in the server editor, and in the Public Resolvers browser send an A query for **Test hostname**. Set it in **Settings → DNS → Validation & Diagnostics** (`test_hostname`; default `example.com`). Use a public DNS name without a trailing dot. **Concurrent server checks** (`concurrent_server_checks`) limits how many browser checks run at once: 10 by default, configurable from 1 to 64. Extra checks queue rather than being skipped. Save settings before testing. Automatic **Fastest** pool checks still use `example.com` and do not use the manual concurrency limit.
+
+### Per-upstream EDNS options
+
+Each DNS server can carry its own EDNS settings (JSON key `edns`):
+
+- **Enable EDNS options** (`enabled`) — turns the block on for that upstream.
+- **UDP payload size** (`payload_size`) — 512–4096, default 1232.
+- **Client subnet (ECS)** (`client_subnet`) — with IPv4 prefix length 0–32 (default 24) and IPv6 prefix length 0–128 (default 56).
+- **NSID** (`nsid`) — requests the server identity option.
+- **Cookies** (`cookies`) — enables DNS cookies.
+- **Custom options** (`options`) — a list of `{ "code": 1–65535, "hex": "..." }` entries.
+
+Validation rejects payload sizes outside 512–4096, prefix lengths outside their ranges, option codes outside 1–65535, duplicate option codes, and custom codes that collide with the dedicated NSID (3), ECS (8), or cookie (10) toggles. EDNS payload size and options participate in the reply-cache key.
 
 ## Rules, hosts files, and filtering
 
@@ -56,22 +70,32 @@ An isolated crash-recovery watchdog monitors the main proxy and can restore orig
 
 ## DNS policy options
 
-**Settings → DNS → DNS Protection** includes three opt-in policy options (all Windows-only):
+**Settings → DNS → DNS Protection** holds four opt-in settings (all default to `false`). The first is a cache behavior; the other three are Windows-only policy options:
 
+- **Clear DNS cache when the configuration is saved** (`clear_dns_cache_on_change`) — flushes the running desktop resolver's reply cache and attempts to clear the Windows DNS client cache after a changed configuration is saved, imported, or reloaded.
 - **Intercept DNS packets injected by third-party filters** (`intercept_injected_dns`) — forces UDP port 53 through 9NS so filters cannot inject DNS toward remote resolvers. Enforced by the optional NineNsFlt kernel DNS guard driver.
 - **Block plain DNS over TCP from the system resolver** (`block_system_dns_tcp`) — blocks TCP port 53 to non-loopback destinations (loopback is excluded so 9NS itself keeps working). Also enforced by the NineNsFlt driver.
 - **Detect captive portals and bypass local DNS** (`captive_portal_and_local_bypass`) — local names and, during portal sign-in, other DNS queries go to the active adapter’s DNS server (unencrypted) for up to five minutes per portal session, without touching configured upstreams or the reply cache.
 
 ## Interface and diagnostics
 
-The application provides these primary views through the sidebar (`Ctrl+1`–`Ctrl+6`):
+Primary navigation is a collapsible sidebar with three destinations: **Logs**, **DNS**, and **Settings**. The toggle switches between icon+title and icons only and is remembered across sessions. Each destination groups related work behind form tabs. Keyboard shortcuts jump straight to a tab (`Ctrl+1`–`Ctrl+6`):
 
-- **Query Log:** Bounded query history with domain search (`Ctrl+F`), status filtering, numeric latency sorting, and right-click actions to block, bypass, or inspect. The log display and its default status filter can be changed in **Settings → General → Query Log**.
-- **DNS Servers:** Upstream resolvers, default target, and inline latency tests. Checkbox selection with a tri-state select-all header, bulk delete and test with per-row results, and EDNS/HTTP/3 options per server. **Public Resolvers** opens the browser for search, benchmark, and import.
-- **Pools:** Groups of DNS servers with failover, fastest-server, round-robin, or random strategies. Search pool members by name or protocol and select or clear all members at once.
-- **Rules:** First-match routing and blocking rules, with keyboard reordering.
-- **Settings:** Listener and cache options, security, background operation, logging, and optional local forwarding proxy settings. The **DNS** tab is grouped as *Listener & Cache*, *System Integration*, *DNS Protection* (cache flush on save, intercept third-party injected DNS, block system TCP DNS, captive-portal local bypass), and *Validation & Diagnostics* (DNSSEC, test hostname, concurrent checks).
-- **Log:** Search the latest 5,000 diagnostic messages with Ctrl+F, filter by level, and copy matching entries. Scroll up to pause automatic scrolling or select **Latest** to resume. **Clear Log** clears the in-memory history only.
+| Shortcut | Destination | Tab |
+| --- | --- | --- |
+| `Ctrl+1` | Logs | Query Log |
+| `Ctrl+2` | DNS | DNS Servers |
+| `Ctrl+3` | DNS | Pools |
+| `Ctrl+4` | DNS | Rules |
+| `Ctrl+5` | Settings | (current Settings tab) |
+| `Ctrl+6` | Logs | System Log |
+
+- **Logs → Query Log:** Bounded query history with domain search (`Ctrl+F`), status filtering, numeric latency sorting, and right-click actions to block, bypass, or inspect. The log display and its default status filter can be changed in **Settings → General → Query Log**.
+- **Logs → System Log:** Search the latest 5,000 diagnostic messages with Ctrl+F, filter by level, and copy matching entries. Scroll up to pause automatic scrolling or select **Latest** to resume. **Clear Log** clears the in-memory history only.
+- **DNS → DNS Servers:** Upstream resolvers, default target, and inline latency tests. Checkbox selection with a tri-state select-all header, bulk delete (both tables) and bulk test (servers) with per-row results, and per-server EDNS and DoH3 options. **Public Resolvers** opens the browser for search, benchmark, and import.
+- **DNS → Pools:** Groups of DNS servers with failover, fastest-server, round-robin, or random strategies. Search pool members by name or protocol and select or clear all members at once.
+- **DNS → Rules:** First-match routing and blocking rules, with keyboard reordering.
+- **Settings:** Four tabs — *General* (language, background operation, logging, Query Log display), *DNS* (grouped as *Listener & Cache*, *System Integration*, *DNS Protection*, and *Validation & Diagnostics*), *Proxies* (inbound local forwarding and outbound DNS proxy), and *Windows Service*.
 
 The status bar shows live query totals, blocked queries, queries per second, and the cache hit rate.
 
@@ -103,6 +127,15 @@ Read and parse failures use stable `ListErrorCode` values rather than requiring 
 
 Disabling automatic startup changes the service to Manual; it does not stop an already running service or prevent a later explicit start. Start and stop commands wait for the Service Control Manager to confirm the requested state. For installation component choices and service upgrade behavior, see [install.md](../install/install.md).
 
+## Linux resolver daemon and systemd units
+
+On Linux the packaged payload includes a headless resolver (`9nsd`) and two systemd units. Nothing is enabled or started by package installation.
+
+- **`9ns.service`** runs `9nsd` as a dynamic unprivileged user with `CAP_NET_BIND_SERVICE` and reads `/etc/9ns/config.json` through a systemd credential. Validate a profile with `9nsd --check /etc/9ns/config.json`.
+- **`9ns-dns.service`** is opt-in and points host DNS at the resolver by writing `/etc/9ns/dns-override.conf`. It refuses to touch any file it did not create; stop it to restore previous resolver behaviour.
+
+The desktop application writes its own preview configuration to `~/.config/9ns/config.json` and listens on port 1053, so it never conflicts with the service. Only `system_dns: true` in the service profile requests system routing.
+
 ## Optional kernel DNS guard driver
 
 The NineNsFlt Windows Filtering Platform callout driver blocks DNS traffic (UDP/TCP port 53) to non-loopback addresses, enforcing DNS resolution through 9NS at the kernel level. It is included in the portable package and native installer, but is optional. It installs as a kernel service that depends on the Base Filtering Engine (BFE).
@@ -115,7 +148,7 @@ The optional local forwarding proxy accepts **SOCKS5**, **SOCKS4/4a**, and **HTT
 
 Use SOCKS5 remote hostname resolution (often called `socks5h`) or SOCKS4a to send hostnames through 9NS rather than having the client resolve them itself. These lookups follow the normal DNS rules, cache, pools, and DNSSEC pipeline and appear in the Query Log. Block rules refuse connections; Local rules use the configured static address. A Bypass rule does not bypass DNS resolution for forwarding targets, and numeric addresses cannot recover a hostname already resolved by the client.
 
-Optional username/password authentication supports SOCKS5 and HTTP Basic; both credentials must be configured together. SOCKS4/4a is refused when authentication is enabled. Credentials are stored in the protected configuration file but are not encrypted separately. The proxy supports TCP CONNECT only—not SOCKS BIND, UDP ASSOCIATE, or ordinary HTTP forwarding. Connections are capped at 128 with a 120-second relay idle timeout.
+Optional username/password authentication supports SOCKS5 and HTTP Basic; both credentials must be configured together. SOCKS4/4a is refused when authentication is enabled. Credentials are stored in the protected configuration file but are not encrypted separately. The proxy supports TCP CONNECT tunnels and, when **Also forward plain HTTP requests** is enabled (the default, `allow_plain_http`), absolute-form plain HTTP forwarding. It does not support SOCKS BIND or UDP ASSOCIATE. Connections are capped at 128 with a 120-second relay idle timeout.
 
 ## Outbound DNS upstream proxy
 
@@ -125,4 +158,4 @@ Port `0` selects `1080` for SOCKS5 or `8080` for HTTP. DoH and ODoH use WinHTTP 
 
 ## Configuration
 
-Configuration is stored in `%ProgramData%\9NS\config.json`. The optional `forward_proxy` and `upstream_proxy` blocks are disabled by default; omitting them preserves DNS-only behavior. See [`src/config/config.example.json`](../../src/config/config.example.json) for a complete example.
+On Windows, configuration is stored in `%ProgramData%\9NS\config.json`. On Linux, the service profile lives at `/etc/9ns/config.json` and the desktop preview at `~/.config/9ns/config.json`. The optional `forward_proxy` and `upstream_proxy` blocks are disabled by default; omitting them preserves DNS-only behavior. See [`src/config/config.example.json`](../../src/config/config.example.json) for a complete example.

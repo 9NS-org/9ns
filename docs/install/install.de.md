@@ -4,15 +4,72 @@
 
 [9NS · README](../readme/README.de.md)
 
-Diese Anleitung gilt für `9NS-Setup-1.5.4.exe`, das native Windows-Installationsprogramm für alle Benutzer. Das optionale Inno-Setup-Skript hat eigene Optionen.
+Diese Anleitung gilt für das native Windows-Installationsprogramm für alle Benutzer `9NS-Setup-1.5.4.exe`, das MSI-Paket `9NS-Setup-1.5.4.msi`, das portable Archiv `9ns-windows-x64.zip` sowie die nativen Linux-Pakete `9ns_1.5.4_amd64.deb`, `9ns-1.5.4.x86_64.rpm` und das AppImage. Der Windows-Assistent und die Kommandozeilenoptionen sind vom optionalen Inno-Setup-Skript getrennt.
+
+## Linux-Pakete
+
+Die Debian- und RPM-Pakete installieren denselben Inhalt:
+
+| Pfad | Zweck |
+| --- | --- |
+| `/usr/bin/9ns` | Qt-Desktop-Anwendung, als normaler Benutzer auszuführen. |
+| `/usr/libexec/9ns/9nsd` | Headless-Resolver für `9ns.service`. |
+| `/usr/libexec/9ns/9ns-dns` | Optionaler Host-DNS-Override-Helfer, gesteuert über `9ns-dns.service`. |
+| `/usr/lib/systemd/system/9ns.service` | System-Resolver-Unit. |
+| `/usr/lib/systemd/system/9ns-dns.service` | Optionale Unit, die den Host-DNS auf den Resolver zeigt. |
+| `/usr/share/9ns/config.json` | Beispielprofil für den Dienst. |
+| `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Desktop-Eintrag und Symbol. |
+| `/usr/share/doc/9ns/copyright` | AGPL-3.0-Lizenztext. |
+
+Installieren Sie mit `sudo apt install ./9ns_1.5.4_amd64.deb` oder `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. Die Installation aktiviert oder startet keine Unit und verändert `/etc/resolv.conf` nicht.
+
+### Systemdienst konfigurieren und starten
+
+```bash
+sudo install -d -m 0700 /etc/9ns
+sudo install -o root -g root -m 0600 /usr/share/9ns/config.json /etc/9ns/config.json
+sudo systemctl enable --now 9ns.service
+systemctl status 9ns.service
+```
+
+Der Dienst läuft als dynamischer unprivilegierter Benutzer mit `CAP_NET_BIND_SERVICE`, liest das Profil über einen systemd-Credential und meldet Bereitschaft an systemd. Ohne `/etc/9ns/config.json` startet er nicht. Validieren Sie ein Profil ohne Startvorgang mit `/usr/libexec/9ns/9nsd --check /etc/9ns/config.json`.
+
+Die Desktop-Anwendung schreibt ihre eigene Vorschau-Konfiguration nach `~/.config/9ns/config.json` und lauscht auf Port 1053, kollidiert also nie mit dem Dienst. Nur `system_dns: true` im Dienstprofil fordert System-Routing an.
+
+### Optionaler Host-DNS
+
+`9ns-dns.service` ist standardmäßig deaktiviert. Um den Host-DNS über 9NS zu leiten:
+
+```bash
+sudo systemctl enable --now 9ns-dns.service
+```
+
+Er schreibt `/etc/9ns/dns-override.conf` und fasst keine Datei an, die er nicht selbst erstellt hat. Stoppen Sie ihn, um das frühere Resolver-Verhalten wiederherzustellen.
+
+### Aktualisierung und Entfernung
+
+```bash
+sudo apt install ./9ns_1.5.4_amd64.deb   # oder: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt remove 9ns                        # oder: sudo dnf remove 9ns
+```
+
+Aktualisierungen stoppen den Dienst vor dem Austausch des Helfers und lassen ihn zur Prüfung gestoppt. Entfernungen stoppen beide Units, entfernen den Override und lassen `/etc/9ns/` sowie `~/.config/9ns/` der Desktop-Anwendung unangetastet.
+
+### Weitere Linux-Artefakte
+
+Für Distributionen ohne passendes DEB/RPM erscheint außerdem ein AppImage (`9ns-1.5.4-x86_64.AppImage`). Machen Sie es ausführbar und starten Sie es direkt; es wird nicht bei systemd registriert. Das portable Windows-Archiv `9ns-windows-x64.zip` ist ein Build-Artefakt für den Setup-Generator und die manuelle Verteilung; für den Normalbetrieb bevorzugen Sie den nativen Installer.
+
+## Windows-Installer
+
+Es erscheinen zwei native Pakete: `9NS-Setup-1.5.4.exe` (der unten beschriebene Assistent und Kommandozeilen-Installer) und `9NS-Setup-1.5.4.msi` (ein MSI-Wrapper für Enterprise-Bereitstellung). Das MSI stellt die Eigenschaften `INSTALLSERVICE` und `INSTALLDRIVER` bereit und folgt denselben Komponentenstandards wie die EXE. Bevorzugen Sie die EXE für interaktive Installationen und das MSI, wenn Ihre Bereitstellungswerkzeuge MSI erfordern.
 
 ## Voraussetzungen
 
-- Windows 10 oder 11 (x64).
+- Windows 10 oder 11, 64-Bit-x64.
 - Administratorrechte. Das Programm fordert die Erhöhung der Rechte an.
 - Der optionale DNS-Schutztreiber muss die Windows-Signaturanforderungen erfüllen. Aktivieren Sie Testsignaturen nur, wenn Sie die Sicherheitsrisiken verstehen und akzeptieren.
 
-Das Programm prüft Windows und x64, das mitgelieferte `tar.exe`, Ziel, Berechtigungen, freien Speicherplatz sowie laufende 9NS-Prozesse und Dienste.
+Das Programm prüft Windows und x64, das mitgelieferte `tar.exe`, Ziel und Berechtigungen, freien Speicherplatz sowie laufende 9NS-Prozesse und Dienste.
 
 ## Installation
 
@@ -20,9 +77,9 @@ Das Programm prüft Windows und x64, das mitgelieferte `tar.exe`, Ziel, Berechti
 2. Wählen Sie **Typical** für die Vorgaben oder **Custom** für Zielordner und Komponenten.
 3. Prüfen Sie Ihre Auswahl und warten Sie auf den Abschluss. 9NS startet nur, wenn Sie bei aktivierter Startoption auf **Finish** klicken.
 
-Der Assistent beim ersten Start der App ist vom Installationsprogramm getrennt. Beim Abschließen speichert er die Konfiguration. Danach entscheiden Sie, ob die DNS-Engine gestartet werden soll. Ein Abbruch lässt die Konfigurationsdatei unverändert. Vor dem Ersetzen einer älteren Konfiguration ohne Abschlussmarkierung fragt die App nach.
-
 Bei Neuinstallationen sind Verknüpfungen auf dem Desktop und im Startmenü vorausgewählt. Dienst und Treiber sind optional. Der Treiber erfordert eine kompatible signierte Version oder einen entsprechend eingerichteten Testrechner.
+
+Der Assistent beim ersten Start der App ist vom Installationsprogramm getrennt. Beim Abschließen speichert er die Konfiguration. Danach entscheiden Sie, ob die DNS-Engine gestartet werden soll. Ein Abbruch lässt die Konfigurationsdatei unverändert. Vor dem Ersetzen einer älteren Konfiguration ohne Abschlussmarkierung fragt die App nach.
 
 ### Bestehende Installation aktualisieren
 

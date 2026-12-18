@@ -2,7 +2,7 @@
 
 [English](features.md) · [العربية](features.ar.md) · [Deutsch](features.de.md) · [Español](features.es.md) · [فارسی](features.fa.md) · **Français** · [हिन्दी](features.hi.md) · [Հայերեն](features.hy.md) · [日本語](features.ja.md) · [한국어](features.ko.md) · [Bahasa Melayu](features.ms.md) · [Русский](features.ru.md) · [Türkçe](features.tr.md) · [简体中文](features.zh_CN.md)
 
-9NS est un client DNS système, un proxy et un moteur de routage pour Windows. Il écoute le trafic DNS système sur le port local 53 et achemine les requêtes via des amonts, des pools, des règles et des intégrations de sécurité facultatives. Cette page décrit les principales capacités de l’application ; voir [README.md](../../README.md) pour la présentation du projet et [install.md](../install/install.md) pour l’installation, la réparation et la désinstallation.
+9NS est un client DNS système, un proxy et un moteur de routage pour Windows et Linux. Il écoute le trafic DNS système sur le port local 53 et achemine les requêtes via des amonts, des pools, des règles et des intégrations de sécurité facultatives. Cette page décrit les principales capacités de l’application ; voir [README.md](../../README.md) pour la présentation du projet et [install.md](../install/install.fr.md) pour l’installation, la réparation et la désinstallation.
 
 ## Protocoles DNS et stamps de résolveur
 
@@ -10,7 +10,8 @@
 
 - **DNS simple :** UDP et TCP classiques sur le port 53, avec repli et contrôle des délais d’attente.
 - **DNS over HTTPS (DoH) :** DNS chiffré sur HTTP/2. Des IP d’amorçage configurables évitent de dépendre de l’amorçage DNS lorsqu’on joint un résolveur par nom d’hôte.
-- **DNS over TLS (DoT) :** TLS sur le port TCP 853, avec l’indication de nom de serveur (SNI) et la vérification via le magasin de certificats racine de Windows.
+- **DNS over HTTPS 3 (DoH3) :** DoH sur HTTP/3. Le type `doh3` est validé et enregistré, mais signale « not implemented in this build » jusqu’à la livraison d’un client HTTP/3 ; utilisez `doh` ou `doq` en attendant.
+- **DNS over TLS (DoT) :** TLS sur le port TCP 853, avec l’indication de nom de serveur (SNI) et la vérification via le magasin de confiance de la plateforme.
 - **DNSCrypt v2 :** DNS chiffré et authentifié avec DNSCrypt v2.
 - **DNSCrypt anonymisé :** Routage DNSCrypt à deux sauts via des relais. Les stamps DNS utilisent l’identifiant de protocole `0x81`.
 - **Oblivious DoH (ODoH) :** Requêtes chiffrées en HPKE envoyées via des relais ODoH, de sorte que la cible et le relais se partagent la connaissance du client et de la requête. Les stamps utilisent l’identifiant `0x85` ; le fonctionnement direct vers la cible est aussi pris en charge lorsqu’il est configuré.
@@ -27,15 +28,24 @@ Configurez des serveurs amont individuels, regroupez-les en pools et choisissez 
 - **Tourniquet :** Répartir les requêtes uniformément entre les membres sains.
 - **Aléatoire :** Choisir au hasard parmi les membres actifs du pool.
 
-L’interface Serveurs et pools (Servers & Pools) prend en charge les tests d’amont intégrés et la gestion des pools.
+Les onglets **Serveurs DNS** et **Pools** prennent en charge les tests d’amont intégrés et la gestion des pools. Les deux tableaux partagent une colonne de cases à cocher avec un en-tête de sélection globale à trois états, un tri typé et des colonnes redimensionables dont les largeurs et l’ordre sont conservés. La sélection est liée à des identifiants métier stables et survit donc au tri et aux reconstructions. La **Suppression** groupée (avec confirmation, liste d’omission consciente des dépendances et rapport de résultat) est disponible dans les deux tableaux. Le **Test** groupé est disponible dans le tableau des serveurs DNS (progression par ligne, sélection conservée et résumé nommant chaque échec). Les tests manuels ici, dans l’éditeur de serveurs et dans le navigateur de résolveurs publics envoient une requête A pour le **Nom d’hôte de test**. Réglez-le dans **Paramètres → DNS → Validation et diagnostics** (`test_hostname` ; `example.com` par défaut). Utilisez un nom DNS public sans point final. Les **Vérifications simultanées de serveurs** (`concurrent_server_checks`) limitent le nombre de vérifications du navigateur exécutées en parallèle : 10 par défaut, configurable de 1 à 64. Les vérifications supplémentaires sont mises en file d’attente plutôt qu’ignorées. Enregistrez les paramètres avant le test. Les vérifications automatiques du pool **Le plus rapide** utilisent toujours `example.com` et ignorent la limite de concurrence manuelle.
 
-Les tests manuels envoient une requête A pour `test_hostname` (`example.com` par défaut). Utilisez un nom public sans point final. Dans le navigateur de résolveurs publics, `concurrent_server_checks` limite le nombre de tests simultanés (10 par défaut, de 1 à 64) ; les autres sont mis en attente. Enregistrez les paramètres DNS avant le test. Ces réglages ne modifient pas les tests automatiques de la stratégie « Le plus rapide ».
+### Options EDNS par amont
+
+Chaque serveur DNS peut porter ses propres paramètres EDNS (clé JSON `edns`) :
+
+- **Activer les options EDNS** (`enabled`) — active le bloc pour cet amont.
+- **Taille de charge UDP** (`payload_size`) — 512–4096, par défaut 1232.
+- **Sous-réseau client (ECS)** (`client_subnet`) — avec longueur de préfixe IPv4 0–32 (par défaut 24) et IPv6 0–128 (par défaut 56).
+- **NSID** (`nsid`) — demande l’option d’identité du serveur.
+- **Cookies** (`cookies`) — active les cookies DNS.
+- **Options personnalisées** (`options`) — une liste d’entrées `{ "code": 1–65535, "hex": "..." }`.
+
+La validation rejette les tailles de charge hors de 512–4096, les longueurs de préfixe hors de leurs plages, les codes d’option hors de 1–65535, les codes en double et les codes personnalisés qui entrent en collision avec les bascules dédiées NSID (3), ECS (8) ou cookie (10). La taille de charge EDNS et les options participent à la clé du cache de réponses.
 
 ## Règles, fichiers hosts et filtrage
 
 Le moteur de règles évalue les règles dans l’ordre et applique la première règle correspondante. Les motifs prennent en charge les jokers comme `*.example.com`, `*` et `ad*.domain.org` ; dans l’éditeur de règles, séparez les noms d’hôte par des points-virgules ou des retours à la ligne.
-
-L’assistant de premier lancement ajoute une règle par défaut modifiable. Au départ, elle correspond à `*` et utilise le serveur ou le groupe par défaut. L’interface ne permet ni de la déplacer ni de la supprimer ; les nouvelles règles sont insérées au-dessus.
 
 Les règles peuvent être limitées par type de requête DNS (par exemple A, AAAA, PTR ou ANY). Le proxy de bouclage ne prend pas en charge les règles liées à une interface réseau. Actions :
 
@@ -45,6 +55,8 @@ Les règles peuvent être limitées par type de requête DNS (par exemple A, AAA
 - **Local :** Renvoyer une adresse IPv4 ou IPv6 statique configurée.
 
 Les fichiers au format hosts et les listes de blocage peuvent être importés dans le flux de travail des règles.
+
+La fin de l’assistant de premier lancement crée une règle **Par défaut** en bas de liste. Elle correspond d’abord à `*` et utilise le serveur ou le pool par défaut global. Vous pouvez modifier la règle et choisir une cible explicite, mais ni la supprimer ni la déplacer dans l’interface des règles. Les nouvelles règles, y compris celles créées depuis le journal des requêtes, sont insérées au-dessus. En JSON, l’assistant enregistre `"First start wizard": true` et marque la dernière règle avec `"is_default_rule": true`. Si une configuration terminée ne contient pas de règle marquée, 9NS en ajoute une lors du chargement du fichier.
 
 ## Validation DNSSEC
 
@@ -56,15 +68,34 @@ Pour les réponses amont sécurisées prises en charge, 9NS valide le bit Authen
 
 Une surveillance de récupération après plantage isolée surveille le proxy principal et peut restaurer les paramètres DNS d’origine des adaptateurs après une fin inattendue. L’application fournit aussi une commande explicite de restauration DNS : `9ns.exe --restore-dns`.
 
+## Options de stratégie DNS
+
+**Paramètres → DNS → Protection DNS** contient quatre paramètres facultatifs (tous par défaut à `false`). Le premier est un comportement de cache ; les trois autres sont des options de stratégie réservées à Windows :
+
+- **Vider le cache DNS lors de l’enregistrement de la configuration** (`clear_dns_cache_on_change`) — vide le cache de réponses du résolveur de bureau en cours d’exécution et tente de vider le cache du client DNS Windows après l’enregistrement, l’import ou le rechargement d’une configuration modifiée.
+- **Intercepter les paquets DNS injectés par des filtres tiers** (`intercept_injected_dns`) — force le port UDP 53 via 9NS pour que les filtres ne puissent pas injecter de DNS vers des résolveurs distants. Appliqué par le pilote de garde DNS noyau facultatif NineNsFlt.
+- **Bloquer le DNS en clair par TCP depuis le résolveur système** (`block_system_dns_tcp`) — bloque le port TCP 53 vers les destinations hors bouclage (le bouclage est exclu pour que 9NS continue de fonctionner). Également appliqué par le pilote NineNsFlt.
+- **Détecter les portails captifs et contourner le DNS local** (`captive_portal_and_local_bypass`) — les noms locaux et, pendant la connexion au portail, les autres requêtes DNS sont envoyés au serveur DNS de l’adaptateur actif (non chiffré) pendant cinq minutes maximum par session de portail, sans toucher aux amonts configurés ni au cache de réponses.
+
 ## Interface et diagnostics
 
-L’application propose ces vues principales via la barre latérale (`Ctrl+1`–`Ctrl+5`) :
+La navigation principale est une barre latérale repliable avec trois destinations : **Journaux**, **DNS** et **Paramètres**. Le basculement alterne entre icône+titre et icônes seules et est mémorisé entre les sessions. Chaque destination regroupe le travail associé derrière des onglets de formulaire. Les raccourcis clavier vont directement à un onglet (`Ctrl+1`–`Ctrl+6`) :
 
-- **Journal des requêtes (Query Log) :** Historique borné des requêtes avec recherche de domaine (`Ctrl+F`), filtrage par statut, tri numérique de la latence et actions par clic droit pour bloquer, contourner ou inspecter. L’affichage du journal et son filtre de statut par défaut se règlent dans **Paramètres → Général → Journal des requêtes**.
-- **Serveurs et pools (Servers & Pools) :** Serveurs amont, pools, cible par défaut et tests de latence intégrés. Rechercher les membres du pool par nom ou protocole et sélectionner ou désélectionner tous les membres d’un coup. Sélection par cases à cocher avec en-tête de sélection globale à trois états, suppression et test groupés avec résultat par ligne, et options EDNS/HTTP/3 par serveur.
-- **Règles (Rules) :** Règles de routage et de blocage par première correspondance, avec réorganisation au clavier.
-- **Paramètres (Settings) :** Options d’écoute et de cache, sécurité, fonctionnement en arrière-plan, journalisation et paramètres facultatifs du proxy de transfert local.
-- **Journal (Log) :** Rechercher avec Ctrl+F dans les 5 000 derniers messages de diagnostic, filtrer par niveau et copier les entrées correspondantes. Faire défiler vers le haut met en pause le défilement automatique ; **Dernier** le reprend. **Effacer le journal** ne vide que l’historique en mémoire.
+| Raccourci | Destination | Onglet |
+| --- | --- | --- |
+| `Ctrl+1` | Journaux | Journal des requêtes |
+| `Ctrl+2` | DNS | Serveurs DNS |
+| `Ctrl+3` | DNS | Pools |
+| `Ctrl+4` | DNS | Règles |
+| `Ctrl+5` | Paramètres | (onglet Paramètres actuel) |
+| `Ctrl+6` | Journaux | Journal système |
+
+- **Journaux → Journal des requêtes :** Historique borné des requêtes avec recherche de domaine (`Ctrl+F`), filtrage par statut, tri numérique de la latence et actions par clic droit pour bloquer, contourner ou inspecter. L’affichage du journal et son filtre de statut par défaut se règlent dans **Paramètres → Général → Journal des requêtes**.
+- **Journaux → Journal système :** Rechercher avec Ctrl+F dans les 5 000 derniers messages de diagnostic, filtrer par niveau et copier les entrées correspondantes. Faire défiler vers le haut met en pause le défilement automatique ; **Dernier** le reprend. **Effacer le journal** ne vide que l’historique en mémoire.
+- **DNS → Serveurs DNS :** Résolveurs amont, cible par défaut et tests de latence intégrés. Sélection par cases à cocher avec en-tête de sélection globale à trois états, suppression groupée (les deux tableaux) et test groupé (serveurs) avec résultat par ligne, et options EDNS et DoH3 par serveur. **Résolveurs publics** ouvre le navigateur pour la recherche, la mesure et l’import.
+- **DNS → Pools :** Groupes de serveurs DNS avec stratégies de basculement, le plus rapide, tourniquet ou aléatoire. Rechercher les membres du pool par nom ou protocole et sélectionner ou désélectionner tous les membres d’un coup.
+- **DNS → Règles :** Règles de routage et de blocage par première correspondance, avec réorganisation au clavier.
+- **Paramètres :** Quatre onglets — *Général* (langue, fonctionnement en arrière-plan, journalisation, affichage du journal des requêtes), *DNS* (regroupé en *Écoute et cache*, *Intégration système*, *Protection DNS* et *Validation et diagnostics*), *Proxies* (transfert local entrant et proxy DNS sortant) et *Service Windows*.
 
 La barre d’état affiche les totaux de requêtes en direct, les requêtes bloquées, les requêtes par seconde et le taux de succès du cache.
 
@@ -94,7 +125,16 @@ Les échecs de lecture et d’analyse utilisent des valeurs `ListErrorCode` stab
 9ns.exe --service
 ```
 
-La désactivation du démarrage automatique fait passer le service en Manuel ; elle n’arrête pas un service déjà en cours d’exécution et n’empêche pas un démarrage explicite ultérieur. Les commandes de démarrage et d’arrêt attendent que le gestionnaire de contrôle des services confirme l’état demandé. Pour les choix de composants d’installation et le comportement de mise à niveau du service, voir [install.md](../install/install.md).
+La désactivation du démarrage automatique fait passer le service en Manuel ; elle n’arrête pas un service déjà en cours d’exécution et n’empêche pas un démarrage explicite ultérieur. Les commandes de démarrage et d’arrêt attendent que le gestionnaire de contrôle des services confirme l’état demandé. Pour les choix de composants d’installation et le comportement de mise à niveau du service, voir [install.md](../install/install.fr.md).
+
+## Démon résolveur Linux et unités systemd
+
+Sous Linux, le paquet inclut un résolveur sans interface (`9nsd`) et deux unités systemd. L’installation du paquet n’active ni ne démarre rien.
+
+- **`9ns.service`** exécute `9nsd` en tant qu’utilisateur dynamique non privilégié avec `CAP_NET_BIND_SERVICE` et lit `/etc/9ns/config.json` via un identifiant systemd. Validez un profil avec `9nsd --check /etc/9ns/config.json`.
+- **`9ns-dns.service`** est facultatif et oriente le DNS de l’hôte vers le résolveur en écrivant `/etc/9ns/dns-override.conf`. Il refuse de toucher tout fichier qu’il n’a pas créé ; arrêtez-le pour restaurer le comportement précédent du résolveur.
+
+L’application de bureau écrit sa propre configuration d’aperçu dans `~/.config/9ns/config.json` et écoute sur le port 1053, sans jamais entrer en conflit avec le service. Seul `system_dns: true` dans le profil du service demande le routage système.
 
 ## Pilote de garde DNS noyau facultatif
 
@@ -108,7 +148,7 @@ Le proxy de transfert local facultatif accepte **SOCKS5**, **SOCKS4/4a** et **HT
 
 Utilisez la résolution de nom d’hôte distante SOCKS5 (souvent appelée `socks5h`) ou SOCKS4a pour faire passer les noms d’hôte par 9NS plutôt que par le client. Ces résolutions suivent les règles DNS normales, le cache, les pools et le pipeline DNSSEC, et apparaissent dans le journal des requêtes. Les règles de blocage refusent les connexions ; les règles locales utilisent l’adresse statique configurée. Une règle de contournement ne contourne pas la résolution DNS pour les cibles de transfert, et les adresses numériques ne peuvent pas récupérer un nom d’hôte déjà résolu par le client.
 
-L’authentification facultative par nom d’utilisateur/mot de passe prend en charge SOCKS5 et HTTP Basic ; les deux identifiants doivent être configurés ensemble. SOCKS4/4a est refusé lorsque l’authentification est activée. Les identifiants sont stockés dans le fichier de configuration protégé mais ne sont pas chiffrés séparément. Le proxy ne prend en charge que TCP CONNECT – pas SOCKS BIND, UDP ASSOCIATE ni le transfert HTTP ordinaire. Les connexions sont plafonnées à 128 avec un délai d’inactivité de relais de 120 secondes.
+L’authentification facultative par nom d’utilisateur/mot de passe prend en charge SOCKS5 et HTTP Basic ; les deux identifiants doivent être configurés ensemble. SOCKS4/4a est refusé lorsque l’authentification est activée. Les identifiants sont stockés dans le fichier de configuration protégé mais ne sont pas chiffrés séparément. Le proxy prend en charge les tunnels TCP CONNECT et, lorsque l’option **Transférer aussi les requêtes HTTP en clair** est activée (par défaut, `allow_plain_http`), le transfert HTTP en clair sous forme absolue. Il ne prend pas en charge SOCKS BIND ni UDP ASSOCIATE. Les connexions sont plafonnées à 128 avec un délai d’inactivité de relais de 120 secondes.
 
 ## Proxy d’amont DNS sortant
 
@@ -118,4 +158,4 @@ Le port `0` sélectionne `1080` pour SOCKS5 ou `8080` pour HTTP. DoH et ODoH uti
 
 ## Configuration
 
-La configuration est stockée dans `%ProgramData%\9NS\config.json`. Les blocs facultatifs `forward_proxy` et `upstream_proxy` sont désactivés par défaut ; les omettre préserve le comportement DNS seul. Voir [`src/config/config.example.json`](../../src/config/config.example.json) pour un exemple complet.
+Sous Windows, la configuration est stockée dans `%ProgramData%\9NS\config.json`. Sous Linux, le profil du service se trouve dans `/etc/9ns/config.json` et l’aperçu de bureau dans `~/.config/9ns/config.json`. Les blocs facultatifs `forward_proxy` et `upstream_proxy` sont désactivés par défaut ; les omettre préserve le comportement DNS seul. Voir [`src/config/config.example.json`](../../src/config/config.example.json) pour un exemple complet.

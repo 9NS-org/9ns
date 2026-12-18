@@ -16,8 +16,9 @@ cd 9ns
 
 ## Development setup
 
-The app is a Qt6 Windows desktop application built with the MSYS2 UCRT64
-toolchain. Install the toolchain packages in an MSYS2 UCRT64 shell:
+The app is a Qt6 desktop application for Windows and Linux. The Windows
+build uses the MSYS2 UCRT64 toolchain. Install the toolchain packages in an
+MSYS2 UCRT64 shell:
 
 ```bash
 pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-svg,qt6-tools,qt6-declarative,openssl,libsodium,nlohmann-json} python
@@ -126,7 +127,8 @@ can be set to customize the build and test environment.
 
 An opt-in test suite covers configuration parsing/validation, draft and
 persistence semantics, query-log model behavior, background resolver jobs and
-native Qt page interactions. Additional offline regressions cover DoQ stream
+native Qt page interactions (including `SelectableTable`, `ServerDialog`, and
+shared dialog helpers). Additional offline regressions cover DoQ stream
 framing with fake I/O, hosts/domain blocklists, public-resolver imports and
 cache failure handling, and restriction-preserving rule editing. They do not
 establish live protocol interoperability or validate the deferred DNSSEC,
@@ -249,15 +251,17 @@ Kernel driver (requires the WDK):
 src\driver\build.cmd
 ```
 
-Full packaging (portable zip and setup installer, includes the driver):
+Full packaging (portable zip, MSI, and setup installer; includes the driver):
 
 ```bash
 python scripts/package_windows.py
 python scripts/create_setup.py
+python scripts/create_msi.py
 ```
 
-Continuous integration runs the same steps on every push to `master`; tag
-releases with `v*` to publish a GitHub Release.
+Linux packages (`rpm`, `deb`, AppImage) are built with CPack and
+`scripts/create-appimage.sh`. Continuous integration runs the same steps on
+every push to `master`; tag releases with `v*` to publish a GitHub Release.
 
 ## Code style
 
@@ -280,7 +284,7 @@ Please match the surrounding code:
 - Keep pull requests focused: one feature or fix per PR.
 - Describe what changed and why, and how you tested it (including the live
   suite results for protocol work).
-- Update `README.md` or `AGENTS.md` when behavior, config schema, or the
+- Update `README.md` and the docs under `docs/` when behavior, config schema, or the
   build process changes.
 
 ## Reporting bugs

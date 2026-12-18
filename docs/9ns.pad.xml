@@ -40,16 +40,16 @@
 
 9NS supports DNS over HTTPS (DoH), DNS over TLS (DoT), DNS over QUIC (DoQ), DNSCrypt, Oblivious DoH (ODoH), and standard DNS. Resolver pools can use failover, fastest-server, round-robin, or random selection strategies.
 
-The application provides flexible domain routing and blocking rules based on domain patterns, query types, and network interfaces. Users can import hosts-format files and blocklists. DNSSEC validation reports whether an upstream response is secure, insecure, bogus, or indeterminate.
+The application provides flexible domain routing and blocking rules based on domain patterns and query types. Users can import hosts-format files and blocklists. DNSSEC validation reports whether an upstream response is secure, insecure, bogus, or indeterminate.
 
 Privacy features include dual-stack loopback operation, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown. Optional DNS policy controls intercept DNS packets injected by third-party filters, block plain DNS over TCP from the system resolver, and detect captive portals with local-DNS bypass. The built-in query tools display live history, decoded and raw packet details, searches, filters, and latency information.
 
 A resolver browser can search public resolvers and relays, benchmark latency, sort and filter entries, and import resolver lists in Markdown, CSV, or TXT format. Optional integrations include a Windows background service, a kernel DNS guard driver, a Linux systemd resolver daemon, and a loopback-only SOCKS or HTTP CONNECT forwarding proxy.
 
 9NS is free and open-source software distributed under the GNU Affero General Public License v3.0 (AGPL-3.0).]]></Long_Desc>
-        <Feature_List><![CDATA[Encrypted DNS: DoH, DoT, DoQ, DNSCrypt, ODoH, and plain DNS.
-Resolver selection: failover, fastest-server, round-robin, and random strategies.
-Routing and filtering: route or block domains by pattern, query type, and network interface.
+        <Feature_List><![CDATA[Encrypted DNS: DoH, DoH3 (saved, not yet implemented), DoT, DoQ, DNSCrypt, ODoH, and plain DNS.
+Resolver selection: failover, fastest-server, round-robin, and random strategies, plus per-upstream EDNS options.
+Routing and filtering: route or block domains by pattern and query type.
 DNSSEC: validate secure upstream responses and report their security status.
 Privacy controls: dual-stack loopback, multi-homed leak mitigation, and DNS restoration watchdog.
 DNS policy: intercept third-party injected DNS, block system TCP DNS, and captive-portal local bypass.
@@ -105,6 +105,14 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-1.5.4.x86_64.rpm</Filename_Download_URL>
     <Filename_Size_Bytes>1158909</Filename_Size_Bytes>
     <Filename_SHA256>90e9bb3a62b7f210d228f6816a0fd71039a0234a08c535fd43e862c694dc31c8</Filename_SHA256>
+  </File_Info>
+
+  <!-- Also published: AppImage for distributions without a matching DEB/RPM. -->
+  <File_Info>
+    <Filename>9ns-1.5.4-x86_64.AppImage</Filename>
+    <Filename_Version>1.5.4</Filename_Version>
+    <Filename_Description>Linux x86_64 AppImage</Filename_Description>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-1.5.4-x86_64.AppImage</Filename_Download_URL>
   </File_Info>
 
 </PAD>
