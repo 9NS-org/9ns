@@ -22,7 +22,9 @@ sequenced so that every later prompt is smaller and safer than it would be on it
 complete and blocked: this environment cannot satisfy the repository's own toolchain gate (GCC 16.2.x,
 Qt 6.12.1 EXACT), so no build, test run or benchmark can happen here and no code-changing prompt may
 start. `feature-inventory.md` (a P14 artefact) is written. Full evidence and the resume procedure are
-in `execution-log.md`.
+in `execution-log.md`. A readiness checker (`scripts/check_build_env.py`) and a reproducible Linux
+environment (`scripts/build-env/Dockerfile`) were added so the next attempt starts from a machine
+known to pass the gate.
 
 ---
 

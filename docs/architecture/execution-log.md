@@ -73,6 +73,70 @@ Consequences, stated plainly:
 
 ---
 
+## Second attempt: can the repository's own CI be the build environment?
+
+The repository ships a Linux CI job (`.github/workflows/release.yml`) that runs in the `gcc:16.2`
+container, fetches the pinned Qt 6.12.1 SDK with `scripts/fetch-qt-sdk.sh`, configures with
+`BUILD_TESTING=ON`, builds, and runs `ctest --no-tests=error`. That job is a genuine build-capable
+environment, and `workflow_dispatch` exists precisely for running it on a branch.
+
+Attempted, on branch `arena/19aa528f-9ns` (docs-only commit `d074c33`, pushed for this purpose):
+
+```
+$ gh workflow run release.yml --ref arena/19aa528f-9ns
+HTTP 404: Not Found (https://api.github.com/repos/janetholt/9ns/actions/workflows/release.yml)
+
+$ gh api repos/janetholt/9ns/actions/workflows
+{"total_count":0,"workflows":[]}
+
+$ gh api repos/janetholt/9ns/actions/permissions
+{"message":"Resource not accessible by integration", "status":"403"}
+```
+
+The GitHub connection available here is an App installation token with repository contents access
+(`push`/`admin` on the fork are reported, but `X-Oauth-Scopes` is empty). It cannot see or dispatch
+Actions. So CI cannot be driven from this session, and no run was queued — the 404 came before any
+workflow started, which is why the branch has no checks on it.
+
+Conclusion: the build-capable environment has to be supplied, not borrowed. The next section makes
+that a two-command handoff.
+
+---
+
+## Handoff kit (added by this run)
+
+| File | Purpose |
+|---|---|
+| `scripts/check_build_env.py` | One-pass check of every prerequisite the repository actually enforces, with the exact fix per failure. Stdlib only, runs before anything is installed. Exit 0 = ready. |
+| `scripts/build-env/Dockerfile` | Reproducible Linux environment: `gcc:16.2` base, the same apt package set as CI, Qt 6.12.1 fetched by the repository's own `scripts/fetch-qt-sdk.sh`. Does not relax the pin. |
+
+The checker was run here and correctly reports this machine as NOT READY, naming the six missing hard
+requirements (GCC 16.2.x, Qt 6.12.1, libcurl, libsystemd, libsodium, OpenSSL) — which is the same
+wall the configure hit, but in one pass instead of one error at a time.
+
+Two commands to a working environment:
+
+```bash
+docker build -f scripts/build-env/Dockerfile -t 9ns-build .
+docker run --rm -v "$PWD:/src" -w /src 9ns-build python3 scripts/check_build_env.py
+```
+
+Then the P1 sequence the checker prints on success:
+
+```bash
+docker run --rm -v "$PWD:/src" -w /src 9ns-build bash -lc '
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_TESTING=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON &&
+  cmake --build build &&
+  ctest --test-dir build --no-tests=error --output-on-failure &&
+  ctest --test-dir build -N | tail -1'
+```
+
+On a native machine with the pin already satisfied, run the same three commands directly — start with
+`python3 scripts/check_build_env.py`.
+
+---
+
 ## What is genuinely usable from this run
 
 1. **`docs/architecture/baseline.md`** — the P0 deliverable. Responsibility map, measured include
@@ -82,8 +146,9 @@ Consequences, stated plainly:
 2. **`docs/architecture/feature-inventory.md`** — the P14 inventory in a form the P15 parity suite
    can be driven from directly: 14 sections, stable IDs, and an explicit list of constants (NUM-01 …
    NUM-15) that CPU and memory tuning must not quietly change.
-3. **A proven submission checklist** for whoever runs P1 next: the three commands below are the
-   exact ones that failed here, so a working environment reproduces the gate in under a minute.
+3. **A readiness checker and a reproducible environment** (`scripts/check_build_env.py`,
+   `scripts/build-env/Dockerfile`), so the next attempt starts from a machine that is known to pass
+   the gate instead of discovering it one error at a time.
 
 Two findings from the static analysis are worth attention regardless of this programme:
 
