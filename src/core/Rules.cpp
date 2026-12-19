@@ -5,6 +5,7 @@
 #include <cctype>
 #include <fstream>
 #include <sstream>
+#include <string_view>
 #include <utility>
 
 namespace {
@@ -24,11 +25,6 @@ std::string normalize(std::string text) {
         c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     }
     return text;
-}
-
-bool endsWith(const std::string& text, const std::string& suffix) {
-    return text.size() >= suffix.size() &&
-           text.compare(text.size() - suffix.size(), suffix.size(), suffix) == 0;
 }
 
 std::string typeToString(uint16_t qtype) {
@@ -106,13 +102,18 @@ bool Rules::matchPattern(const std::string& text, const std::string& pattern) {
         return true;
     }
     if (pattern.size() > 2 && pattern[0] == '*' && pattern[1] == '.') {
-        // "*.example.com" matches "sub.example.com" AND "example.com"
-        const std::string root = pattern.substr(2);
-        if (text == root) {
+        // "*.example.com" matches "sub.example.com" AND "example.com".
+        // Views, not substr(): this runs once per wildcard rule per query, and the two
+        // temporaries used to cost two heap allocations per rule.
+        const std::string_view name(text);
+        const std::string_view pat(pattern);
+        const std::string_view root = pat.substr(2);
+        if (name == root) {
             return true;
         }
-        const std::string suffix = pattern.substr(1);
-        return text.size() > suffix.size() && endsWith(text, suffix);
+        const std::string_view suffix = pat.substr(1);
+        return name.size() > suffix.size() &&
+               name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0;
     }
 
     // Standard glob matching (* and ?)

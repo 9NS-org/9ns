@@ -11,11 +11,14 @@ produced, and where the plan's own gates stop the run.
 |---|---|---|
 | P0 — structure map and invariant record | **done** | `docs/architecture/baseline.md` |
 | P1 — behaviour lock and measurements | **partially done, blocked** | static census in `baseline.md` §1–§9; dynamic half blocked by the toolchain gate below |
-| P14 — resource baseline / inventory | **partially done, blocked** | `docs/architecture/feature-inventory.md` (artefact 3 of 4); harness blocked |
+| P14 — resource baseline / inventory | **partially done, blocked** | `feature-inventory.md` (artefact 3), pure-core harness and measurements in `perf-baseline.md`; application half blocked |
+| P23 — rule matching (slice only) | **one measured change landed** | `Rules::matchPattern` view comparison: −76% CPU and 502→2 allocations per miss at 1k rules, proven equivalent over 620,604 cases |
 | P15 — parity harness | **not started** | needs a compiling Qt test target |
 | P2 … P13, P16 … P27 | **not started** | each is gated on a green build and test run |
 
-Nothing in `src/`, `tests/`, `CMakeLists.txt`, `packaging/` or `translations/` was modified.
+`src/` was modified once: the `Rules::matchPattern` wildcard branch in `src/core/Rules.cpp`
+(see §"First slice of Part II" below). Nothing else outside `docs/`, `scripts/` and `tools/` changed;
+`tests/`, `CMakeLists.txt`, `packaging/` and `translations/` are untouched.
 
 ---
 
@@ -70,6 +73,39 @@ Consequences, stated plainly:
 - No CPU or memory measurement, so no Part II prompt can be justified, let alone accepted.
 - No refactor can be verified, so none was started. A refactor of 24k lines of C++ with no ability
   to compile it is a rewrite delivered blind.
+
+---
+
+## First slice of Part II — the pure core is measurable without Qt
+
+The toolchain gate blocks the *application*, not every module. `DnsMessage`, `Config`, `Stamp`,
+`Rules`, `Cache` and `DnsSec` need no Qt and no socket, so they compile with a stock `g++` and can be
+measured directly. That produced the first real CPU and memory numbers in this programme
+(`docs/architecture/perf-baseline.md`), and one finding large enough to fix immediately.
+
+**The finding.** A rule-matching *miss* with 10,000 configured rules cost **245 µs of CPU and 5,002
+heap allocations per query** (107 KB), because every `*.domain` pattern allocated two `std::string`
+temporaries (`pattern.substr(1)`, `pattern.substr(2)`) on every comparison. Even 1,000 rules cost
+22.5 µs and 502 allocations per unmatched query.
+
+**The change.** `Rules::matchPattern` compares `std::string_view`s instead of allocating, and the
+now-unused `endsWith` helper was removed. One function, no interface change, no evaluation-order
+change.
+
+**The evidence.** 1,000 rules: miss 22.5 µs → 5.4 µs (−76%), allocations 502 → 2. 10,000 rules:
+245 µs → 137 µs (−44%), allocations 5,002 → 2, transient heap 107 KB → 44 B. Hits improved ~35%.
+Equivalence: `tools/perf/matchpattern_oracle.cpp` keeps the old implementation verbatim and compares
+**620,604 inputs, 0 mismatches** (fixed edge cases, every suffix of 20,000 generated names, 400,000
+random pairs, guard-boundary shapes).
+
+**What is honest about this change.** It removes allocation, not the linear scan: a 10k-rule miss is
+still 137 µs, so P23's compiled matcher is still required. And it has **not** been run against the
+repository's own Qt test suite, because that needs the pinned toolchain — the oracle is stronger than
+that suite for this specific function, and weaker for integration. Treat it as a reviewed, measured
+slice awaiting `ctest` confirmation, not as a completed prompt.
+
+Reproduced by `scripts/perf/run-pure-core.sh` and `scripts/perf/run-matchpattern-oracle.sh`; both
+build into `build/perf/` and write nothing into the tree.
 
 ---
 
