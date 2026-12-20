@@ -6,7 +6,7 @@
 #include <utility>
 #include <vector>
 
-#include "../core/ProtectedDirectory.h"
+#include "core/config/ProtectedDirectory.h"
 
 namespace setup {
 

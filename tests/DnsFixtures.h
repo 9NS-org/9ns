@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-#include "core/DnsMessage.h"
+#include "core/wire/DnsMessage.h"
 
 namespace testdns {
 

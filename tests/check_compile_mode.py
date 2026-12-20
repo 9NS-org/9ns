@@ -40,10 +40,10 @@ compiled = Counter(
     (Path(row["directory"]) / row["file"]).resolve() for row in entries
 )
 single_owner = (
-    "src/core/ProxyProtocol.cpp",
-    "src/core/DnsMessage.cpp",
-    "src/core/Config.cpp",
-    "src/transports/Stamp.cpp",
+    "src/core/net/ProxyProtocol.cpp",
+    "src/core/wire/DnsMessage.cpp",
+    "src/core/config/Config.cpp",
+    "src/core/config/Stamp.cpp",
 )
 for relative in single_owner:
     count = compiled[(root / relative).resolve()]

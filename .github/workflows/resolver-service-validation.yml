@@ -42,9 +42,9 @@ jobs:
             mingw-w64-ucrt-x86_64-nlohmann-json
             python
 
-      - name: Validate translation catalogs against extracted Qt messages
+      - name: Repository check (version, script syntax, translation baseline)
         shell: msys2 {0}
-        run: python scripts/validate_translations.py
+        run: python scripts/repo_check.py
 
       - name: Configure
         shell: msys2 {0}

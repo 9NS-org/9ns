@@ -1,11 +1,11 @@
 // Linux desktop entry point
-#include "ui/MainWindow.h"
+#include "ui/shell/MainWindow.h"
 
-#include "core/Engine.h"
-#include "core/Logger.h"
+#include "core/resolver/Engine.h"
+#include "core/shared/Logger.h"
 #include "linux/Profile.h"
-#include "ui/Localization.h"
-#include "ui/Theme.h"
+#include "ui/theme/Localization.h"
+#include "ui/theme/Theme.h"
 
 #include <QApplication>
 #include <QDir>

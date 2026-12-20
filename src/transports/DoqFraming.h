@@ -2,7 +2,7 @@
 
 #include <utility>
 
-#include "core/DnsMessage.h"
+#include "core/wire/DnsMessage.h"
 
 namespace doq {
 

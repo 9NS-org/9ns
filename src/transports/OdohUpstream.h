@@ -10,7 +10,7 @@
 #include <openssl/evp.h>
 #include <openssl/hpke.h>
 
-#include "transports/Upstream.h"
+#include "core/net/Upstream.h"
 
 // Immutable ODoH key configuration. A refresh builds a whole new snapshot and
 // swaps it in; an exchange keeps exactly one snapshot for its entire HPKE

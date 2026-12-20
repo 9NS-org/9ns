@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <wincrypt.h>
 #else
-#include "transports/LinuxTrust.h"
+#include "core/net/LinuxTrust.h"
 #endif
 
 #include "transports/DotUpstream.h"
@@ -17,10 +17,10 @@
 #include <stdexcept>
 #include <utility>
 
-#include "core/DnsMessage.h"
-#include "core/Net.h"
+#include "core/wire/DnsMessage.h"
+#include "core/net/Net.h"
 
-#include "transports/ProxyTunnel.h"
+#include "core/net/ProxyTunnel.h"
 
 namespace {
 

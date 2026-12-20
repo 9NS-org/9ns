@@ -1,5 +1,7 @@
 #include "ui/pages/QueryLogPage.h"
 
+#include "ui/dialogs/QueryDetailsDialog.h"
+
 #include <QAbstractItemModel>
 #include <QApplication>
 #include <QClipboard>
@@ -16,10 +18,10 @@
 #include <QTableView>
 #include <QVBoxLayout>
 
-#include "ui/QueryLogFilterProxyModel.h"
-#include "ui/QueryLogModel.h"
-#include "ui/QueryLogSettings.h"
-#include "ui/Theme.h"
+#include "ui/models/QueryLogFilterProxyModel.h"
+#include "ui/models/QueryLogModel.h"
+#include "ui/models/QueryLogSettings.h"
+#include "ui/theme/Theme.h"
 
 QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
     auto* root = new QVBoxLayout(this);
@@ -194,6 +196,11 @@ int QueryLogPage::selectedSourceRow() const {
 void QueryLogPage::setEmptyHint(const QString& hint) {
     emptyHint_ = hint;
     updateEmptyState();
+}
+
+void QueryLogPage::runInspectDialog(const ResolveEvent& event) {
+    QueryDetailsDialog dlg(event, this);
+    dlg.exec();
 }
 
 void QueryLogPage::setLogDisplayEnabled(bool enabled) {

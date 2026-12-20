@@ -13,7 +13,7 @@
 #include <QTextBlock>
 #include <QVBoxLayout>
 
-#include "ui/Theme.h"
+#include "ui/theme/Theme.h"
 
 namespace {
 constexpr int historyLimit = 5000;

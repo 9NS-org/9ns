@@ -2,7 +2,7 @@
 
 #include <QByteArray>
 
-#include "core/Config.h"
+#include "core/config/Config.h"
 #include "web/PublicResolversLoader.h"
 
 namespace publicResolverFixtures {

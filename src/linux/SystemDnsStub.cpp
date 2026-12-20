@@ -1,7 +1,7 @@
 // Linux SystemDns stub
 #ifndef _WIN32
 
-#include "core/SystemDns.h"
+#include "core/platform/SystemDns.h"
 #include <utility>
 
 SystemDns::SystemDns(std::filesystem::path backupPath, Logger& logger)

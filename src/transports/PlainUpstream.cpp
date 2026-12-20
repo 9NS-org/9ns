@@ -1,13 +1,13 @@
-#include "core/Net.h"
+#include "core/net/Net.h"
 
 #include <cstdlib>
 #include <string>
 #include <utility>
 #include <vector>
 
-#include "core/DnsMessage.h"
+#include "core/wire/DnsMessage.h"
 #include "transports/PlainUpstream.h"
-#include "transports/ProxyTunnel.h"
+#include "core/net/ProxyTunnel.h"
 
 namespace {
 

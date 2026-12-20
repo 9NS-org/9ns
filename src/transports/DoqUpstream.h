@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-#include "transports/Upstream.h"
+#include "core/net/Upstream.h"
 
 // DNS over QUIC (RFC 9250). One bidirectional QUIC stream per query with two-byte
 // length-prefixed DNS messages, like DoT but over QUIC with ALPN "doq".

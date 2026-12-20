@@ -2,7 +2,7 @@
 
 #include <QWidget>
 
-#include "core/Resolver.h"
+#include "core/resolver/Resolver.h"
 
 class QAbstractItemModel;
 class QComboBox;
@@ -25,6 +25,7 @@ public:
     // The model must outlive the page. `proxy` is the filtering/sorting proxy
     // the page drives; MainWindow routes inspection through it.
     void setModels(QAbstractItemModel* source, QSortFilterProxyModel* proxy);
+    void runInspectDialog(const ResolveEvent& event);
     void focusSearch();
     void setEmptyHint(const QString& hint);
 

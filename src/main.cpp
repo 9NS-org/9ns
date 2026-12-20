@@ -14,15 +14,15 @@
 #include <filesystem>
 #include <string>
 
-#include "core/Engine.h"
-#include "core/Logger.h"
-#include "ui/MainWindow.h"
-#include "ui/Theme.h"
-#include "core/ProtectedDirectory.h"
-#include "core/SystemDns.h"
-#include "core/Text.h"
-#include "core/WindowsService.h"
-#include "ui/Localization.h"
+#include "core/resolver/Engine.h"
+#include "core/shared/Logger.h"
+#include "ui/shell/MainWindow.h"
+#include "ui/theme/Theme.h"
+#include "core/config/ProtectedDirectory.h"
+#include "core/platform/SystemDns.h"
+#include "core/shared/Text.h"
+#include "core/platform/WindowsService.h"
+#include "ui/theme/Localization.h"
 
 namespace {
 

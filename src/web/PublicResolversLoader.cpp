@@ -6,7 +6,7 @@
 #include <winhttp.h>
 #else
 #include <QStandardPaths>
-#include "transports/LinuxHttp.h"
+#include "core/net/LinuxHttp.h"
 #endif
 
 #include <algorithm>
@@ -21,8 +21,8 @@
 #include <QFile>
 #include <QSaveFile>
 
-#include "transports/Stamp.h"
-#include "core/Text.h"
+#include "core/config/Stamp.h"
+#include "core/shared/Text.h"
 
 namespace resolvers {
 namespace {

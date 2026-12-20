@@ -4,8 +4,8 @@
 #include <string>
 #include <vector>
 
-#include "core/Config.h"
-#include "transports/Upstream.h"
+#include "core/config/Config.h"
+#include "core/net/Upstream.h"
 
 // DNS over TLS (RFC 7858) upstream communicating over TCP port 853 with TLS encryption.
 class DotUpstream : public Upstream {

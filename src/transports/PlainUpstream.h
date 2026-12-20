@@ -1,10 +1,10 @@
 #pragma once
 
-#include "core/SocketPlatform.h"
+#include "core/net/SocketPlatform.h"
 
 #include <string>
 
-#include "transports/Upstream.h"
+#include "core/net/Upstream.h"
 
 // Plain DNS uses UDP normally. With an upstream proxy configured, the transport
 // sends DNS-over-TCP only through the proxy tunnel and never falls back to direct UDP.

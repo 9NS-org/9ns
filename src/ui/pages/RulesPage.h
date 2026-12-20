@@ -1,17 +1,14 @@
 #pragma once
-
 #include <QWidget>
-
 #include <string>
 #include <vector>
-
-#include "core/Config.h"
+#include "core/config/Config.h"
 
 class QPushButton;
 class QTableWidget;
+struct InterfaceInfo;
 
-// First-match rule list with explicit ordering and selection-aware actions.
-// Display only: edits go out as signals and MainWindow updates the draft.
+
 class RulesPage : public QWidget {
     Q_OBJECT
 
@@ -21,6 +18,10 @@ public:
     void setRules(const std::vector<RuleConfig>& rules);
     int selectedRow() const;
     void selectRow(int row);
+
+    bool runRuleDialog(RuleConfig& rule, const std::vector<UpstreamConfig>& upstreams,
+                       const std::vector<PoolConfig>& pools,
+                       const std::vector<InterfaceInfo>& interfaces);
 
 signals:
     void addRequested();

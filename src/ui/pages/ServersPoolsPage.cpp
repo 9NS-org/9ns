@@ -11,9 +11,14 @@
 #include <QVBoxLayout>
 #include <vector>
 
-#include "ui/SelectableTable.h"
-#include "ui/Theme.h"
+#include "ui/widgets/SelectableTable.h"
+#include "ui/theme/Theme.h"
+#include "ui/dialogs/PoolDialog.h"
+#include "ui/dialogs/PublicResolversDialog.h"
+#include "ui/dialogs/ServerDialog.h"
 #include "ui/pages/RulesPage.h"
+
+#include <QMessageBox>
 
 namespace {
 
@@ -345,4 +350,37 @@ void ServersPoolsPage::updateActionState() {
     deletePoolButton_->setEnabled(pools >= 1);
     clearPoolButton_->setEnabled(pools >= 1);
     poolSelectionLabel_->setText(tr("%n row(s) selected", nullptr, pools));
+}
+
+bool ServersPoolsPage::runUpstreamDialog(UpstreamConfig& server, const std::string& testHostname) {
+    ServerDialog dlg(server, this, testHostname);
+    return dlg.exec() == QDialog::Accepted;
+}
+
+bool ServersPoolsPage::runPoolDialog(PoolConfig& pool, const std::vector<UpstreamConfig>& upstreams) {
+    PoolDialog dlg(pool, upstreams, this);
+    return dlg.exec() == QDialog::Accepted;
+}
+
+bool ServersPoolsPage::runPublicResolversDialog(Config& draft, const Config& saved,
+                                                const std::function<void()>& onModified) {
+    PublicResolversDialog dlg(draft, saved, this);
+    connect(&dlg, &PublicResolversDialog::configurationModified, this,
+            [onModified] {
+                if (onModified) onModified();
+            });
+    dlg.exec();
+    return true;
+}
+
+bool ServersPoolsPage::confirmDelete(const QString& title, int count) {
+    return QMessageBox::question(this, title,
+                                 QCoreApplication::translate("MainWindow", "Delete %n selected item(s)?", nullptr, count),
+                                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
+}
+
+void ServersPoolsPage::showInfoBox(const QString& title, const QString& message) {
+    QMessageBox box(QMessageBox::Information, title, message, QMessageBox::Ok, this);
+    box.setTextFormat(Qt::PlainText);
+    box.exec();
 }

@@ -1,0 +1,137 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-ucrt64",
+      "displayName": "Windows UCRT64 (Qt 6.12.1 / GCC 16.2 / C++26)",
+      "description": "Native MSYS2 UCRT64 build used by Qt Creator and CI. Requires MSYSTEM=UCRT64 and the ucrt64 toolchain on PATH.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-win",
+      "installDir": "${sourceDir}/dist/install",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTING": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "$env{MSYSTEM_PREFIX}",
+        "OPENSSL_ROOT_DIR": "$env{MSYSTEM_PREFIX}",
+        "Qt6_DIR": "$env{MSYSTEM_PREFIX}/lib/cmake/Qt6",
+        "CMAKE_MAKE_PROGRAM": "$env{MSYSTEM_PREFIX}/bin/ninja.exe",
+        "CMAKE_C_COMPILER": "$env{MSYSTEM_PREFIX}/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "$env{MSYSTEM_PREFIX}/bin/c++.exe",
+        "CMAKE_RC_COMPILER": "$env{MSYSTEM_PREFIX}/bin/windres.exe"
+      },
+      "environment": {
+        "MSYSTEM": "UCRT64",
+        "PATH": "$env{MSYSTEM_PREFIX}\\bin;$penv{PATH}"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-ucrt64-debug",
+      "displayName": "Windows UCRT64 Debug",
+      "inherits": "windows-ucrt64",
+      "binaryDir": "${sourceDir}/build-win-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "windows-ucrt64-core",
+      "displayName": "Windows UCRT64 Core-only tests",
+      "inherits": "windows-ucrt64",
+      "binaryDir": "${sourceDir}/build-win-core",
+      "cacheVariables": {
+        "NS9_CORE_ONLY": "ON",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "linux-native",
+      "displayName": "Linux native (Qt 6.12.1 / GCC 16.2 / C++26)",
+      "description": "Native Linux build. Requires GCC 16.2.x and Qt 6.12.1.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTING": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_INSTALL_PREFIX": "/usr"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-ucrt64",
+      "configurePreset": "windows-ucrt64",
+      "displayName": "Build 9NS (Release)"
+    },
+    {
+      "name": "windows-ucrt64-debug",
+      "configurePreset": "windows-ucrt64-debug",
+      "displayName": "Build 9NS (Debug)"
+    },
+    {
+      "name": "windows-ucrt64-core",
+      "configurePreset": "windows-ucrt64-core",
+      "displayName": "Build core tests only"
+    },
+    {
+      "name": "linux-native",
+      "configurePreset": "linux-native",
+      "displayName": "Build 9NS (Linux)"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-ucrt64",
+      "configurePreset": "windows-ucrt64",
+      "displayName": "ctest (Windows UCRT64)",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "MSYSTEM": "UCRT64",
+        "PATH": "$env{MSYSTEM_PREFIX}\\bin;$penv{PATH}"
+      }
+    },
+    {
+      "name": "windows-ucrt64-core",
+      "configurePreset": "windows-ucrt64-core",
+      "displayName": "ctest (core-only)",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "MSYSTEM": "UCRT64",
+        "PATH": "$env{MSYSTEM_PREFIX}\\bin;$penv{PATH}"
+      }
+    },
+    {
+      "name": "linux-native",
+      "configurePreset": "linux-native",
+      "displayName": "ctest (Linux)",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen"
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 #include <QTableWidget>
 #include <QVBoxLayout>
 
-#include "ui/Theme.h"
+#include "ui/theme/Theme.h"
 
 namespace {
 

@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-#include "transports/Stamp.h"
+#include "core/config/Stamp.h"
 
 struct PublicDnsItem {
     std::string name;

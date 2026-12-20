@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <wincrypt.h>
 #else
-#include "transports/LinuxTrust.h"
+#include "core/net/LinuxTrust.h"
 #endif
 
 #include <openssl/err.h>
@@ -19,8 +19,8 @@
 #include <stdexcept>
 #include <utility>
 
-#include "core/DnsMessage.h"
-#include "core/Net.h"
+#include "core/wire/DnsMessage.h"
+#include "core/net/Net.h"
 
 #include "transports/DoqFraming.h"
 

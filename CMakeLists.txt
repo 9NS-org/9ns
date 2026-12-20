@@ -75,22 +75,8 @@ if(NOT TARGET nlohmann_json::nlohmann_json)
     FetchContent_MakeAvailable(nlohmann_json)
 endif()
 
-add_library(ns9_proxy_protocol STATIC src/core/ProxyProtocol.cpp)
-target_include_directories(ns9_proxy_protocol PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-add_library(ns9_dns_wire STATIC src/core/DnsMessage.cpp)
-target_include_directories(ns9_dns_wire PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-if(WIN32)
-    target_compile_definitions(ns9_dns_wire PRIVATE UNICODE _UNICODE NOMINMAX)
-    target_link_libraries(ns9_dns_wire PRIVATE ws2_32)
-endif()
-
-add_library(ns9_config STATIC
-    src/core/Config.cpp
-    src/transports/Stamp.cpp
-)
-target_include_directories(ns9_config PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(ns9_config PRIVATE nlohmann_json::nlohmann_json)
+add_subdirectory(src/core)
+add_subdirectory(src/transports)
 
 qt_standard_project_setup()
 
@@ -102,150 +88,12 @@ if(NS9_CORE_ONLY)
     return()
 endif()
 
-set(NS9_ENGINE_SOURCES
-    src/core/Cache.cpp
-    src/core/DnsPolicyGuard.cpp
-    src/core/DnsSec.cpp
-    src/core/Engine.cpp
-    src/core/ForwardProxy.cpp
-    src/core/Logger.cpp
-    src/core/NetworkDns.cpp
-    src/core/Pool.cpp
-    src/core/Proxy.cpp
-    src/core/Resolver.cpp
-    src/core/Rules.cpp
-    src/transports/DnsCryptUpstream.cpp
-    src/transports/DoqUpstream.cpp
-    src/transports/DotUpstream.cpp
-    src/transports/OdohUpstream.cpp
-    src/transports/PlainUpstream.cpp
-    src/transports/ProxyTunnel.cpp
-    src/transports/Upstream.cpp
-    src/transports/UpstreamPing.cpp
-    src/web/PublicResolversLoader.cpp
-)
+add_subdirectory(src/web)
+add_subdirectory(src/linux)
+add_subdirectory(src/ui)
+qt_add_translations(9ns TS_FILES ${NS9_TRANSLATION_TS_FILES})
 
-set(NS9_UI_SOURCES
-    src/ui/ConfigSession.cpp
-    src/ui/Donate.cpp
-    src/ui/ForwardProxyStatusWidget.cpp
-    src/ui/MainWindow.cpp
-    src/ui/PoolDialog.cpp
-    src/ui/PublicResolverImport.cpp
-    src/ui/PublicResolversDialog.cpp
-    src/ui/PublicResolversProduction.cpp
-    src/ui/QueryDetailsDialog.cpp
-    src/ui/QueryLogModel.cpp
-    src/ui/QueryLogFilterProxyModel.cpp
-    src/ui/Localization.cpp
-    src/ui/ResolverJobs.cpp
-    src/ui/RuleDialog.cpp
-    src/ui/SelectableTable.cpp
-    src/ui/ServerDialog.cpp
-    src/ui/StatusMetricsWidget.cpp
-    src/ui/Theme.cpp
-    src/ui/WizardDialog.cpp
-    src/ui/pages/QueryLogPage.cpp
-    src/ui/pages/RulesPage.cpp
-    src/ui/pages/ServersPoolsPage.cpp
-    src/ui/pages/SettingsPage.cpp
-    src/ui/pages/SystemLogPage.cpp
-)
-
-set(NS9_TRANSLATION_TS_FILES
-    translations/9ns_de.ts
-    translations/9ns_ar.ts
-    translations/9ns_fa.ts
-    translations/9ns_zh_CN.ts
-    translations/9ns_ko.ts
-    translations/9ns_ja.ts
-    translations/9ns_es.ts
-    translations/9ns_ru.ts
-    translations/9ns_hi.ts
-    translations/9ns_ms.ts
-    translations/9ns_hy.ts
-    translations/9ns_tr.ts
-    translations/9ns_fr.ts
-)
-if(WIN32)
-    qt_add_executable(9ns WIN32
-        ${NS9_ENGINE_SOURCES}
-        ${NS9_UI_SOURCES}
-        src/core/ProtectedDirectory.cpp
-        src/core/RuntimeError.cpp
-        src/core/SystemDns.cpp
-        src/core/WindowsService.cpp
-        src/core/WindowsServiceInstall.cpp
-        src/main.cpp
-        src/resources/resources.qrc
-    )
-    qt_add_translations(9ns TS_FILES ${NS9_TRANSLATION_TS_FILES})
-
-    target_include_directories(9ns PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-    # The manifest asks for administrator rights (port 53 and adapter DNS need them).
-    # MSVC merges a .manifest source itself, and a second copy from an .rc file would
-    # fail with a duplicate-resource error. MinGW needs the .rc file.
-    if(MSVC)
-        target_sources(9ns PRIVATE src/resources/app.manifest)
-    else()
-        target_sources(9ns PRIVATE src/resources/app.rc)
-    endif()
-
-    target_compile_definitions(9ns PRIVATE UNICODE _UNICODE NOMINMAX)
-
-    target_link_libraries(9ns PRIVATE
-        ns9_proxy_protocol
-        ns9_dns_wire
-        ns9_config
-        Qt6::Widgets
-        Qt6::Svg
-        ${NS9_SODIUM_TARGET}
-        OpenSSL::SSL
-        OpenSSL::Crypto
-        nlohmann_json::nlohmann_json
-        ws2_32
-        winhttp
-        advapi32
-        iphlpapi
-        fwpuclnt
-        shell32
-        crypt32
-        secur32
-    )
-else()
-    # Portable resolver engine shared by the desktop preview and 9nsd.
-    add_library(ns9_engine STATIC
-        ${NS9_ENGINE_SOURCES}
-        src/linux/SystemDnsStub.cpp
-    )
-    target_include_directories(ns9_engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(ns9_engine PUBLIC
-        ns9_proxy_protocol
-        ns9_dns_wire
-        ns9_config
-        Qt6::Network
-        ${NS9_SODIUM_TARGET}
-        OpenSSL::SSL
-        OpenSSL::Crypto
-        nlohmann_json::nlohmann_json
-        PkgConfig::CURL9
-        Threads::Threads
-    )
-
-    qt_add_executable(9ns
-        ${NS9_UI_SOURCES}
-        src/linux/Main.cpp
-        src/resources/resources.qrc
-    )
-    qt_add_translations(9ns TS_FILES ${NS9_TRANSLATION_TS_FILES})
-    target_include_directories(9ns PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(9ns PRIVATE ns9_engine Qt6::Widgets Qt6::Svg)
-
-    add_executable(9nsd src/linux/Daemon.cpp)
-    target_include_directories(9nsd PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(9nsd PRIVATE ns9_engine PkgConfig::SD9)
-
+if(NS9_LINUX)
     install(TARGETS 9ns RUNTIME DESTINATION bin)
     install(TARGETS 9nsd RUNTIME DESTINATION libexec/9ns)
     install(FILES packaging/linux/9ns.service packaging/linux/9ns-dns.service
@@ -273,4 +121,45 @@ if(BUILD_TESTING)
     include(CTest)
     enable_testing()
     add_subdirectory(tests)
+endif()
+
+# P14: opt-in performance harness. Never part of the default offline suite; it
+# measures the pure core and the resolver paths (no adapters, no services, no
+# network beyond loopback) and writes nothing into the tree.
+option(NS9_BUILD_PERF_HARNESS "Build the opt-in performance harness" OFF)
+if(NS9_BUILD_PERF_HARNESS)
+    add_executable(pure_core_bench tools/perf/pure_core_bench.cpp)
+    target_include_directories(pure_core_bench PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    target_link_libraries(pure_core_bench PRIVATE ns9_core ns9_config nlohmann_json::nlohmann_json)
+
+    add_executable(app_perf_harness
+        tools/perf/app_perf_harness.cpp
+        ${CMAKE_SOURCE_DIR}/src/core/net/ForwardProxy.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/models/QueryLogModel.cpp
+    )
+    target_include_directories(app_perf_harness PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    target_link_libraries(app_perf_harness PRIVATE
+        -Wl,--start-group ns9_transports ns9_core -Wl,--end-group
+        ns9_config ns9_proxy_protocol Qt6::Core Qt6::Widgets ${NS9_SODIUM_TARGET})
+    if(WIN32)
+        target_compile_definitions(app_perf_harness PRIVATE UNICODE _UNICODE NOMINMAX)
+        target_link_libraries(app_perf_harness PRIVATE
+            OpenSSL::SSL OpenSSL::Crypto ws2_32 winhttp psapi crypt32)
+
+        # GUI idle harness: the real window and the real engine sources, but the
+        # engine is never started. Windows-only because the app target it mirrors
+        # is the Windows one. It reuses the 9ns target's source list minus the
+        # entry point, so it cannot drift from what the application builds.
+        add_executable(app_perf_harness_gui tools/perf/app_perf_harness_gui.cpp)
+        get_target_property(ns9_application_sources 9ns SOURCES)
+        list(FILTER ns9_application_sources EXCLUDE REGEX "src/main\\.cpp$|app\\.rc$")
+        target_sources(app_perf_harness_gui PRIVATE ${ns9_application_sources})
+        target_include_directories(app_perf_harness_gui PRIVATE ${CMAKE_SOURCE_DIR}/src)
+        target_compile_definitions(app_perf_harness_gui PRIVATE UNICODE _UNICODE NOMINMAX)
+        target_link_libraries(app_perf_harness_gui PRIVATE
+            ns9_proxy_protocol ns9_dns_wire ns9_config
+            Qt6::Widgets Qt6::Svg ${NS9_SODIUM_TARGET}
+            OpenSSL::SSL OpenSSL::Crypto nlohmann_json::nlohmann_json
+            ws2_32 winhttp advapi32 iphlpapi fwpuclnt shell32 crypt32 secur32 psapi)
+    endif()
 endif()

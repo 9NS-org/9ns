@@ -2,8 +2,8 @@
 #ifndef _WIN32
 #pragma once
 
-#include "core/Config.h"
-#include "core/Net.h"
+#include "core/config/Config.h"
+#include "core/net/Net.h"
 #include <stdexcept>
 
 

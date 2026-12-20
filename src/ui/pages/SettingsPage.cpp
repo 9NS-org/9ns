@@ -15,10 +15,10 @@
 #include <QTabWidget>
 #include <QVBoxLayout>
 
-#include "ui/FormFields.h"
-#include "ui/Localization.h"
-#include "ui/QueryLogSettings.h"
-#include "ui/Theme.h"
+#include "ui/widgets/FormFields.h"
+#include "ui/theme/Localization.h"
+#include "ui/models/QueryLogSettings.h"
+#include "ui/theme/Theme.h"
 
 namespace {
 

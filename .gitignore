@@ -1,24 +1,10 @@
-build-win/
-build-win*
 build/
-build-debug/
-build-win-debug/
-build-win-core/
+build-*/
 src/driver/out/
 dist/
-packaging/
-packaging*
 CMakeUserPresets.json
-
 __pycache__/
 *.pyc
 
-!packaging/
-packaging/*
-!packaging/9ns-setup.iss
-!packaging/9ns.wxs
-!packaging/linux
-!packaging/linux/**
 .qtcreator/
-.qtcreator
-CMakePresets.json
+docs/architecture/

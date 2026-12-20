@@ -1,9 +1,10 @@
 #pragma once
 
 #include <QWidget>
+#include <functional>
 #include <string>
 #include <vector>
-#include "core/Config.h"
+#include "core/config/Config.h"
 
 class QComboBox;
 class QLabel;
@@ -35,6 +36,12 @@ public:
     int currentTab() const;
     RulesPage* rulesPage() const;
 
+    bool runUpstreamDialog(UpstreamConfig& server, const std::string& testHostname);
+    bool runPoolDialog(PoolConfig& pool, const std::vector<UpstreamConfig>& upstreams);
+    bool runPublicResolversDialog(Config& draft, const Config& saved,
+                                  const std::function<void()>& onModified);
+    bool confirmDelete(const QString& title, int count);
+    void showInfoBox(const QString& title, const QString& message);
 signals:
     void addUpstreamRequested();
     void editUpstreamRequested(const QString& id);

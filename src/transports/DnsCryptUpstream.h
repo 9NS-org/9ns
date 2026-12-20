@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/SocketPlatform.h"
+#include "core/net/SocketPlatform.h"
 
 #include <array>
 #include <cstdint>
@@ -8,9 +8,9 @@
 #include <mutex>
 #include <string>
 
-#include "core/DnsMessage.h"
-#include "transports/Stamp.h"
-#include "transports/Upstream.h"
+#include "core/wire/DnsMessage.h"
+#include "core/config/Stamp.h"
+#include "core/net/Upstream.h"
 
 // DNSCrypt v2 upstream. Queries go over UDP and fall back to TCP. Stamps must carry an IP address.
 class DnsCryptUpstream : public Upstream {

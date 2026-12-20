@@ -8,7 +8,8 @@
 #include <QTableWidget>
 #include <QVBoxLayout>
 
-#include "ui/Theme.h"
+#include "ui/dialogs/RuleDialog.h"
+#include "ui/theme/Theme.h"
 
 namespace {
 
@@ -123,6 +124,13 @@ void RulesPage::setRules(const std::vector<RuleConfig>& rules) {
 
 int RulesPage::selectedRow() const {
     return ruleTable_->currentRow();
+}
+
+bool RulesPage::runRuleDialog(RuleConfig& rule, const std::vector<UpstreamConfig>& upstreams,
+                              const std::vector<PoolConfig>& pools,
+                              const std::vector<InterfaceInfo>& interfaces) {
+    RuleDialog dlg(rule, upstreams, pools, interfaces, this);
+    return dlg.exec() == QDialog::Accepted;
 }
 
 void RulesPage::selectRow(int row) {

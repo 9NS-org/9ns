@@ -3,7 +3,7 @@
 #include <QString>
 #include <QWidget>
 
-#include "core/Config.h"
+#include "core/config/Config.h"
 
 class QCheckBox;
 class QComboBox;

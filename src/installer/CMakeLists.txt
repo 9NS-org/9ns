@@ -1,0 +1,9 @@
+set(NS9_INSTALLER_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup_entry.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup_operations.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup_payload.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup_services.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup_ui.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/setup_util.cpp
+    PARENT_SCOPE)

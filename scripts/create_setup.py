@@ -69,7 +69,14 @@ def main():
             "-s",
             "-static",
             f'-DNS9_VERSION="{VERSION}"',
-            os.path.join(INSTALLER_DIR, "setup.cpp"),
+            "-I", os.path.join(ROOT_DIR, "src"),
+        ] + sorted(
+            os.path.join(INSTALLER_DIR, name)
+            for name in os.listdir(INSTALLER_DIR)
+            if name.startswith("setup") and name.endswith(".cpp")
+        ) + [
+            os.path.join(ROOT_DIR, "src", "core", "config", "ProtectedDirectoryPolicy.cpp"),
+            os.path.join(ROOT_DIR, "src", "core", "shared", "Text.cpp"),
             res_obj,
             "-lcomctl32",
             "-lshlwapi",

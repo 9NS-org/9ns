@@ -1,7 +1,7 @@
 // Headless 9NS resolver for the systemd service. 
-#include "core/Engine.h"
-#include "core/Logger.h"
-#include "core/Resolver.h"
+#include "core/resolver/Engine.h"
+#include "core/shared/Logger.h"
+#include "core/resolver/Resolver.h"
 #include "linux/Profile.h"
 
 #include <QCoreApplication>
