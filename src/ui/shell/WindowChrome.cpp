@@ -173,29 +173,33 @@ void WindowChrome::buildSidebar(QHBoxLayout* body) {
     widgets_.sidebar->setMovement(QListView::Static);
     widgets_.sidebar->setSpacing(2);
     widgets_.sidebar->setAccessibleName(QCoreApplication::translate("MainWindow", "Primary navigation"));
-    widgets_.sidebar->setStyleSheet(QStringLiteral(
-        "#sidebar {"
-        "  background-color: #FFFFFF;"
-        "  border: 1px solid #E2E8F0;"
-        "  border-radius: 8px;"
-        "  padding: 6px;"
-        "}"
-        "#sidebar:focus { border: 2px solid palette(highlight); }"
-        "#sidebar::item {"
-        "  padding: 10px 12px;"
-        "  border-radius: 6px;"
-        "  color: #334155;"
-        "  margin: 1px 2px;"
-        "}"
-        "#sidebar::item:hover { background-color: #F1F5F9; }"
-        "#sidebar::item:selected {"
-        "  background-color: #0D9488;"
-        "  color: #FFFFFF;"
-        "  font-weight: bold;"
-        "}"));
-    if (Theme::isHighContrast()) {
-        widgets_.sidebar->setStyleSheet(QString());
-    }
+    const auto sidebarStyle = [](bool collapsed) {
+        return QStringLiteral(
+            "#sidebar {"
+            "  background-color: #FFFFFF;"
+            "  border: 1px solid #E2E8F0;"
+            "  border-radius: 8px;"
+            "  padding: %1;"
+            "}"
+            "#sidebar:focus { border: 2px solid palette(highlight); }"
+            "#sidebar::item {"
+            "  padding: %2;"
+            "  border-radius: 6px;"
+            "  color: #334155;"
+            "  margin: 1px 2px;"
+            "}"
+            "#sidebar::item:hover { background-color: #F1F5F9; }"
+            "#sidebar::item:selected {"
+            "  background-color: #0D9488;"
+            "  color: #FFFFFF;"
+            "  font-weight: bold;"
+            "}")
+            .arg(collapsed ? QStringLiteral("6px 2px") : QStringLiteral("6px"))
+            .arg(collapsed ? QStringLiteral("10px 0px") : QStringLiteral("10px 12px"));
+    };
+    widgets_.sidebar->setProperty("expandedStyle", sidebarStyle(false));
+    widgets_.sidebar->setProperty("collapsedStyle", sidebarStyle(true));
+    widgets_.sidebar->setStyleSheet(Theme::isHighContrast() ? QString() : sidebarStyle(false));
     sidebarLayout->addWidget(widgets_.sidebar, 1);
 
     auto addSidebarEntry = [this](const QString& label, const QIcon& icon, const QString& key) {
@@ -224,6 +228,10 @@ void WindowChrome::setSidebarCollapsed(bool collapsed) {
         item->setTextAlignment(collapsed ? (Qt::AlignHCenter | Qt::AlignVCenter)
                                          : (Qt::AlignLeft | Qt::AlignVCenter));
     }
+    if (!Theme::isHighContrast()) {
+        widgets_.sidebar->setStyleSheet(widgets_.sidebar->property(collapsed ? "collapsedStyle" : "expandedStyle").toString());
+    }
+    widgets_.sidebar->setIconSize(collapsed ? QSize(24, 24) : QSize(16, 16));
     widgets_.sidebarToggle->setText(collapsed ? QStringLiteral("\u00bb") : QStringLiteral("\u00ab"));
     widgets_.sidebarToggle->setFixedWidth(width);
     widgets_.sidebarToggle->setToolTip(collapsed ? QCoreApplication::translate("MainWindow", "Expand sidebar labels")

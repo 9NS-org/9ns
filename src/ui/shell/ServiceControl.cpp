@@ -9,7 +9,43 @@
 #include <QLibrary>
 #include "core/platform/WindowsService.h"
 #endif
+#include "core/platform/Autostart.h"
 #include "core/platform/SystemDns.h"
+
+namespace {
+
+void finalizeStatus(ServiceStatus& status, bool linuxStyle) {
+    if (!status.queryOk) {
+        status.state = ServiceStatus::State::Unavailable;
+        status.installed = false;
+        status.running = false;
+        status.autostartEnabled = false;
+        status.stateText = QCoreApplication::translate("MainWindow", "Service unavailable");
+        status.startTypeText = QCoreApplication::translate("MainWindow", "Startup policy unavailable");
+        status.summary = QCoreApplication::translate("MainWindow", "Service status unavailable: %1").arg(status.error);
+        status.footerText = QCoreApplication::translate("MainWindow", "Service: unavailable");
+        return;
+    }
+    if (status.stateText.isEmpty()) status.stateText = QCoreApplication::translate("MainWindow", "Unknown state");
+    if (status.startTypeText.isEmpty()) status.startTypeText = QCoreApplication::translate("MainWindow", "Startup policy unavailable");
+    if (status.state == ServiceStatus::State::NotInstalled) {
+        status.installed = false;
+        status.running = false;
+        status.autostartEnabled = false;
+        status.summary = linuxStyle
+            ? QCoreApplication::translate("MainWindow", "9ns.service: %1").arg(status.stateText)
+            : QCoreApplication::translate("MainWindow", "Windows service: %1").arg(status.stateText);
+        status.footerText = QCoreApplication::translate("MainWindow", "Service: %1").arg(status.stateText);
+        return;
+    }
+    status.installed = true;
+    status.summary = linuxStyle
+        ? QCoreApplication::translate("MainWindow", "9ns.service: %1 — %2").arg(status.stateText, status.startTypeText)
+        : QCoreApplication::translate("MainWindow", "Windows service: %1 — %2").arg(status.stateText, status.startTypeText);
+    status.footerText = QCoreApplication::translate("MainWindow", "Service: %1 — %2").arg(status.stateText, status.startTypeText);
+}
+
+}
 
 std::vector<InterfaceInfo> ServiceControl::listNetworkInterfaces() {
     return SystemDns::listInterfaces();
@@ -29,34 +65,9 @@ bool ServiceControl::flushSystemDnsCache() {
 #endif
 }
 
-#ifdef _WIN32
 bool ServiceControl::setAutostartRegistry(bool enable, QString& error) {
-    HKEY hKey = nullptr;
-    const wchar_t* subkey = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-    if (RegOpenKeyExW(HKEY_CURRENT_USER, subkey, 0, KEY_SET_VALUE, &hKey) != ERROR_SUCCESS) {
-        error = QCoreApplication::translate("MainWindow", "cannot open the Run registry key (error %1)").arg(GetLastError());
-        return false;
-    }
-    bool ok = true;
-    if (enable) {
-        std::wstring path(MAX_PATH, L'\0');
-        const DWORD len = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
-        path.resize(len);
-        const std::wstring cmd = L"\"" + path + L"\"";
-        ok = RegSetValueExW(hKey, L"9NS", 0, REG_SZ,
-                            reinterpret_cast<const BYTE*>(cmd.c_str()),
-                            static_cast<DWORD>((cmd.size() + 1) * sizeof(wchar_t))) == ERROR_SUCCESS;
-    } else {
-        const LSTATUS status = RegDeleteValueW(hKey, L"9NS");
-        ok = (status == ERROR_SUCCESS) || (status == ERROR_FILE_NOT_FOUND);
-    }
-    RegCloseKey(hKey);
-    if (!ok) {
-        error = QCoreApplication::translate("MainWindow", "cannot update the Run registry key (error %1)").arg(GetLastError());
-    }
-    return ok;
+    return ::setAutostartRegistry(enable, error);
 }
-#endif
 
 #ifdef _WIN32
 void ServiceControl::installWindowsService() {
@@ -137,33 +148,70 @@ void ServiceControl::disableWindowsServiceAutostart() {
     refreshWindowsServiceStatus();
 }
 
-void ServiceControl::refreshWindowsServiceStatus() {
-    service::Status status;
+bool ServiceControl::queryPlatformStatus(ServiceStatus& status) {
+    service::Status native;
     std::string error;
-    if (!service::queryStatus(service::kServiceName, status, error)) {
-        ui_.serviceStatus(QCoreApplication::translate("MainWindow", "Service status unavailable: %1").arg(QString::fromStdString(error)));
-        return;
+    if (!service::queryStatus(service::kServiceName, native, error)) {
+        status.queryOk = false;
+        status.error = QString::fromStdString(error);
+        return false;
     }
-    QString state;
-    switch (status.state) {
-        case service::State::NotInstalled: state = QCoreApplication::translate("MainWindow", "Not installed"); break;
-        case service::State::Stopped: state = QCoreApplication::translate("MainWindow", "Stopped"); break;
-        case service::State::StartPending: state = QCoreApplication::translate("MainWindow", "Starting"); break;
-        case service::State::Running: state = QCoreApplication::translate("MainWindow", "Running"); break;
-        case service::State::StopPending: state = QCoreApplication::translate("MainWindow", "Stopping"); break;
-        case service::State::Paused: state = QCoreApplication::translate("MainWindow", "Paused"); break;
-        default: state = QCoreApplication::translate("MainWindow", "Unknown state"); break;
+    status.queryOk = true;
+    switch (native.state) {
+        case service::State::NotInstalled:
+            status.state = ServiceStatus::State::NotInstalled;
+            status.stateText = QCoreApplication::translate("MainWindow", "Not installed");
+            break;
+        case service::State::Stopped:
+            status.state = ServiceStatus::State::Stopped;
+            status.stateText = QCoreApplication::translate("MainWindow", "Stopped");
+            break;
+        case service::State::StartPending:
+            status.state = ServiceStatus::State::Starting;
+            status.stateText = QCoreApplication::translate("MainWindow", "Starting");
+            break;
+        case service::State::Running:
+            status.state = ServiceStatus::State::Running;
+            status.stateText = QCoreApplication::translate("MainWindow", "Running");
+            status.running = true;
+            break;
+        case service::State::StopPending:
+            status.state = ServiceStatus::State::Stopping;
+            status.stateText = QCoreApplication::translate("MainWindow", "Stopping");
+            break;
+        case service::State::Paused:
+            status.state = ServiceStatus::State::Paused;
+            status.stateText = QCoreApplication::translate("MainWindow", "Paused");
+            break;
+        default:
+            status.state = ServiceStatus::State::Unknown;
+            status.stateText = QCoreApplication::translate("MainWindow", "Unknown state");
+            break;
     }
-    QString startup;
-    switch (status.startType) {
-        case service::StartType::Automatic: startup = QCoreApplication::translate("MainWindow", "Automatic start"); break;
-        case service::StartType::Manual: startup = QCoreApplication::translate("MainWindow", "Manual start"); break;
-        case service::StartType::Disabled: startup = QCoreApplication::translate("MainWindow", "Disabled"); break;
-        case service::StartType::Boot: startup = QCoreApplication::translate("MainWindow", "Boot start"); break;
-        case service::StartType::System: startup = QCoreApplication::translate("MainWindow", "System start"); break;
-        default: startup = QCoreApplication::translate("MainWindow", "Startup policy unavailable"); break;
+    switch (native.startType) {
+        case service::StartType::Automatic:
+            status.startTypeText = QCoreApplication::translate("MainWindow", "Automatic start (enabled)");
+            status.autostartEnabled = true;
+            break;
+        case service::StartType::Manual:
+            status.startTypeText = QCoreApplication::translate("MainWindow", "Manual start (disabled)");
+            break;
+        case service::StartType::Disabled:
+            status.startTypeText = QCoreApplication::translate("MainWindow", "Disabled");
+            break;
+        case service::StartType::Boot:
+            status.startTypeText = QCoreApplication::translate("MainWindow", "Boot start (enabled)");
+            status.autostartEnabled = true;
+            break;
+        case service::StartType::System:
+            status.startTypeText = QCoreApplication::translate("MainWindow", "System start (enabled)");
+            status.autostartEnabled = true;
+            break;
+        default:
+            status.startTypeText = QCoreApplication::translate("MainWindow", "Startup policy unavailable");
+            break;
     }
-    ui_.serviceStatus(QCoreApplication::translate("MainWindow", "Windows service: %1 — %2").arg(state, startup));
+    return true;
 }
 #else
 void ServiceControl::startWindowsService() {
@@ -202,12 +250,72 @@ void ServiceControl::disableWindowsServiceAutostart() {
     refreshWindowsServiceStatus();
 }
 
-void ServiceControl::refreshWindowsServiceStatus() {
-    bool active = false;
-    const QString state = runSystemctl({QStringLiteral("is-active"), QStringLiteral("9ns.service")}, active);
-    bool enabled = false;
-    const QString startup = runSystemctl({QStringLiteral("is-enabled"), QStringLiteral("9ns.service")}, enabled);
-    ui_.serviceStatus(QCoreApplication::translate("MainWindow", "9ns.service: %1 — %2").arg(
-        state.isEmpty() ? QCoreApplication::translate("MainWindow", "unknown") : state, startup.isEmpty() ? QCoreApplication::translate("MainWindow", "unknown") : startup));
+bool ServiceControl::queryPlatformStatus(ServiceStatus& status) {
+    bool activeOk = false;
+    const QString active = runSystemctl({QStringLiteral("is-active"), QStringLiteral("9ns.service")}, activeOk);
+    bool enabledOk = false;
+    const QString enabled = runSystemctl({QStringLiteral("is-enabled"), QStringLiteral("9ns.service")}, enabledOk);
+    if (active.isEmpty() && enabled.isEmpty()) {
+        status.queryOk = false;
+        status.error = QStringLiteral("systemctl could not query 9ns.service");
+        return false;
+    }
+    status.queryOk = true;
+    const QString activeState = active.trimmed().toLower();
+    const QString startup = enabled.trimmed().toLower();
+    if (startup == QStringLiteral("not-found")) {
+        status.state = ServiceStatus::State::NotInstalled;
+        status.stateText = QCoreApplication::translate("MainWindow", "Not installed");
+        return true;
+    }
+    if (activeState == QStringLiteral("active")) {
+        status.state = ServiceStatus::State::Running;
+        status.stateText = QCoreApplication::translate("MainWindow", "Running");
+        status.running = true;
+    } else if (activeState == QStringLiteral("activating") || activeState == QStringLiteral("reloading")) {
+        status.state = ServiceStatus::State::Starting;
+        status.stateText = QCoreApplication::translate("MainWindow", "Starting");
+    } else if (activeState == QStringLiteral("deactivating")) {
+        status.state = ServiceStatus::State::Stopping;
+        status.stateText = QCoreApplication::translate("MainWindow", "Stopping");
+    } else if (activeState == QStringLiteral("inactive")) {
+        status.state = ServiceStatus::State::Stopped;
+        status.stateText = QCoreApplication::translate("MainWindow", "Stopped");
+    } else if (activeState == QStringLiteral("failed")) {
+        status.state = ServiceStatus::State::Unknown;
+        status.stateText = QCoreApplication::translate("MainWindow", "Failed");
+    } else {
+        status.state = ServiceStatus::State::Unknown;
+        status.stateText = active.isEmpty() ? QCoreApplication::translate("MainWindow", "Unknown state") : active;
+    }
+    if (startup == QStringLiteral("enabled") || startup == QStringLiteral("enabled-runtime") ||
+        startup == QStringLiteral("static") || startup == QStringLiteral("indirect") ||
+        startup == QStringLiteral("generated") || startup == QStringLiteral("alias") ||
+        startup == QStringLiteral("linked") || startup == QStringLiteral("linked-runtime")) {
+        status.startTypeText = QCoreApplication::translate("MainWindow", "Automatic start (enabled)");
+        status.autostartEnabled = true;
+    } else if (startup == QStringLiteral("disabled") || startup == QStringLiteral("masked") ||
+               startup == QStringLiteral("masked-runtime") || startup == QStringLiteral("disabled-runtime")) {
+        status.startTypeText = QCoreApplication::translate("MainWindow", "Disabled");
+    } else {
+        status.startTypeText = startup.isEmpty() ? QCoreApplication::translate("MainWindow", "Startup policy unavailable") : startup;
+    }
+    return true;
 }
 #endif
+
+void ServiceControl::refreshWindowsServiceStatus() {
+    ServiceStatus status;
+    queryPlatformStatus(status);
+#ifdef _WIN32
+    finalizeStatus(status, false);
+#else
+    finalizeStatus(status, true);
+#endif
+    publishStatus(std::move(status));
+}
+
+void ServiceControl::publishStatus(ServiceStatus status) {
+    status_ = std::move(status);
+    if (ui_.serviceStatus) ui_.serviceStatus(status_);
+}

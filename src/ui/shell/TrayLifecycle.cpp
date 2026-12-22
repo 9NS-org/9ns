@@ -1,4 +1,6 @@
 #include "ui/shell/TrayLifecycle.h"
+#include <QAction>
+#include <QActionGroup>
 #include <QCoreApplication>
 #include <QColor>
 #include <QIcon>
@@ -29,16 +31,49 @@ void TrayLifecycle::setup() {
     trayIcon_ = new QSystemTrayIcon(createStatusIcon(Qt::gray), window_);
     trayIcon_->setToolTip(QCoreApplication::translate("MainWindow", "9NS - Stopped"));
 
-    auto* trayMenu = new QMenu(window_);
-    trayMenu->addAction(QCoreApplication::translate("MainWindow", "Open Window"), this, &TrayLifecycle::showNormal);
-    trayMenu->addAction(QCoreApplication::translate("MainWindow", "Toggle Engine"), this, &TrayLifecycle::onToggleEngine);
-    trayMenu->addAction(QCoreApplication::translate("MainWindow", "Flush Cache"), this, &TrayLifecycle::onFlushCache);
-    trayMenu->addSeparator();
-    trayMenu->addAction(QCoreApplication::translate("MainWindow", "Exit"), this, &TrayLifecycle::onQuit);
+    menu_ = new QMenu(window_);
+    menu_->setObjectName(QStringLiteral("trayMenu"));
+    menu_->addAction(QCoreApplication::translate("MainWindow", "Open Window"), this, &TrayLifecycle::showNormal);
+    menu_->addAction(QCoreApplication::translate("MainWindow", "Toggle Engine"), this, &TrayLifecycle::onToggleEngine);
+    menu_->addAction(QCoreApplication::translate("MainWindow", "Flush Cache"), this, &TrayLifecycle::onFlushCache);
+    ruleMenu_ = menu_->addMenu(QCoreApplication::translate("MainWindow", "Select Rule"));
+    ruleMenu_->setObjectName(QStringLiteral("traySelectRuleMenu"));
+    menu_->addSeparator();
+    menu_->addAction(QCoreApplication::translate("MainWindow", "Exit"), this, &TrayLifecycle::onQuit);
 
-    trayIcon_->setContextMenu(trayMenu);
+    connect(menu_, &QMenu::aboutToShow, this, &TrayLifecycle::refreshRuleMenu);
+    connect(ruleMenu_, &QMenu::aboutToShow, this, &TrayLifecycle::refreshRuleMenu);
+    refreshRuleMenu();
+
+    trayIcon_->setContextMenu(menu_);
     connect(trayIcon_, &QSystemTrayIcon::activated, this, &TrayLifecycle::onActivated);
     trayIcon_->show();
+}
+
+void TrayLifecycle::refreshRuleMenu() {
+    if (!ruleMenu_) return;
+    ruleMenu_->clear();
+    const std::vector<RuleItem> items = actions_.listRules ? actions_.listRules() : std::vector<RuleItem>{};
+    if (items.empty()) {
+        QAction* empty = ruleMenu_->addAction(
+            QCoreApplication::translate("MainWindow", "No saved rules"));
+        empty->setObjectName(QStringLiteral("trayNoRulesAction"));
+        empty->setEnabled(false);
+        return;
+    }
+    auto* group = new QActionGroup(ruleMenu_);
+    group->setExclusive(true);
+    for (const RuleItem& item : items) {
+        QAction* action = ruleMenu_->addAction(item.name);
+        action->setCheckable(true);
+        action->setChecked(item.selected);
+        action->setData(item.row);
+        group->addAction(action);
+        const int row = item.row;
+        connect(action, &QAction::triggered, this, [this, row] {
+            if (actions_.onSelectRule) actions_.onSelectRule(row);
+        });
+    }
 }
 
 void TrayLifecycle::onActivated(int reason) {

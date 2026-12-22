@@ -18,6 +18,7 @@
 
 #include "PublicResolverFixtures.h"
 #include "ui/dialogs/PublicResolversDialog.h"
+#include "web/PublicResolverCatalog.h"
 
 using namespace publicResolverFixtures;
 
@@ -295,7 +296,7 @@ private slots:
         QCOMPARE(cellFor(QStringLiteral("mid50"))->foreground().color(), QColor(146, 64, 14));
         QCOMPARE(cellFor(QStringLiteral("mid50"))->background().color(), QColor(254, 243, 199));
         QCOMPARE(cellFor(QStringLiteral("mid149"))->background().color(), QColor(254, 243, 199));
-        QCOMPARE(cellFor(QStringLiteral("slow150"))->foreground().color(), QColor(153, 27, 27));
+        QCOMPARE(cellFor(QStringLiteral("slow150"))->foreground().color(), QColor(220, 38, 38));
         QCOMPARE(cellFor(QStringLiteral("slow150"))->background().color(), QColor(254, 226, 226));
         const QString legend = table->horizontalHeaderItem(5)->toolTip();
         QVERIFY(legend.contains(QStringLiteral("&lt;50 ms")));
@@ -351,6 +352,70 @@ private slots:
         QTRY_COMPARE(probes.load(), 1);
         QTRY_COMPARE(selectedLatency->text(), QStringLiteral("7 ms"));
         QCOMPARE(unselectedLatency->text(), QStringLiteral("-"));
+    }
+
+    void catalogInvalidationDiscardsInFlightRefresh() {
+        PublicResolverCatalog catalog;
+        QSemaphore started;
+        QSemaphore release;
+        QSemaphore finished;
+        int loaded = 0;
+        QObject::connect(&catalog, &PublicResolverCatalog::loaded,
+                         [&loaded](bool, const std::string&) { ++loaded; });
+        catalog.load(false, [&](bool, std::string&) {
+            started.release();
+            release.acquire();
+            finished.release();
+            std::vector<PublicDnsItem> entries = {item(0x02, "stale")};
+            return entries;
+        });
+        QVERIFY(started.tryAcquire(1, 2000));
+        catalog.invalidate();
+        release.release();
+        QVERIFY(finished.tryAcquire(1, 2000));
+        QTest::qWait(50);
+        QCoreApplication::processEvents();
+        QCOMPARE(loaded, 0);
+        QVERIFY(catalog.items().empty());
+    }
+
+    void catalogLatestRefreshWinsAndDestructionIsSafe() {
+        auto catalog = std::make_unique<PublicResolverCatalog>();
+        QSemaphore firstStarted;
+        QSemaphore firstRelease;
+        QSemaphore firstFinished;
+        catalog->load(false, [&](bool, std::string&) {
+            firstStarted.release();
+            firstRelease.acquire();
+            firstFinished.release();
+            std::vector<PublicDnsItem> entries = {item(0x02, "first")};
+            return entries;
+        });
+        QVERIFY(firstStarted.tryAcquire(1, 2000));
+        catalog->load(false, [](bool, std::string&) {
+            std::vector<PublicDnsItem> entries = {item(0x02, "second")};
+            return entries;
+        });
+        firstRelease.release();
+        QTRY_COMPARE(catalog->items().size(), size_t(1));
+        QCOMPARE(catalog->items()[0].name, std::string("second"));
+        QVERIFY(firstFinished.tryAcquire(1, 2000));
+        QTest::qWait(50);
+        QCoreApplication::processEvents();
+        QCOMPARE(catalog->items()[0].name, std::string("second"));
+
+        QSemaphore lastStarted;
+        QSemaphore lastRelease;
+        catalog->load(false, [&](bool, std::string&) {
+            lastStarted.release();
+            lastRelease.acquire();
+            std::vector<PublicDnsItem> entries = {item(0x02, "never")};
+            return entries;
+        });
+        QVERIFY(lastStarted.tryAcquire(1, 2000));
+        catalog.reset();
+        lastRelease.release();
+        QTest::qWait(50);
     }
 
     void duplicateMemberPoolIsRejected() {

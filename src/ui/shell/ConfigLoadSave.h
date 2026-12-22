@@ -18,6 +18,7 @@ public:
         std::function<void()> populate;
         std::function<void()> updateState;
         std::function<void()> refreshRules;
+        std::function<int()> selectedRuleRow;
     };
 
     ConfigLoadSave(ConfigSession& session, Logger& logger, std::filesystem::path configPath,
@@ -34,6 +35,7 @@ public:
     bool commitNewUpstream(const UpstreamConfig& server);
     void deleteUpstreams(const QStringList& ids);
     void deletePools(const QStringList& ids);
+    void addDomainToRule(const QString& domain, int preferredRow = -1);
     void blockDomain(const QString& domain);
     void bypassDomain(const QString& domain);
     void onSaveConfig();

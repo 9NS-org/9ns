@@ -16,6 +16,7 @@
 #include <algorithm>
 
 #include "ui/models/ServerProbe.h"
+#include "ui/theme/Theme.h"
 
 namespace {
 
@@ -250,10 +251,10 @@ void ServerDialog::onPingFinished(const PingResult& result) {
     testInFlight_ = false;
     testButton_->setEnabled(true);
     if (result.ok) {
-        testResultLabel_->setStyleSheet(QStringLiteral("color: green; font-weight: bold;"));
+        testResultLabel_->setStyleSheet(QStringLiteral("color: %1; font-weight: bold;").arg(Theme::success().name()));
         testResultLabel_->setText(tr("Operational - Latency: %1 ms").arg(result.rttMs));
     } else {
-        testResultLabel_->setStyleSheet(QStringLiteral("color: red; font-weight: bold;"));
+        testResultLabel_->setStyleSheet(QStringLiteral("color: %1; font-weight: bold;").arg(Theme::danger().name()));
         testResultLabel_->setText(tr("Failed: ") + result.error);
     }
 }

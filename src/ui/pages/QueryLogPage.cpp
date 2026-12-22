@@ -96,6 +96,9 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
         menu.addAction(tr("Inspect Query Details…"), this, [this, entry] {
             emit inspectRequested(entry);
         });
+        menu.addAction(tr("Add to current saved rule"), this, [this, domain] {
+            emit addToRuleRequested(domain);
+        });
         menu.addSeparator();
         menu.addAction(tr("Block Domain (*.%1)").arg(domain), this, [this, domain] {
             emit blockDomainRequested(domain);

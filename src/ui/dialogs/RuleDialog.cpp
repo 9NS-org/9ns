@@ -1,5 +1,6 @@
 #include "ui/dialogs/RuleDialog.h"
 #include "ui/widgets/FormFields.h"
+#include "ui/widgets/HelpButton.h"
 
 #include <QComboBox>
 #include <QFileDialog>
@@ -173,8 +174,8 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     form_->addRow(tr("Hostname Masks:"), hostnamesEdit_);
     form_->addRow(tr("Hosts / Blocklist File:"), hostsLayout);
     form_->addRow(tr("Action:"), actionCombo_);
-    actionHint_ = new QLabel(this);
-    actionHint_->setWordWrap(true);
+    actionHint_ = new HelpButton(QString(), this);
+    actionHint_->setObjectName(QStringLiteral("ruleActionHelp"));
     form_->addRow(QString(), actionHint_);
     form_->addRow(tr("Target (Server/Pool):"), targetCombo_);
     form_->addRow(tr("Block Mode:"), blockModeCombo_);
@@ -198,13 +199,13 @@ void RuleDialog::onActionChanged(const QString& action) {
     form_->setRowVisible(blockModeCombo_, action == "block");
     form_->setRowVisible(localIpEdit_, action == "local");
     if (action == "process") {
-        actionHint_->setText(tr("Choose the server or group of servers that will look up these names."));
+        actionHint_->setHelpText(tr("Choose the server or group of servers that will look up these names."));
     } else if (action == "block") {
-        actionHint_->setText(tr("NXDOMAIN tells apps that the domain could not be found."));
+        actionHint_->setHelpText(tr("NXDOMAIN tells apps that the domain could not be found."));
     } else if (action == "local") {
-        actionHint_->setText(tr("Enter the IP address to use for these names, such as your printer’s address."));
+        actionHint_->setHelpText(tr("Enter the IP address to use for these names, such as your printer’s address."));
     } else {
-        actionHint_->setText(tr("Windows will look up these names using your system DNS settings."));
+        actionHint_->setHelpText(tr("Windows will look up these names using your system DNS settings."));
     }
 }
 

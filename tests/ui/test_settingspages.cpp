@@ -9,9 +9,11 @@
 #include <QSpinBox>
 #include <QStyle>
 #include <QStyleOptionViewItem>
+#include <QIcon>
 #include <QImage>
 #include <QLabel>
 #include <QListWidget>
+#include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollArea>
@@ -41,7 +43,9 @@
 #include "ui/models/QueryLogSettings.h"
 #include "ui/models/ServerTestSummary.h"
 #include "ui/theme/Theme.h"
+#include "ui/shell/ServiceStatus.h"
 #include "ui/widgets/ForwardProxyStatusWidget.h"
+#include "ui/widgets/HelpButton.h"
 #include "ui/theme/Localization.h"
 #include "ui/dialogs/PoolDialog.h"
 #include "ui/widgets/StatusMetricsWidget.h"
@@ -352,6 +356,7 @@ private slots:
     void qtNumerusCatalogSelectsSingularAndPluralForms();
     void translationValidatorRejectsCatalogEdgeCases();
     void settingsActionsAreIndependentSignals();
+    void serviceStatusShowsEnabledAndErrorStates();
     void rulesSelectionAndMoveSignals();
     void protectedLastRow() {
         RulesPage page;
@@ -562,30 +567,38 @@ void TestSettingsPages::proxySettingsExplainRolesAndUseTypeSpecificDefaultPorts(
 
     auto* type = page.findChild<QComboBox*>("upstreamProxyType");
     auto* port = page.findChild<QSpinBox*>("upstreamProxyPort");
-    auto* inboundInfo = page.findChild<QLabel*>("forwardProxyInfo");
-    auto* outboundInfo = page.findChild<QLabel*>("upstreamProxyInfo");
+    auto* inboundInfo = page.findChild<HelpButton*>("forwardProxyInfo");
+    auto* outboundInfo = page.findChild<HelpButton*>("upstreamProxyInfo");
     QVERIFY(type && port && inboundInfo && outboundInfo);
+    QCOMPARE(inboundInfo->toolTip(), QStringLiteral("Show help"));
 
     QCOMPARE(port->value(), 1080);
-    QVERIFY(inboundInfo->text().contains("UDP ASSOCIATE"));
-    QVERIFY(inboundInfo->text().contains("SOCKS5h"));
-    QVERIFY(inboundInfo->text().contains("SOCKS4/4a"));
-    QVERIFY(inboundInfo->text().contains("not encrypted"));
-    QVERIFY(inboundInfo->text().contains("unspecified destinations"));
-    QVERIFY(outboundInfo->text().contains("DoH"));
-    QVERIFY(outboundInfo->text().contains(QStringLiteral("plain DNS"), Qt::CaseInsensitive));
-    QVERIFY(outboundInfo->text().contains("DNSCrypt"));
-    QVERIFY(outboundInfo->text().contains("Queries fail"));
+    QVERIFY(inboundInfo->helpText().contains("UDP ASSOCIATE"));
+    QVERIFY(inboundInfo->helpText().contains("SOCKS5h"));
+    QVERIFY(inboundInfo->helpText().contains("SOCKS4/4a"));
+    QVERIFY(inboundInfo->helpText().contains("not encrypted"));
+    QVERIFY(inboundInfo->helpText().contains("unspecified destinations"));
+    QVERIFY(outboundInfo->helpText().contains("DoH"));
+    QVERIFY(outboundInfo->helpText().contains(QStringLiteral("plain DNS"), Qt::CaseInsensitive));
+    QVERIFY(outboundInfo->helpText().contains("DNSCrypt"));
+    QVERIFY(outboundInfo->helpText().contains("Queries fail"));
 
     type->setCurrentText(QStringLiteral("http"));
     QCOMPARE(port->value(), 8080);
-    QVERIFY(outboundInfo->text().contains("HTTP proxy"));
-    QVERIFY(outboundInfo->text().contains("DoQ and DNSCrypt are unsupported"));
+    QVERIFY(outboundInfo->helpText().contains("HTTP proxy"));
+    QVERIFY(outboundInfo->helpText().contains("DoQ and DNSCrypt are unsupported"));
 
     port->setValue(3128);
     type->setCurrentText(QStringLiteral("socks5"));
     QCOMPARE(port->value(), 3128);  // Preserve a user-entered non-default port.
-    QVERIFY(outboundInfo->text().contains("SOCKS5"));
+    QVERIFY(outboundInfo->helpText().contains("SOCKS5"));
+
+    inboundInfo->click();
+    auto* popup = page.findChild<QMessageBox*>("helpMessageBox");
+    QVERIFY(popup);
+    QCOMPARE(popup->textFormat(), Qt::PlainText);
+    QCOMPARE(popup->text(), inboundInfo->helpText());
+    popup->close();
 }
 
 void TestSettingsPages::languageSelectorPersistsAndCatalogsLoad() {
@@ -626,9 +639,9 @@ void TestSettingsPages::languageSelectorPersistsAndCatalogsLoad() {
     QVERIFY(arabicIndex >= 0);
     selector->setCurrentIndex(arabicIndex);
     QCOMPARE(Localization::preferredLanguage(), QStringLiteral("ar"));
-    auto* restartInfo = page.findChild<QLabel*>("languageRestartInfo");
+    auto* restartInfo = page.findChild<HelpButton*>("languageRestartInfo");
     QVERIFY(restartInfo);
-    QVERIFY(restartInfo->text().contains(QStringLiteral("Restart")));
+    QVERIFY(restartInfo->helpText().contains(QStringLiteral("Restart")));
     SettingsPage reopened;
     auto* reopenedSelector = reopened.findChild<QComboBox*>("languageSelector");
     QVERIFY(reopenedSelector);
@@ -785,6 +798,46 @@ void TestSettingsPages::settingsActionsAreIndependentSignals() {
     QCOMPARE(uninstall.count(), 1);
 }
 
+void TestSettingsPages::serviceStatusShowsEnabledAndErrorStates() {
+    SettingsPage page;
+    auto* status = page.findChild<QLabel*>("windowsServiceStatus");
+    QVERIFY(status);
+    ServiceStatus running;
+    running.state = ServiceStatus::State::Running;
+    running.queryOk = true;
+    running.installed = true;
+    running.running = true;
+    running.autostartEnabled = true;
+    running.stateText = QStringLiteral("Running");
+    running.startTypeText = QStringLiteral("Automatic start (enabled)");
+    running.summary = QStringLiteral("Windows service: Running — Automatic start (enabled)");
+    running.footerText = QStringLiteral("Service: Running — Automatic start (enabled)");
+    page.setServiceStatus(running);
+    QCOMPARE(status->text(), running.summary);
+    QCOMPARE(status->toolTip(), QString());
+    QVERIFY(status->styleSheet().contains(QStringLiteral("color: %1").arg(Theme::success().name())));
+
+    ServiceStatus manualStopped;
+    manualStopped.state = ServiceStatus::State::Stopped;
+    manualStopped.queryOk = true;
+    manualStopped.installed = true;
+    manualStopped.stateText = QStringLiteral("Stopped");
+    manualStopped.startTypeText = QStringLiteral("Manual start (disabled)");
+    manualStopped.summary = QStringLiteral("Windows service: Stopped — Manual start (disabled)");
+    page.setServiceStatus(manualStopped);
+    QCOMPARE(status->text(), manualStopped.summary);
+    QVERIFY(status->styleSheet().contains(QStringLiteral("color: %1").arg(Theme::textMuted().name())));
+
+    ServiceStatus failed;
+    failed.queryOk = false;
+    failed.error = QStringLiteral("access denied");
+    failed.summary = QStringLiteral("Service status unavailable: access denied");
+    page.setServiceStatus(failed);
+    QCOMPARE(status->text(), failed.summary);
+    QCOMPARE(status->toolTip(), failed.error);
+    QVERIFY(status->styleSheet().contains(QStringLiteral("color: %1").arg(Theme::danger().name())));
+}
+
 void TestSettingsPages::rulesSelectionAndMoveSignals() {
     RulesPage page;
     auto* edit = button(page, QString::fromUtf8("Edit…"));
@@ -892,13 +945,17 @@ void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
     QVERIFY(list && search && selectAll && clearSelection && summary);
     QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
 
+    const QIcon selectedIcon(QStringLiteral(":/icons/resolver-checked.svg"));
+    const auto isSelected = [&selectedIcon](QListWidgetItem* item) {
+        return !item->icon().isNull() && item->icon().cacheKey() == selectedIcon.cacheKey();
+    };
     selectAll->click();
-    QVERIFY(list->item(0)->text().startsWith(QStringLiteral("✓ ")));
-    QCOMPARE(list->item(0)->foreground().color(), Theme::success());
-    QVERIFY(list->item(1)->text().startsWith(QStringLiteral("✓ ")));
-    QCOMPARE(list->item(1)->foreground().color(), Theme::success());
-    QVERIFY(list->item(2)->text().startsWith(QStringLiteral("✓ ")));
-    QCOMPARE(list->item(2)->foreground().color(), Theme::success());
+    QVERIFY(isSelected(list->item(0)));
+    QCOMPARE(list->item(0)->foreground().style(), Qt::NoBrush);
+    QVERIFY(isSelected(list->item(1)));
+    QCOMPARE(list->item(1)->foreground().style(), Qt::NoBrush);
+    QVERIFY(isSelected(list->item(2)));
+    QCOMPARE(list->item(2)->foreground().style(), Qt::NoBrush);
     QCOMPARE(summary->text(), QStringLiteral("3 of 3 servers selected"));
 
     search->setText(QStringLiteral("DNSCRYPT"));
@@ -911,13 +968,15 @@ void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
     QVERIFY(list->item(2)->isHidden());
 
     clearSelection->click();
+    QVERIFY(list->item(1)->icon().isNull());
     QVERIFY(!list->item(1)->text().startsWith(QStringLiteral("✓ ")));
     QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
     dialog.show();
     QVERIFY(QTest::qWaitForWindowExposed(&dialog));
     QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
                       list->visualItemRect(list->item(1)).center());
-    QVERIFY(list->item(1)->text().startsWith(QStringLiteral("✓ ")));
+    QVERIFY(isSelected(list->item(1)));
+    QVERIFY(!list->item(1)->text().startsWith(QStringLiteral("✓ ")));
     QCOMPARE(summary->text(), QStringLiteral("1 of 3 servers selected"));
 
     auto* buttons = dialog.findChild<QDialogButtonBox*>();
@@ -953,34 +1012,43 @@ void TestSettingsPages::poolMemberGreenCheckReplacesCheckbox() {
     for (int row = 0; row < list->count(); ++row) {
         QVERIFY(!(list->item(row)->flags() & Qt::ItemIsUserCheckable));
     }
-    QVERIFY(list->item(0)->text().startsWith(QStringLiteral("✓ ")));
-    QCOMPARE(list->item(0)->foreground().color(), Theme::success());
-    QVERIFY(list->item(1)->text().startsWith(QStringLiteral("✓ ")));
+    const QIcon selectedIcon(QStringLiteral(":/icons/resolver-checked.svg"));
+    const auto isSelected = [&selectedIcon](QListWidgetItem* item) {
+        return !item->icon().isNull() && item->icon().cacheKey() == selectedIcon.cacheKey();
+    };
+    QVERIFY(isSelected(list->item(0)));
+    QCOMPARE(list->item(0)->foreground().style(), Qt::NoBrush);
+    QVERIFY(isSelected(list->item(1)));
     QVERIFY(list->item(1)->text().contains(QStringLiteral("(missing)")));
-    QCOMPARE(list->item(1)->foreground().color(), Theme::success());
+    QCOMPARE(list->item(1)->foreground().style(), Qt::NoBrush);
+    QVERIFY(list->item(2)->icon().isNull());
     QVERIFY(!list->item(2)->text().startsWith(QStringLiteral("✓ ")));
     QVERIFY(list->item(2)->foreground().style() == Qt::NoBrush);
+    QVERIFY(list->item(3)->icon().isNull());
     QVERIFY(!list->item(3)->text().startsWith(QStringLiteral("✓ ")));
     QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
                       list->visualItemRect(list->item(2)).center());
-    QVERIFY(list->item(2)->text().startsWith(QStringLiteral("✓ ")));
-    QCOMPARE(list->item(2)->foreground().color(), Theme::success());
+    QVERIFY(isSelected(list->item(2)));
+    QCOMPARE(list->item(2)->foreground().style(), Qt::NoBrush);
     QCOMPARE(summary->text(), QStringLiteral("3 of 4 servers selected"));
     QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier,
                       list->visualItemRect(list->item(2)).center());
+    QVERIFY(list->item(2)->icon().isNull());
     QVERIFY(!list->item(2)->text().startsWith(QStringLiteral("✓ ")));
     QCOMPARE(summary->text(), QStringLiteral("2 of 4 servers selected"));
     list->setCurrentRow(3);
     list->setFocus();
     QTest::keyClick(list, Qt::Key_Space);
-    QVERIFY(list->item(3)->text().startsWith(QStringLiteral("✓ ")));
+    QVERIFY(isSelected(list->item(3)));
     selectAll->click();
     for (int row = 0; row < list->count(); ++row) {
-        QCOMPARE(list->item(row)->foreground().color(), Theme::success());
+        QVERIFY(isSelected(list->item(row)));
+        QCOMPARE(list->item(row)->foreground().style(), Qt::NoBrush);
     }
     QCOMPARE(summary->text(), QStringLiteral("4 of 4 servers selected"));
     clearSelection->click();
     for (int row = 0; row < list->count(); ++row) {
+        QVERIFY(list->item(row)->icon().isNull());
         QVERIFY(!list->item(row)->text().startsWith(QStringLiteral("✓ ")));
     }
     QCOMPARE(summary->text(), QStringLiteral("0 of 4 servers selected"));

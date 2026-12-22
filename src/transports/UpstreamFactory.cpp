@@ -19,12 +19,6 @@
 namespace {
 
 std::unique_ptr<Upstream> makeUpstream(const UpstreamConfig& config) {
-    if (config.type == "nextdns") {
-        throw std::runtime_error("upstream '" + config.name +
-                                 "': the NextDNS protocol was removed from 9NS; choose and "
-                                 "configure a supported replacement upstream (plain, doh, dot, "
-                                 "dnscrypt, odoh or doq)");
-    }
     if (!config.stamp.empty()) {
         DnsStamp stamp;
         std::string error;
@@ -76,9 +70,9 @@ std::unique_ptr<Upstream> makeUpstream(const UpstreamConfig& config) {
     }
     if (config.type == "doh3") {
         throw std::runtime_error("upstream '" + config.name +
-                                 "': DoH3 (HTTP/3) is not implemented in this build; use doh or doq");
+                                 "': unsupported protocol 'doh3' in this build; use doh or doq");
     }
-    throw std::runtime_error("upstream '" + config.name + "': unknown type '" + config.type + "'");
+    throw std::runtime_error("upstream '" + config.name + "': unsupported protocol '" + config.type + "'");
 }
 
 }  // namespace

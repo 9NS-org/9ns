@@ -11,6 +11,7 @@
 #include <QVBoxLayout>
 #include <vector>
 
+#include "ui/widgets/HelpButton.h"
 #include "ui/widgets/SelectableTable.h"
 #include "ui/theme/Theme.h"
 #include "ui/dialogs/PoolDialog.h"
@@ -43,12 +44,10 @@ QString strategyLabel(const PoolConfig& pool) {
     return QString::fromStdString(pool.strategy);
 }
 
-QLabel* hint(const QString& text) {
-    auto* label = new QLabel(text);
-    label->setWordWrap(true);
-    label->setProperty("hint", true);
-    label->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
-    return label;
+HelpButton* helpButton(const QString& text, QWidget* parent, const QString& objectName) {
+    auto* button = new HelpButton(text, parent);
+    button->setObjectName(objectName);
+    return button;
 }
 
 QPushButton* actionButton(QWidget* parent, const QString& text, const QString& objectName,
@@ -125,9 +124,10 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     targetRow->addWidget(targetLabel);
     targetRow->addWidget(defaultTargetCombo_, 1);
     targetRow->addStretch(2);
+    targetRow->addWidget(helpButton(
+        tr("Queries without a matching rule use this upstream or pool. Rules always win first."),
+        routing, QStringLiteral("defaultTargetHelp")));
     routingLayout->addLayout(targetRow);
-    routingLayout->addWidget(hint(tr(
-        "Queries without a matching rule use this upstream or pool. Rules always win first.")));
     serversLayout->addWidget(routing);
 
     auto* upstreamBox = new QGroupBox(tr("DNS Servers"), serversPage);
@@ -136,9 +136,10 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     upstreamLayout->setSpacing(Theme::spacingNormal());
 
     auto* upstreamHeader = new QHBoxLayout();
-    auto* upstreamTitle = new QLabel(tr("Encrypted or plain resolvers that answer queries"), upstreamBox);
-    upstreamTitle->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
-    upstreamHeader->addWidget(upstreamTitle, 1);
+    upstreamHeader->addWidget(helpButton(
+        tr("Encrypted or plain resolvers that answer queries"), upstreamBox,
+        QStringLiteral("dnsServersHelp")));
+    upstreamHeader->addStretch(1);
     auto* resolversButton = actionButton(upstreamBox, tr("Public Resolvers\u2026"),
                                          QStringLiteral("openPublicResolversButton"));
     connect(resolversButton, &QPushButton::clicked, this, &ServersPoolsPage::openPublicResolversRequested);
@@ -189,10 +190,13 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
                                     Theme::spacingNormal(), Theme::spacingNormal());
     poolsLayout->setSpacing(Theme::spacingNormal());
 
-    auto* poolIntro = hint(tr(
-        "Pools group DNS servers and pick one per query using a balancing strategy. "
-        "Use a pool as the default target or from a rule."));
-    poolsLayout->addWidget(poolIntro);
+    auto* poolIntroRow = new QHBoxLayout();
+    poolIntroRow->addWidget(helpButton(
+        tr("Pools group DNS servers and pick one per query using a balancing strategy. "
+           "Use a pool as the default target or from a rule."), poolsPage,
+        QStringLiteral("poolsHelp")));
+    poolIntroRow->addStretch(1);
+    poolsLayout->addLayout(poolIntroRow);
 
     auto* poolBox = new QGroupBox(tr("Pools"), poolsPage);
     poolBox->setObjectName(QStringLiteral("poolsGroup"));
@@ -200,9 +204,9 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     poolLayout->setSpacing(Theme::spacingNormal());
 
     auto* poolHeader = new QHBoxLayout();
-    auto* poolTitle = new QLabel(tr("Balancing groups of DNS servers"), poolBox);
-    poolTitle->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
-    poolHeader->addWidget(poolTitle, 1);
+    poolHeader->addWidget(helpButton(
+        tr("Balancing groups of DNS servers"), poolBox, QStringLiteral("poolListHelp")));
+    poolHeader->addStretch(1);
     poolLayout->addLayout(poolHeader);
 
     poolTable_ = new SelectableTable(QStringLiteral("serversPools/pool"), tr("Server pools"), poolBox);

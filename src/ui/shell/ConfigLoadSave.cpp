@@ -1,4 +1,5 @@
 #include "ui/shell/ConfigLoadSave.h"
+#include <algorithm>
 #include <exception>
 #include <string>
 #ifdef _WIN32
@@ -345,6 +346,54 @@ void ConfigLoadSave::deletePools(const QStringList& ids) {
     } else {
         ui_.status(summary);
     }
+}
+
+void ConfigLoadSave::addDomainToRule(const QString& domain, int preferredRow) {
+    if (!guardWrites()) return;
+    const QString clean = domain.trimmed();
+    if (clean.isEmpty()) return;
+
+    const auto isOrdinary = [this](int row) {
+        return row >= 0 && row < static_cast<int>(draft().rules.size()) &&
+               !draft().rules[static_cast<size_t>(row)].isDefaultRule;
+    };
+    int row = isOrdinary(preferredRow) ? preferredRow : -1;
+    if (row < 0 && ui_.selectedRuleRow) {
+        const int selected = ui_.selectedRuleRow();
+        if (isOrdinary(selected)) row = selected;
+    }
+    if (row < 0) {
+        for (int i = 0; i < static_cast<int>(draft().rules.size()); ++i) {
+            if (isOrdinary(i)) {
+                row = i;
+                break;
+            }
+        }
+    }
+    if (row < 0) {
+        ui_.error(QCoreApplication::translate("MainWindow",
+            "No saved rule is available. Create a rule first, then add the domain to it."));
+        return;
+    }
+
+    const std::string exact = clean.toStdString();
+    const std::string wildcard = "*." + exact;
+    QString ruleName;
+    session_.mutateDraft([&](Config& c) {
+        RuleConfig& rule = c.rules[static_cast<size_t>(row)];
+        auto addHost = [&rule](const std::string& host) {
+            if (std::find(rule.hostnames.begin(), rule.hostnames.end(), host) == rule.hostnames.end()) {
+                rule.hostnames.push_back(host);
+            }
+        };
+        addHost(wildcard);
+        addHost(exact);
+        if (rule.pattern.empty()) rule.pattern = wildcard;
+        ruleName = QString::fromStdString(rule.name.empty() ? rule.pattern : rule.name);
+    });
+    ui_.refreshRules();
+    ui_.status(QCoreApplication::translate("MainWindow", "Added '%1' to rule '%2'.")
+                   .arg(clean, ruleName));
 }
 
 void ConfigLoadSave::blockDomain(const QString& domain) {

@@ -17,5 +17,6 @@
     <file alias="icons/add.svg">icons/add.svg</file>
     <file alias="icons/folder.svg">icons/folder.svg</file>
     <file alias="icons/save.svg">icons/save.svg</file>
+    <file alias="icons/help.svg">icons/help.svg</file>
 </qresource>
 </RCC>

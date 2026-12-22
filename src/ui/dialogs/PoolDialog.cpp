@@ -1,6 +1,6 @@
 #include "ui/dialogs/PoolDialog.h"
 #include "ui/widgets/FormFields.h"
-#include "ui/theme/Theme.h"
+#include "ui/widgets/HelpButton.h"
 
 #include <QComboBox>
 #include <QAbstractItemView>
@@ -9,6 +9,7 @@
 #include <QFont>
 #include <QFormLayout>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
@@ -47,15 +48,18 @@ void PoolDialog::buildUi() {
     form->addRow(tr("Strategy:"), strategyCombo_);
     root->addLayout(form);
 
+    auto* memberHeadingRow = new QHBoxLayout();
     auto* memberHeading = new QLabel(tr("Pool member servers"), this);
     QFont headingFont = memberHeading->font();
     headingFont.setBold(true);
     memberHeading->setFont(headingFont);
-    root->addWidget(memberHeading);
-    auto* memberHelp = new QLabel(
+    memberHeadingRow->addWidget(memberHeading);
+    auto* memberHelp = new HelpButton(
         tr("Select the servers to include . For failover, order below sets priority (top --> first)."), this);
-    memberHelp->setWordWrap(true);
-    root->addWidget(memberHelp);
+    memberHelp->setObjectName(QStringLiteral("poolMemberHelp"));
+    memberHeadingRow->addWidget(memberHelp);
+    memberHeadingRow->addStretch(1);
+    root->addLayout(memberHeadingRow);
 
     auto* searchRow = new QHBoxLayout();
     auto* searchLabel = new QLabel(tr("Find server:"), this);
@@ -166,16 +170,13 @@ void PoolDialog::refreshPoolItemDisplay(QListWidgetItem* item) {
     const QString name = item->data(Qt::UserRole).toString();
     const auto up = std::find_if(upstreams_.begin(), upstreams_.end(),
                                  [&](const UpstreamConfig& u) { return u.name == name.toStdString(); });
-    const QString base = up != upstreams_.end()
-                             ? name + " (" + QString::fromStdString(up->type) + ")"
-                             : name + tr(" (missing)");
-    if (isPoolItemSelected(item)) {
-        item->setText(QStringLiteral("✓ ") + base);
-        item->setForeground(QBrush(Theme::success()));
-    } else {
-        item->setText(base);
-        item->setForeground(QBrush());  // Qt::NoBrush: default text color
-    }
+    item->setText(up != upstreams_.end()
+                      ? name + " (" + QString::fromStdString(up->type) + ")"
+                      : name + tr(" (missing)"));
+    item->setIcon(isPoolItemSelected(item)
+                      ? QIcon(QStringLiteral(":/icons/resolver-checked.svg"))
+                      : QIcon());
+    item->setForeground(QBrush());  // Qt::NoBrush: default text color
 }
 
 void PoolDialog::togglePoolMember(QListWidgetItem* item) {

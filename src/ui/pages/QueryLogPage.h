@@ -37,6 +37,7 @@ signals:
     void searchChanged(const QString& pattern);
     void statusFilterChanged(const QString& status);
     void inspectRequested(const ResolveEvent& event);
+    void addToRuleRequested(const QString& domain);
     void blockDomainRequested(const QString& domain);
     void bypassDomainRequested(const QString& domain);
     void clearRequested();

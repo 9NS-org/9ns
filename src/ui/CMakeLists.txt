@@ -3,6 +3,7 @@ set(NS9_UI_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/models/ConfigSession.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/Donate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/ForwardProxyStatusWidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/widgets/HelpButton.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/MainWindow.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/MainWindowAssembly.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/MainWindowActions.cpp
@@ -120,6 +121,7 @@ add_library(ns9_ui_widgets STATIC
     widgets/LatencyTable.cpp
     widgets/PacketView.cpp
     widgets/Donate.cpp
+    widgets/HelpButton.cpp
     theme/Localization.cpp
 )
 target_include_directories(ns9_ui_widgets PUBLIC ${CMAKE_SOURCE_DIR}/src)

@@ -38,6 +38,7 @@
 #include <QVBoxLayout>
 
 #include "ui/widgets/Donate.h"
+#include "ui/theme/Theme.h"
 #include "ui/widgets/LatencyTable.h"
 #include "web/PublicResolverCatalog.h"
 #include "web/PublicResolverImport.h"
@@ -278,7 +279,7 @@ void PublicResolversDialog::onPingFinished(const PingResult& result) {
             latItem->setToolTip(QStringLiteral("%1 ms — %2").arg(result.rttMs).arg(style.range));
         } else {
             latItem->setText(result.error.isEmpty() ? tr("Timeout") : result.error);
-            latItem->setForeground(QColor(153, 27, 27));
+            latItem->setForeground(Theme::danger());
             latItem->setBackground(QColor(254, 226, 226));
             latItem->setToolTip(literalToolTip(result.error.isEmpty() ? tr("Timeout") : result.error));
         }

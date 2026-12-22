@@ -9,6 +9,7 @@
 #include <QVBoxLayout>
 
 #include "ui/dialogs/RuleDialog.h"
+#include "ui/widgets/HelpButton.h"
 #include "ui/theme/Theme.h"
 
 namespace {
@@ -37,12 +38,14 @@ RulesPage::RulesPage(QWidget* parent) : QWidget(parent) {
     root->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal());
     root->setSpacing(Theme::spacingNormal());
 
-    auto* hint = new QLabel(
+    auto* helpRow = new QHBoxLayout();
+    auto* help = new HelpButton(
         tr("Rules are evaluated top to bottom; the first match wins. Use Move Up / Move Down "
            "(or Alt+Up / Alt+Down) to change the order."), this);
-    hint->setWordWrap(true);
-    hint->setStyleSheet(QStringLiteral("color: #64748B;"));
-    root->addWidget(hint);
+    help->setObjectName(QStringLiteral("rulesHelp"));
+    helpRow->addWidget(help);
+    helpRow->addStretch(1);
+    root->addLayout(helpRow);
 
     ruleTable_ = new QTableWidget(0, 4, this);
     ruleTable_->setHorizontalHeaderLabels({tr("Name"), tr("Hostnames"), tr("Action"), tr("Details")});

@@ -1,12 +1,15 @@
 #pragma once
+#include <atomic>
 #include <cstdint>
 #include <functional>
+#include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 #include <QObject>
 #include <QString>
-#include <QThreadPool>
 #include "web/PublicResolversLoader.h"
+
 class PublicResolverCatalog : public QObject {
     Q_OBJECT
 public:
@@ -20,13 +23,10 @@ public:
         bool noFilter = false;
     };
 
-    explicit PublicResolverCatalog(QObject* parent = nullptr) : QObject(parent) {
-        loadPool_.setMaxThreadCount(1);
-    }
-    void invalidate() {
-        ++loadGeneration_;
-        loadPool_.clear();
-    }
+    explicit PublicResolverCatalog(QObject* parent = nullptr) : QObject(parent) {}
+    ~PublicResolverCatalog() override;
+
+    void invalidate();
     void load(bool forceRefresh, Fetch fetch);
     void setItems(std::vector<PublicDnsItem> items);
     void replaceItems(std::vector<PublicDnsItem> items) { items_ = std::move(items); }
@@ -45,8 +45,15 @@ signals:
     void loaded(bool empty, const std::string& error);
 
 private:
+    struct LoadContext {
+        std::mutex mutex;
+        PublicResolverCatalog* catalog = nullptr;
+        std::atomic<bool> cancelled{false};
+        quint64 generation = 0;
+    };
+    void cancelCurrentLoad();
     std::vector<PublicDnsItem> items_;
     std::vector<int> visible_;
-    QThreadPool loadPool_;
+    std::shared_ptr<LoadContext> activeLoad_;
     quint64 loadGeneration_ = 0;
 };

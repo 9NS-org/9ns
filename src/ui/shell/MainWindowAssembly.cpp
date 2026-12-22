@@ -34,6 +34,7 @@
 #include "ui/models/ResolverJobs.h"
 #include "ui/models/ServerProbe.h"
 #include "ui/models/ServerTestSummary.h"
+#include "ui/shell/RuleSelection.h"
 #include "ui/shell/ServiceControl.h"
 #include "ui/shell/StatusPresenter.h"
 #include "ui/theme/Theme.h"
@@ -291,6 +292,7 @@ void MainWindow::wirePages() {
     connect(queryLogPage_, &QueryLogPage::inspectRequested, this, [this](const ResolveEvent& event) {
         queryLogPage_->runInspectDialog(event);
     });
+    connect(queryLogPage_, &QueryLogPage::addToRuleRequested, this, &MainWindow::addDomainToRuleFromLog);
     connect(queryLogPage_, &QueryLogPage::blockDomainRequested, this, &MainWindow::blockDomainFromLog);
     connect(queryLogPage_, &QueryLogPage::bypassDomainRequested, this, &MainWindow::bypassDomainFromLog);
     connect(queryLogPage_, &QueryLogPage::clearRequested, this, &MainWindow::onClearLog);
@@ -392,7 +394,37 @@ void MainWindow::refreshDefaultTargetCombo() {
 }
 
 void MainWindow::refreshRules() {
+    if (!rulesPage_) return;
+    const int previous = rulesPage_->selectedRow();
     rulesPage_->setRules(draft().rules);
+    const auto isOrdinary = [this](int row) {
+        return row >= 0 && row < static_cast<int>(draft().rules.size()) &&
+               !draft().rules[static_cast<size_t>(row)].isDefaultRule;
+    };
+    int row = isOrdinary(previous) ? previous : -1;
+    if (row < 0) {
+        const QString saved = ruleSelection::readSelectedRuleName();
+        if (!saved.isEmpty()) {
+            for (int i = 0; i < static_cast<int>(draft().rules.size()); ++i) {
+                if (!isOrdinary(i)) continue;
+                const RuleConfig& rule = draft().rules[static_cast<size_t>(i)];
+                if (ruleSelection::displayName(rule, i) == saved) {
+                    row = i;
+                    break;
+                }
+            }
+        }
+    }
+    if (row < 0) {
+        for (int i = 0; i < static_cast<int>(draft().rules.size()); ++i) {
+            if (isOrdinary(i)) {
+                row = i;
+                break;
+            }
+        }
+    }
+    if (row >= 0) rulesPage_->selectRow(row);
+    if (tray_) tray_->refreshRuleMenu();
 }
 
 Config MainWindow::settingsFromUi() const {

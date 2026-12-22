@@ -14,14 +14,13 @@ using json = nlohmann::json;
 namespace {
 
 const std::set<std::string> kUpstreamTypes = {"plain", "doh", "doh3", "dot", "dnscrypt", "odoh", "doq"};
+const std::set<std::string> kUpstreamKeys = {"name", "type", "address", "stamp", "proxy", "port",
+                                             "sni", "tls_verify", "edns", "bootstrap_ips"};
 const std::set<std::string> kActions = {"block", "forward", "process", "bypass", "local"};
 const std::set<std::string> kBlockModes = {"nxdomain", "null_ip", "refused", "drop"};
 const std::set<std::string> kPoolStrategies = {"failover", "round_robin", "fastest", "random"};
 const std::set<std::string> kLogLevels = {"error", "info", "debug"};
 constexpr std::size_t kMaxCacheEntries = 1000000;
-const char* kNextDnsRemoved =
-    "the NextDNS protocol was removed from 9NS; choose and configure a supported "
-    "replacement upstream (plain, doh, dot, dnscrypt, odoh or doq)";
 
 std::string upstreamLabel(const json& item) {
     if (item.contains("name") && item["name"].is_string()) {
@@ -71,9 +70,11 @@ UpstreamConfig parseUpstream(const json& item) {
     if (!item.is_object()) {
         throw std::runtime_error("each upstream must be a JSON object");
     }
-    if (item.contains("nextdns_id") || item.contains("nextdns_device")) {
-        throw std::runtime_error("upstream '" + upstreamLabel(item) + "': " + kNextDnsRemoved +
-                                 " (remove the nextdns_id/nextdns_device keys)");
+    for (auto it = item.begin(); it != item.end(); ++it) {
+        if (kUpstreamKeys.count(it.key()) == 0) {
+            throw std::runtime_error("upstream '" + upstreamLabel(item) + "': unsupported key '" +
+                                     it.key() + "'");
+        }
     }
     UpstreamConfig up;
     up.name = item.at("name").get<std::string>();
@@ -85,9 +86,6 @@ UpstreamConfig parseUpstream(const json& item) {
     up.sni = item.value("sni", std::string());
     up.tlsVerify = item.value("tls_verify", true);
     up.edns = parseEdns(item.value("edns", json::object()));
-    if (up.type == "nextdns") {
-        throw std::runtime_error("upstream '" + up.name + "': " + kNextDnsRemoved);
-    }
 
     if (item.contains("bootstrap_ips") && item["bootstrap_ips"].is_array()) {
         for (const auto& ip : item["bootstrap_ips"]) {
@@ -575,9 +573,6 @@ void validateConfig(const Config& config) {
         if (!upstreamNames.insert(up.name).second) {
             throw std::runtime_error("duplicate upstream name '" + up.name + "'");
         }
-        if (up.type == "nextdns") {
-            throw std::runtime_error("upstream '" + up.name + "': " + std::string(kNextDnsRemoved));
-        }
         if (config.upstreamProxy.enabled) {
             std::string transport = up.type;
             if (!up.stamp.empty()) {
@@ -596,11 +591,11 @@ void validateConfig(const Config& config) {
                 throw std::runtime_error("upstream '" + up.name + "': DoH/ODoH require an HTTP upstream_proxy, not SOCKS5");
             }
         }
+        if (kUpstreamTypes.count(up.type) == 0) {
+            throw std::runtime_error("upstream '" + up.name + "': unsupported protocol '" + up.type +
+                                     "'; type must be plain, doh, doh3, dot, dnscrypt, odoh or doq");
+        }
         if (up.stamp.empty()) {
-            if (kUpstreamTypes.count(up.type) == 0) {
-                throw std::runtime_error("upstream '" + up.name +
-                                         "': type must be plain, doh, doh3, dot, dnscrypt, odoh or doq");
-            }
             if (up.address.empty()) {
                 throw std::runtime_error("upstream '" + up.name + "': address is required");
             }

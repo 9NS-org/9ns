@@ -15,7 +15,9 @@
 #include <QTabWidget>
 #include <QVBoxLayout>
 
+#include "ui/shell/ServiceStatus.h"
 #include "ui/widgets/FormFields.h"
+#include "ui/widgets/HelpButton.h"
 #include "ui/theme/Localization.h"
 #include "ui/models/QueryLogSettings.h"
 #include "ui/theme/Theme.h"
@@ -37,7 +39,8 @@ QVBoxLayout* addTab(QTabWidget* tabs, const QString& title) {
     return layout;
 }
 
-QVBoxLayout* section(QVBoxLayout* parent, const QString& title, const QString& icon) {
+QVBoxLayout* section(QVBoxLayout* parent, const QString& title, const QString& icon,
+                     const QString& helpText = QString()) {
     auto* card = new QFrame;
     card->setObjectName(QStringLiteral("settingsCard"));
     card->setAccessibleName(title);
@@ -56,6 +59,11 @@ QVBoxLayout* section(QVBoxLayout* parent, const QString& title, const QString& i
     label->setFont(Theme::titleFont());
     label->setWordWrap(true);
     heading->addWidget(label, 1);
+    if (!helpText.isEmpty()) {
+        auto* helpButton = new HelpButton(helpText, card);
+        helpButton->setObjectName(QStringLiteral("sectionHelp"));
+        heading->addWidget(helpButton, 0, Qt::AlignTop);
+    }
     layout->addLayout(heading);
     parent->addWidget(card);
     return layout;
@@ -97,23 +105,43 @@ int defaultProxyPort(const QString& type) {
     return type == QStringLiteral("http") ? 8080 : 1080;
 }
 
-QLabel* hint(const QString& text) {
-    auto* label = new QLabel(text);
-    label->setWordWrap(true);
-    label->setProperty("hint", true);
-    return label;
+HelpButton* helpButton(const QString& text, QWidget* parent, const QString& objectName = {}) {
+    auto* button = new HelpButton(text, parent);
+    if (!objectName.isEmpty()) button->setObjectName(objectName);
+    return button;
 }
+
+QWidget* withHelp(QWidget* field, const QString& helpText, const QString& objectName = {}) {
+    auto* row = new QWidget(field->parentWidget());
+    auto* layout = new QHBoxLayout(row);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(4);
+    layout->addWidget(field, 1);
+    layout->addWidget(helpButton(helpText, row, objectName), 0, Qt::AlignVCenter);
+    return row;
+}
+
+QWidget* checkboxWithHelp(QCheckBox* box, const QString& helpText, const QString& objectName = {}) {
+    auto* row = new QWidget(box->parentWidget());
+    auto* layout = new QHBoxLayout(row);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(4);
+    layout->addWidget(box);
+    layout->addWidget(helpButton(helpText, row, objectName), 0, Qt::AlignVCenter);
+    layout->addStretch(1);
+    return row;
+}
+
 QCheckBox* optionRow(QVBoxLayout* parent, const QString& name, const QString& title,
                      const QString& detail, const QString& tip, QWidget* card) {
     auto* box = new QCheckBox(title, card);
     box->setObjectName(name);
-    box->setToolTip(tip);
-    parent->addWidget(box);
-    if (!detail.isEmpty()) {
-        auto* note = hint(detail);
-        note->setContentsMargins(24, 0, 0, 0);
-        parent->addWidget(note);
+    QString helpText = detail;
+    if (!tip.isEmpty()) {
+        if (!helpText.isEmpty()) helpText += QStringLiteral("\n\n");
+        helpText += tip;
     }
+    parent->addWidget(checkboxWithHelp(box, helpText, name + QStringLiteral("Help")));
     return box;
 }
 
@@ -191,13 +219,13 @@ void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
     }
     FormFields::selectData(languageCombo_, Localization::preferredLanguage());
     languageForm->addRow(tr("&Language:"), languageCombo_);
-    languageInfo_ = hint(tr("Language changes take effect after restarting 9NS."));
-    languageInfo_->setObjectName(QStringLiteral("languageRestartInfo"));
-    languageForm->addRow(languageInfo_);
+    languageInfo_ = helpButton(tr("Language changes take effect after restarting 9NS."), languageBox,
+                               QStringLiteral("languageRestartInfo"));
+    languageForm->addRow(QString(), languageInfo_);
     connect(languageCombo_, &QComboBox::currentIndexChanged, this, [this](int index) {
         const QString code = languageCombo_->itemData(index).toString();
         if (code == Localization::preferredLanguage()) return;
-        languageInfo_->setText(Localization::setPreferredLanguage(code)
+        languageInfo_->setHelpText(Localization::setPreferredLanguage(code)
             ? tr("Restart 9NS to apply the selected language.")
             : tr("The language preference could not be saved."));
     });
@@ -217,9 +245,9 @@ void SettingsPage::buildGeneralTab(QVBoxLayout* general) {
     logLevelCombo_->addItems({QStringLiteral("error"), QStringLiteral("info"), QStringLiteral("debug")});
     logForm->addRow(tr("Log &level:"), logLevelCombo_);
     logFileEdit_ = FormFields::technicalInput(logBox, QStringLiteral("logFile"));
-    logFileEdit_->setToolTip(tr("Log file name inside the data folder (empty disables the log file)"));
-    logForm->addRow(tr("Log &file:"), logFileEdit_);
-    logLayout->addWidget(hint(logFileEdit_->toolTip()));
+    const QString logFileHelp = tr("Log file name inside the data folder (empty disables the log file)");
+    logForm->addRow(tr("Log &file:"), withHelp(logFileEdit_, logFileHelp,
+                                               QStringLiteral("logFileHelp")));
     auto* queryLogLayout = section(general, tr("Query Log"), QStringLiteral("query-log"));
     auto* queryLogBox = queryLogLayout->parentWidget();
     auto* queryLogForm = form(queryLogLayout);
@@ -254,45 +282,55 @@ void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
     auto* listenerBox = listenerLayout->parentWidget();
     auto* listenerForm = form(listenerLayout);
     portSpin_ = numberField(listenerBox, 1, 65535, QStringLiteral("listenPort"));
-    portSpin_->setToolTip(tr("UDP/TCP port 9NS listens on. Use 53 when 9NS is the system DNS."));
-    listenerForm->addRow(tr("Listen &port:"), portSpin_);
+    listenerForm->addRow(tr("Listen &port:"), withHelp(
+        portSpin_, tr("UDP/TCP port 9NS listens on. Use 53 when 9NS is the system DNS."),
+        QStringLiteral("listenPortHelp")));
     cacheSpin_ = numberField(listenerBox, 0, 1000000, QStringLiteral("cacheEntries"));
-    cacheSpin_->setToolTip(tr("Maximum cached replies. 0 turns the reply cache off."));
-    listenerForm->addRow(tr("&Cache entries:"), cacheSpin_);
-    auto* ttlTitle = hint(tr("Reply TTL"));
+    listenerForm->addRow(tr("&Cache entries:"), withHelp(
+        cacheSpin_, tr("Maximum cached replies. 0 turns the reply cache off."),
+        QStringLiteral("cacheEntriesHelp")));
+    auto* ttlTitleRow = new QHBoxLayout();
+    auto* ttlTitle = new QLabel(tr("Reply TTL"), listenerBox);
     ttlTitle->setStyleSheet(QStringLiteral("font-weight: 600; color: #0f172a; margin-top: 4px;"));
-    listenerLayout->addWidget(ttlTitle);
+    ttlTitleRow->addWidget(ttlTitle);
+    ttlTitleRow->addWidget(helpButton(
+        tr("TTLs apply to replies served from cache and to freshly resolved answers."), listenerBox,
+        QStringLiteral("ttlHelp")));
+    ttlTitleRow->addStretch(1);
+    listenerLayout->addLayout(ttlTitleRow);
     auto* ttlForm = form(listenerLayout);
     minTtlSpin_ = numberField(listenerBox, 0, 86400, QStringLiteral("minTtl"));
-    minTtlSpin_->setToolTip(tr("Minimum TTL applied to upstream replies. 0 keeps the upstream TTL."));
     minTtlSpin_->setSuffix(tr(" s"));
-    ttlForm->addRow(tr("Minimum:"), minTtlSpin_);
+    ttlForm->addRow(tr("Minimum:"), withHelp(
+        minTtlSpin_, tr("Minimum TTL applied to upstream replies. 0 keeps the upstream TTL."),
+        QStringLiteral("minTtlHelp")));
     maxTtlSpin_ = numberField(listenerBox, 0, 86400, QStringLiteral("maxTtl"));
-    maxTtlSpin_->setToolTip(tr("Upper bound for upstream reply TTLs."));
     maxTtlSpin_->setSuffix(tr(" s"));
-    ttlForm->addRow(tr("Maximum:"), maxTtlSpin_);
+    ttlForm->addRow(tr("Maximum:"), withHelp(
+        maxTtlSpin_, tr("Upper bound for upstream reply TTLs."), QStringLiteral("maxTtlHelp")));
     negativeTtlSpin_ = numberField(listenerBox, 0, 86400, QStringLiteral("negativeTtl"));
-    negativeTtlSpin_->setToolTip(tr("TTL used for negative (NXDOMAIN) replies."));
     negativeTtlSpin_->setSuffix(tr(" s"));
-    ttlForm->addRow(tr("Negative:"), negativeTtlSpin_);
-    listenerLayout->addWidget(hint(tr("TTLs apply to replies served from cache and to freshly resolved answers.")));
+    ttlForm->addRow(tr("Negative:"), withHelp(
+        negativeTtlSpin_, tr("TTL used for negative (NXDOMAIN) replies."),
+        QStringLiteral("negativeTtlHelp")));
     auto* systemLayout = section(dns, tr("System Integration"), QStringLiteral("dashboard"));
     auto* systemBox = systemLayout->parentWidget();
     systemDnsCheck_ = new QCheckBox(tr("Set 9NS as the Windows system DNS"), systemBox);
     systemDnsCheck_->setObjectName(QStringLiteral("systemDns"));
-    systemDnsCheck_->setToolTip(
-        tr("Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53."));
-    systemLayout->addWidget(systemDnsCheck_);
+    systemLayout->addWidget(checkboxWithHelp(systemDnsCheck_,
+        tr("Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53."),
+        QStringLiteral("systemDnsHelp")));
     ipv6Check_ = new QCheckBox(tr("Also redirect IPv6 loopback (::1)"), systemBox);
     ipv6Check_->setObjectName(QStringLiteral("ipv6Loopback"));
-    ipv6Check_->setToolTip(tr("Advertise 127.0.0.1 and ::1 on adapters. Leave on for full dual-stack coverage."));
-    systemLayout->addWidget(ipv6Check_);
+    systemLayout->addWidget(checkboxWithHelp(ipv6Check_,
+        tr("Advertise 127.0.0.1 and ::1 on adapters. Leave on for full dual-stack coverage."),
+        QStringLiteral("ipv6LoopbackHelp")));
     leakPreventCheck_ = new QCheckBox(tr("Prevent DNS leaks (disable Smart Multi-Homed Resolution)"), systemBox);
     leakPreventCheck_->setObjectName(QStringLiteral("preventDnsLeaks"));
-    leakPreventCheck_->setToolTip(
-        tr("Blocks Windows from sending queries to every adapter at once. Keep enabled when 9NS is the system DNS."));
-    systemLayout->addWidget(leakPreventCheck_);
-    systemLayout->addWidget(hint(tr("System DNS changes apply when the engine starts. Stop the engine to restore adapter settings.")));
+    systemLayout->addWidget(checkboxWithHelp(leakPreventCheck_,
+        tr("Blocks Windows from sending queries to every adapter at once. Keep enabled when 9NS is the system DNS.\n\n"
+           "System DNS changes apply when the engine starts. Stop the engine to restore adapter settings."),
+        QStringLiteral("preventDnsLeaksHelp")));
     auto* policyLayout = section(dns, tr("DNS Protection"), QStringLiteral("rules"));
     auto* policyBox = policyLayout->parentWidget();
     clearOnChange_ = optionRow(policyLayout, QStringLiteral("clearDnsCacheOnChange"),
@@ -319,81 +357,96 @@ void SettingsPage::buildDnsTab(QVBoxLayout* dns) {
     auto* checksBox = checksLayout->parentWidget();
     dnssecCheck_ = new QCheckBox(tr("DNSSEC validation (trust AD from authenticated resolvers)"), checksBox);
     dnssecCheck_->setObjectName(QStringLiteral("dnssecValidation"));
-    dnssecCheck_->setToolTip(
-        tr("Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL."));
-    checksLayout->addWidget(dnssecCheck_);
+    checksLayout->addWidget(checkboxWithHelp(dnssecCheck_,
+        tr("Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL."),
+        QStringLiteral("dnssecValidationHelp")));
     auto* checksForm = form(checksLayout);
     testHostname_ = FormFields::technicalInput(checksBox, QStringLiteral("testHostname"));
-    testHostname_->setToolTip(tr("Hostname used by server latency tests. Use a public name without a trailing dot."));
     concurrentChecks_ = numberField(checksBox, 1, Config::maxConcurrentChecks,
                                     QStringLiteral("concurrentServerChecks"));
-    concurrentChecks_->setToolTip(tr("How many browser latency checks run at once. Extra checks queue."));
-    checksForm->addRow(tr("Test hostname:"), testHostname_);
-    checksForm->addRow(tr("Concurrent server checks:"), concurrentChecks_);
-    checksLayout->addWidget(hint(tr("Save settings before running server tests so these values are in effect.")));
+    checksForm->addRow(tr("Test hostname:"), withHelp(
+        testHostname_, tr("Hostname used by server latency tests. Use a public name without a trailing dot."),
+        QStringLiteral("testHostnameHelp")));
+    checksForm->addRow(tr("Concurrent server checks:"), withHelp(
+        concurrentChecks_, tr("How many browser latency checks run at once. Extra checks queue."),
+        QStringLiteral("concurrentServerChecksHelp")));
+    auto* checksHelpRow = new QHBoxLayout();
+    checksHelpRow->addWidget(helpButton(
+        tr("Save settings before running server tests so these values are in effect."), checksBox,
+        QStringLiteral("serverTestsHelp")));
+    checksHelpRow->addStretch(1);
+    checksLayout->addLayout(checksHelpRow);
 }
 
 void SettingsPage::buildInboundProxy(QVBoxLayout* proxies) {
     auto* forwardLayout = section(proxies, tr("Inbound Proxy (local applications → destinations)"), QStringLiteral("dashboard"));
     auto* forwardBox = forwardLayout->parentWidget();
-    forwardBox->setToolTip(tr("Accepts local application connections on loopback only. Save and restart the engine to apply changes."));
     forwardProxyCheck_ = new QCheckBox(tr("Enable local SOCKS / HTTP proxy"), forwardBox);
     forwardProxyCheck_->setObjectName(QStringLiteral("forwardProxyEnabled"));
-    forwardLayout->addWidget(forwardProxyCheck_);
-    forwardLayout->addWidget(hint(forwardBox->toolTip()));
+    forwardLayout->addWidget(checkboxWithHelp(forwardProxyCheck_,
+        tr("Accepts local application connections on loopback only. Save and restart the engine to apply changes."),
+        QStringLiteral("forwardProxyHelp")));
     auto* forwardForm = form(forwardLayout, forwardProxyCheck_);
     forwardProxyPort_ = numberField(forwardBox, 1, 65535, QStringLiteral("forwardProxyPort"));
     forwardForm->addRow(tr("Proxy port:"), forwardProxyPort_);
     forwardProxyUsername_ = FormFields::technicalInput(forwardBox, QStringLiteral("forwardProxyUsername"));
-    forwardProxyUsername_->setToolTip(tr("Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled."));
-    forwardForm->addRow(tr("Username:"), forwardProxyUsername_);
+    forwardForm->addRow(tr("Username:"), withHelp(
+        forwardProxyUsername_,
+        tr("Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled."),
+        QStringLiteral("forwardProxyUsernameHelp")));
     forwardProxyPassword_ = FormFields::technicalInput(forwardBox, QStringLiteral("forwardProxyPassword"), QLineEdit::Password);
-    forwardProxyPassword_->setToolTip(tr("Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only."));
-    forwardForm->addRow(tr("Password:"), forwardProxyPassword_);
+    forwardForm->addRow(tr("Password:"), withHelp(
+        forwardProxyPassword_,
+        tr("Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only."),
+        QStringLiteral("forwardProxyPasswordHelp")));
     forwardProxyMaxClients_ = numberField(forwardBox, 1, 1024, QStringLiteral("forwardProxyMaxClients"));
-    forwardProxyMaxClients_->setToolTip(tr("Concurrent client connections"));
-    forwardForm->addRow(tr("Maximum clients:"), forwardProxyMaxClients_);
+    forwardForm->addRow(tr("Maximum clients:"), withHelp(
+        forwardProxyMaxClients_, tr("Concurrent client connections"),
+        QStringLiteral("forwardProxyMaxClientsHelp")));
     forwardProxyIdleTimeout_ = numberField(forwardBox, 5, 3600, QStringLiteral("forwardProxyIdleTimeout"));
     forwardProxyIdleTimeout_->setSuffix(tr(" s"));
-    forwardProxyIdleTimeout_->setToolTip(tr("Close a tunnel after this much silence"));
-    forwardForm->addRow(tr("Idle timeout:"), forwardProxyIdleTimeout_);
+    forwardForm->addRow(tr("Idle timeout:"), withHelp(
+        forwardProxyIdleTimeout_, tr("Close a tunnel after this much silence"),
+        QStringLiteral("forwardProxyIdleTimeoutHelp")));
     forwardProxyAllowPlainHttp_ = new QCheckBox(tr("Also forward plain HTTP requests"), forwardBox);
     forwardProxyAllowPlainHttp_->setObjectName(QStringLiteral("forwardProxyAllowPlainHttp"));
-    forwardProxyAllowPlainHttp_->setToolTip(
-        tr("Unchecked: only CONNECT and SOCKS tunnels are accepted; plain requests get 405"));
-    forwardForm->addRow(forwardProxyAllowPlainHttp_);
-    forwardProxyInfo_ = new QLabel(
+    forwardForm->addRow(checkboxWithHelp(forwardProxyAllowPlainHttp_,
+        tr("Unchecked: only CONNECT and SOCKS tunnels are accepted; plain requests get 405"),
+        QStringLiteral("forwardProxyAllowPlainHttpHelp")));
+    forwardProxyInfo_ = helpButton(
         tr("The listener is loopback-only; loopback and unspecified destinations are refused. "
            "SOCKS5, SOCKS4a and HTTP CONNECT "
            "share this port. TCP CONNECT only—no SOCKS BIND or UDP ASSOCIATE. Use SOCKS5h or SOCKS4a "
            "to send hostnames through 9NS for DNS rules and logging. Optional authentication requires "
            "both username and password and disables SOCKS4/4a. SOCKS5 username/password and HTTP "
            "Basic authentication are not encrypted on the local connection. Plain HTTP forwarding "
-           "is optional and unencrypted."), forwardBox);
-    forwardProxyInfo_->setObjectName(QStringLiteral("forwardProxyInfo"));
-    forwardProxyInfo_->setWordWrap(true);
-    forwardProxyInfo_->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    forwardForm->addRow(forwardProxyInfo_);
+           "is optional and unencrypted."), forwardBox, QStringLiteral("forwardProxyInfo"));
+    forwardForm->addRow(QString(), forwardProxyInfo_);
 }
 
 void SettingsPage::buildOutboundProxy(QVBoxLayout* proxies) {
-    auto* upstreamLayout = section(proxies, tr("Outbound DNS Proxy (9NS → DNS servers)"), QStringLiteral("globe"));
+    auto* upstreamLayout = section(proxies, tr("Outbound DNS Proxy (9NS → DNS servers)"), QStringLiteral("globe"),
+        tr("Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. "
+           "Queries fail rather than falling back to direct connections; resolution "
+           "of the proxy's own hostname occurs outside the tunnel. "
+           "Save and restart the engine to apply changes."));
     auto* upstreamBox = upstreamLayout->parentWidget();
-    upstreamBox->setToolTip(tr("Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. "
-                               "Queries fail rather than falling back to direct connections; resolution "
-                               "of the proxy's own hostname occurs outside the tunnel. "
-                               "Save and restart the engine to apply changes."));
     upstreamProxyCheck_ = new QCheckBox(tr("Route supported DNS transports through this proxy"), upstreamBox);
     upstreamProxyCheck_->setObjectName(QStringLiteral("upstreamProxyEnabled"));
-    upstreamLayout->addWidget(upstreamProxyCheck_);
-    upstreamLayout->addWidget(hint(upstreamBox->toolTip()));
+    upstreamLayout->addWidget(checkboxWithHelp(upstreamProxyCheck_,
+        tr("Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. "
+           "Queries fail rather than falling back to direct connections; resolution "
+           "of the proxy's own hostname occurs outside the tunnel. "
+           "Save and restart the engine to apply changes."),
+        QStringLiteral("upstreamProxyHelp")));
     auto* upstreamForm = form(upstreamLayout, upstreamProxyCheck_);
     upstreamProxyType_ = new QComboBox(upstreamBox);
     upstreamProxyType_->setObjectName(QStringLiteral("upstreamProxyType"));
     upstreamProxyType_->setEditable(false);
     upstreamProxyType_->addItems({QStringLiteral("socks5"), QStringLiteral("http")});
-    upstreamProxyType_->setToolTip(tr("DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only."));
-    upstreamForm->addRow(tr("&Type:"), upstreamProxyType_);
+    upstreamForm->addRow(tr("&Type:"), withHelp(
+        upstreamProxyType_, tr("DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only."),
+        QStringLiteral("upstreamProxyTypeHelp")));
     upstreamProxyAddress_ = FormFields::technicalInput(upstreamBox, QStringLiteral("upstreamProxyAddress"));
     upstreamProxyAddress_->setPlaceholderText(tr("proxy.corp.example or 10.0.0.1"));
     upstreamForm->addRow(tr("&Address:"), upstreamProxyAddress_);
@@ -402,14 +455,12 @@ void SettingsPage::buildOutboundProxy(QVBoxLayout* proxies) {
     upstreamProxyUsername_ = FormFields::technicalInput(upstreamBox, QStringLiteral("upstreamProxyUsername"));
     upstreamForm->addRow(tr("User&name:"), upstreamProxyUsername_);
     upstreamProxyPassword_ = FormFields::technicalInput(upstreamBox, QStringLiteral("upstreamProxyPassword"), QLineEdit::Password);
-    upstreamProxyPassword_->setToolTip(
-        tr("Stored in the protected configuration file, but not encrypted on disk or during proxy authentication."));
-    upstreamForm->addRow(tr("Pass&word:"), upstreamProxyPassword_);
-    upstreamProxyInfo_ = new QLabel(upstreamBox);
-    upstreamProxyInfo_->setObjectName(QStringLiteral("upstreamProxyInfo"));
-    upstreamProxyInfo_->setWordWrap(true);
-    upstreamProxyInfo_->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    upstreamForm->addRow(upstreamProxyInfo_);
+    upstreamForm->addRow(tr("Pass&word:"), withHelp(
+        upstreamProxyPassword_,
+        tr("Stored in the protected configuration file, but not encrypted on disk or during proxy authentication."),
+        QStringLiteral("upstreamProxyPasswordHelp")));
+    upstreamProxyInfo_ = helpButton(QString(), upstreamBox, QStringLiteral("upstreamProxyInfo"));
+    upstreamForm->addRow(QString(), upstreamProxyInfo_);
     const auto updateUpstreamProxyType = [this](const QString& type) {
         const bool http = type == QStringLiteral("http");
         const int defaultPort = defaultProxyPort(type);
@@ -417,7 +468,7 @@ void SettingsPage::buildOutboundProxy(QVBoxLayout* proxies) {
             upstreamProxyPort_->setValue(defaultPort);
         }
         upstreamProxySuggestedPort_ = defaultPort;
-        upstreamProxyInfo_->setText(http
+        upstreamProxyInfo_->setHelpText(http
             ? tr("HTTP proxy: plain DNS and DoT use TCP CONNECT; DoH and ODoH use HTTP proxying. "
                  "DoQ and DNSCrypt are unsupported. Queries fail rather than falling back directly.")
             : tr("SOCKS5: plain DNS and DoT use TCP tunnels; DoH and ODoH require an HTTP proxy. "
@@ -428,7 +479,8 @@ void SettingsPage::buildOutboundProxy(QVBoxLayout* proxies) {
 }
 
 void SettingsPage::buildServiceTab(QVBoxLayout* service) {
-    auto* serviceLayout = section(service, tr("Windows Service"), QStringLiteral("system-log"));
+    auto* serviceLayout = section(service, tr("Windows Service"), QStringLiteral("system-log"),
+        tr("Service actions are independent of saving the configuration. Disabling automatic start leaves the service manually startable and does not stop it."));
     auto* serviceBox = serviceLayout->parentWidget();
     auto* serviceStatusRow = new QHBoxLayout();
     serviceStatus_ = new QLabel(tr("Service status: checking…"), serviceBox);
@@ -445,11 +497,32 @@ void SettingsPage::buildServiceTab(QVBoxLayout* service) {
     controls->addWidget(actionButton(tr("Install Windows Service"), &SettingsPage::installServiceRequested), 2, 0);
     controls->addWidget(actionButton(tr("Uninstall Windows Service"), &SettingsPage::uninstallServiceRequested), 2, 1);
     serviceLayout->addLayout(controls);
-    serviceLayout->addWidget(hint(tr("Service actions are independent of saving the configuration. Disabling automatic start leaves the service manually startable and does not stop it.")));
+}
+
+void SettingsPage::setServiceStatus(const ServiceStatus& status) {
+    if (!serviceStatus_) return;
+    serviceStatus_->setText(status.summary);
+    serviceStatus_->setToolTip(status.error);
+    serviceStatus_->setAccessibleDescription(status.summary);
+    QColor color = Theme::textMuted();
+    if (!status.queryOk) {
+        color = Theme::danger();
+    } else if (status.running) {
+        color = Theme::success();
+    } else if (status.state == ServiceStatus::State::NotInstalled) {
+        color = Theme::textMuted();
+    } else if (status.autostartEnabled) {
+        color = Theme::warning();
+    }
+    serviceStatus_->setStyleSheet(
+        QStringLiteral("color: %1; font-weight: 600;").arg(color.name()));
 }
 
 void SettingsPage::setServiceStatus(const QString& text) {
+    serviceStatus_->setStyleSheet(QString());
     serviceStatus_->setText(text);
+    serviceStatus_->setToolTip(QString());
+    serviceStatus_->setAccessibleDescription(text);
 }
 
 void SettingsPage::setValues(const Config& config) {

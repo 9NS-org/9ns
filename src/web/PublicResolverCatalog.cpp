@@ -1,37 +1,62 @@
 #include "web/PublicResolverCatalog.h"
+#include <exception>
 #include <utility>
 #include <QMetaObject>
 #include <QRunnable>
+#include <QThreadPool>
 #include "core/config/Stamp.h"
-namespace {
-class WorkRunnable : public QRunnable {
-public:
-    explicit WorkRunnable(std::function<void()> work) : work_(std::move(work)) {}
-
-    void run() override { work_(); }
-
-private:
-    std::function<void()> work_;
-};
-
+PublicResolverCatalog::~PublicResolverCatalog() {
+    cancelCurrentLoad();
+}
+void PublicResolverCatalog::cancelCurrentLoad() {
+    if (!activeLoad_) return;
+    std::shared_ptr<LoadContext> context = std::move(activeLoad_);
+    activeLoad_.reset();
+    std::lock_guard<std::mutex> lock(context->mutex);
+    context->cancelled.store(true, std::memory_order_release);
+    context->catalog = nullptr;
+}
+void PublicResolverCatalog::invalidate() {
+    ++loadGeneration_;
+    cancelCurrentLoad();
 }
 
 void PublicResolverCatalog::load(bool forceRefresh, Fetch fetch) {
-    const quint64 generation = ++loadGeneration_;
-    loadPool_.start(new WorkRunnable([this, forceRefresh, fetch = std::move(fetch), generation]() {
-        std::string err;
-        auto items = fetch(forceRefresh, err);
+    cancelCurrentLoad();
+    auto context = std::make_shared<LoadContext>();
+    context->catalog = this;
+    context->generation = ++loadGeneration_;
+    activeLoad_ = context;
+
+    auto work = [context, forceRefresh, fetch = std::move(fetch)]() {
+        if (context->cancelled.load(std::memory_order_acquire)) return;
+        std::string error;
+        std::vector<PublicDnsItem> items;
+        try {
+            if (fetch) items = fetch(forceRefresh, error);
+            else error = "resolver loader is not configured";
+        } catch (const std::exception& ex) {
+            error = ex.what();
+            items.clear();
+        } catch (...) {
+            error = "unknown error while loading resolvers";
+            items.clear();
+        }
+        if (context->cancelled.load(std::memory_order_acquire)) return;
+        std::lock_guard<std::mutex> lock(context->mutex);
+        if (context->cancelled.load(std::memory_order_acquire) || context->catalog == nullptr) return;
+        PublicResolverCatalog* catalog = context->catalog;
         QMetaObject::invokeMethod(
-            this,
-            [this, generation, items = std::move(items), err]() mutable {
-                if (generation != loadGeneration_) {
-                    return;  // superseded by a newer load
-                }
-                setItems(std::move(items));
-                emit loaded(items_.empty(), err);
+            catalog,
+            [catalog, context, items = std::move(items), error]() mutable {
+                if (context->cancelled.load(std::memory_order_acquire)) return;
+                if (context->generation != catalog->loadGeneration_) return;  // superseded
+                catalog->setItems(std::move(items));
+                emit catalog->loaded(catalog->items_.empty(), error);
             },
             Qt::QueuedConnection);
-    }));
+    };
+    QThreadPool::globalInstance()->start(QRunnable::create(std::move(work)));
 }
 
 void PublicResolverCatalog::setItems(std::vector<PublicDnsItem> items) {

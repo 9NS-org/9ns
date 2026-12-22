@@ -15,6 +15,7 @@ public:
         std::function<void()> updateState;
         std::function<Config()> collectSettings;
         std::function<bool()> guardWrites;
+        std::function<bool()> serviceRunning;
         std::function<void(const ResolveEvent& ev)> dispatchEvent;
     };
 

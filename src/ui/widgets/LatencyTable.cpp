@@ -1,6 +1,7 @@
 #include "ui/widgets/LatencyTable.h"
 #include <QTextDocument>
 #include <Qt>
+#include "ui/theme/Theme.h"
 
 QString literalToolTip(const QString& text) {
     return QStringLiteral("<qt>%1</qt>").arg(Qt::convertFromPlainText(text));
@@ -25,5 +26,5 @@ LatencyStyle latencyStyle(uint32_t rttMs) {
     if (rttMs < 150) {
         return {QColor(146, 64, 14), QColor(254, 243, 199), QStringLiteral("50–149 ms")};
     }
-    return {QColor(153, 27, 27), QColor(254, 226, 226), QStringLiteral("≥150 ms")};
+    return {Theme::danger(), QColor(254, 226, 226), QStringLiteral("≥150 ms")};
 }

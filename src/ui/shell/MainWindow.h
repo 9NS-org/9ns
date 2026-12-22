@@ -14,6 +14,7 @@
 #include "ui/models/ConfigSession.h"
 #include "ui/models/QueryLogModel.h"
 #include "ui/models/ResolverJobs.h"
+#include "ui/shell/TrayLifecycle.h"
 class ConfigLoadSave;
 class ForwardProxyStatusWidget;
 class QAction;
@@ -28,7 +29,6 @@ class QTimer;
 class QVBoxLayout;
 class ServiceControl;
 class StatusPresenter;
-class TrayLifecycle;
 class WindowChrome;
 class QueryLogPage;
 class RulesPage;
@@ -81,6 +81,7 @@ private slots:
     void enableWindowsServiceAutostart();
     void disableWindowsServiceAutostart();
     void refreshWindowsServiceStatus();
+    void addDomainToRuleFromLog(const QString& domain);
     void blockDomainFromLog(const QString& domain);
     void bypassDomainFromLog(const QString& domain);
     void updateForwardProxyStatus();
@@ -119,6 +120,8 @@ private:
     void rebuildErrorBanner();
     bool commitEditedUpstream(const UpstreamConfig& server, int row);
     bool commitEditedPool(const PoolConfig& pool, int row);
+    std::vector<TrayLifecycle::RuleItem> trayRuleItems();
+    void selectRuleFromTray(int row);
     Config& draft() { return session_.draft(); }
     const Config& draft() const { return session_.draft(); }
     Logger& logger_;

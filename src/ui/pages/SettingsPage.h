@@ -7,11 +7,13 @@
 
 class QCheckBox;
 class QComboBox;
+class HelpButton;
 class QLabel;
 class QLineEdit;
 class QPushButton;
 class QSpinBox;
 class QVBoxLayout;
+struct ServiceStatus;
 
 // Configuration is exchanged through setValues()/applyTo(). The language
 // preference is saved separately when the user changes it.
@@ -22,6 +24,7 @@ public:
     explicit SettingsPage(QWidget* parent = nullptr);
 
     void setValues(const Config& config);
+    void setServiceStatus(const ServiceStatus& status);
     // Fills only the settings fields into an existing config, leaving upstreams,
     // pools and rules untouched.
     void applyTo(Config& config) const;
@@ -51,7 +54,7 @@ private:
     void buildServiceTab(QVBoxLayout* service);
 
     QComboBox* languageCombo_ = nullptr;
-    QLabel* languageInfo_ = nullptr;
+    HelpButton* languageInfo_ = nullptr;
     QCheckBox* forwardProxyCheck_ = nullptr;
     QSpinBox* forwardProxyPort_ = nullptr;
     QLineEdit* forwardProxyUsername_ = nullptr;
@@ -59,14 +62,14 @@ private:
     QSpinBox* forwardProxyMaxClients_ = nullptr;
     QSpinBox* forwardProxyIdleTimeout_ = nullptr;
     QCheckBox* forwardProxyAllowPlainHttp_ = nullptr;
-    QLabel* forwardProxyInfo_ = nullptr;
+    HelpButton* forwardProxyInfo_ = nullptr;
     QCheckBox* upstreamProxyCheck_ = nullptr;
     QComboBox* upstreamProxyType_ = nullptr;
     QLineEdit* upstreamProxyAddress_ = nullptr;
     QSpinBox* upstreamProxyPort_ = nullptr;
     QLineEdit* upstreamProxyUsername_ = nullptr;
     QLineEdit* upstreamProxyPassword_ = nullptr;
-    QLabel* upstreamProxyInfo_ = nullptr;
+    HelpButton* upstreamProxyInfo_ = nullptr;
     int upstreamProxySuggestedPort_ = 1080;
     QSpinBox* portSpin_ = nullptr;
     QSpinBox* cacheSpin_ = nullptr;

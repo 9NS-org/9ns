@@ -18,6 +18,8 @@ jobs:
   windows-validation:
     runs-on: windows-2022
     timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -58,24 +60,36 @@ jobs:
         shell: msys2 {0}
         run: python tests/check_compile_mode.py build-win/compile_commands.json
 
-      - name: Build localization, SCM and Inspector tests
+      - name: Build and run the full Windows offline suite
         shell: msys2 {0}
-        run: >-
-          cmake --build build-win --target
-          test_settingspages test_technicalinputs
-          test_windowsserviceinstall test_querydetails
+        run: |
+          cmake --build build-win
+          ctest --test-dir build-win --no-tests=error --output-on-failure
 
-      - name: Run localization, RTL, fake-SCM and Query Inspector Qt tests
+      - name: Build and run core-only offline tests
         shell: msys2 {0}
-        run: ctest --test-dir build-win -R '^(test_settingspages|test_technicalinputs|test_windowsserviceinstall|test_querydetails)$' --output-on-failure
+        run: |
+          cmake -S . -B build-core -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DNS9_CORE_ONLY=ON -DBUILD_TESTING=ON
+          -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          cmake --build build-core
+          python tests/check_compile_mode.py build-core/compile_commands.json --core-only
+          ctest --test-dir build-core --no-tests=error --output-on-failure
+
+      - name: Run checker regression tests
+        shell: msys2 {0}
+        run: python -m unittest tests/test_check_compile_mode.py -v
 
       - name: Diagnose Query Inspector test failure
         if: failure()
         continue-on-error: true
         shell: msys2 {0}
-        env:
-          QT_QPA_PLATFORM: offscreen
         run: |
+          if [ ! -x ./build-win/test_querydetails.exe ]; then
+            echo "Query Inspector executable is unavailable"
+            exit 0
+          fi
           status=0
           for test_case in \
             separatesQueryAndResponsePackets \

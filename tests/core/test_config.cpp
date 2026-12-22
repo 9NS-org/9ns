@@ -465,8 +465,9 @@ void TestConfig::nextDnsTypeIsRejectedEvenWithStamp() {
     } catch (const std::runtime_error& e) {
         const std::string msg = e.what();
         QVERIFY2(msg.find("legacy-nextdns") != std::string::npos, msg.c_str());
-        QVERIFY2(msg.find("NextDNS") != std::string::npos, msg.c_str());
-        QVERIFY2(msg.find("removed") != std::string::npos, msg.c_str());
+        QVERIFY2(msg.find("unsupported protocol") != std::string::npos, msg.c_str());
+        QVERIFY2(msg.find("NextDNS") == std::string::npos, msg.c_str());
+        QVERIFY2(msg.find("removed") == std::string::npos, msg.c_str());
     }
 }
 
@@ -487,7 +488,8 @@ void TestConfig::nextDnsTypeIsRejectedWhenUnused() {
     } catch (const std::runtime_error& e) {
         const std::string msg = e.what();
         QVERIFY2(msg.find("unused-nextdns") != std::string::npos, msg.c_str());
-        QVERIFY2(msg.find("NextDNS") != std::string::npos, msg.c_str());
+        QVERIFY2(msg.find("unsupported protocol") != std::string::npos, msg.c_str());
+        QVERIFY2(msg.find("NextDNS") == std::string::npos, msg.c_str());
     }
 }
 
@@ -514,7 +516,9 @@ void TestConfig::legacyNextDnsKeysAreRejectedEvenWhenEmptyOrNull() {
         } catch (const std::runtime_error& e) {
             const std::string msg = e.what();
             QVERIFY2(msg.find("nextdns") != std::string::npos, msg.c_str());
-            QVERIFY2(msg.find("removed") != std::string::npos, msg.c_str());
+            QVERIFY2(msg.find("unsupported key") != std::string::npos, msg.c_str());
+            QVERIFY2(msg.find("NextDNS") == std::string::npos, msg.c_str());
+            QVERIFY2(msg.find("removed") == std::string::npos, msg.c_str());
         }
     }
 }

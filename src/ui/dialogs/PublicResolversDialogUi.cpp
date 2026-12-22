@@ -38,6 +38,7 @@
 #include <QVBoxLayout>
 
 #include "ui/widgets/Donate.h"
+#include "ui/theme/Theme.h"
 #include "ui/widgets/LatencyTable.h"
 #include "web/PublicResolverCatalog.h"
 #include "web/PublicResolverImport.h"
@@ -132,7 +133,7 @@ void PublicResolversDialog::buildUi() {
     table_->horizontalHeaderItem(5)->setToolTip(QStringLiteral(
         "<qt><span style='color:#006633'>●</span> &lt;50 ms&nbsp;&nbsp;"
         "<span style='color:#92400E'>●</span> 50–149 ms&nbsp;&nbsp;"
-        "<span style='color:#991B1B'>●</span> ≥150 ms</qt>"));
+        "<span style='color:%1'>●</span> ≥150 ms</qt>").arg(Theme::danger().name()));
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);

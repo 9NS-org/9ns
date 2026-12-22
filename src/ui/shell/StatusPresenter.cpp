@@ -11,10 +11,17 @@
 #include <QStatusBar>
 #include <QTimer>
 
+#include "ui/shell/ServiceStatus.h"
+#include "ui/theme/Theme.h"
 #include "ui/widgets/ForwardProxyStatusWidget.h"
 #include "ui/widgets/StatusMetricsWidget.h"
 
 StatusPresenter::StatusPresenter(QStatusBar* bar, QWidget* dialogParent) : parent_(dialogParent) {
+    footerServiceLabel_ = new QLabel(parent_);
+    footerServiceLabel_->setObjectName(QStringLiteral("footerServiceStatus"));
+    footerServiceLabel_->setTextFormat(Qt::PlainText);
+    footerServiceLabel_->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
+    footerServiceLabel_->setVisible(false);
     proxyWidget_ = new ForwardProxyStatusWidget(parent_);
     footerMessageLabel_ = new QLabel(parent_);
     footerMessageLabel_->setTextFormat(Qt::PlainText);
@@ -23,7 +30,7 @@ StatusPresenter::StatusPresenter(QStatusBar* bar, QWidget* dialogParent) : paren
     footerMessageTimer_->setSingleShot(true);
     QObject::connect(footerMessageTimer_, &QTimer::timeout, footerMessageLabel_, &QLabel::clear);
     footerMetricsWidget_ = new StatusMetricsWidget(parent_);
-    // Temporary feedback occupies the middle without hiding proxy status.
+    bar->addPermanentWidget(footerServiceLabel_);
     bar->addPermanentWidget(proxyWidget_);
     bar->addPermanentWidget(footerMessageLabel_, 1);
     bar->addPermanentWidget(footerMetricsWidget_);
@@ -64,6 +71,26 @@ void StatusPresenter::showPlainInfo(const QString& title, const QString& message
     QMessageBox box(QMessageBox::Information, title, message, QMessageBox::Ok, parent_);
     box.setTextFormat(Qt::PlainText);
     box.exec();
+}
+
+void StatusPresenter::setServiceStatus(const ServiceStatus& status) {
+    if (!footerServiceLabel_) return;
+    footerServiceLabel_->setText(status.footerText);
+    footerServiceLabel_->setToolTip(status.summary);
+    footerServiceLabel_->setAccessibleName(status.footerText);
+    QColor color = Theme::textMuted();
+    if (!status.queryOk) {
+        color = Theme::danger();
+    } else if (status.running) {
+        color = Theme::success();
+    } else if (status.state == ServiceStatus::State::NotInstalled) {
+        color = Theme::textMuted();
+    } else if (status.autostartEnabled) {
+        color = Theme::warning();
+    }
+    footerServiceLabel_->setStyleSheet(
+        QStringLiteral("color: %1; font-weight: 600;").arg(color.name()));
+    footerServiceLabel_->setVisible(!status.footerText.isEmpty());
 }
 
 void StatusPresenter::showStatus(const QString& message) {

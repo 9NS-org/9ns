@@ -158,6 +158,7 @@ set_tests_properties(test_querydetails PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=o
 add_executable(test_settingspages
     ${CMAKE_CURRENT_SOURCE_DIR}/ui/test_settingspages.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/UpstreamCreateStub.cpp
+    ${CMAKE_SOURCE_DIR}/src/resources/resources.qrc
 )
 target_include_directories(test_settingspages PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_compile_definitions(test_settingspages PRIVATE UNICODE _UNICODE NOMINMAX NS9_SOURCE_DIR="${CMAKE_SOURCE_DIR}")

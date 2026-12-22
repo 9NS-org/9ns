@@ -4,6 +4,7 @@
 #include <utility>
 #include <QString>
 class ForwardProxyStatusWidget;
+struct ServiceStatus;
 class QLabel;
 class QPushButton;
 class QTimer;
@@ -36,6 +37,7 @@ public:
     void showError(const QString& message);
     void showPlainInfo(const QString& title, const QString& message);
     void showStatus(const QString& message);
+    void setServiceStatus(const ServiceStatus& status);
     void renderState(const ViewState& view);
     void updateForwardProxyStatus(bool savedProxyEnabled);
     void updateMetrics(uint64_t hits, uint64_t misses, bool savedProxyEnabled);
@@ -47,6 +49,7 @@ public:
 
 private:
     QWidget* parent_;
+    QLabel* footerServiceLabel_ = nullptr;
     QLabel* footerMessageLabel_ = nullptr;
     QTimer* footerMessageTimer_ = nullptr;
     StatusMetricsWidget* footerMetricsWidget_ = nullptr;

@@ -1,12 +1,15 @@
 #include "core/config/RuntimeError.h"
 
+#ifdef _WIN32
 #include <winsock2.h>
 #include <windows.h>
 #include <winhttp.h>
+#endif
 
 namespace runtime_errors {
 
 Category classifyNativeError(Domain domain, std::uint32_t nativeCode) noexcept {
+#ifdef _WIN32
     switch (domain) {
     case Domain::Win32:
         switch (nativeCode) {
@@ -38,6 +41,10 @@ Category classifyNativeError(Domain domain, std::uint32_t nativeCode) noexcept {
         default: return Category::Unknown;
         }
     }
+#else
+    (void)domain;
+    (void)nativeCode;
+#endif
     return Category::Unknown;
 }
 
@@ -45,4 +52,4 @@ RuntimeError fromNativeError(Domain domain, std::uint32_t nativeCode, std::strin
     return {domain, classifyNativeError(domain, nativeCode), nativeCode, std::move(diagnostic)};
 }
 
-} 
+}

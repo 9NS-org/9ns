@@ -33,9 +33,11 @@
 #include "ui/models/ServerProbe.h"
 #include "ui/models/ServerTestSummary.h"
 #include "ui/shell/ServiceControl.h"
+#include "ui/shell/ServiceStatus.h"
 #include "ui/shell/StatusPresenter.h"
 #include "ui/theme/Theme.h"
 #include "ui/shell/TrayLifecycle.h"
+#include "ui/shell/RuleSelection.h"
 #include "ui/pages/QueryLogPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
@@ -64,6 +66,7 @@ void saveSidebarCollapsed(bool collapsed) {
                        QStringLiteral("9NS"), QStringLiteral("9NS"));
     settings.setValue(QStringLiteral("ui/sidebarCollapsed"), collapsed);
 }
+
 }  // namespace
 
 MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path configPath, QWidget* parent)
@@ -74,7 +77,10 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
             [this](const QString& title, const QString& message) { showPlainInfo(title, message); },
             [this](const QString& message) { showError(message); },
             [this](const QString& message) { showStatus(message); },
-            [this](const QString& text) { settingsPage_->setServiceStatus(text); },
+            [this](const ServiceStatus& status) {
+                if (settingsPage_) settingsPage_->setServiceStatus(status);
+                if (status_) status_->setServiceStatus(status);
+            },
             [this] { return engine_.running(); }},
         this);
     config_ = std::make_unique<ConfigLoadSave>(
@@ -86,7 +92,8 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
             [this] { rebuildErrorBanner(); },
             [this] { populate(); },
             [this] { updateState(); },
-            [this] { refreshRules(); }},
+            [this] { refreshRules(); },
+            [this] { return rulesPage_ ? rulesPage_->selectedRow() : -1; }},
         this);
     chrome_ = std::make_unique<WindowChrome>(this, WindowChrome::Actions{
         [this] { onSaveConfig(); },
@@ -137,7 +144,9 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
     tray_ = std::make_unique<TrayLifecycle>(this, TrayLifecycle::Actions{
         [this] { onToggleEngine(); },
         [this] { onFlushCache(); },
-        [this] { quitApp(); }});
+        [this] { quitApp(); },
+        [this] { return trayRuleItems(); },
+        [this](int row) { selectRuleFromTray(row); }});
     tray_->setup();
     service_->refreshWindowsServiceStatus();
 
@@ -218,6 +227,13 @@ void MainWindow::onToggleEngine() {
         updateState();
         return;
     }
+    if (service_) {
+        service_->refreshWindowsServiceStatus();
+        if (service_->serviceRunning()) {
+            showError(tr("Stop the background service before starting the desktop DNS engine; both use the same DNS listener."));
+            return;
+        }
+    }
     if (!guardWrites()) return;
     Config candidate = settingsFromUi();
     try {
@@ -247,6 +263,47 @@ void MainWindow::onEventHandled(const ResolveEvent& ev) {
 void MainWindow::appendLog(const QString& line) {
     systemLogPage_->appendLine(line);
 }
+std::vector<TrayLifecycle::RuleItem> MainWindow::trayRuleItems() {
+    std::vector<TrayLifecycle::RuleItem> items;
+    const int current = rulesPage_ ? rulesPage_->selectedRow() : -1;
+    int firstOrdinary = -1;
+    for (int i = 0; i < static_cast<int>(draft().rules.size()); ++i) {
+        const RuleConfig& rule = draft().rules[static_cast<size_t>(i)];
+        if (rule.isDefaultRule) continue;
+        if (firstOrdinary < 0) firstOrdinary = i;
+        items.push_back({ruleSelection::displayName(rule, i), i, false});
+    }
+    const bool currentIsOrdinary = current >= 0 &&
+        current < static_cast<int>(draft().rules.size()) &&
+        !draft().rules[static_cast<size_t>(current)].isDefaultRule;
+    const int selected = currentIsOrdinary ? current : firstOrdinary;
+    for (auto& item : items) item.selected = item.row == selected;
+    return items;
+}
+
+void MainWindow::selectRuleFromTray(int row) {
+    if (!rulesPage_ || row < 0 || row >= static_cast<int>(draft().rules.size())) return;
+    const RuleConfig& rule = draft().rules[static_cast<size_t>(row)];
+    if (rule.isDefaultRule) return;
+    rulesPage_->selectRow(row);
+    const QString name = ruleSelection::displayName(rule, row);
+    ruleSelection::writeSelectedRuleName(name);
+    if (tray_) {
+        QTimer::singleShot(0, tray_.get(), [this] {
+            if (tray_) tray_->refreshRuleMenu();
+        });
+    }
+    showStatus(tr("Selected rule: %1").arg(name));
+}
+
+void MainWindow::addDomainToRuleFromLog(const QString& domain) {
+    if (!rulesPage_) {
+        config_->addDomainToRule(domain);
+        return;
+    }
+    config_->addDomainToRule(domain, rulesPage_->selectedRow());
+}
+
 void MainWindow::blockDomainFromLog(const QString& domain) {
     config_->blockDomain(domain);
 }

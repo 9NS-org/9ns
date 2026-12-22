@@ -5,6 +5,7 @@
 
 class QComboBox;
 class QFormLayout;
+class HelpButton;
 class QLabel;
 class QLineEdit;
 class QPlainTextEdit;
@@ -40,7 +41,7 @@ private:
     QPushButton* browseHostsBtn_ = nullptr;
 
     QComboBox* actionCombo_ = nullptr;
-    QLabel* actionHint_ = nullptr;
+    HelpButton* actionHint_ = nullptr;
     QComboBox* targetCombo_ = nullptr;
     QComboBox* blockModeCombo_ = nullptr;
     QLineEdit* localIpEdit_ = nullptr;

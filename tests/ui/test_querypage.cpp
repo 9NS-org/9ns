@@ -56,6 +56,7 @@ private slots:
     void sortingUsesClickedColumn();
     void searchFocusAndClearAreSignalsOnly();
     void contextInspectionKeepsEvictedSnapshot();
+    void contextMenuAddsDomainToRule();
     void keyboardActivationInspectsCurrentRow();
     void rebindingDisconnectsPreviousModel();
     void filteredFirstArrivalUpdatesEmptyMessage();
@@ -205,6 +206,41 @@ void TestQueryPage::contextInspectionKeepsEvictedSnapshot() {
     QVERIFY(foundMenu);
     QCOMPARE(inspected, QStringLiteral("original.example"));
     QCOMPARE(QString::fromStdString(model.snapshot(0)->queryName), QStringLiteral("replacement.example"));
+}
+
+void TestQueryPage::contextMenuAddsDomainToRule() {
+    QueryLogModel model;
+    QueryLogFilterProxyModel proxy;
+    QueryLogPage page;
+    model.addEvent(makeEvent("rule.example"));
+    page.setModels(&model, &proxy);
+    page.resize(900, 400);
+    page.show();
+    QCoreApplication::processEvents();
+    auto* table = page.findChild<QTableView*>();
+    QVERIFY(table);
+    const QPoint pos = table->visualRect(proxy.index(0, QueryLogModel::ColDomain)).center();
+    QVERIFY(table->indexAt(pos).isValid());
+    QString added;
+    connect(&page, &QueryLogPage::addToRuleRequested, this, [&added](const QString& domain) {
+        added = domain;
+    });
+    bool foundMenu = false;
+    QTimer::singleShot(0, &page, [&] {
+        auto* menu = page.findChild<QMenu*>();
+        if (!menu) return;
+        foundMenu = true;
+        for (auto* action : menu->actions()) {
+            if (action->text() == QStringLiteral("Add to current saved rule")) {
+                action->trigger();
+                break;
+            }
+        }
+        menu->close();
+    });
+    table->customContextMenuRequested(pos);
+    QVERIFY(foundMenu);
+    QCOMPARE(added, QStringLiteral("rule.example"));
 }
 
 void TestQueryPage::keyboardActivationInspectsCurrentRow() {
