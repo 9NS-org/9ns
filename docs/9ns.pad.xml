@@ -68,7 +68,7 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Description>Windows x64 setup installer</Filename_Description>
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.exe</Filename_Download_URL>
     <Filename_Size_Bytes>40239616</Filename_Size_Bytes>
-    <Filename_SHA256>c99104f3447c120e5914005ddbe38290906973751e22ee5c9c0eb9a2424ac0a2</Filename_SHA256>
+    <Filename_SHA256>359fe4879eb65ffa6d580e1130b5dae3330e509a79d6a5a597ebd64342734728</Filename_SHA256>
   </File_Info>
 
   <File_Info>
@@ -77,7 +77,7 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Description>Windows x64 MSI installer</Filename_Description>
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.msi</Filename_Download_URL>
     <Filename_Size_Bytes>41578496</Filename_Size_Bytes>
-    <Filename_SHA256>414ce2c4b3b0a6df4339ea7f5dd03f303834c601c333ea9da9a2991a315a14f6</Filename_SHA256>
+    <Filename_SHA256>5c995da46eb0cb3faff567ca2a89be533282d94f180d8be87040b1741f98d789</Filename_SHA256>
   </File_Info>
 
   <File_Info>
@@ -85,8 +85,8 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 portable archive</Filename_Description>
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9ns-windows-x64.zip</Filename_Download_URL>
-    <Filename_Size_Bytes>38611988</Filename_Size_Bytes>
-    <Filename_SHA256>a23d52300b5a32553eafc12eceb2e8396d60ab498822ce8c592b66b3c307413a</Filename_SHA256>
+    <Filename_Size_Bytes>38611985</Filename_Size_Bytes>
+    <Filename_SHA256>3de16411c60a781c93c84b0364ad01f2f2e05a4979114cda5cc9fc2486c610ba</Filename_SHA256>
   </File_Info>
 
   <File_Info>

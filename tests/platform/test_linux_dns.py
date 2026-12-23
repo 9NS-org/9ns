@@ -11,7 +11,7 @@ class Routing(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
-        ns = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'packaging/linux/9ns-dns'))
+        ns = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'packaging/linux/9ns-dns'))
         self.apply = ns['apply_override']
         self.stop = ns['restore']
         self.active = root / 'resolv.conf'

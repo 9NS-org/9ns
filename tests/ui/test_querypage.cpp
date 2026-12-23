@@ -470,6 +470,8 @@ void TestQueryPage::idleArtworkAnimatesOnlyWhileVisible() {
         for (int x = 0; x < frame.width() && !painted; ++x)
             painted = frame.pixelColor(x, y).alpha() > 0;
     QVERIFY(painted);
+    QTest::qWait(150);
+    QVERIFY(artwork->grab().toImage() != frame);
     page.hide();
 }
 

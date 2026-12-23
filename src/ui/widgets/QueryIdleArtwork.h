@@ -1,10 +1,9 @@
 #pragma once
+#include <QByteArray>
 #include <QElapsedTimer>
 #include <QPainterPath>
-#include <QPixmap>
 #include <QWidget>
 
-class QSvgRenderer;
 class QTimer;
 
 class QueryIdleArtwork final : public QWidget {
@@ -23,12 +22,10 @@ protected:
 
 private:
     QTransform artworkTransform() const;
-    void renderBackground();
     qreal phase() const;
 
-    QSvgRenderer* renderer_ = nullptr;
     QTimer* timer_ = nullptr;
     QElapsedTimer clock_;
-    QPixmap background_;
+    QByteArray svg_;
     QPainterPath orbit_;
 };

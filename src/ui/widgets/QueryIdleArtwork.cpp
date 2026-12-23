@@ -1,4 +1,6 @@
 #include "ui/widgets/QueryIdleArtwork.h"
+
+#include <QFile>
 #include <QPaintEvent>
 #include <QPainter>
 #include <QRegion>
@@ -10,19 +12,21 @@
 #include <cmath>
 
 namespace {
-
 constexpr qreal kViewOrigin = -160.0;
 constexpr qreal kViewSize = 2240.0;
-constexpr int kFrameIntervalMs = 40;
+constexpr int kFrameIntervalMs = 40;  // 25 fps
 constexpr qreal kOrbitSeconds = 36.0;
 constexpr int kNodeCount = 7;
 const QRectF kWordmarkClearance(1028, 601, 848, 440);
 
-const char* const kNodeIds[kNodeCount] = {
-    "moving-node-1", "moving-node-2", "moving-node-3", "moving-node-4",
-    "moving-node-5", "moving-node-6", "moving-node-7",
-};
-
+QByteArray loadArtwork() {
+    QFile file(QStringLiteral(":/icons/query-idle.svg"));
+    if (!file.open(QIODevice::ReadOnly)) return {};
+    QByteArray xml = file.readAll();
+    xml.replace("<g class=\"stationary-fallback\"",
+                "<g display=\"none\" class=\"stationary-fallback\"");
+    return xml;
+}
 QPainterPath createOrbit() {
     QPainterPath orbit;
     orbit.moveTo(940, 174);
@@ -39,8 +43,8 @@ QPainterPath createOrbit() {
 
 QueryIdleArtwork::QueryIdleArtwork(QWidget* parent)
     : QWidget(parent),
-      renderer_(new QSvgRenderer(QStringLiteral(":/icons/query-idle.svg"), this)),
       timer_(new QTimer(this)),
+      svg_(loadArtwork()),
       orbit_(createOrbit()) {
     setObjectName(QStringLiteral("queryIdleArtwork"));
     setAccessibleName(QStringLiteral("Idle query illustration"));
@@ -67,44 +71,33 @@ QTransform QueryIdleArtwork::artworkTransform() const {
     return transform;
 }
 
-void QueryIdleArtwork::renderBackground() {
-    const qreal ratio = devicePixelRatioF();
-    background_ = QPixmap(size() * ratio);
-    background_.setDevicePixelRatio(ratio);
-    background_.fill(Qt::transparent);
-    QPainter painter(&background_);
-    painter.setRenderHint(QPainter::Antialiasing);
-    painter.setTransform(artworkTransform());
-    renderer_->render(&painter, QStringLiteral("continuous-globe-routes"));
-    renderer_->render(&painter, QStringLiteral("wordmark"));
-}
-
 qreal QueryIdleArtwork::phase() const {
     if (!timer_->isActive() || !clock_.isValid()) return 0.0;
     return std::fmod(clock_.elapsed() / 1000.0 / kOrbitSeconds, 1.0);
 }
 
 void QueryIdleArtwork::paintEvent(QPaintEvent*) {
-    if (!renderer_->isValid()) return;
-    if (background_.isNull() || background_.deviceIndependentSize().toSize() != size()) renderBackground();
+    if (svg_.isEmpty()) return;
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
-    painter.drawPixmap(0, 0, background_);
 
     const QTransform transform = artworkTransform();
     QRegion visible(rect());
     visible -= QRegion(transform.mapRect(kWordmarkClearance).toAlignedRect());
     painter.setClipRegion(visible);
-    painter.setTransform(transform);
 
+    QByteArray frame = svg_;
     const qreal start = phase();
     for (int index = 0; index < kNodeCount; ++index) {
         const qreal percent = std::fmod(start + qreal(index) / kNodeCount, 1.0);
-        painter.save();
-        painter.translate(orbit_.pointAtPercent(percent));
-        renderer_->render(&painter, QLatin1String(kNodeIds[index]));
-        painter.restore();
+        const QPointF position = orbit_.pointAtPercent(percent);
+        const QByteArray marker = "id=\"moving-node-" + QByteArray::number(index + 1) + "\"";
+        frame.replace(marker, marker + " transform=\"translate(" +
+                                   QByteArray::number(position.x(), 'f', 1) + " " +
+                                   QByteArray::number(position.y(), 'f', 1) + ")\"");
     }
+    QSvgRenderer renderer(frame);
+    renderer.render(&painter);
 }
 
 void QueryIdleArtwork::showEvent(QShowEvent* event) {
