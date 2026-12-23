@@ -24,6 +24,7 @@
 #include "ui/models/QueryLogSettings.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/HelpButton.h"
+#include "ui/widgets/QueryIdleArtwork.h"
 #include "ui/widgets/QueryMetricsStrip.h"
 
 QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
@@ -146,9 +147,7 @@ QWidget* QueryLogPage::buildEmptyState() {
     layout->setContentsMargins(24, 16, 24, 16);
     layout->setSpacing(10);
     layout->addStretch();
-    auto* artwork = new QLabel(panel);
-    artwork->setPixmap(QIcon(QStringLiteral(":/icons/query-idle.svg")).pixmap(200, 96));
-    layout->addWidget(artwork, 0, Qt::AlignHCenter);
+    layout->addWidget(new QueryIdleArtwork(panel), 0, Qt::AlignHCenter);
     emptyLabel_ = new QLabel(panel);
     emptyHint_ = new QLabel(panel);
     emptyLabel_->setObjectName(QStringLiteral("queryEmptyTitle"));

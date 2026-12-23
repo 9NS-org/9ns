@@ -67,8 +67,8 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 setup installer</Filename_Description>
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.exe</Filename_Download_URL>
-    <Filename_Size_Bytes>40235520</Filename_Size_Bytes>
-    <Filename_SHA256>2403bd1ddaf2b1518b9237a26ec260aa0500ff0a7bba7a8c184086a6d629b08f</Filename_SHA256>
+    <Filename_Size_Bytes>40239616</Filename_Size_Bytes>
+    <Filename_SHA256>c99104f3447c120e5914005ddbe38290906973751e22ee5c9c0eb9a2424ac0a2</Filename_SHA256>
   </File_Info>
 
   <File_Info>
@@ -76,8 +76,8 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 MSI installer</Filename_Description>
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.msi</Filename_Download_URL>
-    <Filename_Size_Bytes>41558016</Filename_Size_Bytes>
-    <Filename_SHA256>f481c2b237d8d85d6f70133eee179d2e073af20759a4505dd1866853ac219382</Filename_SHA256>
+    <Filename_Size_Bytes>41578496</Filename_Size_Bytes>
+    <Filename_SHA256>414ce2c4b3b0a6df4339ea7f5dd03f303834c601c333ea9da9a2991a315a14f6</Filename_SHA256>
   </File_Info>
 
   <File_Info>
@@ -85,8 +85,8 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
     <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 portable archive</Filename_Description>
     <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9ns-windows-x64.zip</Filename_Download_URL>
-    <Filename_Size_Bytes>38607669</Filename_Size_Bytes>
-    <Filename_SHA256>15bf0342a05f02b3a7418ac8882442346080c58093d5e6ae690e1450b38ac0fb</Filename_SHA256>
+    <Filename_Size_Bytes>38611988</Filename_Size_Bytes>
+    <Filename_SHA256>a23d52300b5a32553eafc12eceb2e8396d60ab498822ce8c592b66b3c307413a</Filename_SHA256>
   </File_Info>
 
   <File_Info>

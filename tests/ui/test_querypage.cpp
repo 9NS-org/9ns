@@ -1,5 +1,6 @@
 #include <QtTest/QtTest>
 
+#include <QApplication>
 #include <QComboBox>
 #include <QHeaderView>
 #include <QLabel>
@@ -18,6 +19,7 @@
 #include "ui/pages/QueryLogPage.h"
 #include "ui/shell/ServiceStatus.h"
 #include "ui/shell/StatusPresenter.h"
+#include "ui/widgets/QueryIdleArtwork.h"
 
 namespace {
 
@@ -69,6 +71,7 @@ private slots:
     void proxyWithoutSourceRemainsEmpty();
     void logDisplayCanBeDisabled();
     void persistedStatusFilterAppliesOnOpen();
+    void idleArtworkAnimatesOnlyWhileVisible();
 
 private:
     QTemporaryDir settingsDir_;
@@ -446,6 +449,28 @@ void TestQueryPage::persistedStatusFilterAppliesOnOpen() {
     QCOMPARE(proxy.index(0, QueryLogModel::ColDomain).data().toString(),
              QStringLiteral("blocked.example"));
     saveQueryLogSettings(QueryLogSettings{});
+}
+
+void TestQueryPage::idleArtworkAnimatesOnlyWhileVisible() {
+    QueryLogPage page;
+    auto* artwork = page.findChild<QueryIdleArtwork*>(QStringLiteral("queryIdleArtwork"));
+    QVERIFY(artwork);
+    QVERIFY(!artwork->isAnimating());
+    page.show();
+    QTRY_VERIFY(artwork->isAnimating());
+    page.hide();
+    QVERIFY(!artwork->isAnimating());
+    page.show();
+    QTRY_VERIFY(artwork->isAnimating());
+    const QImage frame = artwork->grab().toImage();
+    QVERIFY(!frame.isNull());
+    QVERIFY(frame.size() == artwork->size());
+    bool painted = false;
+    for (int y = 0; y < frame.height() && !painted; ++y)
+        for (int x = 0; x < frame.width() && !painted; ++x)
+            painted = frame.pixelColor(x, y).alpha() > 0;
+    QVERIFY(painted);
+    page.hide();
 }
 
 QTEST_MAIN(TestQueryPage)

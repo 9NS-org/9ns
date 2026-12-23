@@ -26,6 +26,7 @@ set(NS9_UI_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/dialogs/ServerDialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/ServiceControl.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/StatusMetricsWidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/widgets/QueryIdleArtwork.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/QueryMetricsStrip.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/StatusPresenter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/theme/Theme.cpp
@@ -118,6 +119,7 @@ add_library(ns9_ui_widgets STATIC
     theme/Theme.cpp
     widgets/SelectableTable.cpp
     widgets/StatusMetricsWidget.cpp
+    widgets/QueryIdleArtwork.cpp
     widgets/QueryMetricsStrip.cpp
     widgets/ForwardProxyStatusWidget.cpp
     widgets/LatencyTable.cpp
