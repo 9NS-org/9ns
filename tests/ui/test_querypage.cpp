@@ -71,6 +71,7 @@ private slots:
     void proxyWithoutSourceRemainsEmpty();
     void logDisplayCanBeDisabled();
     void persistedStatusFilterAppliesOnOpen();
+    void idleArtworkKeepsGlobeRoundAndWordmarkVisible();
     void idleArtworkAnimatesOnlyWhileVisible();
 
 private:
@@ -451,6 +452,30 @@ void TestQueryPage::persistedStatusFilterAppliesOnOpen() {
     saveQueryLogSettings(QueryLogSettings{});
 }
 
+void TestQueryPage::idleArtworkKeepsGlobeRoundAndWordmarkVisible() {
+    QueryIdleArtwork artwork;
+    artwork.setPalette(QPalette(Qt::white));
+    artwork.setFixedSize(200, 96);
+    const QImage frame = artwork.grab().toImage();
+    const int side = frame.height();
+    const int left = (frame.width() - side) / 2;
+    QRect ink;
+    int wordmarkPixels = 0;
+    for (int y = 0; y < frame.height(); ++y) {
+        for (int x = 0; x < frame.width(); ++x) {
+            const QColor color = frame.pixelColor(x, y);
+            if (color.alpha() < 128 || color.red() > 100) continue;
+            ink |= QRect(x, y, 1, 1);
+            if (x > left + 0.54 * side && x < left + 0.90 * side &&
+                y > 0.35 * side && y < 0.46 * side && color.green() < 100)
+                ++wordmarkPixels;
+        }
+    }
+    QVERIFY(wordmarkPixels > 20);
+    QVERIFY(ink.left() >= left && ink.right() < left + side);
+    QVERIFY(ink.width() > 0.7 * side && ink.height() > 0.7 * side);
+}
+
 void TestQueryPage::idleArtworkAnimatesOnlyWhileVisible() {
     QueryLogPage page;
     auto* artwork = page.findChild<QueryIdleArtwork*>(QStringLiteral("queryIdleArtwork"));
@@ -464,12 +489,7 @@ void TestQueryPage::idleArtworkAnimatesOnlyWhileVisible() {
     QTRY_VERIFY(artwork->isAnimating());
     const QImage frame = artwork->grab().toImage();
     QVERIFY(!frame.isNull());
-    QVERIFY(frame.size() == artwork->size());
-    bool painted = false;
-    for (int y = 0; y < frame.height() && !painted; ++y)
-        for (int x = 0; x < frame.width() && !painted; ++x)
-            painted = frame.pixelColor(x, y).alpha() > 0;
-    QVERIFY(painted);
+    QCOMPARE(frame.deviceIndependentSize().toSize(), artwork->size());
     QTest::qWait(150);
     QVERIFY(artwork->grab().toImage() != frame);
     page.hide();

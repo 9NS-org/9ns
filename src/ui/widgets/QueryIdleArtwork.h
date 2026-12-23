@@ -21,7 +21,6 @@ protected:
     void hideEvent(QHideEvent* event) override;
 
 private:
-    QTransform artworkTransform() const;
     qreal phase() const;
 
     QTimer* timer_ = nullptr;
