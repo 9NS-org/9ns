@@ -17,16 +17,13 @@
 #include "ui/shell/TrayLifecycle.h"
 class ConfigLoadSave;
 class ForwardProxyStatusWidget;
-class QAction;
 class QLabel;
 class QListWidget;
-class QPushButton;
 class QueryLogFilterProxyModel;
 class QStackedWidget;
 class QSystemTrayIcon;
 class QTabWidget;
 class QTimer;
-class QVBoxLayout;
 class ServiceControl;
 class StatusPresenter;
 class WindowChrome;
@@ -84,7 +81,6 @@ private slots:
     void addDomainToRuleFromLog(const QString& domain);
     void blockDomainFromLog(const QString& domain);
     void bypassDomainFromLog(const QString& domain);
-    void updateForwardProxyStatus();
     void updateFooterMetrics();
     void openPublicResolversBrowser();
     void onImportConfig();
@@ -94,12 +90,9 @@ private slots:
     void quitApp();
 
 private:
-    void buildMenuBar();
     void buildUi();
-    void buildHeaderCard(QVBoxLayout* mainLayout);
     void wirePages();
     void setupTrayIcon();
-    void setSidebarCollapsed(bool collapsed);
     void navigateToForm(int sidebarRow);
     void loadConfigFile();
     void populate();
@@ -135,17 +128,7 @@ private:
     std::unique_ptr<TrayLifecycle> tray_;
     std::unique_ptr<WindowChrome> chrome_;
     QListWidget* sidebar_ = nullptr;
-    QWidget* sidebarPanel_ = nullptr;
-    QPushButton* sidebarToggle_ = nullptr;
-    bool sidebarCollapsed_ = false;
     QStackedWidget* stack_ = nullptr;
-    QAction* queryLogPageAction_ = nullptr;
-    QAction* systemLogPageAction_ = nullptr;
-    QLabel* headerStatusBadge_ = nullptr;
-    QLabel* headerDirtyLabel_ = nullptr;
-    QPushButton* toggleEngineBtn_ = nullptr;
-    QPushButton* flushCacheBtn_ = nullptr;
-    QPushButton* publicResolversBtn_ = nullptr;
     QWidget* errorBanner_ = nullptr;
     QLabel* errorBannerLabel_ = nullptr;
     bool quitting_ = false;

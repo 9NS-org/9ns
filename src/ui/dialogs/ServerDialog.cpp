@@ -1,8 +1,10 @@
 #include "ui/dialogs/ServerDialog.h"
 #include "ui/widgets/FormFields.h"
+#include "ui/widgets/HelpButton.h"
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -109,7 +111,8 @@ void ServerDialog::buildUi() {
     tlsVerifyCheck_->setChecked(server_.tlsVerify);
 
     form_->addRow(tr("Server Name:"), nameEdit_);
-    form_->addRow(tr("Protocol:"), typeCombo_);
+    form_->addRow(tr("Protocol:"), FormFields::withHelp(typeCombo_, new HelpButton(
+        QCoreApplication::translate("WizardDialog", "Choose the protocol and enter the matching address or URL from your DNS provider."), this)));
     form_->addRow(tr("Address / URL:"), addressEdit_);
     form_->addRow(tr("Port:"), portSpin_);
     form_->addRow(tr("Bootstrap IPs:"), bootstrapEdit_);
@@ -128,7 +131,8 @@ void ServerDialog::buildUi() {
     ednsPayloadSpin_->setButtonSymbols(QAbstractSpinBox::NoButtons);
     ednsPayloadSpin_->setRange(512, 4096);
     ednsPayloadSpin_->setValue(server_.edns.payloadSize);
-    ednsForm->addRow(tr("UDP payload size:"), ednsPayloadSpin_);
+    ednsForm->addRow(tr("UDP payload size:"), FormFields::withHelp(ednsPayloadSpin_, new HelpButton(
+        tr("EDNS adds options to DNS queries. Client subnet (ECS) shares part of your IP address with the resolver."), ednsGroup_)));
     ednsClientSubnetCheck_ = new QCheckBox(tr("Client subnet (ECS)"), ednsGroup_);
     ednsClientSubnetCheck_->setObjectName(QStringLiteral("serverEdnsClientSubnet"));
     ednsClientSubnetCheck_->setChecked(server_.edns.clientSubnet);
@@ -178,9 +182,10 @@ void ServerDialog::buildUi() {
     auto* testBox = new QGroupBox(tr("Reachability & Health Check"), this);
     auto* testLayout = new QHBoxLayout(testBox);
     testButton_ = new QPushButton(tr("Test Server"), testBox);
-    testResultLabel_ = new QLabel(tr("Click 'Test Server' to check response time."), testBox);
+    testResultLabel_ = new QLabel(testBox);
     testLayout->addWidget(testButton_);
     testLayout->addWidget(testResultLabel_, 1);
+    testLayout->addWidget(new HelpButton(tr("Click 'Test Server' to check response time."), testBox));
     root->addWidget(testBox);
 
     root->addWidget(FormFields::saveCancelButtons(this, &ServerDialog::onSaveClicked));

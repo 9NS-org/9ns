@@ -18,10 +18,10 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QPushButton>
-#include <QSettings>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QStringList>
+#include <QTabBar>
 #include <QTabWidget>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -50,55 +50,21 @@
 #include "core/shared/Text.h"
 #include "core/platform/SystemDns.h"
 
-namespace {
-
-QString qstr(const std::string& text) {
-    return QString::fromStdString(text);
-}
-
-bool loadSidebarCollapsed() {
-    const QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
-                             QStringLiteral("9NS"), QStringLiteral("9NS"));
-    return settings.value(QStringLiteral("ui/sidebarCollapsed"), false).toBool();
-}
-
-void saveSidebarCollapsed(bool collapsed) {
-    QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
-                       QStringLiteral("9NS"), QStringLiteral("9NS"));
-    settings.setValue(QStringLiteral("ui/sidebarCollapsed"), collapsed);
-}
-}  // namespace
-void MainWindow::buildMenuBar() {
-    chrome_->buildMenuBar();
-    queryLogPageAction_ = chrome_->queryLogPageAction();
-    systemLogPageAction_ = chrome_->systemLogPageAction();
-}
-
-void MainWindow::buildHeaderCard(QVBoxLayout* mainLayout) {
-    chrome_->buildHeaderCard(mainLayout);
-    headerStatusBadge_ = chrome_->widgets().statusBadge;
-    headerDirtyLabel_ = chrome_->widgets().dirtyLabel;
-    toggleEngineBtn_ = chrome_->widgets().toggleEngineBtn;
-    flushCacheBtn_ = chrome_->widgets().flushCacheBtn;
-    publicResolversBtn_ = chrome_->widgets().publicResolversBtn;
-    status_->bindStateControls(headerStatusBadge_, toggleEngineBtn_);
-}
-
 void MainWindow::buildUi() {
     setWindowTitle(tr("9NS - Advanced System DNS Client"));
     setWindowIcon(QIcon(QStringLiteral(":/icons/9ns-mark.svg")));
     resize(1120, 760);
 
-    buildMenuBar();
-    // status_ is used by buildHeaderCard(); it must exist before the header is built.
+    chrome_->buildMenuBar();
     status_ = std::make_unique<StatusPresenter>(statusBar(), this);
 
     auto* central = new QWidget(this);
     auto* mainLayout = new QVBoxLayout(central);
-    mainLayout->setContentsMargins(10, 8, 10, 10);
-    mainLayout->setSpacing(8);
+    mainLayout->setContentsMargins(14, 12, 14, 12);
+    mainLayout->setSpacing(12);
 
-    buildHeaderCard(mainLayout);
+    chrome_->buildHeaderCard(mainLayout);
+    status_->bindStateControls(chrome_->widgets().statusBadge, chrome_->widgets().toggleEngineBtn);
 
     // Persistent error banner for a failed configuration load.
     errorBanner_ = new QWidget(central);
@@ -131,18 +97,18 @@ void MainWindow::buildUi() {
     errorBanner_->setVisible(false);
     mainLayout->addWidget(errorBanner_);
 
-    // Sidebar + page stack. 
+    // The sidebar and stack share the same page order.
     auto* body = new QHBoxLayout();
-    body->setSpacing(Theme::spacingNormal());
+    body->setSpacing(Theme::spacingLarge());
     chrome_->buildSidebar(body);
-    sidebarPanel_ = chrome_->widgets().sidebarPanel;
     sidebar_ = chrome_->widgets().sidebar;
-    sidebarToggle_ = chrome_->widgets().sidebarToggle;
 
     stack_ = new QStackedWidget(central);
+    stack_->setObjectName(QStringLiteral("mainPages"));
     logsTabs_ = new QTabWidget(stack_);
     logsTabs_->setObjectName(QStringLiteral("logsTabs"));
     logsTabs_->setDocumentMode(true);
+    logsTabs_->tabBar()->setDrawBase(false);
     logsTabs_->setUsesScrollButtons(true);
     queryLogPage_ = new QueryLogPage(logsTabs_);
     systemLogPage_ = new SystemLogPage(logsTabs_);
@@ -157,27 +123,18 @@ void MainWindow::buildUi() {
     stack_->addWidget(settingsPage_);
 
     // Sidebar selects the form only; in-form tabs keep their current page.
-    connect(sidebar_, &QListWidget::currentRowChanged, this, [this](int row) {
-        switch (row) {
-            case 0:
-                stack_->setCurrentWidget(logsTabs_);
-                break;
-            case 1:
-                stack_->setCurrentWidget(serversPoolsPage_);
-                break;
-            case 2:
-                stack_->setCurrentWidget(settingsPage_);
-                break;
-            default:
-                break;
-        }
-    });
-
-    body->addWidget(sidebarPanel_);
+    connect(sidebar_, &QListWidget::currentRowChanged, stack_, &QStackedWidget::setCurrentIndex);
     body->addWidget(stack_, 1);
     mainLayout->addLayout(body, 1);
 
     setCentralWidget(central);
+    status_->bindQueryMetrics(queryLogPage_->metrics());
+    const auto syncMetrics = [this] {
+        status_->setQueryLogActive(stack_->currentWidget() == logsTabs_ && logsTabs_->currentWidget() == queryLogPage_);
+    };
+    connect(stack_, &QStackedWidget::currentChanged, this, syncMetrics);
+    connect(logsTabs_, &QTabWidget::currentChanged, this, syncMetrics);
+    syncMetrics();
     status_->setEmptyHintSink([this](const QString& hint) { queryLogPage_->setEmptyHint(hint); });
     updateFooterMetrics();
 
@@ -234,7 +191,7 @@ void MainWindow::buildUi() {
         });
         addAction(action);
     };
-    addAction(queryLogPageAction_);
+    addAction(chrome_->queryLogPageAction());
     addPageAction(tr("DNS Servers"), QKeySequence(Qt::CTRL | Qt::Key_2), 1,
                   [this] { serversPoolsPage_->showDnsServersTab(); });
     addPageAction(tr("Pools"), QKeySequence(Qt::CTRL | Qt::Key_3), 1,
@@ -242,7 +199,7 @@ void MainWindow::buildUi() {
     addPageAction(tr("Rules"), QKeySequence(Qt::CTRL | Qt::Key_4), 1,
                   [this] { serversPoolsPage_->showRulesTab(); });
     addPageAction(tr("Settings"), QKeySequence(Qt::CTRL | Qt::Key_5), 2, [] {});
-    addAction(systemLogPageAction_);
+    addAction(chrome_->systemLogPageAction());
 
     QAction* findAction = new QAction(tr("Find in Query Log"), this);
     findAction->setShortcut(QKeySequence::Find);
@@ -257,33 +214,11 @@ void MainWindow::buildUi() {
     });
     addAction(findAction);
 
-    setSidebarCollapsed(loadSidebarCollapsed());
     sidebar_->setCurrentRow(0);
 }
-void MainWindow::setSidebarCollapsed(bool collapsed) {
-    chrome_->setSidebarCollapsed(collapsed);
-}
-
 
 void MainWindow::navigateToForm(int sidebarRow) {
-    if (sidebar_->currentRow() != sidebarRow) {
-        sidebar_->setCurrentRow(sidebarRow);
-    } else {
-        // setCurrentRow is a no-op when unchanged; still ensure the form is up.
-        switch (sidebarRow) {
-            case 0:
-                stack_->setCurrentWidget(logsTabs_);
-                break;
-            case 1:
-                stack_->setCurrentWidget(serversPoolsPage_);
-                break;
-            case 2:
-                stack_->setCurrentWidget(settingsPage_);
-                break;
-            default:
-                break;
-        }
-    }
+    sidebar_->setCurrentRow(sidebarRow);
 }
 void MainWindow::wirePages() {
     // Query Log
@@ -292,7 +227,7 @@ void MainWindow::wirePages() {
     connect(queryLogPage_, &QueryLogPage::inspectRequested, this, [this](const ResolveEvent& event) {
         queryLogPage_->runInspectDialog(event);
     });
-    connect(queryLogPage_, &QueryLogPage::addToRuleRequested, this, &MainWindow::addDomainToRuleFromLog);
+    connect(queryLogPage_, &QueryLogPage::addToCurrentRuleRequested, this, &MainWindow::addDomainToRuleFromLog);
     connect(queryLogPage_, &QueryLogPage::blockDomainRequested, this, &MainWindow::blockDomainFromLog);
     connect(queryLogPage_, &QueryLogPage::bypassDomainRequested, this, &MainWindow::bypassDomainFromLog);
     connect(queryLogPage_, &QueryLogPage::clearRequested, this, &MainWindow::onClearLog);

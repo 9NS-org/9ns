@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.hi.md)
 
-यह गाइड सभी Windows उपयोगकर्ताओं के लिए मूल इंस्टॉलर `9NS-Setup-1.5.4.exe`, MSI पैकेज `9NS-Setup-1.5.4.msi`, पोर्टेबल आर्काइव `9ns-windows-x64.zip`, और मूल Linux पैकेज `9ns_1.5.4_amd64.deb`, `9ns-1.5.4.x86_64.rpm` तथा AppImage की है। Windows विज़ार्ड और कमांड-लाइन विकल्प वैकल्पिक Inno Setup स्क्रिप्ट से अलग हैं।
+यह गाइड सभी Windows उपयोगकर्ताओं के लिए मूल इंस्टॉलर `9NS-Setup-1.5.5.exe`, MSI पैकेज `9NS-Setup-1.5.5.msi`, पोर्टेबल आर्काइव `9ns-windows-x64.zip`, और मूल Linux पैकेज `9ns_1.5.5_amd64.deb`, `9ns-1.5.5.x86_64.rpm` तथा AppImage की है। Windows विज़ार्ड और कमांड-लाइन विकल्प वैकल्पिक Inno Setup स्क्रिप्ट से अलग हैं।
 
 ## Linux पैकेज
 
@@ -21,7 +21,7 @@ Debian और RPM पैकेज एक ही पेलोड इंस्ट�
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | डेस्कटॉप प्रविष्टि और आइकन। |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 लाइसेंस पाठ। |
 
-`sudo apt install ./9ns_1.5.4_amd64.deb` या `sudo dnf install ./9ns-1.5.4.x86_64.rpm` से इंस्टॉल करें। इंस्टॉलेशन किसी यूनिट को सक्षम या शुरू नहीं करता और `/etc/resolv.conf` को नहीं छूता।
+`sudo apt install ./9ns_1.5.5_amd64.deb` या `sudo dnf install ./9ns-1.5.5.x86_64.rpm` से इंस्टॉल करें। इंस्टॉलेशन किसी यूनिट को सक्षम या शुरू नहीं करता और `/etc/resolv.conf` को नहीं छूता।
 
 ### सिस्टम सेवा कॉन्फ़िगर करें और शुरू करें
 
@@ -49,7 +49,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### अपग्रेड और हटाना
 
 ```bash
-sudo apt install ./9ns_1.5.4_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt install ./9ns_1.5.5_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
 sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 ```
 
@@ -61,7 +61,7 @@ sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 
 ## Windows इंस्टॉलर
 
-दो मूल पैकेज जारी होते हैं: `9NS-Setup-1.5.4.exe` (नीचे वर्णित विज़ार्ड और कमांड-लाइन इंस्टॉलर) और `9NS-Setup-1.5.4.msi` (एंटरप्राइज़ तैनाती के लिए MSI रैपर)। MSI में `INSTALLSERVICE` और `INSTALLDRIVER` प्रॉपर्टी होती हैं और यह EXE जैसे ही घटक डिफ़ॉल्ट अपनाता है। इंटरैक्टिव इंस्टॉल के लिए EXE और जहाँ आपके डिप्लॉयमेंट टूल को MSI चाहिए, वहाँ MSI चुनें।
+दो मूल पैकेज जारी होते हैं: `9NS-Setup-1.5.5.exe` (नीचे वर्णित विज़ार्ड और कमांड-लाइन इंस्टॉलर) और `9NS-Setup-1.5.5.msi` (एंटरप्राइज़ तैनाती के लिए MSI रैपर)। MSI में `INSTALLSERVICE` और `INSTALLDRIVER` प्रॉपर्टी होती हैं और यह EXE जैसे ही घटक डिफ़ॉल्ट अपनाता है। इंटरैक्टिव इंस्टॉल के लिए EXE और जहाँ आपके डिप्लॉयमेंट टूल को MSI चाहिए, वहाँ MSI चुनें।
 
 ## ज़रूरी शर्तें
 
@@ -73,7 +73,7 @@ sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 
 ## इंस्टॉल करना
 
-1. `9NS-Setup-1.5.4.exe` चलाएँ और लाइसेंस पढ़ें।
+1. `9NS-Setup-1.5.5.exe` चलाएँ और लाइसेंस पढ़ें।
 2. डिफ़ॉल्ट सेटिंग के लिए **Typical** या फ़ोल्डर और घटक चुनने के लिए **Custom** चुनें।
 3. विकल्प जाँचें और पूरा होने दें। ऐप तभी खुलेगा जब लॉन्च का विकल्प चालू हो और आप **Finish** दबाएँ।
 
@@ -100,7 +100,7 @@ sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 PowerShell को व्यवस्थापक के रूप में खोलें। `/silent` से इंस्टॉल करने के लिए `/acceptlicense` ज़रूरी है। UAC सक्रिय रहता है और `/launch=yes` देने पर भी ऐप नहीं खुलता।
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

@@ -6,7 +6,7 @@
 
 <div dir="rtl" lang="fa">
 
-این راهنما نصب‌کنندهٔ بومی همه‌کاربران ویندوز `9NS-Setup-1.5.4.exe`، بستهٔ MSI `9NS-Setup-1.5.4.msi`، بایگانی قابل‌حمل `9ns-windows-x64.zip` و بسته‌های بومی لینوکس `9ns_1.5.4_amd64.deb`، `9ns-1.5.4.x86_64.rpm` و AppImage را پوشش می‌دهد. رابط و گزینه‌های خط فرمان ویندوز از اسکریپت اختیاری Inno Setup جداست.
+این راهنما نصب‌کنندهٔ بومی همه‌کاربران ویندوز `9NS-Setup-1.5.5.exe`، بستهٔ MSI `9NS-Setup-1.5.5.msi`، بایگانی قابل‌حمل `9ns-windows-x64.zip` و بسته‌های بومی لینوکس `9ns_1.5.5_amd64.deb`، `9ns-1.5.5.x86_64.rpm` و AppImage را پوشش می‌دهد. رابط و گزینه‌های خط فرمان ویندوز از اسکریپت اختیاری Inno Setup جداست.
 
 ## بسته‌های لینوکس
 
@@ -23,7 +23,7 @@
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | ورودی دسکتاپ و آیکون. |
 | `/usr/share/doc/9ns/copyright` | متن مجوز AGPL-3.0. |
 
-با `sudo apt install ./9ns_1.5.4_amd64.deb` یا `sudo dnf install ./9ns-1.5.4.x86_64.rpm` نصب کنید. نصب هرگز واحدی را فعال یا اجرا نمی‌کند و به `/etc/resolv.conf` دست نمی‌زند.
+با `sudo apt install ./9ns_1.5.5_amd64.deb` یا `sudo dnf install ./9ns-1.5.5.x86_64.rpm` نصب کنید. نصب هرگز واحدی را فعال یا اجرا نمی‌کند و به `/etc/resolv.conf` دست نمی‌زند.
 
 ### پیکربندی و شروع سرویس سیستم
 
@@ -51,7 +51,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### ارتقا و حذف
 
 ```bash
-sudo apt install ./9ns_1.5.4_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt install ./9ns_1.5.5_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
 sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 ```
 
@@ -63,7 +63,7 @@ sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 
 ## نصب‌کنندهٔ ویندوز
 
-دو بستهٔ بومی منتشر می‌شود: `9NS-Setup-1.5.4.exe` (رابط و نصب‌کنندهٔ خط فرمان که در ادامه شرح داده شده) و `9NS-Setup-1.5.4.msi` (یک پوشش MSI برای استقرار سازمانی). MSI ویژگی‌های `INSTALLSERVICE` و `INSTALLDRIVER` را نمایان می‌کند و از همان پیش‌فرض‌های مؤلفهٔ EXE پیروی می‌کند. برای نصب تعاملی EXE و هنگامی که ابزار استقرار شما به MSI نیاز دارد، MSI را ترجیح دهید.
+دو بستهٔ بومی منتشر می‌شود: `9NS-Setup-1.5.5.exe` (رابط و نصب‌کنندهٔ خط فرمان که در ادامه شرح داده شده) و `9NS-Setup-1.5.5.msi` (یک پوشش MSI برای استقرار سازمانی). MSI ویژگی‌های `INSTALLSERVICE` و `INSTALLDRIVER` را نمایان می‌کند و از همان پیش‌فرض‌های مؤلفهٔ EXE پیروی می‌کند. برای نصب تعاملی EXE و هنگامی که ابزار استقرار شما به MSI نیاز دارد، MSI را ترجیح دهید.
 
 ## پیش‌نیازها
 
@@ -75,7 +75,7 @@ sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 
 ## نصب
 
-1. `9NS-Setup-1.5.4.exe` را اجرا کنید و مجوز را بخوانید.
+1. `9NS-Setup-1.5.5.exe` را اجرا کنید و مجوز را بخوانید.
 2. برای تنظیمات پیش‌فرض **Typical** و برای انتخاب مسیر و اجزا **Custom** را انتخاب کنید.
 3. انتخاب‌ها را مرور کنید و تا پایان نصب منتظر بمانید. برنامه تنها با فعال بودن گزینهٔ اجرا و کلیک روی **Finish** باز می‌شود.
 
@@ -104,7 +104,7 @@ PowerShell را با دسترسی مدیر باز کنید. نصب با `/silent
 </div>
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

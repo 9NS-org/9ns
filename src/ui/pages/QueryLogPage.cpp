@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QComboBox>
+#include <QFrame>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
@@ -22,17 +23,23 @@
 #include "ui/models/QueryLogModel.h"
 #include "ui/models/QueryLogSettings.h"
 #include "ui/theme/Theme.h"
+#include "ui/widgets/HelpButton.h"
+#include "ui/widgets/QueryMetricsStrip.h"
 
 QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
     auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal());
-    root->setSpacing(Theme::spacingNormal());
+    root->setContentsMargins(0, 12, 0, 0);
+    root->setSpacing(12);
+    metrics_ = new QueryMetricsStrip(this);
+    root->addWidget(metrics_);
 
     auto* filters = new QHBoxLayout();
     auto* searchLabel = new QLabel(tr("&Domain:"), this);
     searchEdit_ = new QLineEdit(this);
     searchEdit_->setPlaceholderText(tr("Filter by domain substring"));
     searchEdit_->setClearButtonEnabled(true);
+    searchEdit_->setObjectName(QStringLiteral("querySearch"));
+    searchEdit_->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), QLineEdit::LeadingPosition);
     searchEdit_->setAccessibleName(tr("Domain search"));
     searchLabel->setBuddy(searchEdit_);
     connect(searchEdit_, &QLineEdit::textChanged, this, [this](const QString& pattern) {
@@ -56,25 +63,35 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
         updateEmptyState();
     });
 
-    clearButton_ = new QPushButton(tr("Clear Log"), this);
+    clearButton_ = new QPushButton(QIcon(QStringLiteral(":/icons/clear.svg")), tr("Clear Log"), this);
+    clearButton_->setObjectName(QStringLiteral("clearQueryLog"));
     connect(clearButton_, &QPushButton::clicked, this, &QueryLogPage::clearRequested);
 
     filters->addWidget(searchLabel);
     filters->addWidget(searchEdit_, 1);
     filters->addWidget(statusLabel);
     filters->addWidget(statusFilter_);
-    filters->addSpacing(Theme::spacingLarge());
+    filters->addSpacing(Theme::spacingSmall());
     filters->addWidget(clearButton_);
+    filters->addWidget(new HelpButton(tr("Filter by domain or status. Double-click a query to inspect it."), this));
     root->addLayout(filters);
 
     tableView_ = new QTableView(this);
+    tableView_->setObjectName(QStringLiteral("queryTable"));
+    tableView_->verticalHeader()->hide();
+    tableView_->verticalHeader()->setDefaultSectionSize(32);
+    tableView_->setShowGrid(false);
+    tableView_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     tableView_->setSelectionBehavior(QAbstractItemView::SelectRows);
     tableView_->setSelectionMode(QAbstractItemView::SingleSelection);
     tableView_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     tableView_->setAlternatingRowColors(true);
     tableView_->setWordWrap(false);
     tableView_->setAccessibleName(tr("Query log"));
-    tableView_->horizontalHeader()->setStretchLastSection(false);
+    auto* header = tableView_->horizontalHeader();
+    header->setStretchLastSection(false);
+    header->setMinimumSectionSize(76);
+    header->setDefaultAlignment(Qt::AlignLeading | Qt::AlignVCenter);
     connect(tableView_, &QTableView::activated, this, &QueryLogPage::inspectIndex);
 
     // Context actions operate on the snapshot taken when the menu opens, so
@@ -97,6 +114,7 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
             emit inspectRequested(entry);
         });
         menu.addAction(tr("Add to current saved rule"), this, [this, domain] {
+            emit addToCurrentRuleRequested(domain);
             emit addToRuleRequested(domain);
         });
         menu.addSeparator();
@@ -113,16 +131,44 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
         menu.exec(tableView_->viewport()->mapToGlobal(pos));
     });
 
-    emptyLabel_ = new QLabel(tr("No queries recorded yet."), this);
-    emptyLabel_->setAlignment(Qt::AlignCenter);
-    emptyLabel_->setWordWrap(true);
-    emptyLabel_->setStyleSheet(QStringLiteral("color: #64748B; font-size: 14px;"));
-
+    emptyState_ = buildEmptyState();
     contentStack_ = new QStackedLayout();
-    contentStack_->addWidget(emptyLabel_);
+    contentStack_->addWidget(emptyState_);
     contentStack_->addWidget(tableView_);
-    contentStack_->setCurrentWidget(emptyLabel_);
     root->addLayout(contentStack_, 1);
+    updateEmptyState();
+}
+
+QWidget* QueryLogPage::buildEmptyState() {
+    auto* panel = new QFrame(this);
+    panel->setObjectName(QStringLiteral("queryEmptyState"));
+    auto* layout = new QVBoxLayout(panel);
+    layout->setContentsMargins(24, 16, 24, 16);
+    layout->setSpacing(10);
+    layout->addStretch();
+    auto* artwork = new QLabel(panel);
+    artwork->setPixmap(QIcon(QStringLiteral(":/icons/query-idle.svg")).pixmap(200, 96));
+    layout->addWidget(artwork, 0, Qt::AlignHCenter);
+    emptyLabel_ = new QLabel(panel);
+    emptyHint_ = new QLabel(panel);
+    emptyLabel_->setObjectName(QStringLiteral("queryEmptyTitle"));
+    emptyHint_->setObjectName(QStringLiteral("queryEmptyHint"));
+    for (auto* label : {emptyLabel_, emptyHint_}) {
+        label->setTextFormat(Qt::PlainText);
+        label->setAlignment(Qt::AlignCenter);
+        label->setWordWrap(true);
+        layout->addWidget(label);
+    }
+    resetFilters_ = new QPushButton(tr("Reset filters"), panel);
+    resetFilters_->setObjectName(QStringLiteral("resetQueryFilters"));
+    connect(resetFilters_, &QPushButton::clicked, this, [this] {
+        searchEdit_->clear();
+        statusFilter_->setCurrentIndex(0);
+        focusSearch();
+    });
+    layout->addWidget(resetFilters_, 0, Qt::AlignHCenter);
+    layout->addStretch();
+    return panel;
 }
 
 void QueryLogPage::setModels(QAbstractItemModel* source, QSortFilterProxyModel* proxy) {
@@ -161,9 +207,11 @@ void QueryLogPage::setModels(QAbstractItemModel* source, QSortFilterProxyModel* 
     tableView_->setSortingEnabled(hasColumns);
     if (hasColumns) {
         // Per-column modes only take effect once the header has model sections.
-        tableView_->horizontalHeader()->setSectionResizeMode(QueryLogModel::ColDomain, QHeaderView::Stretch);
-        tableView_->horizontalHeader()->setSectionResizeMode(QueryLogModel::ColTime, QHeaderView::ResizeToContents);
-        tableView_->horizontalHeader()->setSectionResizeMode(QueryLogModel::ColLatency, QHeaderView::ResizeToContents);
+        auto* header = tableView_->horizontalHeader();
+        header->setSectionResizeMode(QueryLogModel::ColDomain, QHeaderView::Stretch);
+        header->setSectionResizeMode(QueryLogModel::ColTime, QHeaderView::ResizeToContents);
+        header->setSectionResizeMode(QueryLogModel::ColLatency, QHeaderView::ResizeToContents);
+        header->resizeSection(QueryLogModel::ColType, header->minimumSectionSize());
         tableView_->sortByColumn(QueryLogModel::ColTime, Qt::DescendingOrder);
     }
     updateEmptyState();
@@ -177,7 +225,21 @@ void QueryLogPage::inspectIndex(const QModelIndex& index) {
 }
 
 void QueryLogPage::updateEmptyState() {
-    showNoResults(!proxy_ || proxy_->rowCount() == 0);
+    if (logDisplayEnabled_ && proxy_ && proxy_->rowCount() > 0) {
+        contentStack_->setCurrentWidget(tableView_);
+        return;
+    }
+    const bool filtered = logDisplayEnabled_ && proxy_ && source_ && source_->rowCount() > 0;
+    if (!logDisplayEnabled_) {
+        emptyLabel_->setText(tr("Query log display is disabled in Settings."));
+    } else if (filtered) {
+        emptyLabel_->setText(tr("No queries match the current filters."));
+    } else {
+        emptyLabel_->setText(tr("No queries recorded yet."));
+    }
+    resetFilters_->setVisible(filtered);
+    emptyHint_->setVisible(logDisplayEnabled_ && !filtered && !emptyHint_->text().isEmpty());
+    contentStack_->setCurrentWidget(emptyState_);
 }
 
 void QueryLogPage::focusSearch() {
@@ -197,7 +259,7 @@ int QueryLogPage::selectedSourceRow() const {
 }
 
 void QueryLogPage::setEmptyHint(const QString& hint) {
-    emptyHint_ = hint;
+    emptyHint_->setText(hint);
     updateEmptyState();
 }
 
@@ -208,22 +270,7 @@ void QueryLogPage::runInspectDialog(const ResolveEvent& event) {
 
 void QueryLogPage::setLogDisplayEnabled(bool enabled) {
     logDisplayEnabled_ = enabled;
+    searchEdit_->setEnabled(enabled);
+    statusFilter_->setEnabled(enabled);
     updateEmptyState();
-}
-
-void QueryLogPage::showNoResults(bool noResults) {
-    if (!logDisplayEnabled_) {
-        emptyLabel_->setText(tr("Query log display is disabled in Settings."));
-        contentStack_->setCurrentWidget(emptyLabel_);
-        return;
-    }
-    if (noResults) {
-        const bool noHistory = !proxy_ || !proxy_->sourceModel() || proxy_->sourceModel()->rowCount() == 0;
-        emptyLabel_->setText(noHistory
-                                 ? (emptyHint_.isEmpty() ? tr("No queries recorded yet.") : emptyHint_)
-                                 : tr("No queries match the current filters."));
-        contentStack_->setCurrentWidget(emptyLabel_);
-    } else {
-        contentStack_->setCurrentWidget(tableView_);
-    }
 }

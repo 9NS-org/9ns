@@ -52,6 +52,10 @@ ns9_core_test(test_dnstrust ${CMAKE_CURRENT_SOURCE_DIR}/core/test_dnstrust.cpp)
 ns9_core_test(test_featureparity ${CMAKE_CURRENT_SOURCE_DIR}/core/test_featureparity.cpp)
 target_compile_definitions(test_featureparity PRIVATE NS9_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries(test_featureparity PRIVATE ns9_core ns9_config nlohmann_json::nlohmann_json)
+target_link_libraries(test_dnsmessages PRIVATE ns9_transports)
+target_link_libraries(test_dnstrust PRIVATE ns9_core)
+target_link_libraries(test_cache PRIVATE ns9_core)
+target_link_libraries(test_rules PRIVATE ns9_core)
 
 if(NS9_CORE_ONLY)
     return()
@@ -82,10 +86,6 @@ if(NOT WIN32)
 endif()
 
 add_executable(test_proxytunnel ${CMAKE_CURRENT_SOURCE_DIR}/transports/test_proxytunnel.cpp)
-target_link_libraries(test_dnsmessages PRIVATE ns9_transports)
-target_link_libraries(test_dnstrust PRIVATE ns9_core)
-target_link_libraries(test_cache PRIVATE ns9_core)
-target_link_libraries(test_rules PRIVATE ns9_core)
 target_include_directories(test_proxytunnel PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_compile_definitions(test_proxytunnel PRIVATE UNICODE _UNICODE NOMINMAX)
 target_link_libraries(test_proxytunnel PRIVATE Qt6::Test ns9_core ns9_proxy_protocol winhttp ws2_32)
@@ -132,6 +132,7 @@ add_test(NAME test_dialogs COMMAND test_dialogs)
 # Native page interactions only: no Engine, MainWindow or system-operation sources.
 add_executable(test_querypage
     ${CMAKE_CURRENT_SOURCE_DIR}/ui/test_querypage.cpp
+    ${CMAKE_SOURCE_DIR}/src/resources/resources.qrc
     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/UpstreamCreateStub.cpp
 )
 target_include_directories(test_querypage PRIVATE ${CMAKE_SOURCE_DIR}/src)

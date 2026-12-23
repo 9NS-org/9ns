@@ -26,6 +26,7 @@ set(NS9_UI_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/dialogs/ServerDialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/ServiceControl.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/StatusMetricsWidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/widgets/QueryMetricsStrip.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/StatusPresenter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/theme/Theme.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/TrayLifecycle.cpp
@@ -117,6 +118,7 @@ add_library(ns9_ui_widgets STATIC
     theme/Theme.cpp
     widgets/SelectableTable.cpp
     widgets/StatusMetricsWidget.cpp
+    widgets/QueryMetricsStrip.cpp
     widgets/ForwardProxyStatusWidget.cpp
     widgets/LatencyTable.cpp
     widgets/PacketView.cpp
@@ -148,6 +150,7 @@ add_library(ns9_ui_pages STATIC
     pages/ServersPoolsPage.cpp
     pages/SettingsPage.cpp
     pages/SystemLogPage.cpp
+    shell/StatusPresenter.cpp
 )
 target_include_directories(ns9_ui_pages PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(ns9_ui_pages PUBLIC ns9_ui_dialogs ns9_ui_models ns9_ui_widgets)

@@ -11,10 +11,16 @@
 class QTableWidget;
 class QShortcut;
 
+enum class RowStatus {
+    Normal,
+    Unresponsive,
+};
+
 struct SelectableRow {
     QString id; 
     QStringList cells;
     std::vector<QVariant> sortKeys;
+    RowStatus status = RowStatus::Normal;
 };
 
 
@@ -69,6 +75,7 @@ public:
     int selectedCount() const;
     void setCellText(const QString& id, int dataColumn, const QString& text,
                      const QColor& foreground = QColor());
+    void setRowStatus(const QString& id, RowStatus status);
 
     QTableWidget* tableWidget() const { return table_; }
     int columnContentWidth(int tableColumn) const;

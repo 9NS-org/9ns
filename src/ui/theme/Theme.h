@@ -3,6 +3,7 @@
 #include <QFont>
 #include <QString>
 class QApplication;
+class QWidget;
 namespace Theme {
 
 QFont uiFont();
@@ -20,6 +21,7 @@ QColor warning();
 QColor danger();
 
 bool isHighContrast();
+void setState(QWidget* widget, const QString& state);
 
 QString applicationStyleSheet();
 

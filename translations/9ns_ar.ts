@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
 <context>
@@ -32,7 +32,7 @@
 <context>
     <name>CheckBoxHeader</name>
     <message>
-        <location filename="../src/ui/widgets/SelectableTable.cpp" line="+22"/>
+        <location filename="../src/ui/widgets/SelectableTable.cpp" line="+23"/>
         <source>Select all rows</source>
         <translation>Select all rows</translation>
     </message>
@@ -46,8 +46,8 @@
     </message>
     <message>
         <location line="+22"/>
-        <source>Cannot inspect configuration '%1': %2</source>
-        <translation>تعذّر فحص الإعدادات '%1': %2</translation>
+        <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
+        <translation>تعذّر فحص الإعدادات &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -56,8 +56,8 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>Cannot inspect existing configuration '%1' (%2); the import was aborted.</source>
-        <translation>تعذّر فحص الإعدادات الحالية '%1' (%2)؛ أُلغِي الاستيراد.</translation>
+        <source>Cannot inspect existing configuration &apos;%1&apos; (%2); the import was aborted.</source>
+        <translation>تعذّر فحص الإعدادات الحالية &apos;%1&apos; (%2)؛ أُلغِي الاستيراد.</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -86,13 +86,13 @@
 <context>
     <name>HelpButton</name>
     <message>
-        <location filename="../src/ui/widgets/HelpButton.cpp" line="+13"/>
+        <location filename="../src/ui/widgets/HelpButton.cpp" line="+16"/>
         <location line="+1"/>
         <source>Show help</source>
         <translation>إظهار المساعدة</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Help</source>
         <translation>مساعدة</translation>
     </message>
@@ -173,12 +173,17 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+108"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+82"/>
+        <source> (Engine inapp unavailable)</source>
+        <translation> (المحرك المدمج غير متاح)</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>اضغط على بدء المحرك لتسجيل استعلامات DNS الجديدة.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Listening on port %1. Windows system DNS requires port 53.</source>
         <translation>الاستماع على المنفذ %1. يتطلب DNS لنظام Windows المنفذ 53.</translation>
     </message>
@@ -193,7 +198,7 @@
         <translation>لاستقبال استعلامات Windows، فعّل DNS النظام في الإعدادات ← DNS ثم أعد تشغيل المحرك.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+142"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
         <source>Cannot open log file: %1</source>
         <translation>تعذّر فتح ملف السجل: %1</translation>
     </message>
@@ -214,28 +219,28 @@
         <translation>يؤدي الخروج من 9NS إلى فقدان التغييرات غير المحفوظة.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+148"/>
         <source>Configuration blocked</source>
         <translation>تم حظر الإعدادات</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Unsaved changes — takes effect on next start</source>
         <translation>تغييرات غير محفوظة — تسري عند التشغيل التالي</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+235"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>تم الحفظ</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+95"/>
         <source>Selected rule: %1</source>
         <translation>القاعدة المحددة: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+40"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-108"/>
         <source>&amp;File</source>
         <translation>&amp;ملف</translation>
     </message>
@@ -320,7 +325,7 @@
         <translation>عرض &amp;سجل النظام</translation>
     </message>
     <message>
-        <location line="+145"/>
+        <location line="+112"/>
         <source>Logs</source>
         <translation>السجلات</translation>
     </message>
@@ -330,7 +335,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+37"/>
         <source>Expand sidebar labels</source>
         <translation>توسيع تسميات الشريط الجانبي</translation>
     </message>
@@ -350,7 +355,7 @@
         <translation>طي الشريط الجانبي</translation>
     </message>
     <message>
-        <location line="-169"/>
+        <location line="-149"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;مسح سجل الاستعلامات المباشر</translation>
     </message>
@@ -385,33 +390,33 @@
         <translation>&amp;تصغير إلى علبة النظام</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+14"/>
         <source>Encrypted DNS Client &amp; System Protection</source>
         <translation>عميل DNS المشفّر &amp; حماية النظام</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+28"/>
         <source>Save Changes</source>
         <translation>حفظ التغييرات</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Save the configuration to disk (Ctrl+S)</source>
         <translation>حفظ الإعدادات على القرص (Ctrl+S)</translation>
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+9"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
         <source>Flush Cache</source>
         <translation>مسح ذاكرة التخزين المؤقت</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+0"/>
         <source>Flush DNS Reply Cache</source>
         <translation>مسح ذاكرة ردود DNS المؤقتة</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-4"/>
         <source>Public Resolvers</source>
         <translation>محللات عامة</translation>
     </message>
@@ -421,7 +426,7 @@
         <translation>استعراض &amp; وقياس أداء محلّلات DNS العامة (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+88"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - عميل DNS متقدم للنظام</translation>
     </message>
@@ -446,7 +451,7 @@
         <translation>سجل النظام</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+27"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
         <source>Primary navigation</source>
         <translation>التنقل الرئيسي</translation>
     </message>
@@ -456,13 +461,13 @@
         <translation>سجل الاستعلامات</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+84"/>
         <source>Rules</source>
         <translation>القواعد</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+39"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+13"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
@@ -577,15 +582,15 @@ Replace the current configuration?</source>
         <location line="-164"/>
         <location line="+43"/>
         <location line="+126"/>
-        <source>An upstream named '%1' already exists.</source>
-        <translation>يوجد خادم upstream بالاسم '%1' بالفعل.</translation>
+        <source>An upstream named &apos;%1&apos; already exists.</source>
+        <translation>يوجد خادم upstream بالاسم &apos;%1&apos; بالفعل.</translation>
     </message>
     <message>
         <location line="-163"/>
         <location line="+31"/>
         <location line="+139"/>
-        <source>A pool named '%1' already exists.</source>
-        <translation>توجد مجموعة بالاسم '%1' بالفعل.</translation>
+        <source>A pool named &apos;%1&apos; already exists.</source>
+        <translation>توجد مجموعة بالاسم &apos;%1&apos; بالفعل.</translation>
     </message>
     <message>
         <location line="-157"/>
@@ -609,11 +614,11 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+21"/>
-        <source>Added '%1' to rule '%2'.</source>
-        <translation>تمت إضافة '%1' إلى القاعدة '%2'.</translation>
+        <source>Added &apos;%1&apos; to rule &apos;%2&apos;.</source>
+        <translation>تمت إضافة &apos;%1&apos; إلى القاعدة &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+108"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;تعذّر تحميل الإعدادات:&lt;/b&gt; %1&lt;br&gt;تم تعطيل التغييرات والحفظ ومعالج الإعداد حتى حل هذه المشكلة.</translation>
     </message>
@@ -672,8 +677,15 @@ Replace the current configuration?</source>
         <translation>تعذّرت إعادة تحميل الإعدادات: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+53"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-75"/>
+        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
+        <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
+        <translation>أوقف خدمة الخلفية قبل بدء محرك DNS المكتبي. لا يمكن تشغيلهما معًا لأنهما يستخدمان منفذ مستمع DNS نفسه.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>تم مسح ذاكرة التخزين المؤقت للردود.</translation>
     </message>
@@ -686,39 +698,33 @@ Replace the current configuration?</source>
         <translation>تعذّر بدء المحرك: %1</translation>
     </message>
     <message>
-        <location line="-20"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-21"/>
-        <source>Stop the background service before starting the desktop DNS engine; both use the same DNS listener.</source>
-        <translation>أوقف خدمة الخلفية قبل بدء محرك DNS المكتبي؛ كلاهما يستخدم مستمع DNS نفسه.</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+14"/>
+        <location line="-7"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>تعذّر بدء المحرك: لم يتم حفظ الإعدادات (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+7"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+23"/>
         <source>Stop Engine</source>
         <translation>إيقاف المحرك</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+11"/>
         <source>● Active — Port %1 | System DNS</source>
         <translation>● نشط — المنفذ %1 | DNS النظام</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>● Active — Port %1 | Manual DNS</source>
         <translation>● نشط — المنفذ %1 | DNS يدوي</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>● Active — Port %1</source>
         <translation>● نشط — المنفذ %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+382"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
@@ -777,14 +783,12 @@ Replace the current configuration?</source>
         <translation>تتم إزالة خدمة النظام 9NS مع الحقيبة. استخدم «إيقاف الخدمة» لتعطيلها أولاً.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+9"/>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="-2"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>الوكيل الأمامي: loopback على المنفذ %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Forward proxy: failed (see Log)</source>
         <translation>فشل الوكيل الأمامي (راجع السجل)</translation>
     </message>
@@ -795,12 +799,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/shell/MainWindowActions.cpp" line="+65"/>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+6"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-16"/>
         <source>Start Engine</source>
         <translation>بدء المحرك</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+18"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+7"/>
         <source>○ Protection Stopped</source>
         <translation>○ الحماية متوقفة</translation>
     </message>
@@ -817,14 +821,14 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-33"/>
-        <source>pool '%1'</source>
-        <translation>المجموعة '%1'</translation>
+        <source>pool &apos;%1&apos;</source>
+        <translation>المجموعة &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+8"/>
         <location line="+29"/>
-        <source>rule '%1'</source>
-        <translation>القاعدة '%1'</translation>
+        <source>rule &apos;%1&apos;</source>
+        <translation>القاعدة &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-15"/>
@@ -844,7 +848,7 @@ Replace the current configuration?</source>
         <translation>سيستبدل معالج الإعداد التكوين الحالي.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-151"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
         <source>DNS Servers</source>
         <translation>خوادم DNS</translation>
     </message>
@@ -894,12 +898,7 @@ Replace the current configuration?</source>
         <translation>تعذّر إلغاء تثبيت الخدمة: </translation>
     </message>
     <message>
-        <location line="+25"/>
-        <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
-        <translation>أوقف محرك DNS لسطح المكتب قبل بدء خدمة الخلفية؛ فكلاهما يستخدم مستمع DNS نفسه.</translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location line="+30"/>
         <location line="+106"/>
         <source>Could not start the 9NS service: </source>
         <translation>تعذر بدء خدمة 9NS: </translation>
@@ -929,12 +928,7 @@ Replace the current configuration?</source>
         <translation>تعذر تفعيل بدء التشغيل التلقائي: </translation>
     </message>
     <message>
-        <location line="-102"/>
-        <source>9NS service will start automatically with Windows.</source>
-        <translation>ستبدأ خدمة 9NS تلقائيًا مع Windows.</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="-95"/>
         <location line="+103"/>
         <source>Could not disable automatic startup: </source>
         <translation>تعذر تعطيل بدء التشغيل التلقائي: </translation>
@@ -981,7 +975,18 @@ Replace the current configuration?</source>
         <translation>الخدمة: %1 — %2</translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+68"/>
+        <location line="+106"/>
+        <source>Stop the desktop DNS engine before starting the background service. Both cannot run simultaneously as they use the same DNS listener port.</source>
+        <translation>أوقف محرك DNS لسطح المكتب قبل بدء خدمة الخلفية. لا يمكن تشغيلهما معًا لأنهما يستخدمان منفذ مستمع DNS نفسه.</translation>
+    </message>
+    <message>
+        <location line="-81"/>
+        <source>Windows service will start automatically. Note: The desktop engine cannot run when the service is active.</source>
+        <translation>ستبدأ خدمة Windows تلقائيًا. ملاحظة: لا يمكن تشغيل محرك سطح المكتب عندما تكون الخدمة نشطة.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <location line="+105"/>
         <source>Not installed</source>
         <translation>غير مثبتة</translation>
@@ -1016,7 +1021,12 @@ Replace the current configuration?</source>
         <translation>متوقفة مؤقتًا</translation>
     </message>
     <message>
-        <location line="-155"/>
+        <location line="+57"/>
+        <source>9NS service will start automatically at boot. Note: The desktop engine cannot run when the service is active.</source>
+        <translation>ستبدأ خدمة 9NS تلقائيًا عند تشغيل النظام. ملاحظة: لا يمكن تشغيل محرك سطح المكتب عندما تكون الخدمة نشطة.</translation>
+    </message>
+    <message>
+        <location line="-212"/>
         <location line="+159"/>
         <location line="+101"/>
         <source>Unknown state</source>
@@ -1063,22 +1073,12 @@ Replace the current configuration?</source>
         <translation>بدء النظام (مفعّل)</translation>
     </message>
     <message>
-        <location line="+12"/>
-        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
-        <translation>أوقف محرك DNS السطح الكتروني قبل بدء خدمة النظام؛ كلاهما يستخدمان نفس مستقبل DNS.</translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>9NS service will start automatically at boot.</source>
-        <translation>ستبدأ خدمة 9NS تلقائيًا عند تشغيل النظام.</translation>
-    </message>
-    <message>
-        <location line="-198"/>
+        <location line="-164"/>
         <source>9ns.service: %1 — %2</source>
         <translation>9ns.service: %1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-122"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-81"/>
         <source>Error</source>
         <translation>خطأ</translation>
     </message>
@@ -1090,13 +1090,13 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-12"/>
-        <source>Rule created to block '%1' (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>أُنشئت قاعدة لحظر '%1' (الوضع: NXDOMAIN). وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
+        <source>Rule created to block &apos;%1&apos; (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
+        <translation>أُنشئت قاعدة لحظر &apos;%1&apos; (الوضع: NXDOMAIN). وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
     </message>
     <message>
         <location line="+13"/>
-        <source>Rule created to bypass '%1' through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>أُنشئت قاعدة لتجاوز '%1' عبر محول النظام الافتراضي. وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
+        <source>Rule created to bypass &apos;%1&apos; through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
+        <translation>أُنشئت قاعدة لتجاوز &apos;%1&apos; عبر محول النظام الافتراضي. وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
     </message>
     <message>
         <location line="-205"/>
@@ -1159,8 +1159,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href="bitcoin:%2"&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;عميل DNS مشفّر حديث للنظام  &amp; وكيل.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;البروتوكولات:&lt;/b&gt; Plain DNS، DNS over HTTPS (DoH / HTTP/2)، DNS over TLS (DoT)، DNS over QUIC (DoQ)، Oblivious DoH (ODoH)، DNSCrypt v2، Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التوجيه:&lt;/b&gt; قواعد مرنة تدعم أحرف البدل، وملفات hosts، وإجراءات مخصصة (Process، Block، Bypass، Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;المجموعات:&lt;/b&gt; استراتيجيات التحويل عند التعطل، والتناوب، والأسرع (أقل زمن استجابة)، والعشوائية.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الأمان:&lt;/b&gt; التحقق الكامل من DNSSEC AD &amp; فحص التوقيعات، والحماية من تسرب DNS (منع الحل عبر واجهات متعددة)، وإعادة توجيه DNS النظام مزدوج المكدس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;محللات DNS العامة:&lt;/b&gt; متصفح مستودع مباشر يدعم أكثر من 1,000 محلل DNS عام ومرحّل.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الخدمة:&lt;/b&gt; دعم خدمة Windows في الخلفية.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;تبرع (BTC):&lt;/b&gt; &lt;a href="bitcoin:%2"&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;عميل DNS مشفّر حديث للنظام  &amp; وكيل.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;البروتوكولات:&lt;/b&gt; Plain DNS، DNS over HTTPS (DoH / HTTP/2)، DNS over TLS (DoT)، DNS over QUIC (DoQ)، Oblivious DoH (ODoH)، DNSCrypt v2، Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التوجيه:&lt;/b&gt; قواعد مرنة تدعم أحرف البدل، وملفات hosts، وإجراءات مخصصة (Process، Block، Bypass، Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;المجموعات:&lt;/b&gt; استراتيجيات التحويل عند التعطل، والتناوب، والأسرع (أقل زمن استجابة)، والعشوائية.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الأمان:&lt;/b&gt; التحقق الكامل من DNSSEC AD &amp; فحص التوقيعات، والحماية من تسرب DNS (منع الحل عبر واجهات متعددة)، وإعادة توجيه DNS النظام مزدوج المكدس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;محللات DNS العامة:&lt;/b&gt; متصفح مستودع مباشر يدعم أكثر من 1,000 محلل DNS عام ومرحّل.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الخدمة:&lt;/b&gt; دعم خدمة Windows في الخلفية.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;تبرع (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/models/ServerTestSummary.h" line="+15"/>
@@ -1186,12 +1186,12 @@ Replace the current configuration?</source>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
+        <location filename="../src/ui/widgets/QueryMetricsStrip.cpp" line="+11"/>
         <source>Current Metrics</source>
         <translation>المقاييس الحالية</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+29"/>
         <source>Total Queries</source>
         <translation>إجمالي الاستعلامات</translation>
     </message>
@@ -1211,9 +1211,19 @@ Replace the current configuration?</source>
         <translation>معدل إصابة ذاكرة التخزين المؤقت</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+1"/>
+        <source>The cache hit rate shows how often a cache lookup finds an answer.</source>
+        <translation>توضح نسبة نجاح البحث في ذاكرة التخزين المؤقت عدد المرات التي يُعثر فيها على إجابة مقارنةً بإجمالي عمليات البحث فيها.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+20"/>
         <source>Upstream Latency (last tested)</source>
         <translation>زمن استجابة الخادم اللاحق (آخر اختبار)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Double-click a server to measure its response time.</source>
+        <translation>انقر مرتين على خادم لقياس زمن استجابته.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1241,9 +1251,9 @@ Replace the current configuration?</source>
         <translation>جدول زمن استجابة الخوادم اللاحقة</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-101"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
         <source>Not tested</source>
         <translation>لم يُختبر</translation>
     </message>
@@ -1276,7 +1286,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="+27"/>
+        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="+28"/>
         <source>Add DNS Server Pool</source>
         <translation>إضافة مجموعة خوادم DNS</translation>
     </message>
@@ -1287,7 +1297,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-243"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
         <source>Failover (Priority order)</source>
         <translation>تجاوز الفشل (ترتيب الأولوية)</translation>
     </message>
@@ -1320,7 +1330,7 @@ Replace the current configuration?</source>
         <translation>الاستراتيجية:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+7"/>
         <location line="+45"/>
         <source>Pool member servers</source>
         <translation>الخوادم الأعضاء في المجموعة</translation>
@@ -1393,7 +1403,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Raise the selected member's priority</source>
+        <source>Raise the selected member&apos;s priority</source>
         <translation>رفع أولوية العضو المحدد</translation>
     </message>
     <message>
@@ -1408,7 +1418,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Lower the selected member's priority</source>
+        <source>Lower the selected member&apos;s priority</source>
         <translation>خفض أولوية العضو المحدد</translation>
     </message>
     <message>
@@ -1455,16 +1465,16 @@ Replace the current configuration?</source>
         <translation>أدخل اسمًا للمجمّع الجديد:</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+65"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+55"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>متصفح محلّلات DNS العامة &amp; المرحّلات</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+24"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+27"/>
         <source>Search:</source>
         <translation>بحث:</translation>
     </message>
@@ -1527,7 +1537,8 @@ Replace the current configuration?</source>
         <translation>الوصف</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-58"/>
+        <location line="+76"/>
         <source>Public resolvers and relays</source>
         <translation>محللات DNS العامة والمرحّلات</translation>
     </message>
@@ -1572,12 +1583,12 @@ Replace the current configuration?</source>
         <translation>إغلاق</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-85"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-92"/>
         <source>Downloading &amp; parsing resolvers from GitHub...</source>
         <translation>جارٍ تنزيل &amp; تحليل المُحلِّلات من GitHub...</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+18"/>
         <source>Download Error</source>
         <translation>خطأ في التنزيل</translation>
     </message>
@@ -1606,7 +1617,7 @@ Replace the current configuration?</source>
         <translation>عرض %1 من %2 عنصرًا (الإجمالي: %3 مُحلِّل عام، %4 مرحّل)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+145"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+146"/>
         <source>Not a resolver</source>
         <translation>ليس مُحلِّلًا</translation>
     </message>
@@ -1653,8 +1664,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+0"/>
-        <source>Pool '%1' created with %2 servers and 'fastest' strategy.</source>
-        <translation>تم إنشاء المجموعة '%1' باستخدام %2 خادمًا واستراتيجية 'الأسرع'.</translation>
+        <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
+        <translation>تم إنشاء المجموعة &apos;%1&apos; باستخدام %2 خادمًا واستراتيجية &apos;الأسرع&apos;.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
@@ -1662,12 +1673,12 @@ Replace the current configuration?</source>
         <translation>استيراد من ملف…</translation>
     </message>
     <message>
-        <location line="-46"/>
-        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;محلّلات DNS العامة &amp; المرحّلات مجهولة الهوية&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;تم التحميل مباشرةً من المستودعات الرسمية: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. انقر في أي مكان في الصف أو على مربع اختياره لتحديده. انقر مع الضغط على Ctrl أو Shift لتحديد عدة صفوف ثم قياس زمن الاستجابة أو الاستيراد أو إنشاء مجموعة.&lt;/span&gt;</translation>
+        <location line="-43"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;محلّلات DNS العامة &amp; المرحّلات مجهولة الهوية&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;تم التحميل مباشرةً من المستودعات الرسمية: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. انقر في أي مكان في الصف أو على مربع اختياره لتحديده. انقر مع الضغط على Ctrl أو Shift لتحديد عدة صفوف ثم قياس زمن الاستجابة أو الاستيراد أو إنشاء مجموعة.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-208"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-210"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>قوائم المحللات (*.md *.markdown *.csv *.txt);;كل الملفات (*)</translation>
     </message>
@@ -1748,8 +1759,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+80"/>
-        <source>No hex dump lines match '%1'.</source>
-        <translation>لا توجد أسطر في التفريغ السداسي تطابق '%1'.</translation>
+        <source>No hex dump lines match &apos;%1&apos;.</source>
+        <translation>لا توجد أسطر في التفريغ السداسي تطابق &apos;%1&apos;.</translation>
     </message>
     <message>
         <location line="+83"/>
@@ -1933,7 +1944,7 @@ Replace the current configuration?</source>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/QueryDetailsDialog.cpp" line="+38"/>
+        <location filename="../src/ui/dialogs/QueryDetailsDialog.cpp" line="+39"/>
         <source>DNS Query Inspector - </source>
         <translation>فاحص استعلام DNS - </translation>
     </message>
@@ -1944,11 +1955,21 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Save this query's summary and packets as a text file</source>
+        <source>Save this query&apos;s summary and packets as a text file</source>
         <translation>حفظ ملخص هذا الاستعلام وحزمه في ملف نصي</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+15"/>
+        <source>Check how the query was handled, which server answered and how long it took.</source>
+        <translation>اطّلع على كيفية معالجة الاستعلام والخادم الذي أجاب عنه والوقت المستغرق.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use the two search boxes to filter decoded fields and raw packet data separately.</source>
+        <translation>استخدم مربّعي البحث لتصفية الحقول المفككة وبيانات الحزمة الخام كلًّا على حدة.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Export Query Details</source>
         <translation>تصدير تفاصيل الاستعلام</translation>
     </message>
@@ -2195,7 +2216,7 @@ Replace the current configuration?</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+91"/>
         <source>Time</source>
         <translation>الوقت</translation>
     </message>
@@ -2243,7 +2264,12 @@ Replace the current configuration?</source>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+32"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <source>Reset filters</source>
+        <translation>إعادة ضبط عوامل التصفية</translation>
+    </message>
+    <message>
+        <location line="-125"/>
         <source>&amp;Domain:</source>
         <translation>&amp;النطاق:</translation>
     </message>
@@ -2253,7 +2279,7 @@ Replace the current configuration?</source>
         <translation>التصفية حسب جزء من النطاق</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Domain search</source>
         <translation>البحث في النطاقات</translation>
     </message>
@@ -2308,12 +2334,17 @@ Replace the current configuration?</source>
         <translation>مسح السجل</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+10"/>
+        <source>Filter by domain or status. Double-click a query to inspect it.</source>
+        <translation>صفِّ النتائج حسب النطاق أو الحالة. انقر مرتين على استعلام لفحصه.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Query log</source>
         <translation>سجل الاستعلامات</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+23"/>
         <source>Inspect Query Details…</source>
         <translation>فحص تفاصيل الاستعلام…</translation>
     </message>
@@ -2323,7 +2354,7 @@ Replace the current configuration?</source>
         <translation>إضافة إلى القاعدة المحفوظة الحالية</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Block Domain (*.%1)</source>
         <translation>حظر النطاق (*.%1)</translation>
     </message>
@@ -2338,18 +2369,17 @@ Replace the current configuration?</source>
         <translation>نسخ اسم النطاق</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+107"/>
+        <location line="+110"/>
         <source>No queries recorded yet.</source>
         <translation>لم تُسجّل أي استعلامات بعد.</translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="-4"/>
         <source>Query log display is disabled in Settings.</source>
         <translation>Query log display is disabled in Settings.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+2"/>
         <source>No queries match the current filters.</source>
         <translation>لا تطابق أي استعلامات عوامل التصفية الحالية.</translation>
     </message>
@@ -2548,17 +2578,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>أقنعة أسماء المضيفين:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Hosts / Blocklist File:</source>
         <translation>ملف Hosts / قائمة الحظر:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Action:</source>
         <translation>الإجراء:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Target (Server/Pool):</source>
         <translation>الهدف (الخادم/المجمّع):</translation>
     </message>
@@ -2689,7 +2719,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>sorted descending</translation>
     </message>
     <message>
-        <location line="+166"/>
+        <location line="+181"/>
         <source>All rows selected</source>
         <translation>All rows selected</translation>
     </message>
@@ -2714,7 +2744,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+52"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
         <source>Add DNS Server</source>
         <translation>إضافة خادم DNS</translation>
     </message>
@@ -2759,7 +2789,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>البروتوكول:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Address / URL:</source>
         <translation>العنوان / URL:</translation>
     </message>
@@ -2797,6 +2827,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <location line="+7"/>
         <source>UDP payload size:</source>
         <translation>UDP payload size:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>EDNS adds options to DNS queries. Client subnet (ECS) shares part of your IP address with the resolver.</source>
+        <translation>يضيف EDNS خيارات إلى استعلامات DNS. يُشارك خيار الشبكة الفرعية للعميل (ECS) جزءًا من عنوان IP الخاص بك مع محلّل الأسماء.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2844,12 +2879,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>اختبار الخادم</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Click 'Test Server' to check response time.</source>
-        <translation>انقر على 'اختبار الخادم' للتحقق من زمن الاستجابة.</translation>
+        <location line="+4"/>
+        <source>Click &apos;Test Server&apos; to check response time.</source>
+        <translation>انقر على &apos;اختبار الخادم&apos; للتحقق من زمن الاستجابة.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>https://host/{dns}</source>
         <translation>https://host/{dns}</translation>
     </message>
@@ -2903,12 +2938,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+62"/>
+        <location line="+56"/>
         <source>Name</source>
         <translation>الاسم</translation>
     </message>
     <message>
-        <location line="-62"/>
+        <location line="-56"/>
         <source>Protocol</source>
         <translation>البروتوكول</translation>
     </message>
@@ -2939,34 +2974,34 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+11"/>
-        <location line="+61"/>
+        <location line="+55"/>
         <source>Edit…</source>
         <translation>تحرير…</translation>
     </message>
     <message>
-        <location line="-56"/>
-        <location line="+61"/>
+        <location line="-50"/>
+        <location line="+55"/>
         <source>Delete</source>
         <translation>حذف</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-50"/>
         <source>Test</source>
         <translation>اختبار</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+56"/>
+        <location line="+50"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-91"/>
+        <location line="-85"/>
         <source>Public Resolvers…</source>
         <translation>مُحلِّلات عامة…</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+64"/>
         <source>Strategy</source>
         <translation>الاستراتيجية</translation>
     </message>
@@ -2976,7 +3011,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>الأعضاء</translation>
     </message>
     <message numerus="yes">
-        <location line="+137"/>
+        <location line="+167"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -2989,23 +3024,23 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         </translation>
     </message>
     <message>
-        <location line="-144"/>
+        <location line="-174"/>
         <source>Server pools</source>
         <translation>مجموعات الخوادم</translation>
     </message>
     <message>
-        <location line="-102"/>
+        <location line="-96"/>
         <source>Default Target</source>
         <translation>الهدف الافتراضي</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+110"/>
+        <location line="+104"/>
         <source>DNS Servers</source>
         <translation>خوادم DNS</translation>
     </message>
     <message>
-        <location line="-103"/>
+        <location line="-97"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>محللات مشفرة أو بسيطة ترد على الاستعلامات</translation>
     </message>
@@ -3015,23 +3050,23 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>إضافة خادم DNS…</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>تجمع المجموعات خوادم DNS وتختار واحدة لكل استعلام باستخدام استراتيجية موازنة. استخدم مجموعة كهدف افتراضي أو من قاعدة.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+43"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
+        <location line="+45"/>
         <source>Pools</source>
         <translation>المجموعات</translation>
     </message>
     <message>
-        <location line="-36"/>
         <source>Balancing groups of DNS servers</source>
-        <translation>مجموعات موازنة من خوادم DNS</translation>
+        <translation type="vanished">مجموعات موازنة من خوادم DNS</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-23"/>
         <source>Add Pool…</source>
         <translation>إضافة مجموعة…</translation>
     </message>
@@ -3041,7 +3076,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>القواعد</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+35"/>
         <source>Default</source>
         <translation>افتراضي</translation>
     </message>
@@ -3049,7 +3084,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/ui/pages/SettingsPage.cpp" line="+160"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+126"/>
         <source>General</source>
         <translation>عام</translation>
     </message>
@@ -3065,12 +3100,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+319"/>
+        <location line="+293"/>
         <source>Windows Service</source>
         <translation>خدمة Windows</translation>
     </message>
     <message>
-        <location line="-271"/>
+        <location line="-243"/>
         <source>Language</source>
         <translation>اللغة</translation>
     </message>
@@ -3080,12 +3115,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;اللغة:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-12"/>
         <source>Language changes take effect after restarting 9NS.</source>
         <translation>تسري تغييرات اللغة بعد إعادة تشغيل 9NS.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+17"/>
         <source>Restart 9NS to apply the selected language.</source>
         <translation>أعِد تشغيل 9NS لتطبيق اللغة المحددة.</translation>
     </message>
@@ -3095,150 +3130,151 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>تعذر حفظ تفضيل اللغة.</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+111"/>
         <source>Intercept DNS packets injected by third-party filters</source>
         <translation>اعتراض حزم DNS المحقونة من مرشحات طرف ثالث</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Block plain DNS over TCP from the system resolver</source>
         <translation>حظر DNS العادي عبر TCP من محلِّل النظام</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Detect captive portals and bypass local DNS</source>
         <translation>اكتشاف بوابات الشبكة المقيدة وتجاوز DNS المحلي</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-65"/>
         <source>Listener &amp; Cache</source>
         <translation>المُستمع &amp; وذاكرة التخزين المؤقت</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+8"/>
         <source>Listen &amp;port:</source>
         <translation>منفذ الاستماع &amp;:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>&amp;Cache entries:</source>
         <translation>إدخالات &amp;ذاكرة التخزين المؤقت:</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+71"/>
         <source>Test hostname:</source>
         <translation>اسم المضيف للاختبار:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Concurrent server checks:</source>
         <translation>عدد الخوادم التي تُفحص بالتوازي:</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+16"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>الوكيل الوارد (التطبيقات المحلية → الوجهات)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
         <source>Accepts local application connections on loopback only. Save and restart the engine to apply changes.</source>
         <translation>يقبل اتصالات التطبيقات المحلية عبر loopback فقط. احفظ التغييرات وأعِد تشغيل المحرك لتطبيقها.</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="+15"/>
         <source>Enable local SOCKS / HTTP proxy</source>
         <translation>تفعيل وكيل SOCKS / HTTP المحلي</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+3"/>
         <source>Proxy port:</source>
         <translation>منفذ الوكيل:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled.</source>
         <translation>مصادقة اختيارية: أدخل اسم المستخدم وكلمة المرور معًا. لا يتوفر SOCKS4 عند تفعيل المصادقة.</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Username:</source>
         <translation>اسم المستخدم:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-14"/>
         <source>Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only.</source>
         <translation>تُخزَّن بيانات الاعتماد في ملف الإعدادات المحمي، لكنها غير مشفّرة. المصادقة مخصّصة للتطبيقات المحلية فقط.</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+16"/>
+        <location line="+55"/>
         <source>Password:</source>
         <translation>كلمة المرور:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-53"/>
         <source>Concurrent client connections</source>
         <translation>اتصالات العملاء المتزامنة</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>Maximum clients:</source>
         <translation>الحد الأقصى للعملاء:</translation>
     </message>
     <message>
-        <location line="-100"/>
-        <location line="+5"/>
-        <location line="+4"/>
-        <location line="+95"/>
+        <location line="-88"/>
+        <location line="+3"/>
+        <location line="+3"/>
+        <location line="+84"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location line="-121"/>
+        <location line="-114"/>
         <source>UDP/TCP port 9NS listens on. Use 53 when 9NS is the system DNS.</source>
         <translation>منفذ UDP/TCP الذي يستمع عليه 9NS. استخدم 53 عندما يكون 9NS هو نظام DNS للنظام.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Maximum cached replies. 0 turns the reply cache off.</source>
         <translation>أقصى عدد من الرponses المخزنة مؤقتًا. 0 يوقف ذاكرة الرponses.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Reply TTL</source>
         <translation>TTL للرد</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+5"/>
         <source>Minimum TTL applied to upstream replies. 0 keeps the upstream TTL.</source>
         <translation>أدنى TTL يُطبَّق على ردود المنبع. 0 يحتفظ بـ TTL المنبع.</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+10"/>
         <source>Minimum:</source>
         <translation>الحد الأدنى:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-9"/>
         <source>Upper bound for upstream reply TTLs.</source>
         <translation>الحد الأقصى لـ TTL ردود المنبع.</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+12"/>
         <source>Maximum:</source>
         <translation>الحد الأقصى:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
         <source>TTL used for negative (NXDOMAIN) replies.</source>
         <translation>TTL المستخدم للردود السلبية (NXDOMAIN).</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+14"/>
         <source>Negative:</source>
         <translation>السلبي:</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-17"/>
         <source>TTLs apply to replies served from cache and to freshly resolved answers.</source>
         <translation>يُطبَّق TTL على الرponses المقدمة من الذاكرة المؤقتة وعلى الرponses المُحلَّلة حديثًا.</translation>
     </message>
@@ -3248,62 +3284,63 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>تكامل النظام</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+87"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+2"/>
         <source>Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53.</source>
         <translation>يوجّه محولات الشبكة النشطة إلى 127.0.0.1 (واختياريًا ::1). يتطلب صلاحيات المسؤول ومنفذ 53.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+5"/>
         <source>Also redirect IPv6 loopback (::1)</source>
         <translation>إعادة توجيه أيضًا إلى IPv6 loopback (::1)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Advertise 127.0.0.1 and ::1 on adapters. Leave on for full dual-stack coverage.</source>
         <translation>إعلان 127.0.0.1 و ::1 على المحولات. اتركه مفعّلًا لتغطية مزدوجة كاملة.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+4"/>
         <source>DNS Protection</source>
         <translation>حماية DNS</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Clear DNS cache when the configuration is saved</source>
         <translation>مسح ذاكرة DNS المؤقتة عند حفظ الإعدادات</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-7"/>
         <source>Flushes 9NS and the Windows resolver cache after Save Changes.</source>
         <translation>يفرّغ ذاكرة 9NS وذاكرة محلل Windows المؤقتة بعد «حفظ التغييرات».</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Runs on saved changes only. Useful after editing rules or upstreams.</source>
         <translation>يعمل فقط عند حفظ التغييرات. مفيد بعد تحرير القواعد أو المصادر.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-7"/>
         <source>Forces UDP port 53 through 9NS. Requires the NineNsFlt kernel DNS guard.</source>
         <translation>يفرض منفذ UDP 53 عبر 9NS. يتطلب حماية DNS للنواة NineNsFlt.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+10"/>
         <source>Covers UDP port 53. Needs administrator rights and the optional DNS guard driver.</source>
         <translation>يغطي منفذ UDP 53. يتطلب صلاحيات المسؤول ومشغل حماية DNS الاختياري.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-9"/>
         <source>Blocks TCP port 53 to remote resolvers. Loopback stays allowed.</source>
         <translation>يمنع منفذ TCP 53 نحو المحللات البعيدة. يظل loopback مسموحًا.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+12"/>
         <source>Excludes loopback so 9NS keeps working. Requires the NineNsFlt DNS guard.</source>
         <translation>يستثني loopback حتى يستمر 9NS في العمل. يتطلب حماية DNS الخاصة بـ NineNsFlt.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-11"/>
         <source>Local names and portal sign-in traffic use the adapter DNS directly.</source>
         <translation>تستخدم الأسماء المحلية وحركة تسجيل الدخول إلى البوابة DNS المحول مباشرة.</translation>
     </message>
@@ -3313,42 +3350,43 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>أثناء تسجيل الدخول إلى البوابة، قد تذهب الاستعلامات غير مشفرة إلى DNS الشبكة لما يصل إلى خمس دقائق.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+14"/>
         <source>Validation &amp; Diagnostics</source>
         <translation>التحقق والتشخيص</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+2"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+2"/>
         <source>Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL.</source>
         <translation>يعلّم الرponses بأنها آمنة أو غير آمنة أو مزيفة أو غير محددة. تُعاد الرponses المزيفة كـ SERVFAIL.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+1"/>
         <source>Hostname used by server latency tests. Use a public name without a trailing dot.</source>
         <translation>اسم المضيف لاختبارات زمن استجابة الخادم. استخدم اسمًا عامًا بدون نقطة في النهاية.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>How many browser latency checks run at once. Extra checks queue.</source>
         <translation>كم عدد فحوصات زمن استجابة المتصفح التي تعمل في وقت واحد. تُدخل الفحوصات الإضافية في قائمة الانتظار.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Save settings before running server tests so these values are in effect.</source>
         <translation>احفظ الإعدادات قبل تشغيل اختبارات الخادم حتى تكون هذه القيم سارية.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+45"/>
         <source>Close a tunnel after this much silence</source>
         <translation>إغلاق النفق بعد هذه المدة من الخمول</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>Idle timeout:</source>
         <translation>مهلة الخمول:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Also forward plain HTTP requests</source>
         <translation>تمرير طلبات HTTP العادية أيضًا</translation>
     </message>
@@ -3358,38 +3396,37 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>عند إلغاء التحديد: تُقبل أنفاق CONNECT وSOCKS فقط؛ وتُرفض الطلبات العادية بالرمز 405</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-34"/>
         <source>The listener is loopback-only; loopback and unspecified destinations are refused. SOCKS5, SOCKS4a and HTTP CONNECT share this port. TCP CONNECT only—no SOCKS BIND or UDP ASSOCIATE. Use SOCKS5h or SOCKS4a to send hostnames through 9NS for DNS rules and logging. Optional authentication requires both username and password and disables SOCKS4/4a. SOCKS5 username/password and HTTP Basic authentication are not encrypted on the local connection. Plain HTTP forwarding is optional and unencrypted.</source>
         <translation>يقتصر المستمع على loopback؛ وتُرفض وجهات loopback والوجهات غير المحددة. تشترك SOCKS5 وSOCKS4a وHTTP CONNECT في هذا المنفذ. CONNECT عبر TCP فقط—لا SOCKS BIND أو UDP ASSOCIATE. استخدم SOCKS5h أو SOCKS4a لإرسال أسماء المضيفين عبر 9NS لتطبيق قواعد DNS وتسجيلها. تتطلب المصادقة الاختيارية اسم المستخدم وكلمة المرور معًا، وتُعطّل SOCKS4/4a. لا تُشفّر مصادقة اسم المستخدم/كلمة المرور في SOCKS5 ومصادقة HTTP Basic الاتصال المحلي. تمرير HTTP العادي اختياري وغير مشفّر.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+41"/>
         <source>Outbound DNS Proxy (9NS → DNS servers)</source>
         <translation>وكيل DNS الصادر (9NS → خوادم DNS)</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+8"/>
-        <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy's own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
+        <location line="+29"/>
+        <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
         <translation>أرسل استعلامات DNS المدعومة عبر وكيل SOCKS5 أو HTTP تابع للشركة. تفشل الاستعلامات بدلاً من التحول إلى اتصالات مباشرة؛ ويُحل اسم مضيف الوكيل نفسه خارج النفق. احفظ التغييرات وأعد تشغيل المحرك لتطبيقها.</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-25"/>
         <source>Route supported DNS transports through this proxy</source>
         <translation>مرّر وسائل نقل DNS المدعومة عبر هذا الوكيل</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+6"/>
         <source>DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only.</source>
         <translation>يتطلب DoH وODoH استخدام HTTP. يدعم SOCKS5 وسائل نقل DNS المعتمدة على TCP فقط.</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>&amp;Type:</source>
         <translation>&amp;النوع:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>proxy.corp.example or 10.0.0.1</source>
         <translation>proxy.corp.example أو 10.0.0.1</translation>
     </message>
@@ -3409,17 +3446,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;اسم المستخدم:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+20"/>
         <source>Stored in the protected configuration file, but not encrypted on disk or during proxy authentication.</source>
         <translation>يُحفظ في ملف الإعدادات المحمي، لكنه غير مشفّر على القرص أو أثناء المصادقة لدى الوكيل.</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-18"/>
         <source>Pass&amp;word:</source>
         <translation>كلمة المرور&amp;:</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>HTTP proxy: plain DNS and DoT use TCP CONNECT; DoH and ODoH use HTTP proxying. DoQ and DNSCrypt are unsupported. Queries fail rather than falling back directly.</source>
         <translation>وكيل HTTP: تستخدم استعلامات DNS العادية وDoT طريقة TCP CONNECT؛ ويستخدم DoH وODoH الوكيل عبر HTTP. لا يدعم DoQ وDNSCrypt. تفشل الاستعلامات بدلاً من الاتصال مباشرة.</translation>
     </message>
@@ -3429,17 +3466,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>SOCKS5: تستخدم استعلامات DNS العادية وDoT أنفاق TCP؛ ويتطلب DoH وODoH وكيلاً عبر HTTP. لا يدعم DoQ وDNSCrypt. تفشل الاستعلامات بدلاً من الاتصال مباشرة.</translation>
     </message>
     <message>
-        <location line="-156"/>
+        <location line="-123"/>
         <source>Set 9NS as the Windows system DNS</source>
         <translation>تعيين 9NS كـ DNS لنظام Windows</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+4"/>
         <source>Prevent DNS leaks (disable Smart Multi-Homed Resolution)</source>
         <translation>منع تسرب DNS (تعطيل Smart Multi-Homed Resolution)</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>DNSSEC validation (trust AD from authenticated resolvers)</source>
         <translation>التحقق من DNSSEC (الوثوق بـ AD من أدوات الحل الموثوقة)</translation>
     </message>
@@ -3449,7 +3486,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>التطبيق &amp;والعمل في الخلفية</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Start 9NS when I sign in</source>
         <translation>بدء تشغيل 9NS عند تسجيل الدخول</translation>
     </message>
@@ -3459,7 +3496,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>إغلاق النافذة يُبقي 9NS في علبة النظام</translation>
     </message>
     <message>
-        <location line="+261"/>
+        <location line="+235"/>
         <source>Install Windows Service</source>
         <translation>تثبيت خدمة Windows</translation>
     </message>
@@ -3474,9 +3511,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>حالة الخدمة: جارٍ التحقق…</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-227"/>
+        <source>If 9NS stays in the tray when you close the window, use Exit in the tray menu to quit.</source>
+        <translation>إذا بقي 9NS في منطقة الإعلام بعد إغلاق النافذة، فاختر «خروج» من قائمة أيقونته لإنهائه.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Query Log</source>
         <translation>Query Log</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show or hide the query log and choose which results to show by default.</source>
+        <translation>أظهر سجل الاستعلامات أو أخفه واختر النتائج التي تظهر افتراضيًا.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3530,7 +3577,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Default status &amp;filter:</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+53"/>
         <source>Blocks Windows from sending queries to every adapter at once. Keep enabled when 9NS is the system DNS.
 
 System DNS changes apply when the engine starts. Stop the engine to restore adapter settings.</source>
@@ -3539,7 +3586,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 يُطبَّق تغييرات نظام DNS عند بدء تشغيل المحرك. أوقف المحرك لإعادة إعدادات المحول.</translation>
     </message>
     <message>
-        <location line="+159"/>
+        <location line="+145"/>
         <source>Refresh</source>
         <translation>تحديث</translation>
     </message>
@@ -3569,22 +3616,22 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>إجراءات الخدمة مستقلة عن حفظ التكوين. يتيح تعطيل البدء التلقائي بدء الخدمة يدويًا ولا يوقفها.</translation>
     </message>
     <message>
-        <location line="-243"/>
+        <location line="-217"/>
         <source>Logging</source>
         <translation>التسجيل</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Log &amp;level:</source>
         <translation>&amp;مستوى السجل:</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-6"/>
         <source>Log file name inside the data folder (empty disables the log file)</source>
         <translation>اسم ملف السجل داخل مجلد البيانات (اتركه فارغًا لتعطيل ملف السجل)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Log &amp;file:</source>
         <translation>&amp;ملف السجل:</translation>
     </message>
@@ -3625,7 +3672,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+50"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+51"/>
         <source>Search log (Ctrl+F)</source>
         <translation>بحث في السجل (Ctrl+F)</translation>
     </message>
@@ -3635,7 +3682,12 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>كل المستويات</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+7"/>
+        <source>Filter messages by text or level. Clearing the view keeps the log files.</source>
+        <translation>صفِّ الرسائل حسب النص أو المستوى. لا يؤدي مسح العرض إلى حذف ملفات السجل.</translation>
+    </message>
+    <message>
+        <location line="+27"/>
         <source>Clear all entries from this view. Log files are kept.</source>
         <translation>مسح كل الإدخالات المعروضة والمخفية مع الاحتفاظ بملفات السجل.</translation>
     </message>
@@ -3678,7 +3730,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 <context>
     <name>WizardDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+17"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-69"/>
         <source>First Start Wizard - 9NS</source>
         <translation>معالج بدء التشغيل الأول - 9NS</translation>
     </message>
@@ -3699,6 +3751,11 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
     </message>
     <message>
         <location line="+9"/>
+        <source>Choose a provider to use encrypted DNS without entering a server address.</source>
+        <translation>اختر مزوّدًا لاستخدام DNS المشفّر دون إدخال عنوان خادم.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Provider:</source>
         <translation>الموفر:</translation>
     </message>
@@ -3718,7 +3775,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>مثال: https://1.1.1.1/dns-query أو 8.8.8.8</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Protocol:</source>
         <translation>البروتوكول:</translation>
     </message>
@@ -3748,19 +3805,25 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>تمكين التحقق من DNSSEC (الثقة بـ AD من محللات الأسماء الموثّقة)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Enable local SOCKS / HTTP CONNECT proxy (port 1080)</source>
         <translation>تمكين وكيل SOCKS / HTTP CONNECT محلي (المنفذ 1080)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-5"/>
         <source>Optional loopback-only proxy. SOCKS5, SOCKS4a and HTTP CONNECT share one port. Configure authentication and the port in Settings.</source>
         <translation>وكيل اختياري يقتصر على loopback. يشترك SOCKS5 وSOCKS4a وHTTP CONNECT في منفذ واحد. يمكنك ضبط المصادقة والمنفذ في الإعدادات.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Finish</source>
         <translation>إنهاء</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
+        <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
+        <translation>اختر البروتوكول وأدخل العنوان أو رابط URL المطابق الذي يوفره مزوّد DNS.</translation>
     </message>
 </context>
 </TS>

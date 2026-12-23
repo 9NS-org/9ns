@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="hi">
 <context>
@@ -32,7 +32,7 @@
 <context>
     <name>CheckBoxHeader</name>
     <message>
-        <location filename="../src/ui/widgets/SelectableTable.cpp" line="+22"/>
+        <location filename="../src/ui/widgets/SelectableTable.cpp" line="+23"/>
         <source>Select all rows</source>
         <translation>Select all rows</translation>
     </message>
@@ -46,8 +46,8 @@
     </message>
     <message>
         <location line="+22"/>
-        <source>Cannot inspect configuration '%1': %2</source>
-        <translation>कॉन्फ़िगरेशन '%1' की जाँच नहीं की जा सकती: %2</translation>
+        <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
+        <translation>कॉन्फ़िगरेशन &apos;%1&apos; की जाँच नहीं की जा सकती: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -56,8 +56,8 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>Cannot inspect existing configuration '%1' (%2); the import was aborted.</source>
-        <translation>मौजूदा कॉन्फ़िगरेशन '%1' (%2) की जाँच नहीं की जा सकती; आयात रद्द कर दिया गया।</translation>
+        <source>Cannot inspect existing configuration &apos;%1&apos; (%2); the import was aborted.</source>
+        <translation>मौजूदा कॉन्फ़िगरेशन &apos;%1&apos; (%2) की जाँच नहीं की जा सकती; आयात रद्द कर दिया गया।</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -86,13 +86,13 @@
 <context>
     <name>HelpButton</name>
     <message>
-        <location filename="../src/ui/widgets/HelpButton.cpp" line="+13"/>
+        <location filename="../src/ui/widgets/HelpButton.cpp" line="+16"/>
         <location line="+1"/>
         <source>Show help</source>
         <translation>सहायता दिखाएँ</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Help</source>
         <translation>सहायता</translation>
     </message>
@@ -173,12 +173,17 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+108"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+82"/>
+        <source> (Engine inapp unavailable)</source>
+        <translation> (इन-ऐप इंजन अनुपलब्ध)</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>नई DNS क्वेरी रिकॉर्ड करने के लिए इंजन शुरू करें।</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Listening on port %1. Windows system DNS requires port 53.</source>
         <translation>पोर्ट %1 पर सुन रहा है। Windows DNS के लिए पोर्ट 53 चाहिए।</translation>
     </message>
@@ -193,7 +198,7 @@
         <translation>Windows क्वेरी के लिए सेटिंग → DNS में सिस्टम DNS चालू करें और इंजन फिर से शुरू करें।</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+142"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
         <source>Cannot open log file: %1</source>
         <translation>लॉग फ़ाइल नहीं खोली जा सकती: %1</translation>
     </message>
@@ -214,28 +219,28 @@
         <translation>9NS से बाहर निकलने पर आपके सहेजे नहीं गए बदलाव हट जाएंगे।</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+148"/>
         <source>Configuration blocked</source>
         <translation>कॉन्फ़िगरेशन अवरुद्ध</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Unsaved changes — takes effect on next start</source>
         <translation>सहेजे नहीं गए बदलाव — अगली बार शुरू होने पर प्रभावी होंगे</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+235"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>सहेजा गया</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+95"/>
         <source>Selected rule: %1</source>
         <translation>चयनित नियम: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+40"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-108"/>
         <source>&amp;File</source>
         <translation>&amp;फ़ाइल</translation>
     </message>
@@ -320,7 +325,7 @@
         <translation>सिस्टम &amp;लॉग देखें</translation>
     </message>
     <message>
-        <location line="+145"/>
+        <location line="+112"/>
         <source>Logs</source>
         <translation>लॉग</translation>
     </message>
@@ -330,7 +335,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+37"/>
         <source>Expand sidebar labels</source>
         <translation>साइडबार लेबल विस्तृत करें</translation>
     </message>
@@ -350,7 +355,7 @@
         <translation>साइडबार संक्षिप्त करें</translation>
     </message>
     <message>
-        <location line="-169"/>
+        <location line="-149"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;लाइव क्वेरी लॉग साफ़ करें</translation>
     </message>
@@ -385,33 +390,33 @@
         <translation>सिस्टम ट्रे में &amp;छोटा करें</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+14"/>
         <source>Encrypted DNS Client &amp; System Protection</source>
         <translation>एन्क्रिप्टेड DNS क्लाइंट &amp; सिस्टम सुरक्षा</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+28"/>
         <source>Save Changes</source>
         <translation>बदलाव सहेजें</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Save the configuration to disk (Ctrl+S)</source>
         <translation>कॉन्फ़िगरेशन को डिस्क पर सहेजें (Ctrl+S)</translation>
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+9"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
         <source>Flush Cache</source>
         <translation>कैश साफ़ करें</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+0"/>
         <source>Flush DNS Reply Cache</source>
         <translation>DNS उत्तर कैश साफ़ करें</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-4"/>
         <source>Public Resolvers</source>
         <translation>सार्वजनिक रिज़ॉल्वर</translation>
     </message>
@@ -421,7 +426,7 @@
         <translation>सार्वजनिक DNS रिज़ॉल्वर ब्राउज़ करें और &amp;बेंचमार्क करें (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+88"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - उन्नत सिस्टम DNS क्लाइंट</translation>
     </message>
@@ -446,7 +451,7 @@
         <translation>सिस्टम लॉग</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+27"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
         <source>Primary navigation</source>
         <translation>मुख्य नेविगेशन</translation>
     </message>
@@ -456,13 +461,13 @@
         <translation>क्वेरी लॉग</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+84"/>
         <source>Rules</source>
         <translation>नियम</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+39"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+13"/>
         <source>Settings</source>
         <translation>सेटिंग्स</translation>
     </message>
@@ -577,15 +582,15 @@ Replace the current configuration?</source>
         <location line="-164"/>
         <location line="+43"/>
         <location line="+126"/>
-        <source>An upstream named '%1' already exists.</source>
-        <translation>'%1' नाम का अपस्ट्रीम पहले से मौजूद है।</translation>
+        <source>An upstream named &apos;%1&apos; already exists.</source>
+        <translation>&apos;%1&apos; नाम का अपस्ट्रीम पहले से मौजूद है।</translation>
     </message>
     <message>
         <location line="-163"/>
         <location line="+31"/>
         <location line="+139"/>
-        <source>A pool named '%1' already exists.</source>
-        <translation>'%1' नाम का पूल पहले से मौजूद है।</translation>
+        <source>A pool named &apos;%1&apos; already exists.</source>
+        <translation>&apos;%1&apos; नाम का पूल पहले से मौजूद है।</translation>
     </message>
     <message>
         <location line="-157"/>
@@ -609,11 +614,11 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+21"/>
-        <source>Added '%1' to rule '%2'.</source>
-        <translation>'%1' को नियम '%2' में जोड़ा गया।</translation>
+        <source>Added &apos;%1&apos; to rule &apos;%2&apos;.</source>
+        <translation>&apos;%1&apos; को नियम &apos;%2&apos; में जोड़ा गया।</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+108"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;कॉन्फ़िगरेशन लोड नहीं हो सका:&lt;/b&gt; %1&lt;br&gt;समस्या हल होने तक बदलाव, सहेजना और सेटअप विज़ार्ड अक्षम हैं।</translation>
     </message>
@@ -672,8 +677,15 @@ Replace the current configuration?</source>
         <translation>कॉन्फ़िगरेशन फिर से लोड नहीं हो सका: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+53"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-75"/>
+        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
+        <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
+        <translation>डेस्कटॉप DNS इंजन शुरू करने से पहले पृष्ठभूमि सेवा रोकें। दोनों एक साथ नहीं चल सकते क्योंकि दोनों एक ही DNS श्रोता पोर्ट का उपयोग करते हैं।</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>उत्तर कैश साफ़ कर दिया गया है।</translation>
     </message>
@@ -686,39 +698,33 @@ Replace the current configuration?</source>
         <translation>इंजन शुरू नहीं हो सका: %1</translation>
     </message>
     <message>
-        <location line="-20"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-21"/>
-        <source>Stop the background service before starting the desktop DNS engine; both use the same DNS listener.</source>
-        <translation>डेस्कटॉप DNS इंजन शुरू करने से पहले पृष्ठभूमि सेवा रोकें; दोनों एक ही DNS श्रोता का उपयोग करते हैं।</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+14"/>
+        <location line="-7"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>इंजन शुरू नहीं हो सका: कॉन्फ़िगरेशन सहेजा नहीं गया (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+7"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+23"/>
         <source>Stop Engine</source>
         <translation>इंजन रोकें</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+11"/>
         <source>● Active — Port %1 | System DNS</source>
         <translation>● सक्रिय — पोर्ट %1 | सिस्टम DNS</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>● Active — Port %1 | Manual DNS</source>
         <translation>● सक्रिय — पोर्ट %1 | मैन्युअल DNS</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>● Active — Port %1</source>
         <translation>● सक्रिय — पोर्ट %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+382"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
@@ -765,22 +771,20 @@ Replace the current configuration?</source>
     <message>
         <location line="-4"/>
         <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
-        <translation>9NS सिस्टम सेवा पैकेज के साथ स्थापित होती है। इसे चलाने के लिए "सेवा प्रारंभ करें" का उपयोग करें।</translation>
+        <translation>9NS सिस्टम सेवा पैकेज के साथ स्थापित होती है। इसे चलाने के लिए &quot;सेवा प्रारंभ करें&quot; का उपयोग करें।</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
-        <translation>9NS सिस्टम सेवा पैकेज के साथ हटाई जाती है। इसे पहले बंद करने के लिए "सेवा रोकें" का उपयोग करें।</translation>
+        <translation>9NS सिस्टम सेवा पैकेज के साथ हटाई जाती है। इसे पहले बंद करने के लिए &quot;सेवा रोकें&quot; का उपयोग करें।</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+9"/>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="-2"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>फ़ॉरवर्ड प्रॉक्सी: लूपबैक पोर्ट %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Forward proxy: failed (see Log)</source>
         <translation>फ़ॉरवर्ड प्रॉक्सी: विफल (लॉग देखें)</translation>
     </message>
@@ -791,12 +795,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/ui/shell/MainWindowActions.cpp" line="+65"/>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+6"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-16"/>
         <source>Start Engine</source>
         <translation>इंजन शुरू करें</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+18"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+7"/>
         <source>○ Protection Stopped</source>
         <translation>○ सुरक्षा रुकी हुई है</translation>
     </message>
@@ -813,14 +817,14 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-33"/>
-        <source>pool '%1'</source>
-        <translation>पूल '%1'</translation>
+        <source>pool &apos;%1&apos;</source>
+        <translation>पूल &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+8"/>
         <location line="+29"/>
-        <source>rule '%1'</source>
-        <translation>नियम '%1'</translation>
+        <source>rule &apos;%1&apos;</source>
+        <translation>नियम &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-15"/>
@@ -840,7 +844,7 @@ Replace the current configuration?</source>
         <translation>सेटअप विज़ार्ड आपका मौजूदा कॉन्फ़िगरेशन बदल देगा।</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-151"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
         <source>DNS Servers</source>
         <translation>DNS सर्वर</translation>
     </message>
@@ -890,12 +894,7 @@ Replace the current configuration?</source>
         <translation>सेवा अनइंस्टॉल करने में विफल: </translation>
     </message>
     <message>
-        <location line="+25"/>
-        <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
-        <translation>बैकग्राउंड सेवा शुरू करने से पहले डेस्कटॉप DNS इंजन रोकें; दोनों एक ही DNS लिसनर का उपयोग करते हैं।</translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location line="+30"/>
         <location line="+106"/>
         <source>Could not start the 9NS service: </source>
         <translation>9NS सेवा शुरू नहीं हो सकी: </translation>
@@ -925,12 +924,7 @@ Replace the current configuration?</source>
         <translation>स्वचालित स्टार्टअप सक्षम नहीं किया जा सका: </translation>
     </message>
     <message>
-        <location line="-102"/>
-        <source>9NS service will start automatically with Windows.</source>
-        <translation>9NS सेवा Windows के साथ अपने आप शुरू होगी।</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="-95"/>
         <location line="+103"/>
         <source>Could not disable automatic startup: </source>
         <translation>स्वचालित स्टार्टअप अक्षम नहीं किया जा सका: </translation>
@@ -977,7 +971,18 @@ Replace the current configuration?</source>
         <translation>सेवा: %1 — %2</translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+68"/>
+        <location line="+106"/>
+        <source>Stop the desktop DNS engine before starting the background service. Both cannot run simultaneously as they use the same DNS listener port.</source>
+        <translation>बैकग्राउंड सेवा शुरू करने से पहले डेस्कटॉप DNS इंजन रोकें। दोनों एक साथ नहीं चल सकते क्योंकि दोनों एक ही DNS श्रोता पोर्ट का उपयोग करते हैं।</translation>
+    </message>
+    <message>
+        <location line="-81"/>
+        <source>Windows service will start automatically. Note: The desktop engine cannot run when the service is active.</source>
+        <translation>Windows सेवा स्वतः प्रारंभ होगी। ध्यान दें: सेवा सक्रिय होने पर डेस्कटॉप इंजन नहीं चल सकता।</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <location line="+105"/>
         <source>Not installed</source>
         <translation>स्थापित नहीं</translation>
@@ -1012,7 +1017,12 @@ Replace the current configuration?</source>
         <translation>विरामित</translation>
     </message>
     <message>
-        <location line="-155"/>
+        <location line="+57"/>
+        <source>9NS service will start automatically at boot. Note: The desktop engine cannot run when the service is active.</source>
+        <translation>9NS सेवा बूट पर स्वतः प्रारंभ होगी। ध्यान दें: सेवा सक्रिय होने पर डेस्कटॉप इंजन नहीं चल सकता।</translation>
+    </message>
+    <message>
+        <location line="-212"/>
         <location line="+159"/>
         <location line="+101"/>
         <source>Unknown state</source>
@@ -1059,22 +1069,12 @@ Replace the current configuration?</source>
         <translation>सिस्टम प्रारंभ (सक्षम)</translation>
     </message>
     <message>
-        <location line="+12"/>
-        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
-        <translation>सिस्टम सेवा प्रारंभ करने से पहले डेस्कटॉप DNS इंजन रोकें। दोनों ही समाना DNS लिस्नर का उपयोग करते हैं।</translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>9NS service will start automatically at boot.</source>
-        <translation>9NS सेवा बूट पर स्वतः प्रारंभ होगी।</translation>
-    </message>
-    <message>
-        <location line="-198"/>
+        <location line="-164"/>
         <source>9ns.service: %1 — %2</source>
         <translation>9ns.service: %1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-122"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-81"/>
         <source>Error</source>
         <translation>त्रुटि</translation>
     </message>
@@ -1086,13 +1086,13 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-12"/>
-        <source>Rule created to block '%1' (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>' %1' को ब्लॉक करने के लिए नियम बनाया गया (मोड: NXDOMAIN)। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
+        <source>Rule created to block &apos;%1&apos; (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
+        <translation>&apos; %1&apos; को ब्लॉक करने के लिए नियम बनाया गया (मोड: NXDOMAIN)। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
     </message>
     <message>
         <location line="+13"/>
-        <source>Rule created to bypass '%1' through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>सिस्टम के डिफ़ॉल्ट अडैप्टर के ज़रिए '%1' को बायपास करने के लिए नियम बनाया गया। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
+        <source>Rule created to bypass &apos;%1&apos; through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
+        <translation>सिस्टम के डिफ़ॉल्ट अडैप्टर के ज़रिए &apos;%1&apos; को बायपास करने के लिए नियम बनाया गया। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
     </message>
     <message>
         <location line="-205"/>
@@ -1155,8 +1155,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href="bitcoin:%2"&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;आधुनिक एन्क्रिप्टेड सिस्टम DNS क्लाइंट &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;प्रोटोकॉल:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;रूटिंग:&lt;/b&gt; लचीले वाइल्डकार्ड नियम, hosts फ़ाइलें, कस्टम कार्रवाइयाँ (Process, Block, Bypass, Local IP)।&lt;/li&gt;&lt;li&gt;&lt;b&gt;पूल:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random रणनीतियाँ।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सुरक्षा:&lt;/b&gt; पूर्ण DNSSEC AD सत्यापन &amp; हस्ताक्षर जाँच, DNS Leak Protection (मल्टी-होम्ड रिज़ॉल्यूशन दमन), System DNS डुअल-स्टैक रीडायरेक्शन।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सार्वजनिक रिज़ॉल्वर:&lt;/b&gt; 1,000+ सार्वजनिक रिज़ॉल्वर और रिले समर्थित लाइव रिपॉज़िटरी ब्राउज़र।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सेवा:&lt;/b&gt; Windows बैकग्राउंड सेवा समर्थन।&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;दान करें (BTC):&lt;/b&gt; &lt;a href="bitcoin:%2"&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;आधुनिक एन्क्रिप्टेड सिस्टम DNS क्लाइंट &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;प्रोटोकॉल:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;रूटिंग:&lt;/b&gt; लचीले वाइल्डकार्ड नियम, hosts फ़ाइलें, कस्टम कार्रवाइयाँ (Process, Block, Bypass, Local IP)।&lt;/li&gt;&lt;li&gt;&lt;b&gt;पूल:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random रणनीतियाँ।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सुरक्षा:&lt;/b&gt; पूर्ण DNSSEC AD सत्यापन &amp; हस्ताक्षर जाँच, DNS Leak Protection (मल्टी-होम्ड रिज़ॉल्यूशन दमन), System DNS डुअल-स्टैक रीडायरेक्शन।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सार्वजनिक रिज़ॉल्वर:&lt;/b&gt; 1,000+ सार्वजनिक रिज़ॉल्वर और रिले समर्थित लाइव रिपॉज़िटरी ब्राउज़र।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सेवा:&lt;/b&gt; Windows बैकग्राउंड सेवा समर्थन।&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;दान करें (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/models/ServerTestSummary.h" line="+15"/>
@@ -1182,12 +1182,12 @@ Replace the current configuration?</source>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
+        <location filename="../src/ui/widgets/QueryMetricsStrip.cpp" line="+11"/>
         <source>Current Metrics</source>
         <translation>मौजूदा मेट्रिक्स</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+29"/>
         <source>Total Queries</source>
         <translation>कुल क्वेरी</translation>
     </message>
@@ -1207,9 +1207,19 @@ Replace the current configuration?</source>
         <translation>कैश हिट दर</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+1"/>
+        <source>The cache hit rate shows how often a cache lookup finds an answer.</source>
+        <translation>कैश हिट दर बताती है कि कैश में खोजने पर कितनी बार उत्तर मिलता है।</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+20"/>
         <source>Upstream Latency (last tested)</source>
         <translation>अपस्ट्रीम विलंबता (आखिरी परीक्षण)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Double-click a server to measure its response time.</source>
+        <translation>सर्वर का प्रतिक्रिया समय मापने के लिए उस पर डबल-क्लिक करें।</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1237,9 +1247,9 @@ Replace the current configuration?</source>
         <translation>अपस्ट्रीम विलंबता तालिका</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-101"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
         <source>Not tested</source>
         <translation>परीक्षण नहीं किया गया</translation>
     </message>
@@ -1272,7 +1282,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="+27"/>
+        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="+28"/>
         <source>Add DNS Server Pool</source>
         <translation>DNS सर्वर पूल जोड़ें</translation>
     </message>
@@ -1283,7 +1293,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-243"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
         <source>Failover (Priority order)</source>
         <translation>फ़ेलओवर (प्राथमिकता क्रम)</translation>
     </message>
@@ -1316,7 +1326,7 @@ Replace the current configuration?</source>
         <translation>रणनीति:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+7"/>
         <location line="+45"/>
         <source>Pool member servers</source>
         <translation>पूल के सदस्य सर्वर</translation>
@@ -1389,7 +1399,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Raise the selected member's priority</source>
+        <source>Raise the selected member&apos;s priority</source>
         <translation>चुने गए सदस्य की प्राथमिकता बढ़ाएँ</translation>
     </message>
     <message>
@@ -1404,7 +1414,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Lower the selected member's priority</source>
+        <source>Lower the selected member&apos;s priority</source>
         <translation>चुने गए सदस्य की प्राथमिकता घटाएँ</translation>
     </message>
     <message>
@@ -1451,16 +1461,16 @@ Replace the current configuration?</source>
         <translation>नए पूल के लिए नाम दर्ज करें:</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+65"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+55"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>सार्वजनिक रिज़ॉल्वर &amp; रिले ब्राउज़र</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+24"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+27"/>
         <source>Search:</source>
         <translation>खोजें:</translation>
     </message>
@@ -1523,7 +1533,8 @@ Replace the current configuration?</source>
         <translation>विवरण</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-58"/>
+        <location line="+76"/>
         <source>Public resolvers and relays</source>
         <translation>सार्वजनिक रिज़ॉल्वर और रिले</translation>
     </message>
@@ -1568,12 +1579,12 @@ Replace the current configuration?</source>
         <translation>बंद करें</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-85"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-92"/>
         <source>Downloading &amp; parsing resolvers from GitHub...</source>
         <translation>GitHub से रिज़ॉल्वर डाउनलोड &amp;पार्स किए जा रहे हैं...</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+18"/>
         <source>Download Error</source>
         <translation>डाउनलोड त्रुटि</translation>
     </message>
@@ -1602,7 +1613,7 @@ Replace the current configuration?</source>
         <translation>%2 में से %1 आइटम दिखाए जा रहे हैं (कुल: %3 सार्वजनिक रिज़ॉल्वर, %4 रिले)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+145"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+146"/>
         <source>Not a resolver</source>
         <translation>रिज़ॉल्वर नहीं है</translation>
     </message>
@@ -1649,8 +1660,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+0"/>
-        <source>Pool '%1' created with %2 servers and 'fastest' strategy.</source>
-        <translation>पूल '%1' को %2 सर्वर और 'fastest' रणनीति के साथ बनाया गया।</translation>
+        <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
+        <translation>पूल &apos;%1&apos; को %2 सर्वर और &apos;fastest&apos; रणनीति के साथ बनाया गया।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
@@ -1658,12 +1669,12 @@ Replace the current configuration?</source>
         <translation>फ़ाइल से आयात करें…</translation>
     </message>
     <message>
-        <location line="-46"/>
-        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;सार्वजनिक DNS रिज़ॉल्वर &amp; गुमनाम रिले&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;आधिकारिक रिपॉज़िटरी से सीधे लोड किया गया: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. पंक्ति चुनने के लिए उस पर कहीं भी या उसके चेकबॉक्स पर क्लिक करें। कई पंक्तियाँ चुनने के लिए Ctrl या Shift दबाकर क्लिक करें, फिर विलंबता मापें, सर्वर आयात करें या पूल बनाएँ।&lt;/span&gt;</translation>
+        <location line="-43"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;सार्वजनिक DNS रिज़ॉल्वर &amp; गुमनाम रिले&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;आधिकारिक रिपॉज़िटरी से सीधे लोड किया गया: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. पंक्ति चुनने के लिए उस पर कहीं भी या उसके चेकबॉक्स पर क्लिक करें। कई पंक्तियाँ चुनने के लिए Ctrl या Shift दबाकर क्लिक करें, फिर विलंबता मापें, सर्वर आयात करें या पूल बनाएँ।&lt;/span&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-208"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-210"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>रिज़ॉल्वर सूचियाँ (*.md *.markdown *.csv *.txt);;सभी फ़ाइलें (*)</translation>
     </message>
@@ -1744,8 +1755,8 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+80"/>
-        <source>No hex dump lines match '%1'.</source>
-        <translation>'%1' से मेल खाने वाली कोई हेक्स डंप पंक्ति नहीं है।</translation>
+        <source>No hex dump lines match &apos;%1&apos;.</source>
+        <translation>&apos;%1&apos; से मेल खाने वाली कोई हेक्स डंप पंक्ति नहीं है।</translation>
     </message>
     <message>
         <location line="+83"/>
@@ -1929,7 +1940,7 @@ Replace the current configuration?</source>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/QueryDetailsDialog.cpp" line="+38"/>
+        <location filename="../src/ui/dialogs/QueryDetailsDialog.cpp" line="+39"/>
         <source>DNS Query Inspector - </source>
         <translation>DNS क्वेरी निरीक्षक - </translation>
     </message>
@@ -1940,11 +1951,21 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Save this query's summary and packets as a text file</source>
+        <source>Save this query&apos;s summary and packets as a text file</source>
         <translation>इस क्वेरी का सारांश और पैकेट एक टेक्स्ट फ़ाइल के रूप में सहेजें</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+15"/>
+        <source>Check how the query was handled, which server answered and how long it took.</source>
+        <translation>देखें कि क्वेरी को कैसे संसाधित किया गया, किस सर्वर ने उत्तर दिया और कितना समय लगा।</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use the two search boxes to filter decoded fields and raw packet data separately.</source>
+        <translation>डिकोड किए गए फ़ील्ड और पैकेट के कच्चे डेटा को अलग-अलग फ़िल्टर करने के लिए दोनों खोज बॉक्स का उपयोग करें।</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Export Query Details</source>
         <translation>क्वेरी विवरण निर्यात करें</translation>
     </message>
@@ -2191,7 +2212,7 @@ Replace the current configuration?</source>
         <translation>त्रुटि</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+91"/>
         <source>Time</source>
         <translation>समय</translation>
     </message>
@@ -2239,7 +2260,12 @@ Replace the current configuration?</source>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+32"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <source>Reset filters</source>
+        <translation>फ़िल्टर रीसेट करें</translation>
+    </message>
+    <message>
+        <location line="-125"/>
         <source>&amp;Domain:</source>
         <translation>&amp;डोमेन:</translation>
     </message>
@@ -2249,7 +2275,7 @@ Replace the current configuration?</source>
         <translation>डोमेन के हिस्से से फ़िल्टर करें</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Domain search</source>
         <translation>डोमेन खोज</translation>
     </message>
@@ -2304,12 +2330,17 @@ Replace the current configuration?</source>
         <translation>लॉग साफ़ करें</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+10"/>
+        <source>Filter by domain or status. Double-click a query to inspect it.</source>
+        <translation>डोमेन या स्थिति के अनुसार फ़िल्टर करें। किसी क्वेरी की जाँच करने के लिए उस पर डबल-क्लिक करें।</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Query log</source>
         <translation>क्वेरी लॉग</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+23"/>
         <source>Inspect Query Details…</source>
         <translation>क्वेरी विवरण देखें…</translation>
     </message>
@@ -2319,7 +2350,7 @@ Replace the current configuration?</source>
         <translation>वर्तमान सहेजे गए नियम में जोड़ें</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Block Domain (*.%1)</source>
         <translation>डोमेन अवरुद्ध करें (*.%1)</translation>
     </message>
@@ -2334,18 +2365,17 @@ Replace the current configuration?</source>
         <translation>डोमेन नाम कॉपी करें</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+107"/>
+        <location line="+110"/>
         <source>No queries recorded yet.</source>
         <translation>अभी तक कोई क्वेरी दर्ज नहीं की गई है।</translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="-4"/>
         <source>Query log display is disabled in Settings.</source>
         <translation>Query log display is disabled in Settings.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+2"/>
         <source>No queries match the current filters.</source>
         <translation>मौजूदा फ़िल्टर से मेल खाने वाली कोई क्वेरी नहीं है।</translation>
     </message>
@@ -2544,17 +2574,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>होस्टनाम मास्क:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Hosts / Blocklist File:</source>
         <translation>Hosts / ब्लॉकलिस्ट फ़ाइल:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Action:</source>
         <translation>कार्रवाई:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Target (Server/Pool):</source>
         <translation>लक्ष्य (सर्वर/पूल):</translation>
     </message>
@@ -2685,7 +2715,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>sorted descending</translation>
     </message>
     <message>
-        <location line="+166"/>
+        <location line="+181"/>
         <source>All rows selected</source>
         <translation>All rows selected</translation>
     </message>
@@ -2706,7 +2736,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+52"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
         <source>Add DNS Server</source>
         <translation>DNS सर्वर जोड़ें</translation>
     </message>
@@ -2751,7 +2781,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>प्रोटोकॉल:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Address / URL:</source>
         <translation>पता / URL:</translation>
     </message>
@@ -2789,6 +2819,11 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <location line="+7"/>
         <source>UDP payload size:</source>
         <translation>UDP payload size:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>EDNS adds options to DNS queries. Client subnet (ECS) shares part of your IP address with the resolver.</source>
+        <translation>EDNS, DNS क्वेरी में विकल्प जोड़ता है। क्लाइंट सबनेट (ECS) आपके IP पते का एक हिस्सा रिज़ॉल्वर के साथ साझा करता है।</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2836,12 +2871,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>सर्वर जांचें</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Click 'Test Server' to check response time.</source>
-        <translation>प्रतिक्रिया समय जांचने के लिए 'सर्वर जांचें' पर क्लिक करें।</translation>
+        <location line="+4"/>
+        <source>Click &apos;Test Server&apos; to check response time.</source>
+        <translation>प्रतिक्रिया समय जांचने के लिए &apos;सर्वर जांचें&apos; पर क्लिक करें।</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>https://host/{dns}</source>
         <translation>https://host/{dns}</translation>
     </message>
@@ -2895,12 +2930,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+62"/>
+        <location line="+56"/>
         <source>Name</source>
         <translation>नाम</translation>
     </message>
     <message>
-        <location line="-62"/>
+        <location line="-56"/>
         <source>Protocol</source>
         <translation>प्रोटोकॉल</translation>
     </message>
@@ -2931,34 +2966,34 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+11"/>
-        <location line="+61"/>
+        <location line="+55"/>
         <source>Edit…</source>
         <translation>संपादित करें…</translation>
     </message>
     <message>
-        <location line="-56"/>
-        <location line="+61"/>
+        <location line="-50"/>
+        <location line="+55"/>
         <source>Delete</source>
         <translation>हटाएं</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-50"/>
         <source>Test</source>
         <translation>जांचें</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+56"/>
+        <location line="+50"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-91"/>
+        <location line="-85"/>
         <source>Public Resolvers…</source>
         <translation>सार्वजनिक रिज़ॉल्वर…</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+64"/>
         <source>Strategy</source>
         <translation>रणनीति</translation>
     </message>
@@ -2968,7 +3003,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>सदस्य</translation>
     </message>
     <message numerus="yes">
-        <location line="+137"/>
+        <location line="+167"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -2977,23 +3012,23 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         </translation>
     </message>
     <message>
-        <location line="-144"/>
+        <location line="-174"/>
         <source>Server pools</source>
         <translation>सर्वर पूल</translation>
     </message>
     <message>
-        <location line="-102"/>
+        <location line="-96"/>
         <source>Default Target</source>
         <translation>डिफ़ॉल्ट लक्ष्य</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+110"/>
+        <location line="+104"/>
         <source>DNS Servers</source>
         <translation>DNS सर्वर</translation>
     </message>
     <message>
-        <location line="-103"/>
+        <location line="-97"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>एन्क्रिप्टेड या साधारण रिज़ॉल्वर जो क्वेरी का उत्तर देते हैं</translation>
     </message>
@@ -3003,23 +3038,23 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNS सर्वर जोड़ें…</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>पूल DNS सर्वरों को समूहित करते हैं और संतुलन रणनीति से प्रति क्वेरी एक चुनते हैं। पूल को डिफ़ॉल्ट लक्ष्य या नियम से उपयोग करें।</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+43"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
+        <location line="+45"/>
         <source>Pools</source>
         <translation>पूल</translation>
     </message>
     <message>
-        <location line="-36"/>
         <source>Balancing groups of DNS servers</source>
-        <translation>DNS सर्वरों के संतुलन समूह</translation>
+        <translation type="vanished">DNS सर्वरों के संतुलन समूह</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-23"/>
         <source>Add Pool…</source>
         <translation>पूल जोड़ें…</translation>
     </message>
@@ -3029,7 +3064,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>नियम</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+35"/>
         <source>Default</source>
         <translation>डिफ़ॉल्ट</translation>
     </message>
@@ -3037,7 +3072,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/ui/pages/SettingsPage.cpp" line="+160"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+126"/>
         <source>General</source>
         <translation>सामान्य</translation>
     </message>
@@ -3053,12 +3088,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+319"/>
+        <location line="+293"/>
         <source>Windows Service</source>
         <translation>Windows सेवा</translation>
     </message>
     <message>
-        <location line="-271"/>
+        <location line="-243"/>
         <source>Language</source>
         <translation>भाषा</translation>
     </message>
@@ -3068,12 +3103,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;भाषा:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-12"/>
         <source>Language changes take effect after restarting 9NS.</source>
         <translation>भाषा परिवर्तन 9NS को पुनः आरंभ करने के बाद लागू होंगे।</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+17"/>
         <source>Restart 9NS to apply the selected language.</source>
         <translation>चयनित भाषा लागू करने के लिए 9NS पुनः आरंभ करें।</translation>
     </message>
@@ -3083,150 +3118,151 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>भाषा प्राथमिकता सहेजी नहीं जा सकी।</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+111"/>
         <source>Intercept DNS packets injected by third-party filters</source>
         <translation>तृतीय-पक्ष फ़िल्टर द्वारा इंजेक्ट किए गए DNS पैकेट इंटरसेप्ट करें</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Block plain DNS over TCP from the system resolver</source>
         <translation>सिस्टम रिज़ॉल्वर से सादा TCP DNS ब्लॉक करें</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Detect captive portals and bypass local DNS</source>
         <translation>कैप्टिव पोर्टल पहचानें और स्थानीय DNS बायपास करें</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-65"/>
         <source>Listener &amp; Cache</source>
         <translation>श्रोता &amp;कैश</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+8"/>
         <source>Listen &amp;port:</source>
         <translation>सुनने का &amp;पोर्ट:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>&amp;Cache entries:</source>
         <translation>&amp;कैश प्रविष्टियाँ:</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+71"/>
         <source>Test hostname:</source>
         <translation>परीक्षण के लिए होस्ट नाम:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Concurrent server checks:</source>
         <translation>एक साथ जाँचे जाने वाले सर्वर:</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+16"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>इनबाउंड प्रॉक्सी (स्थानीय ऐप्लिकेशन → गंतव्य)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
         <source>Accepts local application connections on loopback only. Save and restart the engine to apply changes.</source>
         <translation>केवल लूपबैक पर स्थानीय ऐप्लिकेशन कनेक्शन स्वीकार करता है। बदलाव लागू करने के लिए सहेजें और इंजन पुनः आरंभ करें।</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="+15"/>
         <source>Enable local SOCKS / HTTP proxy</source>
         <translation>स्थानीय SOCKS / HTTP प्रॉक्सी सक्षम करें</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+3"/>
         <source>Proxy port:</source>
         <translation>प्रॉक्सी पोर्ट:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled.</source>
         <translation>वैकल्पिक प्रमाणीकरण: उपयोगकर्ता नाम और पासवर्ड, दोनों सेट करें। प्रमाणीकरण सक्षम होने पर SOCKS4 उपलब्ध नहीं होता।</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Username:</source>
         <translation>उपयोगकर्ता नाम:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-14"/>
         <source>Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only.</source>
         <translation>क्रेडेंशियल सुरक्षित कॉन्फ़िगरेशन फ़ाइल में संग्रहीत होते हैं, एन्क्रिप्टेड नहीं। प्रमाणीकरण केवल स्थानीय ऐप्लिकेशन के लिए है।</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+16"/>
+        <location line="+55"/>
         <source>Password:</source>
         <translation>पासवर्ड:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-53"/>
         <source>Concurrent client connections</source>
         <translation>एक साथ क्लाइंट कनेक्शन</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>Maximum clients:</source>
         <translation>अधिकतम क्लाइंट:</translation>
     </message>
     <message>
-        <location line="-100"/>
-        <location line="+5"/>
-        <location line="+4"/>
-        <location line="+95"/>
+        <location line="-88"/>
+        <location line="+3"/>
+        <location line="+3"/>
+        <location line="+84"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location line="-121"/>
+        <location line="-114"/>
         <source>UDP/TCP port 9NS listens on. Use 53 when 9NS is the system DNS.</source>
         <translation>वह UDP/TCP पोर्ट जिस पर 9NS सुनता है। जब 9NS सिस्टम DNS हो तो 53 उपयोग करें।</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Maximum cached replies. 0 turns the reply cache off.</source>
         <translation>अधिकतम कैश की गई प्रतिक्रियाएँ। 0 उत्तर कैश बंद कर देता है।</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Reply TTL</source>
         <translation>उत्तर TTL</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+5"/>
         <source>Minimum TTL applied to upstream replies. 0 keeps the upstream TTL.</source>
         <translation>अपस्ट्रीम प्रतिक्रियाओं पर लागू न्यूनतम TTL। 0 अपस्ट्रीम TTL रखता है।</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+10"/>
         <source>Minimum:</source>
         <translation>न्यूनतम:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-9"/>
         <source>Upper bound for upstream reply TTLs.</source>
         <translation>अपस्ट्रीम उत्तर TTL की ऊपरी सीमा।</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+12"/>
         <source>Maximum:</source>
         <translation>अधिकतम:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
         <source>TTL used for negative (NXDOMAIN) replies.</source>
         <translation>नकारात्मक (NXDOMAIN) प्रतिक्रियाओं के लिए उपयोग किया जाने वाला TTL।</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+14"/>
         <source>Negative:</source>
         <translation>नकारात्मक:</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-17"/>
         <source>TTLs apply to replies served from cache and to freshly resolved answers.</source>
         <translation>TTL कैश से दी गई प्रतिक्रियाओं और नए हल किए गए उत्तरों पर लागू होते हैं।</translation>
     </message>
@@ -3236,62 +3272,63 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>सिस्टम एकीकरण</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+87"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+2"/>
         <source>Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53.</source>
         <translation>सक्रिय नेटवर्क एडेप्टर को 127.0.0.1 (और वैकल्पिक रूप से ::1) पर इंगित करता है। व्यवस्थापक अधिकार और पोर्ट 53 आवश्यक हैं।</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+5"/>
         <source>Also redirect IPv6 loopback (::1)</source>
         <translation>IPv6 लूपबैक (::1) को भी पुनर्निर्देशित करें</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Advertise 127.0.0.1 and ::1 on adapters. Leave on for full dual-stack coverage.</source>
         <translation>एडेप्टर पर 127.0.0.1 और ::1 विज्ञापित करें। पूर्ण डुअल-स्टैक कवरेज के लिए चालू रखें।</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+4"/>
         <source>DNS Protection</source>
         <translation>DNS सुरक्षा</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Clear DNS cache when the configuration is saved</source>
         <translation>कॉन्फ़िगरेशन सहेजे जाने पर DNS कैश साफ़ करें</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-7"/>
         <source>Flushes 9NS and the Windows resolver cache after Save Changes.</source>
         <translation>«परिवर्तन सहेजें» के बाद 9NS और Windows रिज़ॉल्वर कैश फ़्लश करता है।</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Runs on saved changes only. Useful after editing rules or upstreams.</source>
         <translation>केवल सहेजे गए परिवर्तनों पर चलता है। नियम या अपस्ट्रीम संपादित करने के बाद उपयोगी।</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-7"/>
         <source>Forces UDP port 53 through 9NS. Requires the NineNsFlt kernel DNS guard.</source>
         <translation>9NS के माध्यम से UDP पोर्ट 53 को बाध्य करता है। NineNsFlt कर्नेल DNS गार्ड आवश्यक है।</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+10"/>
         <source>Covers UDP port 53. Needs administrator rights and the optional DNS guard driver.</source>
         <translation>UDP पोर्ट 53 को कवर करता है। व्यवस्थापक अधिकार और वैकल्पिक DNS गार्ड ड्राइवर आवश्यक हैं।</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-9"/>
         <source>Blocks TCP port 53 to remote resolvers. Loopback stays allowed.</source>
         <translation>रिमोट रिज़ॉल्वर के लिए TCP पोर्ट 53 ब्लॉक करता है। लूपबैक अनुमतित रहता है।</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+12"/>
         <source>Excludes loopback so 9NS keeps working. Requires the NineNsFlt DNS guard.</source>
         <translation>9NS के चलते रहने के लिए लूपबैक को बाहर रखता है। NineNsFlt DNS गार्ड आवश्यक है।</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-11"/>
         <source>Local names and portal sign-in traffic use the adapter DNS directly.</source>
         <translation>स्थानीय नाम और पोर्टल साइन-इन ट्रैफ़िक सीधे एडेप्टर DNS का उपयोग करते हैं।</translation>
     </message>
@@ -3301,42 +3338,43 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>पोर्टल साइन-इन के दौरान क्वेरी पाँच मिनट तक अनएन्क्रिप्टेड नेटवर्क DNS पर जा सकती हैं।</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+14"/>
         <source>Validation &amp; Diagnostics</source>
         <translation>सत्यापन और निदान</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+2"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+2"/>
         <source>Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL.</source>
         <translation>प्रतिक्रियाओं को Secure, Insecure, Bogus या Indeterminate चिह्नित करता है। नकली उत्तर SERVFAIL के रूप में लौटाए जाते हैं।</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+1"/>
         <source>Hostname used by server latency tests. Use a public name without a trailing dot.</source>
         <translation>सर्वर विलंबता परीक्षणों द्वारा उपयोग किया जाने वाला होस्टनाम। बिना ट्रेलिंग डॉट के सार्वजनिक नाम उपयोग करें।</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>How many browser latency checks run at once. Extra checks queue.</source>
         <translation>एक साथ कितने ब्राउज़र विलंबता जाँच चलती हैं। अतिरिक्त जाँच कतार में लगती हैं।</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Save settings before running server tests so these values are in effect.</source>
         <translation>सर्वर परीक्षण चलाने से पहले सेटिंग्स सहेजें ताकि ये मान प्रभावी हों।</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+45"/>
         <source>Close a tunnel after this much silence</source>
         <translation>इतनी देर तक निष्क्रिय रहने पर टनल बंद करें</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>Idle timeout:</source>
         <translation>निष्क्रियता समय सीमा:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Also forward plain HTTP requests</source>
         <translation>सादे HTTP अनुरोधों को भी फ़ॉरवर्ड करें</translation>
     </message>
@@ -3346,38 +3384,37 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>अनचेक होने पर: केवल CONNECT और SOCKS टनल स्वीकार किए जाते हैं; सादे अनुरोधों को 405 मिलता है</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-34"/>
         <source>The listener is loopback-only; loopback and unspecified destinations are refused. SOCKS5, SOCKS4a and HTTP CONNECT share this port. TCP CONNECT only—no SOCKS BIND or UDP ASSOCIATE. Use SOCKS5h or SOCKS4a to send hostnames through 9NS for DNS rules and logging. Optional authentication requires both username and password and disables SOCKS4/4a. SOCKS5 username/password and HTTP Basic authentication are not encrypted on the local connection. Plain HTTP forwarding is optional and unencrypted.</source>
         <translation>लिसनर केवल लूपबैक के लिए है; लूपबैक और अनिर्दिष्ट गंतव्यों को अस्वीकार किया जाता है। SOCKS5, SOCKS4a और HTTP CONNECT इस पोर्ट को साझा करते हैं। केवल TCP CONNECT—SOCKS BIND या UDP ASSOCIATE नहीं। DNS नियमों और लॉगिंग के लिए होस्टनाम 9NS के माध्यम से भेजने हेतु SOCKS5h या SOCKS4a का उपयोग करें। वैकल्पिक प्रमाणीकरण के लिए उपयोगकर्ता नाम और पासवर्ड दोनों आवश्यक हैं और यह SOCKS4/4a को अक्षम कर देता है। SOCKS5 उपयोगकर्ता नाम/पासवर्ड और HTTP Basic प्रमाणीकरण स्थानीय कनेक्शन पर एन्क्रिप्ट नहीं होते। सादा HTTP फ़ॉरवर्डिंग वैकल्पिक और अनएन्क्रिप्टेड है।</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+41"/>
         <source>Outbound DNS Proxy (9NS → DNS servers)</source>
         <translation>आउटबाउंड DNS प्रॉक्सी (9NS → DNS सर्वर)</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+8"/>
-        <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy's own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
+        <location line="+29"/>
+        <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
         <translation>समर्थित DNS क्वेरी को कॉर्पोरेट SOCKS5 या HTTP प्रॉक्सी के माध्यम से भेजें। सीधे कनेक्शन पर वापस जाने के बजाय क्वेरी विफल हो जाती हैं; प्रॉक्सी के अपने होस्टनाम का समाधान टनल के बाहर होता है। बदलाव लागू करने के लिए इंजन को सहेजें और पुनः प्रारंभ करें।</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-25"/>
         <source>Route supported DNS transports through this proxy</source>
         <translation>समर्थित DNS ट्रांसपोर्ट को इस प्रॉक्सी के माध्यम से रूट करें</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+6"/>
         <source>DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only.</source>
         <translation>DoH और ODoH के लिए HTTP आवश्यक है। SOCKS5 केवल TCP-आधारित DNS ट्रांसपोर्ट का समर्थन करता है।</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>&amp;Type:</source>
         <translation>&amp;प्रकार:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>proxy.corp.example or 10.0.0.1</source>
         <translation>proxy.corp.example या 10.0.0.1</translation>
     </message>
@@ -3397,17 +3434,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>&amp;उपयोगकर्ता नाम:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+20"/>
         <source>Stored in the protected configuration file, but not encrypted on disk or during proxy authentication.</source>
         <translation>संरक्षित कॉन्फ़िगरेशन फ़ाइल में सहेजा जाता है, लेकिन डिस्क पर या प्रॉक्सी प्रमाणीकरण के दौरान एन्क्रिप्ट नहीं होता।</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-18"/>
         <source>Pass&amp;word:</source>
         <translation>&amp;पासवर्ड:</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>HTTP proxy: plain DNS and DoT use TCP CONNECT; DoH and ODoH use HTTP proxying. DoQ and DNSCrypt are unsupported. Queries fail rather than falling back directly.</source>
         <translation>HTTP प्रॉक्सी: सादा DNS और DoT, TCP CONNECT का उपयोग करते हैं; DoH और ODoH, HTTP प्रॉक्सी का उपयोग करते हैं। DoQ और DNSCrypt समर्थित नहीं हैं। सीधे कनेक्शन पर वापस जाने के बजाय क्वेरी विफल हो जाती हैं।</translation>
     </message>
@@ -3417,17 +3454,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>SOCKS5: सादा DNS और DoT, TCP टनल का उपयोग करते हैं; DoH और ODoH के लिए HTTP प्रॉक्सी आवश्यक है। DoQ और DNSCrypt समर्थित नहीं हैं। सीधे कनेक्शन पर वापस जाने के बजाय क्वेरी विफल हो जाती हैं।</translation>
     </message>
     <message>
-        <location line="-156"/>
+        <location line="-123"/>
         <source>Set 9NS as the Windows system DNS</source>
         <translation>9NS को Windows सिस्टम DNS के रूप में सेट करें</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+4"/>
         <source>Prevent DNS leaks (disable Smart Multi-Homed Resolution)</source>
         <translation>DNS लीक रोकें (Smart Multi-Homed Resolution अक्षम करें)</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>DNSSEC validation (trust AD from authenticated resolvers)</source>
         <translation>DNSSEC सत्यापन (प्रमाणित रिज़ॉल्वर से AD पर भरोसा करें)</translation>
     </message>
@@ -3437,7 +3474,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>एप्लिकेशन &amp; बैकग्राउंड संचालन</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Start 9NS when I sign in</source>
         <translation>साइन इन करते समय 9NS प्रारंभ करें</translation>
     </message>
@@ -3447,7 +3484,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>विंडो बंद करने पर 9NS ट्रे में चलता रहेगा</translation>
     </message>
     <message>
-        <location line="+261"/>
+        <location line="+235"/>
         <source>Install Windows Service</source>
         <translation>Windows सेवा इंस्टॉल करें</translation>
     </message>
@@ -3462,9 +3499,19 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>सेवा स्थिति: जाँच हो रही है…</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-227"/>
+        <source>If 9NS stays in the tray when you close the window, use Exit in the tray menu to quit.</source>
+        <translation>अगर विंडो बंद करने पर 9NS सिस्टम ट्रे में रहता है, तो ऐप बंद करने के लिए ट्रे मेन्यू से «बाहर निकलें» चुनें।</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Query Log</source>
         <translation>Query Log</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show or hide the query log and choose which results to show by default.</source>
+        <translation>क्वेरी लॉग दिखाएँ या छिपाएँ और चुनें कि डिफ़ॉल्ट रूप से कौन से परिणाम दिखें।</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3518,7 +3565,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Default status &amp;filter:</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+53"/>
         <source>Blocks Windows from sending queries to every adapter at once. Keep enabled when 9NS is the system DNS.
 
 System DNS changes apply when the engine starts. Stop the engine to restore adapter settings.</source>
@@ -3527,7 +3574,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 सिस्टम DNS परिवर्तन इंजन के शुरू होने पर लागू होते हैं। एडेप्टर सेटिंग्स पुनर्स्थापित करने के लिए इंजन रोकें।</translation>
     </message>
     <message>
-        <location line="+159"/>
+        <location line="+145"/>
         <source>Refresh</source>
         <translation>रीफ़्रेश करें</translation>
     </message>
@@ -3557,22 +3604,22 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>सेवा की कार्रवाइयाँ कॉन्फ़िगरेशन सहेजने से स्वतंत्र हैं। स्वचालित प्रारंभ बंद करने पर भी सेवा को मैन्युअल रूप से शुरू किया जा सकता है और यह बंद नहीं होती।</translation>
     </message>
     <message>
-        <location line="-243"/>
+        <location line="-217"/>
         <source>Logging</source>
         <translation>लॉगिंग</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Log &amp;level:</source>
         <translation>लॉग &amp;स्तर:</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-6"/>
         <source>Log file name inside the data folder (empty disables the log file)</source>
         <translation>डेटा फ़ोल्डर में लॉग फ़ाइल का नाम (खाली छोड़ने पर लॉग फ़ाइल निष्क्रिय हो जाएगी)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Log &amp;file:</source>
         <translation>लॉग &amp;फ़ाइल:</translation>
     </message>
@@ -3613,7 +3660,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+50"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+51"/>
         <source>Search log (Ctrl+F)</source>
         <translation>लॉग खोजें (Ctrl+F)</translation>
     </message>
@@ -3623,7 +3670,12 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>सभी स्तर</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+7"/>
+        <source>Filter messages by text or level. Clearing the view keeps the log files.</source>
+        <translation>संदेशों को टेक्स्ट या स्तर के अनुसार फ़िल्टर करें। दृश्य साफ़ करने पर लॉग फ़ाइलें नहीं मिटतीं।</translation>
+    </message>
+    <message>
+        <location line="+27"/>
         <source>Clear all entries from this view. Log files are kept.</source>
         <translation>इस दृश्य से सभी प्रविष्टियाँ हटाएँ। लॉग फ़ाइलें सुरक्षित रहेंगी।</translation>
     </message>
@@ -3666,7 +3718,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 <context>
     <name>WizardDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+17"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-69"/>
         <source>First Start Wizard - 9NS</source>
         <translation>पहली बार प्रारंभ करने का विज़ार्ड - 9NS</translation>
     </message>
@@ -3687,6 +3739,11 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
     </message>
     <message>
         <location line="+9"/>
+        <source>Choose a provider to use encrypted DNS without entering a server address.</source>
+        <translation>सर्वर का पता दर्ज किए बिना एन्क्रिप्टेड DNS का उपयोग करने के लिए कोई प्रदाता चुनें।</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Provider:</source>
         <translation>प्रदाता:</translation>
     </message>
@@ -3706,7 +3763,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>उदा. https://1.1.1.1/dns-query या 8.8.8.8</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Protocol:</source>
         <translation>प्रोटोकॉल:</translation>
     </message>
@@ -3736,19 +3793,25 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>DNSSEC सत्यापन सक्षम करें (प्रमाणित रिज़ॉल्वर से AD पर भरोसा करें)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Enable local SOCKS / HTTP CONNECT proxy (port 1080)</source>
         <translation>स्थानीय SOCKS / HTTP CONNECT प्रॉक्सी सक्षम करें (पोर्ट 1080)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-5"/>
         <source>Optional loopback-only proxy. SOCKS5, SOCKS4a and HTTP CONNECT share one port. Configure authentication and the port in Settings.</source>
         <translation>वैकल्पिक, केवल लूपबैक के लिए प्रॉक्सी। SOCKS5, SOCKS4a और HTTP CONNECT एक ही पोर्ट साझा करते हैं। प्रमाणीकरण और पोर्ट को Settings में कॉन्फ़िगर करें।</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Finish</source>
         <translation>समाप्त करें</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
+        <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
+        <translation>प्रोटोकॉल चुनें और अपने DNS प्रदाता से मिला संबंधित पता या URL दर्ज करें।</translation>
     </message>
 </context>
 </TS>

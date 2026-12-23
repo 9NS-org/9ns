@@ -43,8 +43,10 @@ public:
         QPushButton* sidebarToggle = nullptr;
         QAction* queryLogPageAction = nullptr;
         QAction* systemLogPageAction = nullptr;
+        QAction* flushCacheAction = nullptr;
         QLabel* statusBadge = nullptr;
         QLabel* dirtyLabel = nullptr;
+        QPushButton* saveBtn = nullptr;
         QPushButton* toggleEngineBtn = nullptr;
         QPushButton* flushCacheBtn = nullptr;
         QPushButton* publicResolversBtn = nullptr;
@@ -57,13 +59,15 @@ public:
     void buildMenuBar();
     void buildHeaderCard(QVBoxLayout* mainLayout);
     void buildSidebar(QHBoxLayout* body);
-    void setSidebarCollapsed(bool collapsed);
+    void setConfigState(bool blocked, bool dirty);
+    void setCacheAvailable(bool available);
 
     Widgets& widgets() { return widgets_; }
     QAction* queryLogPageAction() const { return widgets_.queryLogPageAction; }
     QAction* systemLogPageAction() const { return widgets_.systemLogPageAction; }
 
 private:
+    void setSidebarCollapsed(bool collapsed);
     QMainWindow* window_;
     Actions actions_;
     Widgets widgets_;

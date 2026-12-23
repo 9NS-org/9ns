@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QSet>
 #include <QWidget>
 #include <functional>
 #include <string>
@@ -55,11 +56,14 @@ signals:
 
 private:
     void updateActionState();
+    void applyPoolStatuses();
 
     QTabWidget* tabs_ = nullptr;
     SelectableTable* upstreamTable_ = nullptr;
     SelectableTable* poolTable_ = nullptr;
     RulesPage* rulesPage_ = nullptr;
+    QSet<QString> failedUpstreams_;
+    std::vector<PoolConfig> pools_;
     QComboBox* defaultTargetCombo_ = nullptr;
     QLabel* upstreamSelectionLabel_ = nullptr;
     QLabel* poolSelectionLabel_ = nullptr;

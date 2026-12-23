@@ -1,56 +1,26 @@
 #include "ui/pages/OverviewPage.h"
 
-#include <QGridLayout>
 #include <QGroupBox>
 #include <QHeaderView>
-#include <QLabel>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
 #include "ui/theme/Theme.h"
-
-namespace {
-
-QLabel* metricTile(QGroupBox* parent, const QString& caption) {
-    auto* tile = new QWidget(parent);
-    auto* layout = new QVBoxLayout(tile);
-    layout->setContentsMargins(Theme::spacingNormal(), Theme::spacingSmall(), Theme::spacingNormal(), Theme::spacingSmall());
-    layout->setSpacing(0);
-    auto* value = new QLabel(QStringLiteral("0"), tile);
-    value->setFont(Theme::titleFont());
-    value->setStyleSheet(QStringLiteral("font-size: 20px; color: #0F172A;"));
-    value->setAlignment(Qt::AlignCenter);
-    auto* cap = new QLabel(caption, tile);
-    cap->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
-    cap->setAlignment(Qt::AlignCenter);
-    cap->setWordWrap(true);
-    layout->addWidget(value);
-    layout->addWidget(cap);
-    return value;
-}
-
-}  // namespace
+#include "ui/widgets/HelpButton.h"
+#include "ui/widgets/QueryMetricsStrip.h"
 
 OverviewPage::OverviewPage(QWidget* parent) : QWidget(parent) {
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal());
     root->setSpacing(Theme::spacingNormal());
 
-    auto* metricsBox = new QGroupBox(tr("Current Metrics"), this);
-    auto* grid = new QGridLayout(metricsBox);
-    grid->setHorizontalSpacing(Theme::spacingLarge());
-    totalQueriesLabel_ = metricTile(metricsBox, tr("Total Queries"));
-    blockedLabel_ = metricTile(metricsBox, tr("Blocked"));
-    qpsLabel_ = metricTile(metricsBox, tr("Queries / s"));
-    hitRateLabel_ = metricTile(metricsBox, tr("Cache Hit Rate"));
-    grid->addWidget(totalQueriesLabel_->parentWidget(), 0, 0);
-    grid->addWidget(blockedLabel_->parentWidget(), 0, 1);
-    grid->addWidget(qpsLabel_->parentWidget(), 0, 2);
-    grid->addWidget(hitRateLabel_->parentWidget(), 0, 3);
-    root->addWidget(metricsBox);
+    metrics_ = new QueryMetricsStrip(this);
+    root->addWidget(metrics_);
 
     auto* latencyBox = new QGroupBox(tr("Upstream Latency (last tested)"), this);
     auto* latencyLayout = new QVBoxLayout(latencyBox);
+    latencyLayout->addWidget(new HelpButton(tr("Double-click a server to measure its response time."), latencyBox),
+                             0, Qt::AlignTrailing);
     upstreamTable_ = new QTableWidget(0, 4, latencyBox);
     upstreamTable_->setHorizontalHeaderLabels({tr("Server"), tr("Protocol"), tr("Address"), tr("Latency")});
     upstreamTable_->horizontalHeader()->setStretchLastSection(true);
@@ -69,10 +39,7 @@ OverviewPage::OverviewPage(QWidget* parent) : QWidget(parent) {
 }
 
 void OverviewPage::setMetrics(quint64 totalQueries, quint64 blockedQueries, double qps, double hitRatePercent) {
-    totalQueriesLabel_->setText(QString::number(totalQueries));
-    blockedLabel_->setText(QString::number(blockedQueries));
-    qpsLabel_->setText(QString::number(qps));
-    hitRateLabel_->setText(QString::number(hitRatePercent, 'f', 1) + QStringLiteral("%"));
+    metrics_->setMetrics(totalQueries, blockedQueries, qps, hitRatePercent);
 }
 
 void OverviewPage::setUpstreamCount(int count) {

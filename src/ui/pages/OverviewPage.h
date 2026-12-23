@@ -2,7 +2,7 @@
 
 #include <QWidget>
 
-class QLabel;
+class QueryMetricsStrip;
 class QTableWidget;
 
 // Live metrics and per-upstream latency. Display only: it never touches the
@@ -26,9 +26,6 @@ signals:
     void testUpstreamRequested(int row);
 
 private:
-    QLabel* totalQueriesLabel_ = nullptr;
-    QLabel* blockedLabel_ = nullptr;
-    QLabel* qpsLabel_ = nullptr;
-    QLabel* hitRateLabel_ = nullptr;
+    QueryMetricsStrip* metrics_ = nullptr;
     QTableWidget* upstreamTable_ = nullptr;
 };

@@ -11,3 +11,6 @@ if(WIN32)
     # PublicResolversLoader calls the WinHTTP API directly.
     target_link_libraries(ns9_web PUBLIC winhttp)
 endif()
+if(NS9_LINUX)
+    target_link_libraries(ns9_web PUBLIC Qt6::Network PkgConfig::CURL9)
+endif()

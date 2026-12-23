@@ -2,6 +2,18 @@
 
 Notable changes to 9NS are recorded here.
 
+## [1.5.5] - 2026-12-23
+
+- Standardize help buttons across the UI.
+- Add **Add to current saved rule** to the Query Log context menu and connect it to the selected rule.
+- Improve selected pool members in the pool editor.
+- Improve the Windows application icon with crisp 16–256 px artwork.
+- Show service enable/disable state, clearer conflict errors, and footer status with an engine-unavailable note while the background service is running.
+- Collapse the sidebar to icons only and show **Select Rule** in the tray menu with persisted selection.
+- Run Public Resolvers web refresh off the UI thread with a progress indicator, cancellation, and safe close during refresh.
+- Highlight non-responsive DNS servers and affected pools in red, and show failed query-log results in red.
+- Report unsupported protocols and configuration keys.
+
 ## [1.5.4] - 2026-12-17
 
 - Rework the Servers & Pools tables on one shared `SelectableTable`: a leading checkbox column with a tri-state select-all header, id-bound selection that survives sorting and rebuilds, typed sorting, resizable columns whose widths and order persist, and accessible selection/sort state.

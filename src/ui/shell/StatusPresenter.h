@@ -11,6 +11,7 @@ class QTimer;
 class QStatusBar;
 class QWidget;
 class StatusMetricsWidget;
+class QueryMetricsStrip;
 class StatusPresenter {
 public:
     struct ViewState {
@@ -33,6 +34,8 @@ public:
         toggleBtn_ = toggleBtn;
     }
     void setEmptyHintSink(std::function<void(const QString&)> sink) { emptyHint_ = std::move(sink); }
+    void bindQueryMetrics(QueryMetricsStrip* metrics) { queryMetrics_ = metrics; }
+    void setQueryLogActive(bool active);
 
     void showError(const QString& message);
     void showPlainInfo(const QString& title, const QString& message);
@@ -48,11 +51,14 @@ public:
     }
 
 private:
+    void updateEmptyHint();
+    bool serviceRunning_ = false;
     QWidget* parent_;
     QLabel* footerServiceLabel_ = nullptr;
     QLabel* footerMessageLabel_ = nullptr;
     QTimer* footerMessageTimer_ = nullptr;
     StatusMetricsWidget* footerMetricsWidget_ = nullptr;
+    QueryMetricsStrip* queryMetrics_ = nullptr;
     ForwardProxyStatusWidget* proxyWidget_ = nullptr;
     QLabel* statusBadge_ = nullptr;
     QPushButton* toggleBtn_ = nullptr;

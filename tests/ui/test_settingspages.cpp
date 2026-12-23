@@ -12,8 +12,8 @@
 #include <QIcon>
 #include <QImage>
 #include <QLabel>
+#include <QLayout>
 #include <QListWidget>
-#include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollArea>
@@ -44,12 +44,17 @@
 #include "ui/models/ServerTestSummary.h"
 #include "ui/theme/Theme.h"
 #include "ui/shell/ServiceStatus.h"
+#include "ui/shell/StatusPresenter.h"
 #include "ui/widgets/ForwardProxyStatusWidget.h"
 #include "ui/widgets/HelpButton.h"
 #include "ui/theme/Localization.h"
 #include "ui/dialogs/PoolDialog.h"
+#include "ui/dialogs/QueryDetailsDialog.h"
+#include "ui/dialogs/ServerDialog.h"
+#include "ui/dialogs/WizardDialog.h"
 #include "ui/widgets/StatusMetricsWidget.h"
 #include "ui/pages/OverviewPage.h"
+#include "ui/pages/QueryLogPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
 #include "ui/widgets/SelectableTable.h"
@@ -350,6 +355,10 @@ class TestSettingsPages : public QObject {
 private slots:
     void pagesRenderAtSmallSizesAndSettingsScroll();
     void settingsRoundTripPreservesRouting();
+    void helpOpensPlainPopup();
+    void settingsHaveOneHelpPerHeading();
+    void routingAndLogsHaveSectionHelp();
+    void dialogsHaveSectionHelp();
     void proxySettingsExplainRolesAndUseTypeSpecificDefaultPorts();
     void languageSelectorPersistsAndCatalogsLoad();
     void languageDirectionSupportsRtlAndLtr();
@@ -357,6 +366,8 @@ private slots:
     void translationValidatorRejectsCatalogEdgeCases();
     void settingsActionsAreIndependentSignals();
     void serviceStatusShowsEnabledAndErrorStates();
+    void footerServiceStatusShowsRunningNotice();
+    void unresponsiveServersAndPoolsAreRed();
     void rulesSelectionAndMoveSignals();
     void protectedLastRow() {
         RulesPage page;
@@ -558,9 +569,97 @@ void TestSettingsPages::settingsRoundTripPreservesRouting() {
     QCOMPARE(save.count(), 0);
 }
 
+void TestSettingsPages::helpOpensPlainPopup() {
+    HelpButton help(QStringLiteral("First"));
+    help.show();
+    help.setHelpText(QStringLiteral("Use <example> & save."));
+    QSignalSpy requested(&help, &HelpButton::helpRequested);
+    QTest::keyClick(&help, Qt::Key_Space);
+    QCOMPARE(requested.count(), 1);
+    auto* popup = QApplication::activePopupWidget();
+    QVERIFY(popup);
+    QVERIFY(!QApplication::activeModalWidget());
+    auto* label = popup->findChild<QLabel*>();
+    QVERIFY(label && label->wordWrap());
+    QCOMPARE(label->textFormat(), Qt::PlainText);
+    QCOMPARE(label->text(), help.helpText());
+    QCOMPARE(help.accessibleDescription(), help.helpText());
+    QTest::keyClick(popup, Qt::Key_Escape);
+    QVERIFY(!QApplication::activePopupWidget());
+}
+
+void TestSettingsPages::settingsHaveOneHelpPerHeading() {
+    const SettingsIsolation isolation;
+    SettingsPage page;
+    page.setValues(Config{});
+    const auto cards = page.findChildren<QFrame*>("settingsCard");
+    QVERIFY(!cards.isEmpty());
+    for (auto* card : cards) {
+        const auto buttons = card->findChildren<HelpButton*>();
+        const bool hasTtl = card->findChild<QSpinBox*>("minTtl");
+        QCOMPARE(buttons.size(), hasTtl ? 2 : 1);
+        auto* heading = card->layout()->itemAt(0)->layout();
+        QVERIFY(heading);
+        int inHeading = 0;
+        for (auto* help : buttons) {
+            QVERIFY(!help->helpText().trimmed().isEmpty());
+            QVERIFY(help->isEnabled());
+            if (heading->indexOf(help) >= 0) ++inHeading;
+        }
+        QCOMPARE(inHeading, 1);
+        if (hasTtl) QVERIFY(card->findChild<HelpButton*>("ttlHelp"));
+    }
+}
+
+void TestSettingsPages::routingAndLogsHaveSectionHelp() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage routing;
+    auto* tabs = routing.findChild<QTabWidget*>("serversPoolsTabs");
+    QVERIFY(tabs);
+    for (auto* group : routing.findChildren<QGroupBox*>())
+        QCOMPARE(group->findChildren<HelpButton*>().size(), 1);
+    QCOMPARE(tabs->widget(1)->findChildren<HelpButton*>().size(), 1);
+    QCOMPARE(tabs->widget(2)->findChildren<HelpButton*>().size(), 1);
+    OverviewPage overview;
+    QueryLogPage queries;
+    SystemLogPage system;
+    for (QWidget* page : QList<QWidget*>{&overview, &queries}) {
+        auto* metrics = page->findChild<QFrame*>("queryMetrics");
+        QVERIFY(metrics);
+        QCOMPARE(metrics->findChildren<HelpButton*>().size(), 1);
+        QCOMPARE(page->findChildren<HelpButton*>().size(), 2);
+    }
+    QCOMPARE(system.findChildren<HelpButton*>().size(), 1);
+}
+
+void TestSettingsPages::dialogsHaveSectionHelp() {
+    WizardDialog wizard;
+    UpstreamConfig server;
+    ServerDialog editor(server);
+    for (auto* dialog : QList<QDialog*>{&wizard, &editor}) {
+        for (auto* group : dialog->findChildren<QGroupBox*>()) {
+            const auto buttons = group->findChildren<HelpButton*>();
+            QCOMPARE(buttons.size(), 1);
+            QVERIFY(!buttons.first()->helpText().isEmpty());
+        }
+    }
+    QueryDetailsDialog details(ResolveEvent{});
+    auto* tabs = details.findChild<QTabWidget*>();
+    QVERIFY(tabs);
+    auto* help = qobject_cast<HelpButton*>(tabs->cornerWidget());
+    QVERIFY(help);
+    const QString summary = help->helpText();
+    QVERIFY(!summary.isEmpty());
+    for (int i = 1; i < tabs->count(); ++i) {
+        tabs->setCurrentIndex(i);
+        QVERIFY(!help->helpText().isEmpty() && help->helpText() != summary);
+    }
+}
+
 void TestSettingsPages::proxySettingsExplainRolesAndUseTypeSpecificDefaultPorts() {
     SettingsPage page;
     Config config;
+    config.forwardProxy.enabled = true;
     config.upstreamProxy.type = "socks5";
     config.upstreamProxy.port = 0;  
     page.setValues(config);
@@ -594,10 +693,11 @@ void TestSettingsPages::proxySettingsExplainRolesAndUseTypeSpecificDefaultPorts(
     QVERIFY(outboundInfo->helpText().contains("SOCKS5"));
 
     inboundInfo->click();
-    auto* popup = page.findChild<QMessageBox*>("helpMessageBox");
+    auto* popup = QApplication::activePopupWidget();
     QVERIFY(popup);
-    QCOMPARE(popup->textFormat(), Qt::PlainText);
-    QCOMPARE(popup->text(), inboundInfo->helpText());
+    auto* label = popup->findChild<QLabel*>();
+    QVERIFY(label);
+    QCOMPARE(label->text(), inboundInfo->helpText());
     popup->close();
 }
 
@@ -838,6 +938,77 @@ void TestSettingsPages::serviceStatusShowsEnabledAndErrorStates() {
     QVERIFY(status->styleSheet().contains(QStringLiteral("color: %1").arg(Theme::danger().name())));
 }
 
+void TestSettingsPages::footerServiceStatusShowsRunningNotice() {
+    const SettingsIsolation isolation;
+    QStatusBar bar;
+    StatusPresenter presenter(&bar, nullptr);
+    auto* footer = bar.findChild<QLabel*>(QStringLiteral("footerServiceStatus"));
+    QVERIFY(footer);
+    QVERIFY(footer->isHidden());
+
+    ServiceStatus running;
+    running.state = ServiceStatus::State::Running;
+    running.queryOk = true;
+    running.installed = true;
+    running.running = true;
+    running.footerText = QStringLiteral("Service: Running — Automatic start (enabled)");
+    running.summary = QStringLiteral("Windows service: Running — Automatic start (enabled)");
+    presenter.setServiceStatus(running);
+    QVERIFY(!footer->isHidden());
+    QCOMPARE(footer->text(),
+             QStringLiteral("Service: Running — Automatic start (enabled) (Engine inapp unavailable)"));
+    QCOMPARE(footer->accessibleName(), footer->text());
+    QVERIFY(footer->styleSheet().contains(Theme::success().name()));
+
+    running.running = false;
+    running.footerText = QStringLiteral("Service: Stopped — Manual start (disabled)");
+    presenter.setServiceStatus(running);
+    QVERIFY(!footer->isHidden());
+    QCOMPARE(footer->text(), QStringLiteral("Service: Stopped — Manual start (disabled)"));
+}
+
+void TestSettingsPages::unresponsiveServersAndPoolsAreRed() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.setUpstreams({{"offline", "plain", "192.0.2.1"}, {"online", "plain", "192.0.2.2"}});
+    page.setPools({{"mixed", "failover", {"offline", "online"}},
+                    {"healthy", "random", {"online"}}});
+    auto* upstreams = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* pools = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(upstreams && pools);
+    const auto rowFor = [](QTableWidget* table, const QString& name) {
+        for (int row = 0; row < table->rowCount(); ++row) {
+            if (table->item(row, 1) && table->item(row, 1)->text() == name) return row;
+        }
+        return -1;
+    };
+    const int offlineRow = rowFor(upstreams, QStringLiteral("offline"));
+    const int onlineRow = rowFor(upstreams, QStringLiteral("online"));
+    const int mixedRow = rowFor(pools, QStringLiteral("mixed"));
+    const int healthyRow = rowFor(pools, QStringLiteral("healthy"));
+    QVERIFY(offlineRow >= 0 && onlineRow >= 0 && mixedRow >= 0 && healthyRow >= 0);
+    QCOMPARE(pools->item(mixedRow, 1)->foreground().style(), Qt::NoBrush);
+
+    page.setUpstreamStatus(QStringLiteral("offline"), QStringLiteral("Failed"), true);
+    QCOMPARE(upstreams->item(offlineRow, 1)->foreground().color(), Theme::danger());
+    QCOMPARE(upstreams->item(offlineRow, 6)->text(), QStringLiteral("Failed"));
+    QCOMPARE(upstreams->item(offlineRow, 6)->foreground().color(), Theme::danger());
+    QCOMPARE(upstreams->item(onlineRow, 1)->foreground().style(), Qt::NoBrush);
+    QCOMPARE(pools->item(mixedRow, 1)->foreground().color(), Theme::danger());
+    QCOMPARE(pools->item(mixedRow, 2)->foreground().color(), Theme::danger());
+    QCOMPARE(pools->item(healthyRow, 1)->foreground().style(), Qt::NoBrush);
+
+    page.setUpstreamStatus(QStringLiteral("offline"), QStringLiteral("21 ms"), false);
+    QCOMPARE(upstreams->item(offlineRow, 1)->foreground().style(), Qt::NoBrush);
+    QCOMPARE(upstreams->item(offlineRow, 6)->text(), QStringLiteral("21 ms"));
+    QCOMPARE(upstreams->item(offlineRow, 6)->foreground().color(), Theme::success());
+    QCOMPARE(pools->item(mixedRow, 1)->foreground().style(), Qt::NoBrush);
+
+    page.setUpstreamStatus(QStringLiteral("online"), QStringLiteral("Failed"), true);
+    QCOMPARE(pools->item(mixedRow, 1)->foreground().color(), Theme::danger());
+    QCOMPARE(pools->item(healthyRow, 1)->foreground().color(), Theme::danger());
+}
+
 void TestSettingsPages::rulesSelectionAndMoveSignals() {
     RulesPage page;
     auto* edit = button(page, QString::fromUtf8("Edit…"));
@@ -946,8 +1117,10 @@ void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
     QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
 
     const QIcon selectedIcon(QStringLiteral(":/icons/resolver-checked.svg"));
-    const auto isSelected = [&selectedIcon](QListWidgetItem* item) {
-        return !item->icon().isNull() && item->icon().cacheKey() == selectedIcon.cacheKey();
+    const QImage selectedImage = selectedIcon.pixmap(16, 16).toImage();
+    const auto isSelected = [&selectedImage](QListWidgetItem* item) {
+        return !item->icon().isNull() &&
+               item->icon().pixmap(16, 16).toImage() == selectedImage;
     };
     selectAll->click();
     QVERIFY(isSelected(list->item(0)));
@@ -1013,8 +1186,10 @@ void TestSettingsPages::poolMemberGreenCheckReplacesCheckbox() {
         QVERIFY(!(list->item(row)->flags() & Qt::ItemIsUserCheckable));
     }
     const QIcon selectedIcon(QStringLiteral(":/icons/resolver-checked.svg"));
-    const auto isSelected = [&selectedIcon](QListWidgetItem* item) {
-        return !item->icon().isNull() && item->icon().cacheKey() == selectedIcon.cacheKey();
+    const QImage selectedImage = selectedIcon.pixmap(16, 16).toImage();
+    const auto isSelected = [&selectedImage](QListWidgetItem* item) {
+        return !item->icon().isNull() &&
+               item->icon().pixmap(16, 16).toImage() == selectedImage;
     };
     QVERIFY(isSelected(list->item(0)));
     QCOMPARE(list->item(0)->foreground().style(), Qt::NoBrush);

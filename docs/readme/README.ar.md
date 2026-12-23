@@ -67,7 +67,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-أنشئ `9ns_1.5.4_amd64.deb` أو `9ns-1.5.4.x86_64.rpm` باستخدام `-DNS9_FORMAT=DEB` أو `-DNS9_FORMAT=RPM` مع `cpack`. راجع [CONTRIBUTING.md](../../CONTRIBUTING.md) لقواعد التثبيت الكاملة وسلاسل الأدوات والتحزيم.
+أنشئ `9ns_1.5.5_amd64.deb` أو `9ns-1.5.5.x86_64.rpm` باستخدام `-DNS9_FORMAT=DEB` أو `-DNS9_FORMAT=RPM` مع `cpack`. راجع [CONTRIBUTING.md](../../CONTRIBUTING.md) لقواعد التثبيت الكاملة وسلاسل الأدوات والتحزيم.
 
 على Linux، لم يعد [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) مطلوبًا للبناء الأصلي؛ ويبقى فقط للترجمة المتقاطعة لملف Windows من Linux. راجع [CONTRIBUTING.md](../../CONTRIBUTING.md) لتفاصيل البناء والاختبار والتحزيم.
 
@@ -94,9 +94,9 @@ ctest --test-dir build --output-on-failure
 
 ## التثبيت والإزالة
 
-على Windows، يدعم معالج التثبيت الأصلي (`9NS-Setup-1.5.4.exe`) وحزمة MSI (`9NS-Setup-1.5.4.msi`) التثبيت والترقية والإصلاح والإزالة. كما يُنشر ملف ZIP محمول (`9ns-windows-x64.zip`).
+على Windows، يدعم معالج التثبيت الأصلي (`9NS-Setup-1.5.5.exe`) وحزمة MSI (`9NS-Setup-1.5.5.msi`) التثبيت والترقية والإصلاح والإزالة. كما يُنشر ملف ZIP محمول (`9ns-windows-x64.zip`).
 
-على Linux، ثبِّت حزمة التوزيع بـ `sudo apt install ./9ns_1.5.4_amd64.deb` أو `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. تشحن الحزمة تطبيق سطح المكتب (`/usr/bin/9ns`) والمحلِّل بلا واجهة (`/usr/libexec/9ns/9nsd`) ووحدتي systemd. لا يُفعَّل أو يُشغَّل أي شيء عند التثبيت: أنشئ `/etc/9ns/config.json` من النموذج في `/usr/share/9ns/config.json` ثم `sudo systemctl enable --now 9ns.service`. خدمة `9ns-dns.service` المنفصلة اختيارية وتوجه DNS للمضيف إلى المحلِّل.
+على Linux، ثبِّت حزمة التوزيع بـ `sudo apt install ./9ns_1.5.5_amd64.deb` أو `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. تشحن الحزمة تطبيق سطح المكتب (`/usr/bin/9ns`) والمحلِّل بلا واجهة (`/usr/libexec/9ns/9nsd`) ووحدتي systemd. لا يُفعَّل أو يُشغَّل أي شيء عند التثبيت: أنشئ `/etc/9ns/config.json` من النموذج في `/usr/share/9ns/config.json` ثم `sudo systemctl enable --now 9ns.service`. خدمة `9ns-dns.service` المنفصلة اختيارية وتوجه DNS للمضيف إلى المحلِّل.
 
 للمتطلبات وخيارات الأوامر وسياسة الاحتفاظ بالبيانات وملاحظات الاسترداد، راجع [install.md](../install/install.ar.md).
 

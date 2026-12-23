@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-`-DNS9_FORMAT=DEB` 또는 `-DNS9_FORMAT=RPM`과 `cpack`로 `9ns_1.5.4_amd64.deb` 또는 `9ns-1.5.4.x86_64.rpm`을 만듭니다. 전체 도구 체인 고정 및 패키징 규칙은 [CONTRIBUTING.md](../../CONTRIBUTING.md) 문서를 참조하세요.
+`-DNS9_FORMAT=DEB` 또는 `-DNS9_FORMAT=RPM`과 `cpack`로 `9ns_1.5.5_amd64.deb` 또는 `9ns-1.5.5.x86_64.rpm`을 만듭니다. 전체 도구 체인 고정 및 패키징 규칙은 [CONTRIBUTING.md](../../CONTRIBUTING.md) 문서를 참조하세요.
 
 Linux에서 네이티브 빌드에는 [scripts/setup-mxe-cross.sh](../../scripts/setup-mxe-cross.sh)가 더 이상 필요하지 않습니다. Linux에서 Windows 바이너리를 교차 빌드할 때만 남아 있습니다. 빌드, 테스트, 패키징은 [CONTRIBUTING.md](../../CONTRIBUTING.md) 문서를 참조하세요.
 
@@ -92,9 +92,9 @@ Windows에서는 애플리케이션 설정이 `%ProgramData%\9NS\config.json`에
 
 ## 설치 및 제거
 
-Windows에서는 기본 설치 마법사(`9NS-Setup-1.5.4.exe`)와 MSI 패키지(`9NS-Setup-1.5.4.msi`)가 설치, 업그레이드, 복구 및 제거를 지원합니다. 휴대용 ZIP(`9ns-windows-x64.zip`)도 제공됩니다.
+Windows에서는 기본 설치 마법사(`9NS-Setup-1.5.5.exe`)와 MSI 패키지(`9NS-Setup-1.5.5.msi`)가 설치, 업그레이드, 복구 및 제거를 지원합니다. 휴대용 ZIP(`9ns-windows-x64.zip`)도 제공됩니다.
 
-Linux에서는 배포판 패키지를 `sudo apt install ./9ns_1.5.4_amd64.deb` 또는 `sudo dnf install ./9ns-1.5.4.x86_64.rpm`으로 설치합니다. 패키지에는 데스크톱 앱(`/usr/bin/9ns`), 헤드리스 리졸버(`/usr/libexec/9ns/9nsd`), 두 개의 systemd 유닛이 들어 있습니다. 설치 시 아무것도 활성화하거나 시작하지 않습니다. `/usr/share/9ns/config.json` 샘플에서 `/etc/9ns/config.json`을 만든 뒤 `sudo systemctl enable --now 9ns.service`를 실행하세요. 별도의 `9ns-dns.service`는 옵트인이며 호스트 DNS를 리졸버로향하게 합니다.
+Linux에서는 배포판 패키지를 `sudo apt install ./9ns_1.5.5_amd64.deb` 또는 `sudo dnf install ./9ns-1.5.5.x86_64.rpm`으로 설치합니다. 패키지에는 데스크톱 앱(`/usr/bin/9ns`), 헤드리스 리졸버(`/usr/libexec/9ns/9nsd`), 두 개의 systemd 유닛이 들어 있습니다. 설치 시 아무것도 활성화하거나 시작하지 않습니다. `/usr/share/9ns/config.json` 샘플에서 `/etc/9ns/config.json`을 만든 뒤 `sudo systemctl enable --now 9ns.service`를 실행하세요. 별도의 `9ns-dns.service`는 옵트인이며 호스트 DNS를 리졸버로향하게 합니다.
 
 사전 요구 사항, 명령줄 옵션, 데이터 보존 및 복구 방법은 [install.md](../install/install.ko.md) 문서를 참조하세요.
 

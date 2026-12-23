@@ -35,9 +35,11 @@
 #include <QTableWidget>
 #include <QTableWidgetItem>
 #include <QTextDocument>
+#include <QTextDocumentFragment>
 #include <QVBoxLayout>
 
 #include "ui/widgets/Donate.h"
+#include "ui/widgets/HelpButton.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/LatencyTable.h"
 #include "web/PublicResolverCatalog.h"
@@ -57,23 +59,26 @@ void PublicResolversDialog::buildUi() {
     resize(980, 640);
     auto* mainLayout = new QVBoxLayout(this);
     auto* bannerCard = new QWidget(this);
-    bannerCard->setStyleSheet(QStringLiteral("background: #f0f4f8; border-radius: 6px; padding: 4px;"));
+    bannerCard->setObjectName(QStringLiteral("resolverBanner"));
+    bannerCard->setStyleSheet(QStringLiteral("#resolverBanner { background: #f0f4f8; border-radius: 6px; padding: 4px; }"));
     auto* bannerLayout = new QHBoxLayout(bannerCard);
 
     auto* logoLabel = new QLabel(bannerCard);
     logoLabel->setPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(44, 44));
     logoLabel->setFixedSize(44, 44);
 
-    auto* banner = new QLabel(
+    auto* banner = new QLabel(tr("Public resolvers and relays"), bannerCard);
+    banner->setFont(Theme::titleFont());
+    banner->setWordWrap(true);
+    bannerLayout->addWidget(logoLabel);
+    bannerLayout->addWidget(banner, 1);
+    const auto guide = QTextDocumentFragment::fromHtml(
         tr("<b>Public DNS Resolvers & Anonymized Relays</b><br>"
            "<span style='color: #555;'>Loaded directly from official repositories: "
            "<code>public-resolvers.md</code> &amp; <code>relays.md</code>. "
            "Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, "
-           "then benchmark, import, or create a pool.</span>"),
-        bannerCard);
-    banner->setWordWrap(true);
-    bannerLayout->addWidget(logoLabel);
-    bannerLayout->addWidget(banner, 1);
+           "then benchmark, import, or create a pool.</span>"));
+    bannerLayout->addWidget(new HelpButton(guide.toPlainText(), bannerCard));
     mainLayout->addWidget(bannerCard);
     auto* filterRow = new QHBoxLayout();
     filterRow->addWidget(new QLabel(tr("Search:"), this));

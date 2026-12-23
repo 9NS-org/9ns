@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Соберите `9ns_1.5.4_amd64.deb` или `9ns-1.5.4.x86_64.rpm` с `-DNS9_FORMAT=DEB` или `-DNS9_FORMAT=RPM` и `cpack`. Полные правила фиксации инструментов и упаковки см. в [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Соберите `9ns_1.5.5_amd64.deb` или `9ns-1.5.5.x86_64.rpm` с `-DNS9_FORMAT=DEB` или `-DNS9_FORMAT=RPM` и `cpack`. Полные правила фиксации инструментов и упаковки см. в [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 В Linux [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) больше не требуется для нативной сборки; скрипт остаётся для кросс-сборки бинарного файла Windows из Linux. Подробности сборки, тестирования и упаковки см. в [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
@@ -92,9 +92,9 @@ ctest --test-dir build --output-on-failure
 
 ## Установка и удаление
 
-В Windows штатный мастер установки (`9NS-Setup-1.5.4.exe`) и пакет MSI (`9NS-Setup-1.5.4.msi`) поддерживают установку, обновление, восстановление и удаление. Также публикуется переносной ZIP (`9ns-windows-x64.zip`).
+В Windows штатный мастер установки (`9NS-Setup-1.5.5.exe`) и пакет MSI (`9NS-Setup-1.5.5.msi`) поддерживают установку, обновление, восстановление и удаление. Также публикуется переносной ZIP (`9ns-windows-x64.zip`).
 
-В Linux установите пакет дистрибутива командой `sudo apt install ./9ns_1.5.4_amd64.deb` или `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. Пакет содержит мастерскую программу (`/usr/bin/9ns`), серверный резолвер (`/usr/libexec/9ns/9nsd`) и два модуля systemd. При установке ничего не включается и не запускается: создайте `/etc/9ns/config.json` из примера в `/usr/share/9ns/config.json`, затем выполните `sudo systemctl enable --now 9ns.service`. Отдельный `9ns-dns.service` необязателен и направляет DNS хоста на резолвер.
+В Linux установите пакет дистрибутива командой `sudo apt install ./9ns_1.5.5_amd64.deb` или `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Пакет содержит мастерскую программу (`/usr/bin/9ns`), серверный резолвер (`/usr/libexec/9ns/9nsd`) и два модуля systemd. При установке ничего не включается и не запускается: создайте `/etc/9ns/config.json` из примера в `/usr/share/9ns/config.json`, затем выполните `sudo systemctl enable --now 9ns.service`. Отдельный `9ns-dns.service` необязателен и направляет DNS хоста на резолвер.
 
 Требования, параметры командной строки, правила хранения данных и способы восстановления см. в [install.md](../install/install.ru.md).
 

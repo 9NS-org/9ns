@@ -110,7 +110,7 @@ static QString runSystemctl(const QStringList& args, bool& ok) {
 #ifdef _WIN32
 void ServiceControl::startWindowsService() {
     if (ui_.engineRunning()) {
-        ui_.error(QCoreApplication::translate("MainWindow", "Stop the desktop DNS engine before starting the background service; both use the same DNS listener."));
+        ui_.error(QCoreApplication::translate("MainWindow", "Stop the desktop DNS engine before starting the background service. Both cannot run simultaneously as they use the same DNS listener port."));
         return;
     }
     std::string error;
@@ -135,7 +135,7 @@ void ServiceControl::enableWindowsServiceAutostart() {
     if (!service::setAutomaticStart(service::kServiceName, true, error))
         ui_.error(QCoreApplication::translate("MainWindow", "Could not enable automatic startup: ") + QString::fromStdString(error));
     else
-        ui_.status(QCoreApplication::translate("MainWindow", "9NS service will start automatically with Windows."));
+        ui_.status(QCoreApplication::translate("MainWindow", "Windows service will start automatically. Note: The desktop engine cannot run when the service is active."));
     refreshWindowsServiceStatus();
 }
 
@@ -216,7 +216,7 @@ bool ServiceControl::queryPlatformStatus(ServiceStatus& status) {
 #else
 void ServiceControl::startWindowsService() {
     if (ui_.engineRunning()) {
-        ui_.error(QCoreApplication::translate("MainWindow", "Stop the desktop DNS engine before starting the system service; both use the same DNS listener."));
+        ui_.error(QCoreApplication::translate("MainWindow", "Stop the desktop DNS engine before starting the background service. Both cannot run simultaneously as they use the same DNS listener port."));
         return;
     }
     bool ok = false;
@@ -238,7 +238,7 @@ void ServiceControl::enableWindowsServiceAutostart() {
     bool ok = false;
     const QString output = runSystemctl({QStringLiteral("enable"), QStringLiteral("9ns.service")}, ok);
     if (!ok) ui_.error(QCoreApplication::translate("MainWindow", "Could not enable automatic startup: ") + output);
-    else ui_.status(QCoreApplication::translate("MainWindow", "9NS service will start automatically at boot."));
+    else ui_.status(QCoreApplication::translate("MainWindow", "9NS service will start automatically at boot. Note: The desktop engine cannot run when the service is active."));
     refreshWindowsServiceStatus();
 }
 

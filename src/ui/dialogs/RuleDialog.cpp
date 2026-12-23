@@ -171,12 +171,12 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     FormFields::selectData(dnssecCombo_, QString::fromStdString(rule_.dnssecMode));
 
     form_->addRow(tr("Rule Name:"), nameEdit_);
-    form_->addRow(tr("Hostname Masks:"), hostnamesEdit_);
+    form_->addRow(tr("Hostname Masks:"), FormFields::withHelp(hostnamesEdit_,
+        new HelpButton(hostnamesEdit_->placeholderText(), this)));
     form_->addRow(tr("Hosts / Blocklist File:"), hostsLayout);
-    form_->addRow(tr("Action:"), actionCombo_);
     actionHint_ = new HelpButton(QString(), this);
     actionHint_->setObjectName(QStringLiteral("ruleActionHelp"));
-    form_->addRow(QString(), actionHint_);
+    form_->addRow(tr("Action:"), FormFields::withHelp(actionCombo_, actionHint_));
     form_->addRow(tr("Target (Server/Pool):"), targetCombo_);
     form_->addRow(tr("Block Mode:"), blockModeCombo_);
     form_->addRow(tr("Static IP:"), localIpEdit_);

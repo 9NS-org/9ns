@@ -1,5 +1,6 @@
 #include "ui/widgets/SelectableTable.h"
 #include <QAbstractItemView>
+#include <QBrush>
 #include <QDateTime>
 #include <QHeaderView>
 #include <QItemSelectionModel>
@@ -305,6 +306,8 @@ void SelectableTable::setRows(const std::vector<SelectableRow>& rows) {
     for (int r = 0; r < static_cast<int>(rows.size()); ++r) {
         const SelectableRow& row = rows[static_cast<size_t>(r)];
         ids_.append(row.id);
+        const QBrush foreground =
+            row.status == RowStatus::Unresponsive ? QBrush(Theme::danger()) : QBrush();
         for (int c = 0; c < table_->columnCount(); ++c) {
             auto* item = new SortItem;
             item->setData(Qt::UserRole, row.id);
@@ -327,6 +330,7 @@ void SelectableTable::setRows(const std::vector<SelectableRow>& rows) {
                 }
                 if (!key.isValid()) key = item->text();
                 item->setData(Qt::UserRole + 1, key);
+                if (foreground.style() != Qt::NoBrush) item->setForeground(foreground);
             }
             table_->setItem(r, c, item);
         }
@@ -373,6 +377,18 @@ void SelectableTable::setCellText(const QString& id, int dataColumn, const QStri
         if (auto* item = table_->item(r, dataColumn + 1)) {
             item->setText(text);
             if (foreground.isValid()) item->setForeground(foreground);
+        }
+        return;
+    }
+}
+
+void SelectableTable::setRowStatus(const QString& id, RowStatus status) {
+    for (int r = 0; r < table_->rowCount(); ++r) {
+        if (table_->item(r, 0)->data(Qt::UserRole).toString() != id) continue;
+        const QBrush foreground =
+            status == RowStatus::Unresponsive ? QBrush(Theme::danger()) : QBrush();
+        for (int c = 1; c < table_->columnCount(); ++c) {
+            if (auto* item = table_->item(r, c)) item->setForeground(foreground);
         }
         return;
     }

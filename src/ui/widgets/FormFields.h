@@ -3,9 +3,19 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QHBoxLayout>
 #include <QLineEdit>
 
+#include "ui/widgets/HelpButton.h"
+
 namespace FormFields {
+
+inline QHBoxLayout* withHelp(QWidget* field, HelpButton* help) {
+    auto* row = new QHBoxLayout;
+    row->addWidget(field, 1);
+    row->addWidget(help);
+    return row;
+}
 
 template <typename Dialog>
 QDialogButtonBox* saveCancelButtons(Dialog* dialog, void (Dialog::*save)()) {

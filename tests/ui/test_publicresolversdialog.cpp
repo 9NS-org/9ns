@@ -12,12 +12,15 @@
 #include <QSemaphore>
 #include <QStyleOptionViewItem>
 #include <QTableWidget>
+#include <QTimer>
 
 #include <atomic>
 #include <cstdint>
+#include <memory>
 
 #include "PublicResolverFixtures.h"
 #include "ui/dialogs/PublicResolversDialog.h"
+#include "ui/widgets/HelpButton.h"
 #include "web/PublicResolverCatalog.h"
 
 using namespace publicResolverFixtures;
@@ -64,6 +67,16 @@ class TestPublicResolversDialog : public QObject {
     Q_OBJECT
 
 private slots:
+    void browserHasOneSelectionHelp() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        PublicResolversDialog dialog(current, services({}, probes, warnings));
+        const auto buttons = dialog.findChildren<HelpButton*>();
+        QCOMPARE(buttons.size(), 1);
+        QVERIFY(buttons.first()->helpText().contains("Ctrl"));
+    }
+
     void nameCheckboxesToggleRowsIndependently() {
         Config current = config();
         std::atomic<int> probes{0};
@@ -352,6 +365,89 @@ private slots:
         QTRY_COMPARE(probes.load(), 1);
         QTRY_COMPARE(selectedLatency->text(), QStringLiteral("7 ms"));
         QCOMPARE(unselectedLatency->text(), QStringLiteral("-"));
+    }
+
+    void refreshFromWebIsAsyncAndShowsProgress() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        QSemaphore refreshStarted;
+        QSemaphore releaseRefresh;
+        auto api = services({item(0x02, "first")}, probes, warnings);
+        api.load = [&](bool forceRefresh, std::string&) {
+            if (forceRefresh) {
+                refreshStarted.release();
+                releaseRefresh.acquire();
+            }
+            std::vector<PublicDnsItem> entries = {
+                item(0x02, forceRefresh ? "refreshed" : "first")};
+            return entries;
+        };
+
+        PublicResolversDialog dialog(current, api);
+        dialog.show();
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QTRY_COMPARE(table->rowCount(), 1);
+        QCOMPARE(table->item(0, 0)->text(), QStringLiteral("first"));
+        QPushButton* refreshButton = nullptr;
+        for (auto* candidate : dialog.findChildren<QPushButton*>()) {
+            if (candidate->text() == QStringLiteral("Refresh from Web")) refreshButton = candidate;
+        }
+        QVERIFY(refreshButton);
+        refreshButton->click();
+        QVERIFY(refreshStarted.tryAcquire(1, 2000));
+        QVERIFY(!refreshButton->isEnabled());
+
+        bool eventLoopRan = false;
+        QTimer::singleShot(0, [&] { eventLoopRan = true; });
+        QTRY_VERIFY(eventLoopRan);
+        bool progressVisible = false;
+        for (auto* bar : dialog.findChildren<QProgressBar*>()) {
+            if (bar->isVisible()) progressVisible = true;
+        }
+        QVERIFY(progressVisible);
+
+        releaseRefresh.release();
+        QTRY_COMPARE(table->item(0, 0)->text(), QStringLiteral("refreshed"));
+        QTRY_VERIFY(refreshButton->isEnabled());
+        for (auto* bar : dialog.findChildren<QProgressBar*>()) {
+            QVERIFY(!bar->isVisible());
+        }
+    }
+
+    void closingDuringRefreshIsSafe() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        QSemaphore refreshStarted;
+        QSemaphore releaseRefresh;
+        auto api = services({item(0x02, "first")}, probes, warnings);
+        api.load = [&](bool forceRefresh, std::string&) {
+            if (forceRefresh) {
+                refreshStarted.release();
+                releaseRefresh.acquire();
+            }
+            std::vector<PublicDnsItem> entries = {item(0x02, "first")};
+            return entries;
+        };
+
+        auto dialog = std::make_unique<PublicResolversDialog>(current, api);
+        dialog->show();
+        auto* table = dialog->findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QTRY_COMPARE(table->rowCount(), 1);
+        QPushButton* refreshButton = nullptr;
+        for (auto* candidate : dialog->findChildren<QPushButton*>()) {
+            if (candidate->text() == QStringLiteral("Refresh from Web")) refreshButton = candidate;
+        }
+        QVERIFY(refreshButton);
+        refreshButton->click();
+        QVERIFY(refreshStarted.tryAcquire(1, 2000));
+        dialog.reset();
+        releaseRefresh.release();
+        QTest::qWait(100);
+        QCoreApplication::processEvents();
     }
 
     void catalogInvalidationDiscardsInFlightRefresh() {

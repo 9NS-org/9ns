@@ -6,7 +6,7 @@
 
 <div dir="rtl" lang="ar">
 
-يشرح هذا الدليل مثبّت Windows الأصلي `9NS-Setup-1.5.4.exe` لجميع المستخدمين، وحزمة MSI `9NS-Setup-1.5.4.msi`، والأرشيف المحمول `9ns-windows-x64.zip`، وحزم Linux الأصلية `9ns_1.5.4_amd64.deb` و`9ns-1.5.4.x86_64.rpm` وAppImage. معالج Windows وخيارات سطر الأوامر مستقلة عن نص Inno Setup الاختياري.
+يشرح هذا الدليل مثبّت Windows الأصلي `9NS-Setup-1.5.5.exe` لجميع المستخدمين، وحزمة MSI `9NS-Setup-1.5.5.msi`، والأرشيف المحمول `9ns-windows-x64.zip`، وحزم Linux الأصلية `9ns_1.5.5_amd64.deb` و`9ns-1.5.5.x86_64.rpm` وAppImage. معالج Windows وخيارات سطر الأوامر مستقلة عن نص Inno Setup الاختياري.
 
 ## حزم Linux
 
@@ -23,7 +23,7 @@
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | إدخال سطح المكتب والأيقونة. |
 | `/usr/share/doc/9ns/copyright` | نص ترخيص AGPL-3.0. |
 
-ثبِّت بـ `sudo apt install ./9ns_1.5.4_amd64.deb` أو `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. لا يفعّل التثبيت أي وحدة ولا يشغّلها أبدًا ولا يلمس `/etc/resolv.conf`.
+ثبِّت بـ `sudo apt install ./9ns_1.5.5_amd64.deb` أو `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. لا يفعّل التثبيت أي وحدة ولا يشغّلها أبدًا ولا يلمس `/etc/resolv.conf`.
 
 ### إعداد وبدء خدمة النظام
 
@@ -51,7 +51,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### الترقية والإزالة
 
 ```bash
-sudo apt install ./9ns_1.5.4_amd64.deb   # أو: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt install ./9ns_1.5.5_amd64.deb   # أو: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
 sudo apt remove 9ns                        # أو: sudo dnf remove 9ns
 ```
 
@@ -59,11 +59,11 @@ sudo apt remove 9ns                        # أو: sudo dnf remove 9ns
 
 ### أصول Linux الأخرى
 
-يُنشر أيضًا AppImage (`9ns-1.5.4-x86_64.AppImage`) للتوزيعات التي لا تملك DEB/RPM مطابقًا. اجعله قابلًا للتشغيل وشغّله مباشرة؛ غير مسجّل في systemd. الأرشيف المحمول للويندوز `9ns-windows-x64.zip` أصل بناء يستخدمه مولّد المثبّت وللنشر اليدوي؛ فضّل المثبّت الأصلي للاستخدام العادي.
+يُنشر أيضًا AppImage (`9ns-1.5.5-x86_64.AppImage`) للتوزيعات التي لا تملك DEB/RPM مطابقًا. اجعله قابلًا للتشغيل وشغّله مباشرة؛ غير مسجّل في systemd. الأرشيف المحمول للويندوز `9ns-windows-x64.zip` أصل بناء يستخدمه مولّد المثبّت وللنشر اليدوي؛ فضّل المثبّت الأصلي للاستخدام العادي.
 
 ## مثبّت Windows
 
-يُنشر حزمان أصليان: `9NS-Setup-1.5.4.exe` (المعالج وأداة سطر الأوامر الموصوفة أدناه) و`9NS-Setup-1.5.4.msi` (غلاف MSI للنشر المؤسسي). يعرض MSI خاصيتي `INSTALLSERVICE` و`INSTALLDRIVER` ويتبع افتراضيات المكونات نفسها مثل EXE. فضّل EXE للتثبيت التفاعلي وMSI عندما تتطلب أدوات النشر MSI.
+يُنشر حزمان أصليان: `9NS-Setup-1.5.5.exe` (المعالج وأداة سطر الأوامر الموصوفة أدناه) و`9NS-Setup-1.5.5.msi` (غلاف MSI للنشر المؤسسي). يعرض MSI خاصيتي `INSTALLSERVICE` و`INSTALLDRIVER` ويتبع افتراضيات المكونات نفسها مثل EXE. فضّل EXE للتثبيت التفاعلي وMSI عندما تتطلب أدوات النشر MSI.
 
 ## المتطلبات
 
@@ -75,7 +75,7 @@ sudo apt remove 9ns                        # أو: sudo dnf remove 9ns
 
 ## التثبيت
 
-1. شغّل `9NS-Setup-1.5.4.exe` واقرأ الترخيص.
+1. شغّل `9NS-Setup-1.5.5.exe` واقرأ الترخيص.
 2. اختر **Typical** للإعدادات الافتراضية أو **Custom** لتحديد المجلد والمكونات.
 3. راجع الخيارات وانتظر اكتمال التثبيت. لا يُفتح التطبيق إلا عند تفعيل خيار التشغيل والضغط على **Finish**.
 
@@ -102,7 +102,7 @@ sudo apt remove 9ns                        # أو: sudo dnf remove 9ns
 نفّذ التثبيت غير التفاعلي من جلسة PowerShell مرتفعة الصلاحيات. يتطلب `/silent` إضافة `/acceptlicense` للتثبيت، ولا يتجاوز UAC، ولا يفتح التطبيق أبدًا حتى مع `/launch=yes`.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

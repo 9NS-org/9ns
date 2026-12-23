@@ -1,6 +1,7 @@
 #include "ui/shell/WindowChrome.h"
 #include <QAction>
 #include <QCoreApplication>
+#include <QFrame>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QKeySequence>
@@ -13,6 +14,7 @@
 #include <QPushButton>
 #include <QSettings>
 #include <QString>
+#include <QStyle>
 #include <QVBoxLayout>
 #include "ui/theme/Theme.h"
 #include "version.h"
@@ -49,7 +51,7 @@ void WindowChrome::buildMenuBar() {
 
     // Configuration
     auto* cfgMenu = bar->addMenu(QCoreApplication::translate("MainWindow", "&Configuration"));
-    cfgMenu->addAction(QIcon(QStringLiteral(":/icons/flush.svg")), QCoreApplication::translate("MainWindow", "&Flush DNS Cache"), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_F), window_, [this] { actions_.onFlushCache(); });
+    widgets_.flushCacheAction = cfgMenu->addAction(QIcon(QStringLiteral(":/icons/flush.svg")), QCoreApplication::translate("MainWindow", "&Flush DNS Cache"), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_F), window_, [this] { actions_.onFlushCache(); });
     cfgMenu->addSeparator();
     cfgMenu->addAction(QIcon(QStringLiteral(":/icons/globe.svg")), QCoreApplication::translate("MainWindow", "&Public Resolvers & Relays (Web Import)..."), QKeySequence(Qt::CTRL | Qt::Key_R), window_, [this] { actions_.openPublicResolversBrowser(); });
     cfgMenu->addAction(QIcon(QStringLiteral(":/icons/wizard.svg")), QCoreApplication::translate("MainWindow", "&First-Start Setup Wizard..."), window_, [this] { actions_.runFirstStartWizard(); });
@@ -89,156 +91,142 @@ void WindowChrome::buildMenuBar() {
 }
 
 void WindowChrome::buildHeaderCard(QVBoxLayout* mainLayout) {
-    auto* headerCard = new QWidget(window_);
+    auto* headerCard = new QFrame(window_);
     headerCard->setObjectName(QStringLiteral("headerCard"));
-    headerCard->setStyleSheet(QStringLiteral(
-        "#headerCard {"
-        "  background-color: #FFFFFF;"
-        "  border: 1px solid #E2E8F0;"
-        "  border-radius: 8px;"
-        "  padding: 6px 14px;"
-        "}"
-    ));
     auto* layout = new QHBoxLayout(headerCard);
-    layout->setContentsMargins(10, 6, 10, 6);
+    layout->setContentsMargins(16, 12, 16, 12);
     layout->setSpacing(12);
 
     auto* logoLabel = new QLabel(headerCard);
-    logoLabel->setPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(32, 32));
-    logoLabel->setFixedSize(32, 32);
+    logoLabel->setPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(44, 44));
+    logoLabel->setToolTip(QCoreApplication::translate("MainWindow", "Encrypted DNS Client & System Protection"));
 
     auto* titleCol = new QVBoxLayout();
     titleCol->setSpacing(0);
-    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v%1</span>").arg(QString::fromLatin1(NS9_VERSION)), headerCard);
-    auto* subLabel = new QLabel(QCoreApplication::translate("MainWindow", "Encrypted DNS Client & System Protection"), headerCard);
-    subLabel->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
+    auto* titleLabel = new QLabel(QStringLiteral("9NS"), headerCard);
+    titleLabel->setObjectName(QStringLiteral("brandTitle"));
+    auto* subLabel = new QLabel(QStringLiteral("v%1").arg(QString::fromLatin1(NS9_VERSION)), headerCard);
+    subLabel->setObjectName(QStringLiteral("brandVersion"));
     titleCol->addWidget(titleLabel);
     titleCol->addWidget(subLabel);
 
     widgets_.statusBadge = new QLabel(headerCard);
+    widgets_.statusBadge->setObjectName(QStringLiteral("engineStatus"));
+    widgets_.statusBadge->setTextFormat(Qt::PlainText);
+    widgets_.statusBadge->setWordWrap(true);
     widgets_.statusBadge->setAlignment(Qt::AlignCenter);
 
     widgets_.dirtyLabel = new QLabel(headerCard);
-    widgets_.dirtyLabel->setAlignment(Qt::AlignCenter);
-    widgets_.dirtyLabel->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
+    widgets_.dirtyLabel->setObjectName(QStringLiteral("saveStatus"));
+    widgets_.dirtyLabel->setAlignment(Qt::AlignTrailing | Qt::AlignVCenter);
+    widgets_.dirtyLabel->setWordWrap(true);
 
     layout->addWidget(logoLabel);
     layout->addLayout(titleCol);
     layout->addSpacing(8);
-    layout->addWidget(widgets_.statusBadge);
-    layout->addWidget(widgets_.dirtyLabel);
-    layout->addStretch(1);
+    layout->addWidget(widgets_.statusBadge, 0, Qt::AlignVCenter);
+    layout->addWidget(widgets_.dirtyLabel, 1);
 
     auto* saveBtn = new QPushButton(QIcon(QStringLiteral(":/icons/save.svg")), QCoreApplication::translate("MainWindow", "Save Changes"), headerCard);
+    widgets_.saveBtn = saveBtn;
+    saveBtn->setCursor(Qt::PointingHandCursor);
     saveBtn->setToolTip(QCoreApplication::translate("MainWindow", "Save the configuration to disk (Ctrl+S)"));
     QObject::connect(saveBtn, &QPushButton::clicked, window_, [this] { actions_.onSaveConfig(); });
     layout->addWidget(saveBtn);
 
     widgets_.toggleEngineBtn = new QPushButton(headerCard);
+    widgets_.toggleEngineBtn->setObjectName(QStringLiteral("engineToggle"));
     widgets_.toggleEngineBtn->setCursor(Qt::PointingHandCursor);
     QObject::connect(widgets_.toggleEngineBtn, &QPushButton::clicked, window_, [this] { actions_.onToggleEngine(); });
     layout->addWidget(widgets_.toggleEngineBtn);
 
-    widgets_.flushCacheBtn = new QPushButton(QIcon(QStringLiteral(":/icons/flush.svg")), QCoreApplication::translate("MainWindow", "Flush Cache"), headerCard);
-    widgets_.flushCacheBtn->setToolTip(QCoreApplication::translate("MainWindow", "Flush DNS Reply Cache"));
-    QObject::connect(widgets_.flushCacheBtn, &QPushButton::clicked, window_, [this] { actions_.onFlushCache(); });
-    layout->addWidget(widgets_.flushCacheBtn);
-
-    widgets_.publicResolversBtn = new QPushButton(QIcon(QStringLiteral(":/icons/globe.svg")), QCoreApplication::translate("MainWindow", "Public Resolvers"), headerCard);
-    widgets_.publicResolversBtn->setToolTip(QCoreApplication::translate("MainWindow", "Browse & Benchmark Public DNS Resolvers (Ctrl+R)"));
-    QObject::connect(widgets_.publicResolversBtn, &QPushButton::clicked, window_, [this] { actions_.openPublicResolversBrowser(); });
-    layout->addWidget(widgets_.publicResolversBtn);
-
     mainLayout->addWidget(headerCard);
 }
 
+void WindowChrome::setConfigState(bool blocked, bool dirty) {
+    widgets_.saveBtn->setEnabled(!blocked);
+    widgets_.dirtyLabel->setText(blocked ? QCoreApplication::translate("MainWindow", "Configuration blocked")
+        : dirty ? QCoreApplication::translate("MainWindow", "Unsaved changes — takes effect on next start")
+                : QCoreApplication::translate("MainWindow", "Saved"));
+    Theme::setState(widgets_.dirtyLabel, blocked ? "blocked" : dirty ? "dirty" : "saved");
+}
+
+void WindowChrome::setCacheAvailable(bool available) {
+    widgets_.flushCacheAction->setEnabled(available);
+    widgets_.flushCacheBtn->setEnabled(available);
+}
+
 void WindowChrome::buildSidebar(QHBoxLayout* body) {
-
-    widgets_.sidebarPanel = new QWidget(window_);
+    widgets_.sidebarPanel = new QFrame(window_);
+    widgets_.sidebarPanel->setObjectName(QStringLiteral("sidebarPanel"));
     auto* sidebarLayout = new QVBoxLayout(widgets_.sidebarPanel);
-    sidebarLayout->setContentsMargins(0, 0, 0, 0);
+    sidebarLayout->setContentsMargins(8, 8, 8, 8);
     sidebarLayout->setSpacing(Theme::spacingSmall());
-
-    widgets_.sidebarToggle = new QPushButton(widgets_.sidebarPanel);
-    widgets_.sidebarToggle->setObjectName(QStringLiteral("sidebarToggle"));
-    widgets_.sidebarToggle->setCursor(Qt::PointingHandCursor);
-    widgets_.sidebarToggle->setFocusPolicy(Qt::TabFocus);
-    QObject::connect(widgets_.sidebarToggle, &QPushButton::clicked, window_, [this] {
-        setSidebarCollapsed(!widgets_.sidebarCollapsed);
-    });
-    sidebarLayout->addWidget(widgets_.sidebarToggle);
 
     widgets_.sidebar = new QListWidget(widgets_.sidebarPanel);
     widgets_.sidebar->setObjectName(QStringLiteral("sidebar"));
     widgets_.sidebar->setMovement(QListView::Static);
     widgets_.sidebar->setSpacing(2);
     widgets_.sidebar->setAccessibleName(QCoreApplication::translate("MainWindow", "Primary navigation"));
-    const auto sidebarStyle = [](bool collapsed) {
-        return QStringLiteral(
-            "#sidebar {"
-            "  background-color: #FFFFFF;"
-            "  border: 1px solid #E2E8F0;"
-            "  border-radius: 8px;"
-            "  padding: %1;"
-            "}"
-            "#sidebar:focus { border: 2px solid palette(highlight); }"
-            "#sidebar::item {"
-            "  padding: %2;"
-            "  border-radius: 6px;"
-            "  color: #334155;"
-            "  margin: 1px 2px;"
-            "}"
-            "#sidebar::item:hover { background-color: #F1F5F9; }"
-            "#sidebar::item:selected {"
-            "  background-color: #0D9488;"
-            "  color: #FFFFFF;"
-            "  font-weight: bold;"
-            "}")
-            .arg(collapsed ? QStringLiteral("6px 2px") : QStringLiteral("6px"))
-            .arg(collapsed ? QStringLiteral("10px 0px") : QStringLiteral("10px 12px"));
-    };
-    widgets_.sidebar->setProperty("expandedStyle", sidebarStyle(false));
-    widgets_.sidebar->setProperty("collapsedStyle", sidebarStyle(true));
-    widgets_.sidebar->setStyleSheet(Theme::isHighContrast() ? QString() : sidebarStyle(false));
+    widgets_.sidebar->setIconSize(QSize(20, 20));
+    widgets_.sidebar->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     sidebarLayout->addWidget(widgets_.sidebar, 1);
 
     auto addSidebarEntry = [this](const QString& label, const QIcon& icon, const QString& key) {
         auto* item = new QListWidgetItem(icon, label, widgets_.sidebar);
         item->setData(Qt::UserRole, key);
-        item->setData(Qt::UserRole + 1, label);
+        item->setData(Qt::AccessibleTextRole, label);
         item->setToolTip(label);
-        item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     };
     addSidebarEntry(QCoreApplication::translate("MainWindow", "Logs"), QIcon(QStringLiteral(":/icons/query-log.svg")), QStringLiteral("logs"));
     addSidebarEntry(QCoreApplication::translate("MainWindow", "DNS"), QIcon(QStringLiteral(":/icons/servers.svg")), QStringLiteral("dns"));
     addSidebarEntry(QCoreApplication::translate("MainWindow", "Settings"), QIcon(QStringLiteral(":/icons/settings.svg")), QStringLiteral("settings"));
+    auto addTool = [&](const QString& name, const QIcon& icon, const QString& label, const QString& tip) {
+        auto* button = new QPushButton(icon, label, widgets_.sidebarPanel);
+        button->setObjectName(name);
+        button->setToolTip(tip);
+        button->setAccessibleName(label);
+        button->setCursor(Qt::PointingHandCursor);
+        sidebarLayout->addWidget(button);
+        return button;
+    };
+    widgets_.publicResolversBtn = addTool(QStringLiteral("publicResolvers"), QIcon(QStringLiteral(":/icons/globe.svg")),
+        QCoreApplication::translate("MainWindow", "Public Resolvers"),
+        QCoreApplication::translate("MainWindow", "Browse & Benchmark Public DNS Resolvers (Ctrl+R)"));
+    QObject::connect(widgets_.publicResolversBtn, &QPushButton::clicked, window_, [this] { actions_.openPublicResolversBrowser(); });
+    widgets_.flushCacheBtn = addTool(QStringLiteral("flushCache"), widgets_.flushCacheAction->icon(),
+        QCoreApplication::translate("MainWindow", "Flush Cache"), QCoreApplication::translate("MainWindow", "Flush DNS Reply Cache"));
+    QObject::connect(widgets_.flushCacheBtn, &QPushButton::clicked, widgets_.flushCacheAction, &QAction::trigger);
+    sidebarLayout->addSpacing(8);
+    widgets_.sidebarToggle = addTool(QStringLiteral("sidebarToggle"), {}, {}, {});
+    QObject::connect(widgets_.sidebarToggle, &QPushButton::clicked, window_, [this] {
+        setSidebarCollapsed(!widgets_.sidebarCollapsed);
+        saveSidebarCollapsed(widgets_.sidebarCollapsed);
+    });
     body->addWidget(widgets_.sidebarPanel);
+    setSidebarCollapsed(loadSidebarCollapsed());
 }
 
 void WindowChrome::setSidebarCollapsed(bool collapsed) {
     widgets_.sidebarCollapsed = collapsed;
-    const int width = collapsed ? 56 : Theme::sidebarWidth();
-    widgets_.sidebarPanel->setFixedWidth(width);
-    widgets_.sidebar->setFixedWidth(width);
+    Theme::setState(widgets_.sidebar, collapsed ? "icons" : "labels");
     for (int i = 0; i < widgets_.sidebar->count(); ++i) {
         QListWidgetItem* item = widgets_.sidebar->item(i);
-        const QString label = item->data(Qt::UserRole + 1).toString();
-        item->setText(collapsed ? QString() : label);
-        item->setToolTip(label);
-        item->setTextAlignment(collapsed ? (Qt::AlignHCenter | Qt::AlignVCenter)
-                                         : (Qt::AlignLeft | Qt::AlignVCenter));
+        item->setText(collapsed ? QString() : item->data(Qt::AccessibleTextRole).toString());
     }
-    if (!Theme::isHighContrast()) {
-        widgets_.sidebar->setStyleSheet(widgets_.sidebar->property(collapsed ? "collapsedStyle" : "expandedStyle").toString());
-    }
-    widgets_.sidebar->setIconSize(collapsed ? QSize(24, 24) : QSize(16, 16));
-    widgets_.sidebarToggle->setText(collapsed ? QStringLiteral("\u00bb") : QStringLiteral("\u00ab"));
-    widgets_.sidebarToggle->setFixedWidth(width);
+    const bool pointRight = collapsed != window_->isRightToLeft();
+    widgets_.sidebarToggle->setIcon(window_->style()->standardIcon(pointRight ? QStyle::SP_ArrowRight : QStyle::SP_ArrowLeft));
     widgets_.sidebarToggle->setToolTip(collapsed ? QCoreApplication::translate("MainWindow", "Expand sidebar labels")
                                          : QCoreApplication::translate("MainWindow", "Collapse sidebar to icons"));
     widgets_.sidebarToggle->setAccessibleName(collapsed ? QCoreApplication::translate("MainWindow", "Expand sidebar")
                                                 : QCoreApplication::translate("MainWindow", "Collapse sidebar"));
-    saveSidebarCollapsed(collapsed);
+    int width = Theme::sidebarWidth();
+    for (auto* button : {widgets_.publicResolversBtn, widgets_.flushCacheBtn, widgets_.sidebarToggle}) {
+        button->setText(collapsed ? QString() : button->accessibleName());
+        Theme::setState(button, collapsed ? "icons" : "labels");
+        width = qMax(width, button->sizeHint().width() + 20);
+    }
+    widgets_.sidebarPanel->setFixedWidth(collapsed ? 64 : width);
 }
 
 

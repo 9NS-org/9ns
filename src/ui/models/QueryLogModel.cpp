@@ -134,7 +134,8 @@ QVariant QueryLogModel::data(const QModelIndex& index, int role) const {
             if (ev.action == "Blocked") return QBrush(QColor(220, 20, 60));
             if (ev.action == "Cached") return QBrush(QColor(30, 144, 255));
             if (ev.action == "Resolved") return QBrush(QColor(34, 139, 34));
-            if (ev.action == "Error" || ev.action == "Bogus") return QBrush(QColor(255, 69, 0));
+            if (ev.action == "Error" || ev.action == "Timeout") return QBrush(Qt::red);
+            if (ev.action == "Bogus") return QBrush(QColor(255, 69, 0));
         }
         if (index.column() == ColDnsSec) {
             if (ev.dnssec == DnsSecStatus::Secure) return QBrush(QColor(34, 139, 34));

@@ -14,6 +14,7 @@
 #include <QVBoxLayout>
 
 #include "ui/theme/Theme.h"
+#include "ui/widgets/HelpButton.h"
 
 namespace {
 constexpr int historyLimit = 5000;
@@ -58,6 +59,7 @@ SystemLogPage::SystemLogPage(QWidget* parent) : QWidget(parent) {
     filters->addWidget(search_, 1);
     filters->addWidget(level_);
     filters->addWidget(count_);
+    filters->addWidget(new HelpButton(tr("Filter messages by text or level. Clearing the view keeps the log files."), this));
     root->addLayout(filters);
     connect(search_, &QLineEdit::textChanged, this, &SystemLogPage::refresh);
     connect(level_, &QComboBox::currentIndexChanged, this, &SystemLogPage::refresh);

@@ -18,7 +18,6 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QPushButton>
-#include <QSettings>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QStringList>
@@ -49,24 +48,6 @@
 #include "core/shared/Text.h"
 #include "core/platform/SystemDns.h"
 
-namespace {
-
-QString qstr(const std::string& text) {
-    return QString::fromStdString(text);
-}
-
-bool loadSidebarCollapsed() {
-    const QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
-                             QStringLiteral("9NS"), QStringLiteral("9NS"));
-    return settings.value(QStringLiteral("ui/sidebarCollapsed"), false).toBool();
-}
-
-void saveSidebarCollapsed(bool collapsed) {
-    QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
-                       QStringLiteral("9NS"), QStringLiteral("9NS"));
-    settings.setValue(QStringLiteral("ui/sidebarCollapsed"), collapsed);
-}
-}  // namespace
 void MainWindow::addUpstream() {
     if (!guardWrites()) return;
     UpstreamConfig server;
@@ -387,15 +368,11 @@ void MainWindow::updateState() {
         s.cacheMisses = engine_.resolver()->cache().misses();
     }
     status_->renderState(s);
+    chrome_->setCacheAvailable(s.running && engine_.resolver());
     if (tray_) tray_->setRunning(s.running, s.port);
 }
 
-void MainWindow::updateForwardProxyStatus() {
-    status_->updateForwardProxyStatus(session_.saved().forwardProxy.enabled);
-}
-
 void MainWindow::updateFooterMetrics() {
-    updateForwardProxyStatus();
     uint64_t hits = 0;
     uint64_t misses = 0;
     if (engine_.resolver()) {

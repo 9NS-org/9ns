@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-使用 `-DNS9_FORMAT=DEB` 或 `-DNS9_FORMAT=RPM` 配合 `cpack` 可构建 `9ns_1.5.4_amd64.deb` 或 `9ns-1.5.4.x86_64.rpm`。完整的工具链固定和打包规则见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+使用 `-DNS9_FORMAT=DEB` 或 `-DNS9_FORMAT=RPM` 配合 `cpack` 可构建 `9ns_1.5.5_amd64.deb` 或 `9ns-1.5.5.x86_64.rpm`。完整的工具链固定和打包规则见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 在 Linux 上，原生构建不再需要 [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh)；仅在从 Linux 交叉构建 Windows 程序时保留。构建、测试和打包说明见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
@@ -92,9 +92,9 @@ ctest --test-dir build --output-on-failure
 
 ## 安装与卸载
 
-在 Windows 上，原生安装向导（`9NS-Setup-1.5.4.exe`）和 MSI 包（`9NS-Setup-1.5.4.msi`）支持安装、升级、修复和卸载。此外还发布便携 ZIP（`9ns-windows-x64.zip`）。
+在 Windows 上，原生安装向导（`9NS-Setup-1.5.5.exe`）和 MSI 包（`9NS-Setup-1.5.5.msi`）支持安装、升级、修复和卸载。此外还发布便携 ZIP（`9ns-windows-x64.zip`）。
 
-在 Linux 上，使用 `sudo apt install ./9ns_1.5.4_amd64.deb` 或 `sudo dnf install ./9ns-1.5.4.x86_64.rpm` 安装发行版软件包。该包提供桌面应用（`/usr/bin/9ns`）、无界面解析器（`/usr/libexec/9ns/9nsd`）和两个 systemd 单元。安装时不会启用或启动任何单元：请从 `/usr/share/9ns/config.json` 示例创建 `/etc/9ns/config.json`，然后执行 `sudo systemctl enable --now 9ns.service`。单独的 `9ns-dns.service` 为可选启用，用于将主机 DNS 指向该解析器。
+在 Linux 上，使用 `sudo apt install ./9ns_1.5.5_amd64.deb` 或 `sudo dnf install ./9ns-1.5.5.x86_64.rpm` 安装发行版软件包。该包提供桌面应用（`/usr/bin/9ns`）、无界面解析器（`/usr/libexec/9ns/9nsd`）和两个 systemd 单元。安装时不会启用或启动任何单元：请从 `/usr/share/9ns/config.json` 示例创建 `/etc/9ns/config.json`，然后执行 `sudo systemctl enable --now 9ns.service`。单独的 `9ns-dns.service` 为可选启用，用于将主机 DNS 指向该解析器。
 
 有关先决条件、命令行选项、数据保留和恢复步骤，请参阅 [install.md](../install/install.zh_CN.md)。
 

@@ -12,6 +12,7 @@ class QPushButton;
 class QSortFilterProxyModel;
 class QStackedLayout;
 class QTableView;
+class QueryMetricsStrip;
 
 // Live query log: labeled domain search, status filter, stable-time rows and
 // selected-query inspection. Display only — MainWindow owns the model and the
@@ -28,6 +29,7 @@ public:
     void runInspectDialog(const ResolveEvent& event);
     void focusSearch();
     void setEmptyHint(const QString& hint);
+    QueryMetricsStrip* metrics() const { return metrics_; }
 
     // Row currently selected in the view, or -1.
     int selectedSourceRow() const;
@@ -37,21 +39,25 @@ signals:
     void searchChanged(const QString& pattern);
     void statusFilterChanged(const QString& status);
     void inspectRequested(const ResolveEvent& event);
+    void addToCurrentRuleRequested(const QString& domain);
     void addToRuleRequested(const QString& domain);
     void blockDomainRequested(const QString& domain);
     void bypassDomainRequested(const QString& domain);
     void clearRequested();
 
 private:
-    void showNoResults(bool noResults);
+    QWidget* buildEmptyState();
     void updateEmptyState();
     void inspectIndex(const QModelIndex& index);
 
+    QueryMetricsStrip* metrics_ = nullptr;
     QLineEdit* searchEdit_ = nullptr;
     QComboBox* statusFilter_ = nullptr;
     QTableView* tableView_ = nullptr;
+    QWidget* emptyState_ = nullptr;
     QLabel* emptyLabel_ = nullptr;
-    QString emptyHint_;
+    QLabel* emptyHint_ = nullptr;
+    QPushButton* resetFilters_ = nullptr;
     QPushButton* clearButton_ = nullptr;
     QStackedLayout* contentStack_ = nullptr;
     QAbstractItemModel* source_ = nullptr;

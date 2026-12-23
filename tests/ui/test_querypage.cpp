@@ -7,6 +7,7 @@
 #include <QMenu>
 #include <QPushButton>
 #include <QSettings>
+#include <QStatusBar>
 #include <QTableView>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -15,6 +16,8 @@
 #include "ui/models/QueryLogModel.h"
 #include "ui/models/QueryLogSettings.h"
 #include "ui/pages/QueryLogPage.h"
+#include "ui/shell/ServiceStatus.h"
+#include "ui/shell/StatusPresenter.h"
 
 namespace {
 
@@ -50,9 +53,12 @@ class TestQueryPage : public QObject {
 private slots:
     void initTestCase();
     void constructsBeforeModelIsAttached();
+    void liveMetricsFollowEngineNotFilters();
+    void runningServiceReplacesStartHint();
     void arrivingRowsReplaceEmptyState();
     void filtersAndClearUpdateEmptyState();
     void statusOnlyNoResultsHasAccurateMessage();
+    void resetFiltersRestoresRowsWithoutClearingHistory();
     void sortingUsesClickedColumn();
     void searchFocusAndClearAreSignalsOnly();
     void contextInspectionKeepsEvictedSnapshot();
@@ -84,6 +90,55 @@ void TestQueryPage::constructsBeforeModelIsAttached() {
     QCOMPARE(table->model(), &proxy);
     QCOMPARE(table->horizontalHeader()->count(), int(QueryLogModel::ColCount));
     QCOMPARE(table->horizontalHeader()->sectionResizeMode(QueryLogModel::ColDomain), QHeaderView::Stretch);
+}
+
+void TestQueryPage::liveMetricsFollowEngineNotFilters() {
+    QueryLogPage page;
+    auto* metrics = page.findChild<QWidget*>(QStringLiteral("queryMetrics"));
+    QVERIFY(metrics);
+    auto* queries = metrics->findChild<QLabel*>(QStringLiteral("totalQueries"));
+    auto* blocked = metrics->findChild<QLabel*>(QStringLiteral("blockedQueries"));
+    auto* rate = metrics->findChild<QLabel*>(QStringLiteral("queryRate"));
+    auto* hits = metrics->findChild<QLabel*>(QStringLiteral("cacheHitRate"));
+    QVERIFY(queries && blocked && rate && hits);
+    QCOMPARE(queries->text(), QStringLiteral("0"));
+    QStatusBar bar;
+    StatusPresenter presenter(&bar, nullptr);
+    presenter.bindQueryMetrics(page.metrics());
+    presenter.renderState({.running = true, .port = 53});
+    presenter.noteQuery(true);
+    presenter.noteQuery(false);
+    presenter.updateMetrics(3, 1, false);
+    page.findChild<QComboBox*>()->setCurrentIndex(1);
+    QCOMPARE(queries->text(), QStringLiteral("2"));
+    QCOMPARE(blocked->text(), QStringLiteral("1"));
+    QCOMPARE(rate->text(), QStringLiteral("2"));
+    QCOMPARE(hits->text(), QStringLiteral("75.0%"));
+    presenter.updateMetrics(3, 1, false);
+    QCOMPARE(rate->text(), QStringLiteral("0"));
+    presenter.renderState({});
+    QCOMPARE(queries->text(), QStringLiteral("0"));
+    QCOMPARE(blocked->text(), QStringLiteral("0"));
+    QCOMPARE(hits->text(), QStringLiteral("0.0%"));
+}
+
+void TestQueryPage::runningServiceReplacesStartHint() {
+    QStatusBar bar;
+    StatusPresenter presenter(&bar, nullptr);
+    QString hint;
+    presenter.setEmptyHintSink([&](const QString& text) { hint = text; });
+    presenter.renderState({});
+    QVERIFY(hint.contains(QStringLiteral("Click Start Engine")));
+    ServiceStatus service;
+    service.queryOk = true;
+    service.running = true;
+    presenter.setServiceStatus(service);
+    QVERIFY(hint.contains(QStringLiteral("Stop the background service")));
+    presenter.renderState({});
+    QVERIFY(!hint.contains(QStringLiteral("Click Start Engine")));
+    service.running = false;
+    presenter.setServiceStatus(service);
+    QVERIFY(hint.contains(QStringLiteral("Click Start Engine")));
 }
 
 void TestQueryPage::arrivingRowsReplaceEmptyState() {
@@ -139,6 +194,37 @@ void TestQueryPage::statusOnlyNoResultsHasAccurateMessage() {
     status->setCurrentIndex(status->findData(QStringLiteral("Blocked")));
     QVERIFY(emptyLabel(page));
     QCOMPARE(emptyLabel(page)->text(), QStringLiteral("No queries match the current filters."));
+}
+
+void TestQueryPage::resetFiltersRestoresRowsWithoutClearingHistory() {
+    QueryLogModel model;
+    QueryLogFilterProxyModel proxy;
+    QueryLogPage page;
+    wireFilters(page, proxy);
+    model.addEvent(makeEvent("one.example"));
+    model.addEvent(makeEvent("two.example", "Blocked"));
+    page.setModels(&model, &proxy);
+    page.show();
+    auto* search = page.findChild<QLineEdit*>();
+    auto* status = page.findChild<QComboBox*>();
+    auto* reset = page.findChild<QPushButton*>(QStringLiteral("resetQueryFilters"));
+    QVERIFY(search && status && reset);
+    QVERIFY(!reset->isVisible());
+    search->setText(QStringLiteral("one"));
+    status->setCurrentIndex(status->findData(QStringLiteral("Blocked")));
+    QCOMPARE(proxy.rowCount(), 0);
+    QVERIFY(reset->isVisible());
+    page.setLogDisplayEnabled(false);
+    QVERIFY(!reset->isVisible());
+    page.setLogDisplayEnabled(true);
+    QSignalSpy changes(&page, &QueryLogPage::statusFilterChanged);
+    QTest::mouseClick(reset, Qt::LeftButton);
+    QCOMPARE(changes.count(), 1);
+    QVERIFY(changes.first().first().toString().isEmpty());
+    QVERIFY(search->text().isEmpty());
+    QCOMPARE(proxy.rowCount(), 2);
+    QVERIFY(!reset->isVisible());
+    QVERIFY(page.findChild<QTableView*>()->isVisible());
 }
 
 void TestQueryPage::sortingUsesClickedColumn() {
@@ -225,6 +311,10 @@ void TestQueryPage::contextMenuAddsDomainToRule() {
     connect(&page, &QueryLogPage::addToRuleRequested, this, [&added](const QString& domain) {
         added = domain;
     });
+    QString addedToCurrent;
+    connect(&page, &QueryLogPage::addToCurrentRuleRequested, this, [&addedToCurrent](const QString& domain) {
+        addedToCurrent = domain;
+    });
     bool foundMenu = false;
     QTimer::singleShot(0, &page, [&] {
         auto* menu = page.findChild<QMenu*>();
@@ -241,6 +331,7 @@ void TestQueryPage::contextMenuAddsDomainToRule() {
     table->customContextMenuRequested(pos);
     QVERIFY(foundMenu);
     QCOMPARE(added, QStringLiteral("rule.example"));
+    QCOMPARE(addedToCurrent, QStringLiteral("rule.example"));
 }
 
 void TestQueryPage::keyboardActivationInspectsCurrentRow() {

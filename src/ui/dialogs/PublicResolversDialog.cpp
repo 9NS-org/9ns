@@ -83,6 +83,11 @@ void PublicResolversDialog::done(int result) {
     jobs_->cancelAll();
     unsetCursor();
     refreshBtn_->setEnabled(true);
+    if (progressBar_) {
+        progressBar_->setVisible(false);
+        progressBar_->setRange(0, 0);
+        progressBar_->setValue(0);
+    }
     QDialog::done(result);
 }
 
@@ -90,12 +95,20 @@ void PublicResolversDialog::loadData(bool forceRefresh) {
     statusLabel_->setText(tr("Downloading & parsing resolvers from GitHub..."));
     refreshBtn_->setEnabled(false);
     setCursor(Qt::WaitCursor);
+    progressBar_->setRange(0, 0);
+    progressBar_->setValue(0);
+    progressBar_->setVisible(true);
     catalog_.load(forceRefresh, services_.load);
 }
 
 void PublicResolversDialog::onLoadFinished(bool empty, const std::string& error) {
     unsetCursor();
     refreshBtn_->setEnabled(true);
+    if (progressBar_) {
+        progressBar_->setVisible(false);
+        progressBar_->setRange(0, 0);
+        progressBar_->setValue(0);
+    }
     if (empty) {
         services_.notice(tr("Download Error"), tr("Failed to load public resolvers:\n%1").arg(qstr(error)), true);
         statusLabel_->setText(tr("Error loading public resolvers"));
@@ -105,7 +118,6 @@ void PublicResolversDialog::onLoadFinished(bool empty, const std::string& error)
     jobs_->cancelAll();
     progressTotal_ = 0;
     progressDone_ = 0;
-    progressBar_->setVisible(false);
     table_->clearSelection();
     onFilterChanged();
 }
@@ -182,6 +194,8 @@ void PublicResolversDialog::onImportFromFile() {
     progressTotal_ = 0;
     progressDone_ = 0;
     progressBar_->setVisible(false);
+    progressBar_->setRange(0, 0);
+    progressBar_->setValue(0);
     unsetCursor();
     refreshBtn_->setEnabled(true);
     table_->clearSelection();

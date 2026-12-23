@@ -9,8 +9,8 @@
 
   <Program_Info>
     <Program_Name>9NS</Program_Name>
-    <Program_Version>1.5.4</Program_Version>
-    <Program_Release_Date>2026-12-17</Program_Release_Date>
+    <Program_Version>1.5.5</Program_Version>
+    <Program_Release_Date>2026-12-23</Program_Release_Date>
     <Program_Release_Status>New Release</Program_Release_Status>
     <Program_Type>Freeware</Program_Type>
     <Program_Cost_Dollars>0</Program_Cost_Dollars>
@@ -25,8 +25,8 @@
     <Program_Requirements>Windows 10 or Windows 11, 64-bit x64. Administrator rights are required because 9NS manages local DNS and network adapter settings. Linux: 64-bit x86_64 on a systemd-based distribution, installed from the DEB or RPM package; root rights are required to manage DNS on port 53.</Program_Requirements>
     <Program_Site_URL>https://github.com/9NS-org/9ns</Program_Site_URL>
     <Program_Support_URL>https://github.com/9NS-org/9ns/issues</Program_Support_URL>
-    <Program_Change_Info>https://github.com/9NS-org/9ns/releases/tag/v1.5.4</Program_Change_Info>
-    <Program_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9NS-Setup-1.5.4.exe</Program_Download_URL>
+    <Program_Change_Info>https://github.com/9NS-org/9ns/releases/tag/v1.5.5</Program_Change_Info>
+    <Program_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.exe</Program_Download_URL>
     <Program_Icon_URL>https://raw.githubusercontent.com/9NS-org/9ns/master/src/resources/app.ico</Program_Icon_URL>
     <Program_Screenshot_URL></Program_Screenshot_URL>
 
@@ -61,58 +61,58 @@ Optional integrations: Windows service, kernel DNS guard driver, Linux systemd r
   </Program_Info>
 
   <!-- Release asset sizes and SHA256 hashes are recorded from the local
-       dist/ build of v1.5.4 (Windows and Linux packages). -->
+       dist/ build of v1.5.5 (Windows and Linux packages). -->
   <File_Info>
-    <Filename>9NS-Setup-1.5.4.exe</Filename>
-    <Filename_Version>1.5.4</Filename_Version>
+    <Filename>9NS-Setup-1.5.5.exe</Filename>
+    <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 setup installer</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9NS-Setup-1.5.4.exe</Filename_Download_URL>
-    <Filename_Size_Bytes>38444544</Filename_Size_Bytes>
-    <Filename_SHA256>a1a599368244a049aa47f15f48bee71081b385e1afea88da2b042de844377bee</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.exe</Filename_Download_URL>
+    <Filename_Size_Bytes>40235520</Filename_Size_Bytes>
+    <Filename_SHA256>2403bd1ddaf2b1518b9237a26ec260aa0500ff0a7bba7a8c184086a6d629b08f</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9NS-Setup-1.5.4.msi</Filename>
-    <Filename_Version>1.5.4</Filename_Version>
+    <Filename>9NS-Setup-1.5.5.msi</Filename>
+    <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 MSI installer</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9NS-Setup-1.5.4.msi</Filename_Download_URL>
-    <Filename_Size_Bytes>40894464</Filename_Size_Bytes>
-    <Filename_SHA256>585546b1fe0b0a0f546791c60983649b7720138516e22ce1b1bfd3ffa2ea426d</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9NS-Setup-1.5.5.msi</Filename_Download_URL>
+    <Filename_Size_Bytes>41558016</Filename_Size_Bytes>
+    <Filename_SHA256>f481c2b237d8d85d6f70133eee179d2e073af20759a4505dd1866853ac219382</Filename_SHA256>
   </File_Info>
 
   <File_Info>
     <Filename>9ns-windows-x64.zip</Filename>
-    <Filename_Version>1.5.4</Filename_Version>
+    <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Windows x64 portable archive</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-windows-x64.zip</Filename_Download_URL>
-    <Filename_Size_Bytes>36986122</Filename_Size_Bytes>
-    <Filename_SHA256>a2e948f52eeec268f94437daca04c946f857b9a0408f56f2f982f2e6eb61420b</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9ns-windows-x64.zip</Filename_Download_URL>
+    <Filename_Size_Bytes>38607669</Filename_Size_Bytes>
+    <Filename_SHA256>15bf0342a05f02b3a7418ac8882442346080c58093d5e6ae690e1450b38ac0fb</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9ns_1.5.4_amd64.deb</Filename>
-    <Filename_Version>1.5.4</Filename_Version>
+    <Filename>9ns_1.5.5_amd64.deb</Filename>
+    <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Linux x86_64 Debian/Ubuntu package</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns_1.5.4_amd64.deb</Filename_Download_URL>
-    <Filename_Size_Bytes>1732334</Filename_Size_Bytes>
-    <Filename_SHA256>63947436a11dea70d68fec9ed526d149382dc878064bbd011c74eb870c963d24</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9ns_1.5.5_amd64.deb</Filename_Download_URL>
+    <Filename_Size_Bytes>1813314</Filename_Size_Bytes>
+    <Filename_SHA256>b62d6c637c9d401b1932b1cd65a2c6dbb481531c189ecce31a82b7dcd1ec0049</Filename_SHA256>
   </File_Info>
 
   <File_Info>
-    <Filename>9ns-1.5.4.x86_64.rpm</Filename>
-    <Filename_Version>1.5.4</Filename_Version>
+    <Filename>9ns-1.5.5.x86_64.rpm</Filename>
+    <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Linux x86_64 Fedora/RHEL package</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-1.5.4.x86_64.rpm</Filename_Download_URL>
-    <Filename_Size_Bytes>1158909</Filename_Size_Bytes>
-    <Filename_SHA256>90e9bb3a62b7f210d228f6816a0fd71039a0234a08c535fd43e862c694dc31c8</Filename_SHA256>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9ns-1.5.5.x86_64.rpm</Filename_Download_URL>
+    <Filename_Size_Bytes>1794913</Filename_Size_Bytes>
+    <Filename_SHA256>a1e0f6ef9a2b2a5cd3088c2325d80dcc0b8e6862a2514b32813c54cb750740f1</Filename_SHA256>
   </File_Info>
 
   <!-- Also published: AppImage for distributions without a matching DEB/RPM. -->
   <File_Info>
-    <Filename>9ns-1.5.4-x86_64.AppImage</Filename>
-    <Filename_Version>1.5.4</Filename_Version>
+    <Filename>9ns-1.5.5-x86_64.AppImage</Filename>
+    <Filename_Version>1.5.5</Filename_Version>
     <Filename_Description>Linux x86_64 AppImage</Filename_Description>
-    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.4/9ns-1.5.4-x86_64.AppImage</Filename_Download_URL>
+    <Filename_Download_URL>https://github.com/9NS-org/9ns/releases/download/v1.5.5/9ns-1.5.5-x86_64.AppImage</Filename_Download_URL>
   </File_Info>
 
 </PAD>

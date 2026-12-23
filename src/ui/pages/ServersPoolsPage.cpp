@@ -190,23 +190,17 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
                                     Theme::spacingNormal(), Theme::spacingNormal());
     poolsLayout->setSpacing(Theme::spacingNormal());
 
-    auto* poolIntroRow = new QHBoxLayout();
-    poolIntroRow->addWidget(helpButton(
-        tr("Pools group DNS servers and pick one per query using a balancing strategy. "
-           "Use a pool as the default target or from a rule."), poolsPage,
-        QStringLiteral("poolsHelp")));
-    poolIntroRow->addStretch(1);
-    poolsLayout->addLayout(poolIntroRow);
-
     auto* poolBox = new QGroupBox(tr("Pools"), poolsPage);
     poolBox->setObjectName(QStringLiteral("poolsGroup"));
     auto* poolLayout = new QVBoxLayout(poolBox);
     poolLayout->setSpacing(Theme::spacingNormal());
 
     auto* poolHeader = new QHBoxLayout();
-    poolHeader->addWidget(helpButton(
-        tr("Balancing groups of DNS servers"), poolBox, QStringLiteral("poolListHelp")));
     poolHeader->addStretch(1);
+    poolHeader->addWidget(helpButton(
+        tr("Pools group DNS servers and pick one per query using a balancing strategy. "
+           "Use a pool as the default target or from a rule."), poolBox,
+        QStringLiteral("poolsHelp")));
     poolLayout->addLayout(poolHeader);
 
     poolTable_ = new SelectableTable(QStringLiteral("serversPools/pool"), tr("Server pools"), poolBox);
@@ -270,32 +264,43 @@ RulesPage* ServersPoolsPage::rulesPage() const {
 }
 
 void ServersPoolsPage::setUpstreams(const std::vector<UpstreamConfig>& upstreams) {
+    failedUpstreams_.clear();
     std::vector<SelectableRow> rows;
     rows.reserve(upstreams.size());
     for (const UpstreamConfig& up : upstreams) {
-        rows.push_back({QString::fromStdString(up.name),
-                        {QString::fromStdString(up.name), QString::fromStdString(up.type),
+        const QString id = QString::fromStdString(up.name);
+        rows.push_back({id,
+                        {id, QString::fromStdString(up.type),
                          QString::fromStdString(up.address),
                          up.port != 0 ? QString::number(up.port) : tr("Default"),
                          ednsSummary(up.edns),
                          QCoreApplication::translate("OverviewPage", "Not tested")},
                         {QVariant(), QVariant(), QVariant(),
-                         QVariant(static_cast<double>(up.port)), QVariant(), QVariant()}});
+                         QVariant(static_cast<double>(up.port)), QVariant(), QVariant()},
+                        failedUpstreams_.contains(id) ? RowStatus::Unresponsive : RowStatus::Normal});
     }
     upstreamTable_->setRows(rows);
+    applyPoolStatuses();
     updateActionState();
 }
 
 void ServersPoolsPage::setPools(const std::vector<PoolConfig>& pools) {
+    pools_ = pools;
     std::vector<SelectableRow> rows;
     rows.reserve(pools.size());
     for (const PoolConfig& pool : pools) {
         QStringList members;
-        for (const auto& server : pool.servers) members << QString::fromStdString(server);
+        bool unresponsive = false;
+        for (const auto& server : pool.servers) {
+            const QString member = QString::fromStdString(server);
+            members << member;
+            if (failedUpstreams_.contains(member)) unresponsive = true;
+        }
         rows.push_back({QString::fromStdString(pool.name),
                         {QString::fromStdString(pool.name), strategyLabel(pool),
                          members.join(QStringLiteral(", "))},
-                        {QVariant(), QVariant(), QVariant()}});
+                        {QVariant(), QVariant(), QVariant()},
+                        unresponsive ? RowStatus::Unresponsive : RowStatus::Normal});
     }
     poolTable_->setRows(rows);
     updateActionState();
@@ -338,7 +343,26 @@ void ServersPoolsPage::clearPoolSelection() {
 }
 
 void ServersPoolsPage::setUpstreamStatus(const QString& id, const QString& text, bool isFailure) {
+    if (isFailure) failedUpstreams_.insert(id);
+    else failedUpstreams_.remove(id);
+    upstreamTable_->setRowStatus(id, isFailure ? RowStatus::Unresponsive : RowStatus::Normal);
     upstreamTable_->setCellText(id, 5, text, isFailure ? Theme::danger() : Theme::success());
+    applyPoolStatuses();
+}
+
+void ServersPoolsPage::applyPoolStatuses() {
+    if (!poolTable_) return;
+    for (const PoolConfig& pool : pools_) {
+        bool unresponsive = false;
+        for (const auto& server : pool.servers) {
+            if (failedUpstreams_.contains(QString::fromStdString(server))) {
+                unresponsive = true;
+                break;
+            }
+        }
+        poolTable_->setRowStatus(QString::fromStdString(pool.name),
+                                  unresponsive ? RowStatus::Unresponsive : RowStatus::Normal);
+    }
 }
 
 void ServersPoolsPage::updateActionState() {

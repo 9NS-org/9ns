@@ -7,7 +7,6 @@
 
 class QCheckBox;
 class QComboBox;
-class HelpButton;
 class QLabel;
 class QLineEdit;
 class QPushButton;
@@ -54,7 +53,6 @@ private:
     void buildServiceTab(QVBoxLayout* service);
 
     QComboBox* languageCombo_ = nullptr;
-    HelpButton* languageInfo_ = nullptr;
     QCheckBox* forwardProxyCheck_ = nullptr;
     QSpinBox* forwardProxyPort_ = nullptr;
     QLineEdit* forwardProxyUsername_ = nullptr;
@@ -62,14 +60,12 @@ private:
     QSpinBox* forwardProxyMaxClients_ = nullptr;
     QSpinBox* forwardProxyIdleTimeout_ = nullptr;
     QCheckBox* forwardProxyAllowPlainHttp_ = nullptr;
-    HelpButton* forwardProxyInfo_ = nullptr;
     QCheckBox* upstreamProxyCheck_ = nullptr;
     QComboBox* upstreamProxyType_ = nullptr;
     QLineEdit* upstreamProxyAddress_ = nullptr;
     QSpinBox* upstreamProxyPort_ = nullptr;
     QLineEdit* upstreamProxyUsername_ = nullptr;
     QLineEdit* upstreamProxyPassword_ = nullptr;
-    HelpButton* upstreamProxyInfo_ = nullptr;
     int upstreamProxySuggestedPort_ = 1080;
     QSpinBox* portSpin_ = nullptr;
     QSpinBox* cacheSpin_ = nullptr;

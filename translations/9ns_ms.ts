@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="ms">
 <context>
@@ -32,7 +32,7 @@
 <context>
     <name>CheckBoxHeader</name>
     <message>
-        <location filename="../src/ui/widgets/SelectableTable.cpp" line="+22"/>
+        <location filename="../src/ui/widgets/SelectableTable.cpp" line="+23"/>
         <source>Select all rows</source>
         <translation>Select all rows</translation>
     </message>
@@ -46,8 +46,8 @@
     </message>
     <message>
         <location line="+22"/>
-        <source>Cannot inspect configuration '%1': %2</source>
-        <translation>Tidak dapat memeriksa konfigurasi '%1': %2</translation>
+        <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
+        <translation>Tidak dapat memeriksa konfigurasi &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -56,8 +56,8 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>Cannot inspect existing configuration '%1' (%2); the import was aborted.</source>
-        <translation>Tidak dapat memeriksa konfigurasi sedia ada '%1' (%2); import dibatalkan.</translation>
+        <source>Cannot inspect existing configuration &apos;%1&apos; (%2); the import was aborted.</source>
+        <translation>Tidak dapat memeriksa konfigurasi sedia ada &apos;%1&apos; (%2); import dibatalkan.</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -86,13 +86,13 @@
 <context>
     <name>HelpButton</name>
     <message>
-        <location filename="../src/ui/widgets/HelpButton.cpp" line="+13"/>
+        <location filename="../src/ui/widgets/HelpButton.cpp" line="+16"/>
         <location line="+1"/>
         <source>Show help</source>
         <translation>Tampilkan bantuan</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Help</source>
         <translation>Bantuan</translation>
     </message>
@@ -173,12 +173,17 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+108"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+82"/>
+        <source> (Engine inapp unavailable)</source>
+        <translation> (Enjin dalam apl tidak tersedia)</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Click Start Engine to record new DNS queries.</source>
         <translation>Klik Mulakan Enjin untuk merekod pertanyaan DNS baharu.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Listening on port %1. Windows system DNS requires port 53.</source>
         <translation>Mendengar pada port %1. DNS sistem Windows memerlukan port 53.</translation>
     </message>
@@ -193,7 +198,7 @@
         <translation>Untuk menerima pertanyaan Windows, aktifkan DNS sistem dalam Tetapan → DNS dan mulakan semula enjin.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+142"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
         <source>Cannot open log file: %1</source>
         <translation>Tidak dapat membuka fail log: %1</translation>
     </message>
@@ -214,28 +219,28 @@
         <translation>Keluar daripada 9NS akan membuang perubahan anda yang belum disimpan.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+148"/>
         <source>Configuration blocked</source>
         <translation>Konfigurasi disekat</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Unsaved changes — takes effect on next start</source>
         <translation>Perubahan belum disimpan — berkuat kuasa pada permulaan seterusnya</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+235"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>Disimpan</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+95"/>
         <source>Selected rule: %1</source>
         <translation>Peraturan dipilih: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+40"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-108"/>
         <source>&amp;File</source>
         <translation>&amp;Fail</translation>
     </message>
@@ -320,7 +325,7 @@
         <translation>Lihat &amp;log sistem</translation>
     </message>
     <message>
-        <location line="+145"/>
+        <location line="+112"/>
         <source>Logs</source>
         <translation>Log</translation>
     </message>
@@ -330,7 +335,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+37"/>
         <source>Expand sidebar labels</source>
         <translation>Kembangkan label bar sisi</translation>
     </message>
@@ -350,7 +355,7 @@
         <translation>Runtuhkan bar sisi</translation>
     </message>
     <message>
-        <location line="-169"/>
+        <location line="-149"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;Kosongkan Log Pertanyaan Langsung</translation>
     </message>
@@ -385,33 +390,33 @@
         <translation>&amp;Minimumkan ke Dulang Sistem</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+14"/>
         <source>Encrypted DNS Client &amp; System Protection</source>
         <translation>Klien DNS Terenkripsi &amp; Perlindungan Sistem</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+28"/>
         <source>Save Changes</source>
         <translation>Simpan Perubahan</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Save the configuration to disk (Ctrl+S)</source>
         <translation>Simpan konfigurasi ke cakera (Ctrl+S)</translation>
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+9"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
         <source>Flush Cache</source>
         <translation>Kosongkan Cache</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+0"/>
         <source>Flush DNS Reply Cache</source>
         <translation>Kosongkan Cache Balasan DNS</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-4"/>
         <source>Public Resolvers</source>
         <translation>Penyelesai Awam</translation>
     </message>
@@ -421,7 +426,7 @@
         <translation>Semak Imbas &amp; Tanda Aras Penyelesai DNS Awam (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+88"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - Klien DNS Sistem Lanjutan</translation>
     </message>
@@ -446,7 +451,7 @@
         <translation>Log sistem</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+27"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
         <source>Primary navigation</source>
         <translation>Navigasi utama</translation>
     </message>
@@ -456,13 +461,13 @@
         <translation>Log Pertanyaan</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+84"/>
         <source>Rules</source>
         <translation>Peraturan</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+39"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+13"/>
         <source>Settings</source>
         <translation>Tetapan</translation>
     </message>
@@ -577,15 +582,15 @@ Gantikan konfigurasi semasa?</translation>
         <location line="-164"/>
         <location line="+43"/>
         <location line="+126"/>
-        <source>An upstream named '%1' already exists.</source>
-        <translation>Pelayan hulu bernama '%1' sudah wujud.</translation>
+        <source>An upstream named &apos;%1&apos; already exists.</source>
+        <translation>Pelayan hulu bernama &apos;%1&apos; sudah wujud.</translation>
     </message>
     <message>
         <location line="-163"/>
         <location line="+31"/>
         <location line="+139"/>
-        <source>A pool named '%1' already exists.</source>
-        <translation>Kumpulan bernama '%1' sudah wujud.</translation>
+        <source>A pool named &apos;%1&apos; already exists.</source>
+        <translation>Kumpulan bernama &apos;%1&apos; sudah wujud.</translation>
     </message>
     <message>
         <location line="-157"/>
@@ -609,11 +614,11 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+21"/>
-        <source>Added '%1' to rule '%2'.</source>
-        <translation>'%1' telah ditambahkan ke peraturan '%2'.</translation>
+        <source>Added &apos;%1&apos; to rule &apos;%2&apos;.</source>
+        <translation>&apos;%1&apos; telah ditambahkan ke peraturan &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+108"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;Konfigurasi tidak dapat dimuatkan:&lt;/b&gt; %1&lt;br&gt;Perubahan, penyimpanan dan bestari persediaan dinyahdayakan sehingga masalah ini diselesaikan.</translation>
     </message>
@@ -672,8 +677,15 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tidak dapat memuat semula konfigurasi: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+53"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-75"/>
+        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
+        <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
+        <translation>Hentikan perkhidmatan latar belakang sebelum memulakan enjin DNS desktop. Kedua-duanya tidak boleh berjalan serentak kerana menggunakan port pendengar DNS yang sama.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>Cache balasan telah dikosongkan.</translation>
     </message>
@@ -686,39 +698,33 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tidak dapat memulakan enjin: %1</translation>
     </message>
     <message>
-        <location line="-20"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-21"/>
-        <source>Stop the background service before starting the desktop DNS engine; both use the same DNS listener.</source>
-        <translation>Hentikan perkhidmatan latar belakang sebelum memulakan enjin DNS desktop; kedua-duanya menggunakan pendengar DNS yang sama.</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+14"/>
+        <location line="-7"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>Tidak dapat memulakan enjin: konfigurasi tidak disimpan (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+7"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+23"/>
         <source>Stop Engine</source>
         <translation>Hentikan Enjin</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+11"/>
         <source>● Active — Port %1 | System DNS</source>
         <translation>● Aktif — Port %1 | DNS Sistem</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>● Active — Port %1 | Manual DNS</source>
         <translation>● Aktif — Port %1 | DNS Manual</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>● Active — Port %1</source>
         <translation>● Aktif — Port %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+382"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
@@ -764,22 +770,20 @@ Gantikan konfigurasi semasa?</translation>
     <message>
         <location line="-4"/>
         <source>The 9NS system service is installed with the package. Use Start Service to run it.</source>
-        <translation>Perkhidmatan sistem 9NS dipasang bersama pakej. Gunakan "Mula Perkhidmatan" untuk menjalankannya.</translation>
+        <translation>Perkhidmatan sistem 9NS dipasang bersama pakej. Gunakan &quot;Mula Perkhidmatan&quot; untuk menjalankannya.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>The 9NS system service is removed with the package. Use Stop Service to disable it first.</source>
-        <translation>Perkhidmatan sistem 9NS dibuang bersama pakej. Gunakan "Hentikan Perkhidmatan" dahulu untuk menyahaktifkannya.</translation>
+        <translation>Perkhidmatan sistem 9NS dibuang bersama pakej. Gunakan &quot;Hentikan Perkhidmatan&quot; dahulu untuk menyahaktifkannya.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+9"/>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="-2"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>Proksi hadapan: port loopback %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Forward proxy: failed (see Log)</source>
         <translation>Proksi hadapan: gagal (lihat Log)</translation>
     </message>
@@ -790,12 +794,12 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location filename="../src/ui/shell/MainWindowActions.cpp" line="+65"/>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+6"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-16"/>
         <source>Start Engine</source>
         <translation>Mulakan Enjin</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+18"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="+7"/>
         <source>○ Protection Stopped</source>
         <translation>○ Perlindungan Dihentikan</translation>
     </message>
@@ -812,14 +816,14 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="-33"/>
-        <source>pool '%1'</source>
-        <translation>kumpulan '%1'</translation>
+        <source>pool &apos;%1&apos;</source>
+        <translation>kumpulan &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+8"/>
         <location line="+29"/>
-        <source>rule '%1'</source>
-        <translation>peraturan '%1'</translation>
+        <source>rule &apos;%1&apos;</source>
+        <translation>peraturan &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-15"/>
@@ -839,7 +843,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Wizard persediaan akan menggantikan konfigurasi semasa anda.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-151"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
         <source>DNS Servers</source>
         <translation>Pelayar DNS</translation>
     </message>
@@ -889,12 +893,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Gagal menyahpasang perkhidmatan: </translation>
     </message>
     <message>
-        <location line="+25"/>
-        <source>Stop the desktop DNS engine before starting the background service; both use the same DNS listener.</source>
-        <translation>Hentikan enjin DNS desktop sebelum memulakan perkhidmatan latar belakang; kedua-duanya menggunakan pendengar DNS yang sama.</translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location line="+30"/>
         <location line="+106"/>
         <source>Could not start the 9NS service: </source>
         <translation>Tidak dapat memulakan perkhidmatan 9NS: </translation>
@@ -924,12 +923,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tidak dapat mengaktifkan permulaan automatik: </translation>
     </message>
     <message>
-        <location line="-102"/>
-        <source>9NS service will start automatically with Windows.</source>
-        <translation>Perkhidmatan 9NS akan bermula secara automatik bersama Windows.</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="-95"/>
         <location line="+103"/>
         <source>Could not disable automatic startup: </source>
         <translation>Tidak dapat menyahaktifkan permulaan automatik: </translation>
@@ -976,7 +970,18 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Perkhidmatan: %1 — %2</translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+68"/>
+        <location line="+106"/>
+        <source>Stop the desktop DNS engine before starting the background service. Both cannot run simultaneously as they use the same DNS listener port.</source>
+        <translation>Hentikan enjin DNS desktop sebelum memulakan perkhidmatan latar belakang. Kedua-duanya tidak boleh berjalan serentak kerana menggunakan port pendengar DNS yang sama.</translation>
+    </message>
+    <message>
+        <location line="-81"/>
+        <source>Windows service will start automatically. Note: The desktop engine cannot run when the service is active.</source>
+        <translation>Perkhidmatan Windows akan bermula secara automatik. Nota: Enjin desktop tidak boleh dijalankan apabila perkhidmatan aktif.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <location line="+105"/>
         <source>Not installed</source>
         <translation>Tidak dipasang</translation>
@@ -1011,7 +1016,12 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Dijeda</translation>
     </message>
     <message>
-        <location line="-155"/>
+        <location line="+57"/>
+        <source>9NS service will start automatically at boot. Note: The desktop engine cannot run when the service is active.</source>
+        <translation>Perkhidmatan 9NS akan bermula secara automatik semasa but. Nota: Enjin desktop tidak boleh dijalankan apabila perkhidmatan aktif.</translation>
+    </message>
+    <message>
+        <location line="-212"/>
         <location line="+159"/>
         <location line="+101"/>
         <source>Unknown state</source>
@@ -1058,22 +1068,12 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Permulaan sistem (didayakan)</translation>
     </message>
     <message>
-        <location line="+12"/>
-        <source>Stop the desktop DNS engine before starting the system service; both use the same DNS listener.</source>
-        <translation>Hentikan enjin DNS desktop sebelum memulakan perkhidmatan sistem; kedua-duanya menggunakan pendengar DNS yang sama.</translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>9NS service will start automatically at boot.</source>
-        <translation>Perkhidmatan 9NS akan bermula secara automatik semasa but.</translation>
-    </message>
-    <message>
-        <location line="-198"/>
+        <location line="-164"/>
         <source>9ns.service: %1 — %2</source>
         <translation>9ns.service: %1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-122"/>
+        <location filename="../src/ui/shell/StatusPresenter.cpp" line="-81"/>
         <source>Error</source>
         <translation>Ralat</translation>
     </message>
@@ -1085,13 +1085,13 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="-12"/>
-        <source>Rule created to block '%1' (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>Peraturan dibuat untuk menyekat '%1' (mod: NXDOMAIN). Peraturan ini ialah sebahagian daripada perubahan yang belum disimpan; gunakan Simpan untuk menyimpannya.</translation>
+        <source>Rule created to block &apos;%1&apos; (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
+        <translation>Peraturan dibuat untuk menyekat &apos;%1&apos; (mod: NXDOMAIN). Peraturan ini ialah sebahagian daripada perubahan yang belum disimpan; gunakan Simpan untuk menyimpannya.</translation>
     </message>
     <message>
         <location line="+13"/>
-        <source>Rule created to bypass '%1' through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>Peraturan dibuat untuk memintas '%1' melalui penyesuai lalai sistem. Peraturan ini ialah sebahagian daripada perubahan yang belum disimpan; gunakan Simpan untuk menyimpannya.</translation>
+        <source>Rule created to bypass &apos;%1&apos; through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
+        <translation>Peraturan dibuat untuk memintas &apos;%1&apos; melalui penyesuai lalai sistem. Peraturan ini ialah sebahagian daripada perubahan yang belum disimpan; gunakan Simpan untuk menyimpannya.</translation>
     </message>
     <message>
         <location line="-205"/>
@@ -1154,8 +1154,8 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href="bitcoin:%2"&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Klien &amp; Proksi DNS Sistem Terenkripsi Moden.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokol:&lt;/b&gt; DNS biasa, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Relay Tanpa Nama.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Penghalaan:&lt;/b&gt; Peraturan kad bebas yang fleksibel, fail hosts, tindakan tersuai (Proses, Sekat, Pintas, IP Setempat).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pool:&lt;/b&gt; Strategi Failover, Round Robin, Terpantas (Kependaman Terendah), Rawak.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Keselamatan:&lt;/b&gt; Pengesahan DNSSEC AD penuh &amp; semakan tandatangan, Perlindungan Kebocoran DNS (penyekatan resolusi berbilang rangkaian), penghalaan semula DNS Sistem dwi-tindanan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resolver Awam:&lt;/b&gt; Pelayar repositori langsung yang menyokong lebih 1,000 resolver dan relay awam.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Perkhidmatan:&lt;/b&gt; Sokongan perkhidmatan latar belakang Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Derma (BTC):&lt;/b&gt; &lt;a href="bitcoin:%2"&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Klien &amp; Proksi DNS Sistem Terenkripsi Moden.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokol:&lt;/b&gt; DNS biasa, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Relay Tanpa Nama.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Penghalaan:&lt;/b&gt; Peraturan kad bebas yang fleksibel, fail hosts, tindakan tersuai (Proses, Sekat, Pintas, IP Setempat).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pool:&lt;/b&gt; Strategi Failover, Round Robin, Terpantas (Kependaman Terendah), Rawak.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Keselamatan:&lt;/b&gt; Pengesahan DNSSEC AD penuh &amp; semakan tandatangan, Perlindungan Kebocoran DNS (penyekatan resolusi berbilang rangkaian), penghalaan semula DNS Sistem dwi-tindanan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resolver Awam:&lt;/b&gt; Pelayar repositori langsung yang menyokong lebih 1,000 resolver dan relay awam.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Perkhidmatan:&lt;/b&gt; Sokongan perkhidmatan latar belakang Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Derma (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/models/ServerTestSummary.h" line="+15"/>
@@ -1181,12 +1181,12 @@ Gantikan konfigurasi semasa?</translation>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
+        <location filename="../src/ui/widgets/QueryMetricsStrip.cpp" line="+11"/>
         <source>Current Metrics</source>
         <translation>Metrik Semasa</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+29"/>
         <source>Total Queries</source>
         <translation>Jumlah Pertanyaan</translation>
     </message>
@@ -1206,9 +1206,19 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Kadar Cache Hit</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+1"/>
+        <source>The cache hit rate shows how often a cache lookup finds an answer.</source>
+        <translation>Kadar hit cache menunjukkan kekerapan carian dalam cache menemui jawapan.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+20"/>
         <source>Upstream Latency (last tested)</source>
         <translation>Kependaman Huluan (ujian terakhir)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Double-click a server to measure its response time.</source>
+        <translation>Klik dua kali pada pelayan untuk mengukur masa responsnya.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1236,9 +1246,9 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Jadual latensi pelayan huluan</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-101"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
         <source>Not tested</source>
         <translation>Belum diuji</translation>
     </message>
@@ -1271,7 +1281,7 @@ Gantikan konfigurasi semasa?</translation>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="+27"/>
+        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="+28"/>
         <source>Add DNS Server Pool</source>
         <translation>Tambah Pool Pelayan DNS</translation>
     </message>
@@ -1282,7 +1292,7 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-243"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
         <source>Failover (Priority order)</source>
         <translation>Failover (Turutan keutamaan)</translation>
     </message>
@@ -1315,7 +1325,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Strategi:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+7"/>
         <location line="+45"/>
         <source>Pool member servers</source>
         <translation>Pelayan dalam pool</translation>
@@ -1388,7 +1398,7 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Raise the selected member's priority</source>
+        <source>Raise the selected member&apos;s priority</source>
         <translation>Tingkatkan keutamaan ahli yang dipilih</translation>
     </message>
     <message>
@@ -1403,7 +1413,7 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Lower the selected member's priority</source>
+        <source>Lower the selected member&apos;s priority</source>
         <translation>Rendahkan keutamaan ahli yang dipilih</translation>
     </message>
     <message>
@@ -1450,16 +1460,16 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Masukkan nama untuk kumpulan baharu:</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+65"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+55"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>Pelayar Resolver &amp; Geganti Awam</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+24"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+27"/>
         <source>Search:</source>
         <translation>Cari:</translation>
     </message>
@@ -1522,7 +1532,8 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Perihalan</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-58"/>
+        <location line="+76"/>
         <source>Public resolvers and relays</source>
         <translation>Resolver awam dan relay</translation>
     </message>
@@ -1567,12 +1578,12 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-85"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-92"/>
         <source>Downloading &amp; parsing resolvers from GitHub...</source>
         <translation>Memuat turun &amp; menghuraikan resolver daripada GitHub...</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+18"/>
         <source>Download Error</source>
         <translation>Ralat Muat Turun</translation>
     </message>
@@ -1601,7 +1612,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Memaparkan %1 daripada %2 item (Jumlah: %3 resolver awam, %4 geganti)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+145"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+146"/>
         <source>Not a resolver</source>
         <translation>Bukan resolver</translation>
     </message>
@@ -1648,8 +1659,8 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Pool '%1' created with %2 servers and 'fastest' strategy.</source>
-        <translation>Pool '%1' dicipta dengan %2 pelayan dan strategi 'terpantas'.</translation>
+        <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
+        <translation>Pool &apos;%1&apos; dicipta dengan %2 pelayan dan strategi &apos;terpantas&apos;.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
@@ -1657,12 +1668,12 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Import dari Fail…</translation>
     </message>
     <message>
-        <location line="-46"/>
-        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;Resolver DNS Awam &amp; Geganti Tanpa Nama&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;Dimuatkan terus daripada repositori rasmi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Klik di mana-mana dalam baris atau pada kotak semaknya untuk memilihnya. Tekan Ctrl atau Shift sambil mengklik untuk memilih beberapa baris, kemudian ukur kependaman, import pelayan atau cipta pool.&lt;/span&gt;</translation>
+        <location line="-43"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;Resolver DNS Awam &amp; Geganti Tanpa Nama&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Dimuatkan terus daripada repositori rasmi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Klik di mana-mana dalam baris atau pada kotak semaknya untuk memilihnya. Tekan Ctrl atau Shift sambil mengklik untuk memilih beberapa baris, kemudian ukur kependaman, import pelayan atau cipta pool.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-208"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-210"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Senarai resolver (*.md *.markdown *.csv *.txt);;Semua fail (*)</translation>
     </message>
@@ -1743,8 +1754,8 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+80"/>
-        <source>No hex dump lines match '%1'.</source>
-        <translation>Tiada baris longgokan heks yang sepadan dengan '%1'.</translation>
+        <source>No hex dump lines match &apos;%1&apos;.</source>
+        <translation>Tiada baris longgokan heks yang sepadan dengan &apos;%1&apos;.</translation>
     </message>
     <message>
         <location line="+83"/>
@@ -1928,7 +1939,7 @@ Gantikan konfigurasi semasa?</translation>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/QueryDetailsDialog.cpp" line="+38"/>
+        <location filename="../src/ui/dialogs/QueryDetailsDialog.cpp" line="+39"/>
         <source>DNS Query Inspector - </source>
         <translation>Pemeriksa Pertanyaan DNS - </translation>
     </message>
@@ -1939,11 +1950,21 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Save this query's summary and packets as a text file</source>
+        <source>Save this query&apos;s summary and packets as a text file</source>
         <translation>Simpan ringkasan dan paket pertanyaan ini sebagai fail teks</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+15"/>
+        <source>Check how the query was handled, which server answered and how long it took.</source>
+        <translation>Semak cara pertanyaan dikendalikan, pelayan yang menjawab dan masa yang diambil.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use the two search boxes to filter decoded fields and raw packet data separately.</source>
+        <translation>Gunakan dua kotak carian untuk menapis medan yang dinyahkod dan data paket mentah secara berasingan.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Export Query Details</source>
         <translation>Eksport Butiran Pertanyaan</translation>
     </message>
@@ -2190,7 +2211,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Ralat</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+91"/>
         <source>Time</source>
         <translation>Masa</translation>
     </message>
@@ -2238,7 +2259,12 @@ Gantikan konfigurasi semasa?</translation>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+32"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <source>Reset filters</source>
+        <translation>Tetapkan semula penapis</translation>
+    </message>
+    <message>
+        <location line="-125"/>
         <source>&amp;Domain:</source>
         <translation>&amp;Domain:</translation>
     </message>
@@ -2248,7 +2274,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tapis mengikut sebahagian nama domain</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Domain search</source>
         <translation>Carian domain</translation>
     </message>
@@ -2303,12 +2329,17 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Kosongkan Log</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+10"/>
+        <source>Filter by domain or status. Double-click a query to inspect it.</source>
+        <translation>Tapis mengikut domain atau status. Klik dua kali pada pertanyaan untuk memeriksanya.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Query log</source>
         <translation>Log pertanyaan</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+23"/>
         <source>Inspect Query Details…</source>
         <translation>Periksa Butiran Pertanyaan…</translation>
     </message>
@@ -2318,7 +2349,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tambah ke peraturan tersimpan semasa</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Block Domain (*.%1)</source>
         <translation>Sekat Domain (*.%1)</translation>
     </message>
@@ -2333,18 +2364,17 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Salin Nama Domain</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+107"/>
+        <location line="+110"/>
         <source>No queries recorded yet.</source>
         <translation>Belum ada pertanyaan direkodkan.</translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="-4"/>
         <source>Query log display is disabled in Settings.</source>
         <translation>Query log display is disabled in Settings.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+2"/>
         <source>No queries match the current filters.</source>
         <translation>Tiada pertanyaan sepadan dengan penapis semasa.</translation>
     </message>
@@ -2543,17 +2573,17 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Topeng Nama Hos:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Hosts / Blocklist File:</source>
         <translation>Fail Hosts / Senarai Sekat:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Action:</source>
         <translation>Tindakan:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Target (Server/Pool):</source>
         <translation>Sasaran (Pelayan/Kumpulan):</translation>
     </message>
@@ -2684,7 +2714,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>sorted descending</translation>
     </message>
     <message>
-        <location line="+166"/>
+        <location line="+181"/>
         <source>All rows selected</source>
         <translation>All rows selected</translation>
     </message>
@@ -2704,7 +2734,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+52"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
         <source>Add DNS Server</source>
         <translation>Tambah Pelayan DNS</translation>
     </message>
@@ -2749,7 +2779,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Protokol:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Address / URL:</source>
         <translation>Alamat / URL:</translation>
     </message>
@@ -2787,6 +2817,11 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <location line="+7"/>
         <source>UDP payload size:</source>
         <translation>UDP payload size:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>EDNS adds options to DNS queries. Client subnet (ECS) shares part of your IP address with the resolver.</source>
+        <translation>EDNS menambah pilihan pada pertanyaan DNS. Subnet klien (ECS) berkongsi sebahagian daripada alamat IP anda dengan pelayan penyelesai DNS.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2834,12 +2869,12 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Uji Pelayan</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Click 'Test Server' to check response time.</source>
-        <translation>Klik 'Uji Pelayan' untuk menyemak masa respons.</translation>
+        <location line="+4"/>
+        <source>Click &apos;Test Server&apos; to check response time.</source>
+        <translation>Klik &apos;Uji Pelayan&apos; untuk menyemak masa respons.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>https://host/{dns}</source>
         <translation>https://host/{dns}</translation>
     </message>
@@ -2893,12 +2928,12 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+62"/>
+        <location line="+56"/>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
     <message>
-        <location line="-62"/>
+        <location line="-56"/>
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>
@@ -2929,34 +2964,34 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location line="+61"/>
+        <location line="+55"/>
         <source>Edit…</source>
         <translation>Edit…</translation>
     </message>
     <message>
-        <location line="-56"/>
-        <location line="+61"/>
+        <location line="-50"/>
+        <location line="+55"/>
         <source>Delete</source>
         <translation>Padam</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-50"/>
         <source>Test</source>
         <translation>Uji</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+56"/>
+        <location line="+50"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-91"/>
+        <location line="-85"/>
         <source>Public Resolvers…</source>
         <translation>Penyelesai Awam…</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+64"/>
         <source>Strategy</source>
         <translation>Strategi</translation>
     </message>
@@ -2966,7 +3001,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Ahli</translation>
     </message>
     <message numerus="yes">
-        <location line="+137"/>
+        <location line="+167"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -2974,23 +3009,23 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         </translation>
     </message>
     <message>
-        <location line="-144"/>
+        <location line="-174"/>
         <source>Server pools</source>
         <translation>Kumpulan pelayan</translation>
     </message>
     <message>
-        <location line="-102"/>
+        <location line="-96"/>
         <source>Default Target</source>
         <translation>Sasaran lalai</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+110"/>
+        <location line="+104"/>
         <source>DNS Servers</source>
         <translation>Pelayar DNS</translation>
     </message>
     <message>
-        <location line="-103"/>
+        <location line="-97"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>Penyelesai tersulit atau biasa yang menjawab pertanyaan</translation>
     </message>
@@ -3000,23 +3035,23 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Tambah pelayar DNS…</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>Kumpulan menghimpunkan pelayar DNS dan memilih satu setiap pertanyaan menggunakan strategi pengimbangan. Gunakan kumpulan sebagai sasaran lalai atau daripada peraturan.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+43"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
+        <location line="+45"/>
         <source>Pools</source>
         <translation>Kumpulan</translation>
     </message>
     <message>
-        <location line="-36"/>
         <source>Balancing groups of DNS servers</source>
-        <translation>Kumpulan pengimbangan pelayar DNS</translation>
+        <translation type="vanished">Kumpulan pengimbangan pelayar DNS</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-23"/>
         <source>Add Pool…</source>
         <translation>Tambah Kumpulan…</translation>
     </message>
@@ -3026,7 +3061,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Peraturan</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+35"/>
         <source>Default</source>
         <translation>Lalai</translation>
     </message>
@@ -3034,7 +3069,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/ui/pages/SettingsPage.cpp" line="+160"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+126"/>
         <source>General</source>
         <translation>Umum</translation>
     </message>
@@ -3050,12 +3085,12 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+319"/>
+        <location line="+293"/>
         <source>Windows Service</source>
         <translation>Perkhidmatan Windows</translation>
     </message>
     <message>
-        <location line="-271"/>
+        <location line="-243"/>
         <source>Language</source>
         <translation>Bahasa</translation>
     </message>
@@ -3065,12 +3100,12 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>&amp;Bahasa:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-12"/>
         <source>Language changes take effect after restarting 9NS.</source>
         <translation>Perubahan bahasa berkuat kuasa selepas 9NS dimulakan semula.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+17"/>
         <source>Restart 9NS to apply the selected language.</source>
         <translation>Mulakan semula 9NS untuk menggunakan bahasa yang dipilih.</translation>
     </message>
@@ -3080,150 +3115,151 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Keutamaan bahasa tidak dapat disimpan.</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+111"/>
         <source>Intercept DNS packets injected by third-party filters</source>
         <translation>Pintas paket DNS yang disuntik oleh penapis pihak ketiga</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Block plain DNS over TCP from the system resolver</source>
         <translation>Sekat DNS biasa melalui TCP daripada penyelesai sistem</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Detect captive portals and bypass local DNS</source>
         <translation>Kesan portal tawanan dan langkau DNS setempat</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-65"/>
         <source>Listener &amp; Cache</source>
         <translation>Pendengar &amp; Cache</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+8"/>
         <source>Listen &amp;port:</source>
         <translation>&amp;Port pendengar:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>&amp;Cache entries:</source>
         <translation>Entri &amp;cache:</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+71"/>
         <source>Test hostname:</source>
         <translation>Nama hos ujian:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Concurrent server checks:</source>
         <translation>Bilangan pelayan yang diperiksa serentak:</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+16"/>
         <source>Inbound Proxy (local applications → destinations)</source>
         <translation>Proksi Masuk (aplikasi setempat → destinasi)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
         <source>Accepts local application connections on loopback only. Save and restart the engine to apply changes.</source>
         <translation>Menerima sambungan aplikasi setempat pada loopback sahaja. Simpan dan mulakan semula enjin untuk menggunakan perubahan.</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="+15"/>
         <source>Enable local SOCKS / HTTP proxy</source>
         <translation>Dayakan proksi SOCKS / HTTP setempat</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+3"/>
         <source>Proxy port:</source>
         <translation>Port proksi:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Optional authentication: set both username and password. SOCKS4 is unavailable when authentication is enabled.</source>
         <translation>Pengesahan pilihan: tetapkan nama pengguna dan kata laluan. SOCKS4 tidak tersedia apabila pengesahan didayakan.</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Username:</source>
         <translation>Nama pengguna:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-14"/>
         <source>Credentials are stored in the protected configuration file, not encrypted. Authentication is for local applications only.</source>
         <translation>Kelayakan disimpan dalam fail konfigurasi yang dilindungi, bukan disulitkan. Pengesahan hanya untuk aplikasi setempat.</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+16"/>
+        <location line="+55"/>
         <source>Password:</source>
         <translation>Kata laluan:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-53"/>
         <source>Concurrent client connections</source>
         <translation>Sambungan klien serentak</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>Maximum clients:</source>
         <translation>Klien maksimum:</translation>
     </message>
     <message>
-        <location line="-100"/>
-        <location line="+5"/>
-        <location line="+4"/>
-        <location line="+95"/>
+        <location line="-88"/>
+        <location line="+3"/>
+        <location line="+3"/>
+        <location line="+84"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location line="-121"/>
+        <location line="-114"/>
         <source>UDP/TCP port 9NS listens on. Use 53 when 9NS is the system DNS.</source>
         <translation>Port UDP/TCP yang didengar oleh 9NS. Gunakan 53 apabila 9NS ialah DNS sistem.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Maximum cached replies. 0 turns the reply cache off.</source>
         <translation>Bilangan maksimum jawapan dalam cache. 0 mematikan cache jawapan.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Reply TTL</source>
         <translation>TTL jawapan</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+5"/>
         <source>Minimum TTL applied to upstream replies. 0 keeps the upstream TTL.</source>
         <translation>TTL minimum untuk jawapan huluan. 0 mengekalkan TTL huluan.</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+10"/>
         <source>Minimum:</source>
         <translation>Minimum:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-9"/>
         <source>Upper bound for upstream reply TTLs.</source>
         <translation>Had atas TTL jawapan huluan.</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+12"/>
         <source>Maximum:</source>
         <translation>Maksimum:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
         <source>TTL used for negative (NXDOMAIN) replies.</source>
         <translation>TTL untuk jawapan negatif (NXDOMAIN).</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+14"/>
         <source>Negative:</source>
         <translation>Negatif:</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-17"/>
         <source>TTLs apply to replies served from cache and to freshly resolved answers.</source>
         <translation>TTL digunakan untuk jawapan daripada cache dan jawapan yang baharu diselesaikan.</translation>
     </message>
@@ -3233,62 +3269,63 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Integrasi sistem</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+87"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+2"/>
         <source>Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53.</source>
         <translation>Mengarahkan penyesuai rangkaian aktif ke 127.0.0.1 (dan pilihan ::1). Memerlukan hak pentadbir dan port 53.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+5"/>
         <source>Also redirect IPv6 loopback (::1)</source>
         <translation>Juga alihkan IPv6 loopback (::1)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Advertise 127.0.0.1 and ::1 on adapters. Leave on for full dual-stack coverage.</source>
         <translation>Iklarkan 127.0.0.1 dan ::1 pada penyesuai. Biarkan hidup untuk liputan dual-stack penuh.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+4"/>
         <source>DNS Protection</source>
         <translation>Perlindungan DNS</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Clear DNS cache when the configuration is saved</source>
         <translation>Kosongkan cache DNS apabila konfigurasi disimpan</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-7"/>
         <source>Flushes 9NS and the Windows resolver cache after Save Changes.</source>
         <translation>Melapangkan cache 9NS dan penyelesai Windows selepas Simpan perubahan.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Runs on saved changes only. Useful after editing rules or upstreams.</source>
         <translation>Berjalan hanya pada perubahan yang disimpan. Berguna selepas menyunting peraturan atau huluan.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-7"/>
         <source>Forces UDP port 53 through 9NS. Requires the NineNsFlt kernel DNS guard.</source>
         <translation>Memaksa port UDP 53 melalui 9NS. Memerlukan pelindung DNS teras NineNsFlt.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+10"/>
         <source>Covers UDP port 53. Needs administrator rights and the optional DNS guard driver.</source>
         <translation>Meliputi port UDP 53. Memerlukan hak pentadbir dan pemacu pelindung DNS pilihan.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-9"/>
         <source>Blocks TCP port 53 to remote resolvers. Loopback stays allowed.</source>
         <translation>Menyekat port TCP 53 ke penyelesai jauh. Loopback kekal dibenarkan.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+12"/>
         <source>Excludes loopback so 9NS keeps working. Requires the NineNsFlt DNS guard.</source>
         <translation>Mengecualikan loopback supaya 9NS terus berfungsi. Memerlukan pelindung DNS NineNsFlt.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-11"/>
         <source>Local names and portal sign-in traffic use the adapter DNS directly.</source>
         <translation>Nama tempatan dan trafik log masuk portal menggunakan DNS penyesuai terus.</translation>
     </message>
@@ -3298,42 +3335,43 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Semasa log masuk portal, pertanyaan boleh pergi tanpa penyulitan ke DNS rangkaian sehingga lima minit.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+14"/>
         <source>Validation &amp; Diagnostics</source>
         <translation>Pengesahan &amp; diagnostik</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+2"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+2"/>
         <source>Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL.</source>
         <translation>Menandakan jawapan sebagai Secure, Insecure, Bogus, atau Indeterminate. Jawapan palsu dipulangkan sebagai SERVFAIL.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/SettingsPage.cpp" line="+1"/>
         <source>Hostname used by server latency tests. Use a public name without a trailing dot.</source>
         <translation>Nama hos ujian kependaman pelayar. Gunakan nama awam tanpa titik hujung.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>How many browser latency checks run at once. Extra checks queue.</source>
         <translation>Berapa banyak pemeriksaan kependaman pelayar berjalan serentak. Pemeriksaan tambahan beratur.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Save settings before running server tests so these values are in effect.</source>
         <translation>Simpan tetapan sebelum menjalankan ujian pelayar supaya nilai ini berkuat kuasa.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+45"/>
         <source>Close a tunnel after this much silence</source>
         <translation>Tutup terowong selepas tempoh senyap ini</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>Idle timeout:</source>
         <translation>Had masa melahu:</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>Also forward plain HTTP requests</source>
         <translation>Majukan juga permintaan HTTP biasa</translation>
     </message>
@@ -3343,38 +3381,37 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Tidak ditandai: hanya terowong CONNECT dan SOCKS diterima; permintaan biasa mendapat 405</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-34"/>
         <source>The listener is loopback-only; loopback and unspecified destinations are refused. SOCKS5, SOCKS4a and HTTP CONNECT share this port. TCP CONNECT only—no SOCKS BIND or UDP ASSOCIATE. Use SOCKS5h or SOCKS4a to send hostnames through 9NS for DNS rules and logging. Optional authentication requires both username and password and disables SOCKS4/4a. SOCKS5 username/password and HTTP Basic authentication are not encrypted on the local connection. Plain HTTP forwarding is optional and unencrypted.</source>
         <translation>Pendengar hanya menerima sambungan loopback; destinasi loopback dan tidak dinyatakan ditolak. SOCKS5, SOCKS4a dan HTTP CONNECT berkongsi port ini. TCP CONNECT sahaja—tiada SOCKS BIND atau UDP ASSOCIATE. Gunakan SOCKS5h atau SOCKS4a untuk menghantar nama hos melalui 9NS bagi peraturan DNS dan pengelogan. Pengesahan pilihan memerlukan nama pengguna dan kata laluan serta melumpuhkan SOCKS4/4a. Pengesahan nama pengguna/kata laluan SOCKS5 dan HTTP Basic tidak disulitkan pada sambungan setempat. Pemajuan HTTP biasa adalah pilihan dan tidak disulitkan.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+41"/>
         <source>Outbound DNS Proxy (9NS → DNS servers)</source>
         <translation>Proksi DNS Keluar (9NS → pelayan DNS)</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+8"/>
-        <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy's own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
+        <location line="+29"/>
+        <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
         <translation>Hantar pertanyaan DNS yang disokong melalui proksi SOCKS5 atau HTTP korporat. Pertanyaan gagal dan bukannya beralih kepada sambungan terus; penyelesaian nama hos proksi itu sendiri berlaku di luar terowong. Simpan dan mulakan semula enjin untuk menggunakan perubahan.</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-25"/>
         <source>Route supported DNS transports through this proxy</source>
         <translation>Halakan pengangkutan DNS yang disokong melalui proksi ini</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+6"/>
         <source>DoH and ODoH require HTTP. SOCKS5 supports TCP-based DNS transports only.</source>
         <translation>DoH dan ODoH memerlukan HTTP. SOCKS5 hanya menyokong pengangkutan DNS berasaskan TCP.</translation>
     </message>
     <message>
-        <location line="-1"/>
+        <location line="+1"/>
         <source>&amp;Type:</source>
         <translation>&amp;Jenis:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>proxy.corp.example or 10.0.0.1</source>
         <translation>proxy.corp.example atau 10.0.0.1</translation>
     </message>
@@ -3394,17 +3431,17 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Nama peng&amp;guna:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+20"/>
         <source>Stored in the protected configuration file, but not encrypted on disk or during proxy authentication.</source>
         <translation>Disimpan dalam fail konfigurasi yang dilindungi, tetapi tidak disulitkan pada cakera atau semasa pengesahan proksi.</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-18"/>
         <source>Pass&amp;word:</source>
         <translation>Kata lal&amp;uan:</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>HTTP proxy: plain DNS and DoT use TCP CONNECT; DoH and ODoH use HTTP proxying. DoQ and DNSCrypt are unsupported. Queries fail rather than falling back directly.</source>
         <translation>Proksi HTTP: DNS biasa dan DoT menggunakan TCP CONNECT; DoH dan ODoH menggunakan pemproksian HTTP. DoQ dan DNSCrypt tidak disokong. Pertanyaan gagal dan bukannya beralih kepada sambungan terus.</translation>
     </message>
@@ -3414,17 +3451,17 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>SOCKS5: DNS biasa dan DoT menggunakan terowong TCP; DoH dan ODoH memerlukan proksi HTTP. DoQ dan DNSCrypt tidak disokong. Pertanyaan gagal dan bukannya beralih kepada sambungan terus.</translation>
     </message>
     <message>
-        <location line="-156"/>
+        <location line="-123"/>
         <source>Set 9NS as the Windows system DNS</source>
         <translation>Tetapkan 9NS sebagai DNS sistem Windows</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+4"/>
         <source>Prevent DNS leaks (disable Smart Multi-Homed Resolution)</source>
         <translation>Cegah kebocoran DNS (nyahdayakan Smart Multi-Homed Resolution)</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>DNSSEC validation (trust AD from authenticated resolvers)</source>
         <translation>Pengesahan DNSSEC (percayai AD daripada resolver yang disahkan)</translation>
     </message>
@@ -3434,7 +3471,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Aplikasi &amp; Operasi Latar Belakang</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Start 9NS when I sign in</source>
         <translation>Mulakan 9NS apabila saya log masuk</translation>
     </message>
@@ -3444,7 +3481,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Menutup tetingkap akan mengekalkan 9NS dalam dulang sistem</translation>
     </message>
     <message>
-        <location line="+261"/>
+        <location line="+235"/>
         <source>Install Windows Service</source>
         <translation>Pasang Perkhidmatan Windows</translation>
     </message>
@@ -3459,9 +3496,19 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Status perkhidmatan: sedang menyemak…</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-227"/>
+        <source>If 9NS stays in the tray when you close the window, use Exit in the tray menu to quit.</source>
+        <translation>Jika 9NS kekal dalam dulang sistem selepas tetingkap ditutup, pilih Keluar dalam menu dulang untuk menamatkan aplikasi.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Query Log</source>
         <translation>Query Log</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show or hide the query log and choose which results to show by default.</source>
+        <translation>Tunjukkan atau sembunyikan log pertanyaan dan pilih hasil yang dipaparkan secara lalai.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3515,7 +3562,7 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Default status &amp;filter:</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+53"/>
         <source>Blocks Windows from sending queries to every adapter at once. Keep enabled when 9NS is the system DNS.
 
 System DNS changes apply when the engine starts. Stop the engine to restore adapter settings.</source>
@@ -3524,7 +3571,7 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
 Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memulihkan tetapan penyesuai.</translation>
     </message>
     <message>
-        <location line="+159"/>
+        <location line="+145"/>
         <source>Refresh</source>
         <translation>Muat semula</translation>
     </message>
@@ -3554,22 +3601,22 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
         <translation>Tindakan perkhidmatan tidak bergantung pada penyimpanan konfigurasi. Menyahdayakan permulaan automatik membolehkan perkhidmatan dimulakan secara manual dan tidak menghentikannya.</translation>
     </message>
     <message>
-        <location line="-243"/>
+        <location line="-217"/>
         <source>Logging</source>
         <translation>Pengelogan</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Log &amp;level:</source>
         <translation>&amp;Tahap log:</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-6"/>
         <source>Log file name inside the data folder (empty disables the log file)</source>
         <translation>Nama fail log dalam folder data (kosongkan untuk menyahdayakan fail log)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Log &amp;file:</source>
         <translation>&amp;Fail log:</translation>
     </message>
@@ -3610,7 +3657,7 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+50"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+51"/>
         <source>Search log (Ctrl+F)</source>
         <translation>Cari dalam log (Ctrl+F)</translation>
     </message>
@@ -3620,7 +3667,12 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
         <translation>Semua tahap</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+7"/>
+        <source>Filter messages by text or level. Clearing the view keeps the log files.</source>
+        <translation>Tapis mesej mengikut teks atau tahap. Mengosongkan paparan tidak memadamkan fail log.</translation>
+    </message>
+    <message>
+        <location line="+27"/>
         <source>Clear all entries from this view. Log files are kept.</source>
         <translation>Kosongkan semua entri daripada paparan ini. Fail log dikekalkan.</translation>
     </message>
@@ -3663,7 +3715,7 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
 <context>
     <name>WizardDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="+17"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-69"/>
         <source>First Start Wizard - 9NS</source>
         <translation>Wizard Permulaan Pertama - 9NS</translation>
     </message>
@@ -3684,6 +3736,11 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
     </message>
     <message>
         <location line="+9"/>
+        <source>Choose a provider to use encrypted DNS without entering a server address.</source>
+        <translation>Pilih penyedia untuk menggunakan DNS yang disulitkan tanpa memasukkan alamat pelayan.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Provider:</source>
         <translation>Penyedia:</translation>
     </message>
@@ -3703,7 +3760,7 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
         <translation>cth. https://1.1.1.1/dns-query atau 8.8.8.8</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Protocol:</source>
         <translation>Protokol:</translation>
     </message>
@@ -3733,19 +3790,25 @@ Perubahan DNS sistem digunakan apabila enjin bermula. Hentikan enjin untuk memul
         <translation>Dayakan pengesahan DNSSEC (percayai AD daripada penyelesai yang disahkan)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Enable local SOCKS / HTTP CONNECT proxy (port 1080)</source>
         <translation>Dayakan proksi SOCKS / HTTP CONNECT setempat (port 1080)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-5"/>
         <source>Optional loopback-only proxy. SOCKS5, SOCKS4a and HTTP CONNECT share one port. Configure authentication and the port in Settings.</source>
         <translation>Proksi pilihan untuk loopback sahaja. SOCKS5, SOCKS4a dan HTTP CONNECT berkongsi satu port. Konfigurasikan pengesahan dan port dalam Tetapan.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Finish</source>
         <translation>Selesai</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
+        <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
+        <translation>Pilih protokol dan masukkan alamat atau URL yang sepadan daripada penyedia DNS anda.</translation>
     </message>
 </context>
 </TS>

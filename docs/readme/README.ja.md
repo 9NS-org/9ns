@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-`-DNS9_FORMAT=DEB` または `-DNS9_FORMAT=RPM` と `cpack` で `9ns_1.5.4_amd64.deb` または `9ns-1.5.4.x86_64.rpm` を作成します。ツールチェーンの固定とパッケージ作成の完全な手順は [CONTRIBUTING.md](../../CONTRIBUTING.md) をご覧ください。
+`-DNS9_FORMAT=DEB` または `-DNS9_FORMAT=RPM` と `cpack` で `9ns_1.5.5_amd64.deb` または `9ns-1.5.5.x86_64.rpm` を作成します。ツールチェーンの固定とパッケージ作成の完全な手順は [CONTRIBUTING.md](../../CONTRIBUTING.md) をご覧ください。
 
 Linux ではネイティブビルドに [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) は不要になりました。Linux から Windows バイナリをクロスビルドする場合にのみ残しています。ビルド、テスト、パッケージ作成の詳細は [CONTRIBUTING.md](../../CONTRIBUTING.md) をご覧ください。
 
@@ -92,9 +92,9 @@ Windows ではアプリの設定は `%ProgramData%\9NS\config.json` に保存さ
 
 ## インストールとアンインストール
 
-Windows では、ネイティブのセットアップウィザード（`9NS-Setup-1.5.4.exe`）と MSI パッケージ（`9NS-Setup-1.5.4.msi`）がインストール、アップグレード、修復、アンインストールをサポートします。ポータブル ZIP（`9ns-windows-x64.zip`）も公開されています。
+Windows では、ネイティブのセットアップウィザード（`9NS-Setup-1.5.5.exe`）と MSI パッケージ（`9NS-Setup-1.5.5.msi`）がインストール、アップグレード、修復、アンインストールをサポートします。ポータブル ZIP（`9ns-windows-x64.zip`）も公開されています。
 
-Linux では、ディストリビューションパッケージを `sudo apt install ./9ns_1.5.4_amd64.deb` または `sudo dnf install ./9ns-1.5.4.x86_64.rpm` でインストールします。パッケージにはデスクトップアプリ（`/usr/bin/9ns`）、ヘッドレスリゾルバー（`/usr/libexec/9ns/9nsd`）、2 つの systemd ユニットが含まれます。インストール時に有効化や開始は行われません。`/usr/share/9ns/config.json` のサンプルから `/etc/9ns/config.json` を作成し、`sudo systemctl enable --now 9ns.service` を実行します。別途の `9ns-dns.service` はオプトインで、ホスト DNS をリゾルバーに向けます。
+Linux では、ディストリビューションパッケージを `sudo apt install ./9ns_1.5.5_amd64.deb` または `sudo dnf install ./9ns-1.5.5.x86_64.rpm` でインストールします。パッケージにはデスクトップアプリ（`/usr/bin/9ns`）、ヘッドレスリゾルバー（`/usr/libexec/9ns/9nsd`）、2 つの systemd ユニットが含まれます。インストール時に有効化や開始は行われません。`/usr/share/9ns/config.json` のサンプルから `/etc/9ns/config.json` を作成し、`sudo systemctl enable --now 9ns.service` を実行します。別途の `9ns-dns.service` はオプトインで、ホスト DNS をリゾルバーに向けます。
 
 前提条件、コマンドのオプション、データの保持、復旧方法は [install.md](../install/install.ja.md) をご覧ください。
 

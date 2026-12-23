@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-`9ns_1.5.4_amd64.deb` կամ `9ns-1.5.4.x86_64.rpm` կառուցելու համար օգտագործեք `-DNS9_FORMAT=DEB` կամ `-DNS9_FORMAT=RPM` և `cpack`։ Լրիվ գործիքաշարի ամրագրման և փաթեթավորման կանոնների համար տես [CONTRIBUTING.md](../../CONTRIBUTING.md)։
+`9ns_1.5.5_amd64.deb` կամ `9ns-1.5.5.x86_64.rpm` կառուցելու համար օգտագործեք `-DNS9_FORMAT=DEB` կամ `-DNS9_FORMAT=RPM` և `cpack`։ Լրիվ գործիքաշարի ամրագրման և փաթեթավորման կանոնների համար տես [CONTRIBUTING.md](../../CONTRIBUTING.md)։
 
 Linux-ում [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) սկրիպտը բնիկ կառուցման համար այլևս պարտադիր չէ. այն մնում է Windows բայնարին Linux-ից խաչաձև կառուցելու համար։ Կառուցման, փորձարկման և փաթեթավորման համար տես [CONTRIBUTING.md](../../CONTRIBUTING.md)։
 
@@ -92,9 +92,9 @@ Windows-ում ծրագրի կարգավորումները պահվում են `
 
 ## Տեղադրում և հեռացում
 
-Windows-ում բնիկ տեղադրման օգնականը (`9NS-Setup-1.5.4.exe`) և MSI փաթեթը (`9NS-Setup-1.5.4.msi`) աջակցում են տեղադրմանը, թարմացմանը, վերականգնմանը և հեռացմանը։ Հրապարակվում է նաև շարժական ZIP (`9ns-windows-x64.zip`)։
+Windows-ում բնիկ տեղադրման օգնականը (`9NS-Setup-1.5.5.exe`) և MSI փաթեթը (`9NS-Setup-1.5.5.msi`) աջակցում են տեղադրմանը, թարմացմանը, վերականգնմանը և հեռացմանը։ Հրապարակվում է նաև շարժական ZIP (`9ns-windows-x64.zip`)։
 
-Linux-ում տեղադրեք բաշխման փաթեթը `sudo apt install ./9ns_1.5.4_amd64.deb` կամ `sudo dnf install ./9ns-1.5.4.x86_64.rpm` հրամանով։ Փաթեթը ներառում է աշխատասեղանի ծրագիրը (`/usr/bin/9ns`), առանց միջերեսի լուծիչը (`/usr/libexec/9ns/9nsd`) և երկու systemd միավոր։ Տեղադրման ժամանակ ոչինչ չի միացվում կամ գործարկվում. `/usr/share/9ns/config.json` օրինակից ստեղծեք `/etc/9ns/config.json`, ապա կատարեք `sudo systemctl enable --now 9ns.service`։ Առանձին `9ns-dns.service`-ը ընտրովի է և հոստի DNS-ը ցույց է տալիս լուծիչին։
+Linux-ում տեղադրեք բաշխման փաթեթը `sudo apt install ./9ns_1.5.5_amd64.deb` կամ `sudo dnf install ./9ns-1.5.5.x86_64.rpm` հրամանով։ Փաթեթը ներառում է աշխատասեղանի ծրագիրը (`/usr/bin/9ns`), առանց միջերեսի լուծիչը (`/usr/libexec/9ns/9nsd`) և երկու systemd միավոր։ Տեղադրման ժամանակ ոչինչ չի միացվում կամ գործարկվում. `/usr/share/9ns/config.json` օրինակից ստեղծեք `/etc/9ns/config.json`, ապա կատարեք `sudo systemctl enable --now 9ns.service`։ Առանձին `9ns-dns.service`-ը ընտրովի է և հոստի DNS-ը ցույց է տալիս լուծիչին։
 
 Նախապայմանների, հրամանային տողի ընտրանքների, տվյալների պահպանման և վերականգնման նշումների համար տես [install.md](../install/install.hy.md)։
 

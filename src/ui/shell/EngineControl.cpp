@@ -20,7 +20,7 @@ void EngineControl::toggleEngine() {
         return;
     }
     if (ui_.serviceRunning && ui_.serviceRunning()) {
-        ui_.error(QCoreApplication::translate("MainWindow", "Stop the background service before starting the desktop DNS engine; both use the same DNS listener."));
+        ui_.error(QCoreApplication::translate("MainWindow", "Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port."));
         return;
     }
     if (!ui_.guardWrites()) return;

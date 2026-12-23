@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ja.md)
 
-このガイドは、全ユーザー向けのネイティブ Windows インストーラー `9NS-Setup-1.5.4.exe`、MSI パッケージ `9NS-Setup-1.5.4.msi`、ポータブルアーカイブ `9ns-windows-x64.zip`、ネイティブ Linux パッケージ `9ns_1.5.4_amd64.deb`、`9ns-1.5.4.x86_64.rpm`、および AppImage を対象とします。Windows のウィザードとコマンドラインオプションは、オプションの Inno Setup スクリプトとは別です。
+このガイドは、全ユーザー向けのネイティブ Windows インストーラー `9NS-Setup-1.5.5.exe`、MSI パッケージ `9NS-Setup-1.5.5.msi`、ポータブルアーカイブ `9ns-windows-x64.zip`、ネイティブ Linux パッケージ `9ns_1.5.5_amd64.deb`、`9ns-1.5.5.x86_64.rpm`、および AppImage を対象とします。Windows のウィザードとコマンドラインオプションは、オプションの Inno Setup スクリプトとは別です。
 
 ## Linux パッケージ
 
@@ -21,7 +21,7 @@ Debian と RPM のパッケージは同じ内容をインストールします:
 | `/usr/share/applications/9ns.desktop`、`/usr/share/icons/hicolor/scalable/apps/9ns.svg` | デスクトップエントリとアイコン。 |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 ライセンス本文。 |
 
-`sudo apt install ./9ns_1.5.4_amd64.deb` または `sudo dnf install ./9ns-1.5.4.x86_64.rpm` でインストールします。インストール時にユニットの有効化や開始は行わず、`/etc/resolv.conf` にも触れません。
+`sudo apt install ./9ns_1.5.5_amd64.deb` または `sudo dnf install ./9ns-1.5.5.x86_64.rpm` でインストールします。インストール時にユニットの有効化や開始は行わず、`/etc/resolv.conf` にも触れません。
 
 ### システムサービスの設定と開始
 
@@ -49,7 +49,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### アップグレードと削除
 
 ```bash
-sudo apt install ./9ns_1.5.4_amd64.deb   # または: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt install ./9ns_1.5.5_amd64.deb   # または: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
 sudo apt remove 9ns                      # または: sudo dnf remove 9ns
 ```
 
@@ -57,11 +57,11 @@ sudo apt remove 9ns                      # または: sudo dnf remove 9ns
 
 ### その他の Linux 成果物
 
-対応する DEB/RPM のないディストリビューション向けに AppImage (`9ns-1.5.4-x86_64.AppImage`) も公開しています。実行可能にして直接実行してください。systemd には登録されません。Windows 用ポータブルアーカイブ `9ns-windows-x64.zip` は、セットアップ生成器と手動デプロイで使うビルド成果物です。通常利用ではネイティブインストーラーを推奨します。
+対応する DEB/RPM のないディストリビューション向けに AppImage (`9ns-1.5.5-x86_64.AppImage`) も公開しています。実行可能にして直接実行してください。systemd には登録されません。Windows 用ポータブルアーカイブ `9ns-windows-x64.zip` は、セットアップ生成器と手動デプロイで使うビルド成果物です。通常利用ではネイティブインストーラーを推奨します。
 
 ## Windows インストーラー
 
-2 つのネイティブパッケージを公開しています: `9NS-Setup-1.5.4.exe`（以下で説明するウィザードおよびコマンドラインインストーラー）と `9NS-Setup-1.5.4.msi`（エンタープライズ配布用の MSI ラッパー）。MSI は `INSTALLSERVICE` と `INSTALLDRIVER` プロパティを公開し、EXE と同じ既定コンポーネントに従います。対話的なインストールでは EXE を、デプロイツールが MSI を要求する場合は MSI を使ってください。
+2 つのネイティブパッケージを公開しています: `9NS-Setup-1.5.5.exe`（以下で説明するウィザードおよびコマンドラインインストーラー）と `9NS-Setup-1.5.5.msi`（エンタープライズ配布用の MSI ラッパー）。MSI は `INSTALLSERVICE` と `INSTALLDRIVER` プロパティを公開し、EXE と同じ既定コンポーネントに従います。対話的なインストールでは EXE を、デプロイツールが MSI を要求する場合は MSI を使ってください。
 
 ## 必要な環境
 
@@ -73,7 +73,7 @@ Windows と x64 の互換性、標準の `tar.exe`、保存先、権限、空き
 
 ## インストール
 
-1. `9NS-Setup-1.5.4.exe` を起動し、ライセンスを確認します。
+1. `9NS-Setup-1.5.5.exe` を起動し、ライセンスを確認します。
 2. 既定の設定なら **Typical**、保存先と構成を選ぶなら **Custom** を選択します。
 3. 内容を確認し、完了を待ちます。起動を選択して **Finish** を押したときだけアプリが開きます。
 
@@ -100,7 +100,7 @@ Windows と x64 の互換性、標準の `tar.exe`、保存先、権限、空き
 管理者として PowerShell を開きます。`/silent` でのインストールには `/acceptlicense` が必要です。UAC は有効なままで、`/launch=yes` を指定しても起動しません。
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

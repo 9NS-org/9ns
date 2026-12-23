@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Bina `9ns_1.5.4_amd64.deb` atau `9ns-1.5.4.x86_64.rpm` dengan `-DNS9_FORMAT=DEB` atau `-DNS9_FORMAT=RPM` dan `cpack`. Lihat [CONTRIBUTING.md](../../CONTRIBUTING.md) untuk penetapan rantaian alat penuh dan peraturan pembungkusan.
+Bina `9ns_1.5.5_amd64.deb` atau `9ns-1.5.5.x86_64.rpm` dengan `-DNS9_FORMAT=DEB` atau `-DNS9_FORMAT=RPM` dan `cpack`. Lihat [CONTRIBUTING.md](../../CONTRIBUTING.md) untuk penetapan rantaian alat penuh dan peraturan pembungkusan.
 
 Pada Linux, [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) tidak lagi diperlukan untuk binaan natif; skrip itu kekal untuk binaan silang binari Windows dari Linux. Lihat [CONTRIBUTING.md](../../CONTRIBUTING.md) untuk butiran binaan, ujian dan pembungkusan.
 
@@ -92,9 +92,9 @@ Pelayar penyelesai disegerakkan dengan [repositori penyelesai dan geganti awam D
 
 ## Pemasangan dan penyingkiran
 
-Pada Windows, bestari pemasangan natif (`9NS-Setup-1.5.4.exe`) dan pakej MSI (`9NS-Setup-1.5.4.msi`) menyokong pemasangan, naik taraf, pembaikan dan penyingkiran. ZIP mudah alih (`9ns-windows-x64.zip`) turut diterbitkan.
+Pada Windows, bestari pemasangan natif (`9NS-Setup-1.5.5.exe`) dan pakej MSI (`9NS-Setup-1.5.5.msi`) menyokong pemasangan, naik taraf, pembaikan dan penyingkiran. ZIP mudah alih (`9ns-windows-x64.zip`) turut diterbitkan.
 
-Pada Linux, pasang pakej edisi dengan `sudo apt install ./9ns_1.5.4_amd64.deb` atau `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. Pakej membekalkan aplikasi desktop (`/usr/bin/9ns`), penyelesai tanpa kepala (`/usr/libexec/9ns/9nsd`) dan dua unit systemd. Tiada apa yang didayakan atau dimulakan semasa pemasangan: cipta `/etc/9ns/config.json` daripada sampel dalam `/usr/share/9ns/config.json`, kemudian `sudo systemctl enable --now 9ns.service`. `9ns-dns.service` berasingan adalah opt-in dan mengarahkan DNS hos ke penyelesai.
+Pada Linux, pasang pakej edisi dengan `sudo apt install ./9ns_1.5.5_amd64.deb` atau `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Pakej membekalkan aplikasi desktop (`/usr/bin/9ns`), penyelesai tanpa kepala (`/usr/libexec/9ns/9nsd`) dan dua unit systemd. Tiada apa yang didayakan atau dimulakan semasa pemasangan: cipta `/etc/9ns/config.json` daripada sampel dalam `/usr/share/9ns/config.json`, kemudian `sudo systemctl enable --now 9ns.service`. `9ns-dns.service` berasingan adalah opt-in dan mengarahkan DNS hos ke penyelesai.
 
 Untuk prasyarat, pilihan baris perintah, pengekalan data dan nota pemulihan, rujuk [install.md](../install/install.ms.md).
 

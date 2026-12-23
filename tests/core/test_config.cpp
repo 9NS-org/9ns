@@ -545,7 +545,7 @@ void TestConfig::staleTypeListMentionsOdohAndDoq() {
 void TestConfig::exampleConfigHasNoNextDns() {
     const std::string text = readFile(NS9_SOURCE_DIR "/src/config/config.example.json");
     QVERIFY2(text.find("nextdns") == std::string::npos,
-             "config.example.json must not advertise the removed NextDNS protocol");
+             "config.example.json must not advertise unsupported protocols");
     QTemporaryDir dir;
     QVERIFY(dir.isValid());
     const std::filesystem::path path = std::filesystem::path(dir.path().toStdString()) / "config.json";

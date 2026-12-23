@@ -1,12 +1,15 @@
 #include "ui/dialogs/WizardDialog.h"
 #include "ui/widgets/FormFields.h"
+#include "ui/widgets/HelpButton.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGroupBox>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -49,7 +52,8 @@ void WizardDialog::buildUi() {
         presetCombo_->addItem(QString::fromStdString(p.name) + " (" + QString::fromStdString(p.type) + ")",
                               QString::fromStdString(p.name));
     }
-    presetLayout->addRow(presetRadio_);
+    presetLayout->addRow(FormFields::withHelp(presetRadio_, new HelpButton(
+        tr("Choose a provider to use encrypted DNS without entering a server address."), presetBox)));
     presetLayout->addRow(tr("Provider:"), presetCombo_);
     root->addWidget(presetBox);
 
@@ -65,7 +69,8 @@ void WizardDialog::buildUi() {
     customAddressEdit_ = FormFields::technicalInput(customBox, QStringLiteral("customUpstreamAddress"));
     customAddressEdit_->setPlaceholderText(tr("e.g. https://1.1.1.1/dns-query or 8.8.8.8"));
 
-    customLayout->addRow(customRadio_);
+    customLayout->addRow(FormFields::withHelp(customRadio_, new HelpButton(
+        tr("Choose the protocol and enter the matching address or URL from your DNS provider."), customBox)));
     customLayout->addRow(tr("Protocol:"), customTypeCombo_);
     customLayout->addRow(tr("Address / URL:"), customAddressEdit_);
     root->addWidget(customBox);
@@ -79,13 +84,18 @@ void WizardDialog::buildUi() {
     leakPreventCheck_->setChecked(true);
     dnssecCheck_ = new QCheckBox(tr("Enable DNSSEC validation (trust AD from authenticated resolvers)"), optionsBox);
     dnssecCheck_->setChecked(true);
-    optLayout->addWidget(systemDnsCheck_);
+    const auto dnsHelp = QCoreApplication::translate("SettingsPage",
+        "Points active network adapters at 127.0.0.1 (and optionally ::1). Needs administrator rights and listen port 53.");
+    const auto validationHelp = QCoreApplication::translate("SettingsPage",
+        "Marks replies Secure, Insecure, Bogus, or Indeterminate. Bogus answers are returned as SERVFAIL.");
+    const auto proxyHelp = tr("Optional loopback-only proxy. SOCKS5, SOCKS4a and HTTP CONNECT share one port. Configure authentication and the port in Settings.");
+    auto* optionsHelp = new HelpButton(QStringList{dnsHelp, validationHelp, proxyHelp}.join(QStringLiteral("\n\n")), optionsBox);
+    optLayout->addLayout(FormFields::withHelp(systemDnsCheck_, optionsHelp));
     optLayout->addWidget(leakPreventCheck_);
     optLayout->addWidget(dnssecCheck_);
     forwardProxyCheck_ = new QCheckBox(tr("Enable local SOCKS / HTTP CONNECT proxy (port 1080)"), optionsBox);
     forwardProxyCheck_->setObjectName(QStringLiteral("forwardProxyEnabled"));
     forwardProxyCheck_->setChecked(false);
-    forwardProxyCheck_->setToolTip(tr("Optional loopback-only proxy. SOCKS5, SOCKS4a and HTTP CONNECT share one port. Configure authentication and the port in Settings."));
     optLayout->addWidget(forwardProxyCheck_);
     root->addWidget(optionsBox);
 

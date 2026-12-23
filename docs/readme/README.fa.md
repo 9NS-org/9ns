@@ -75,7 +75,7 @@ ctest --test-dir build --output-on-failure
 
 <div dir="rtl" lang="fa">
 
-برای ساخت `9ns_1.5.4_amd64.deb` یا `9ns-1.5.4.x86_64.rpm` از `-DNS9_FORMAT=DEB` یا `-DNS9_FORMAT=RPM` به‌همراه `cpack` استفاده کنید. برای قواعد کامل ابزار و بسته‌بندی، [CONTRIBUTING.md](../../CONTRIBUTING.md) را ببینید.
+برای ساخت `9ns_1.5.5_amd64.deb` یا `9ns-1.5.5.x86_64.rpm` از `-DNS9_FORMAT=DEB` یا `-DNS9_FORMAT=RPM` به‌همراه `cpack` استفاده کنید. برای قواعد کامل ابزار و بسته‌بندی، [CONTRIBUTING.md](../../CONTRIBUTING.md) را ببینید.
 
 در لینوکس، [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) دیگر برای ساخت بومی لازم نیست؛ فقط برای ساخت متقابل باینری ویندوز از لینوکس باقی مانده است. برای جزئیات ساخت، آزمون و بسته‌بندی، [CONTRIBUTING.md](../../CONTRIBUTING.md) را ببینید.
 
@@ -102,9 +102,9 @@ ctest --test-dir build --output-on-failure
 
 ## نصب و حذف
 
-در ویندوز، نصب‌کنندهٔ بومی گرافیکی (`9NS-Setup-1.5.4.exe`) و بستهٔ MSI (`9NS-Setup-1.5.4.msi`) از نصب، ارتقا، تعمیر و حذف پشتیبانی می‌کنند. یک ZIP قابل‌حمل (`9ns-windows-x64.zip`) نیز منتشر می‌شود.
+در ویندوز، نصب‌کنندهٔ بومی گرافیکی (`9NS-Setup-1.5.5.exe`) و بستهٔ MSI (`9NS-Setup-1.5.5.msi`) از نصب، ارتقا، تعمیر و حذف پشتیبانی می‌کنند. یک ZIP قابل‌حمل (`9ns-windows-x64.zip`) نیز منتشر می‌شود.
 
-در لینوکس، بستهٔ توزیع را با `sudo apt install ./9ns_1.5.4_amd64.deb` یا `sudo dnf install ./9ns-1.5.4.x86_64.rpm` نصب کنید. بسته شامل برنامهٔ دسکتاپ (`/usr/bin/9ns`)، حل‌کنندهٔ بدون رابط (`/usr/libexec/9ns/9nsd`) و دو واحد systemd است. هیچ‌چیز هنگام نصب فعال یا اجرا نمی‌شود: از نمونهٔ موجود در `/usr/share/9ns/config.json` فایل `/etc/9ns/config.json` بسازید، سپس `sudo systemctl enable --now 9ns.service` را اجرا کنید. واحد جداگانهٔ `9ns-dns.service` اختیاری است و DNS میزبان را به حل‌کننده اشاره می‌دهد.
+در لینوکس، بستهٔ توزیع را با `sudo apt install ./9ns_1.5.5_amd64.deb` یا `sudo dnf install ./9ns-1.5.5.x86_64.rpm` نصب کنید. بسته شامل برنامهٔ دسکتاپ (`/usr/bin/9ns`)، حل‌کنندهٔ بدون رابط (`/usr/libexec/9ns/9nsd`) و دو واحد systemd است. هیچ‌چیز هنگام نصب فعال یا اجرا نمی‌شود: از نمونهٔ موجود در `/usr/share/9ns/config.json` فایل `/etc/9ns/config.json` بسازید، سپس `sudo systemctl enable --now 9ns.service` را اجرا کنید. واحد جداگانهٔ `9ns-dns.service` اختیاری است و DNS میزبان را به حل‌کننده اشاره می‌دهد.
 
 برای پیش‌نیازها، گزینه‌های خط فرمان، رفتار نگهداری داده‌ها و یادداشت‌های بازیابی، به [install.md](../install/install.fa.md) مراجعه کنید.
 

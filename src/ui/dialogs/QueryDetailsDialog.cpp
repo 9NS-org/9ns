@@ -1,5 +1,6 @@
 #include "ui/dialogs/QueryDetailsDialog.h"
 
+#include "ui/widgets/HelpButton.h"
 #include "ui/widgets/PacketView.h"
 
 #include <memory>
@@ -57,6 +58,15 @@ QueryDetailsDialog::QueryDetailsDialog(const ResolveEvent& event, QWidget* paren
     layout->addLayout(footer);
 
     populate(event_);
+    auto* help = new HelpButton(QString(), tabs_);
+    tabs_->setCornerWidget(help);
+    const auto updateHelp = [help](int index) {
+        help->setHelpText(index == 0
+            ? tr("Check how the query was handled, which server answered and how long it took.")
+            : tr("Use the two search boxes to filter decoded fields and raw packet data separately."));
+    };
+    connect(tabs_, &QTabWidget::currentChanged, help, updateHelp);
+    updateHelp(tabs_->currentIndex());
 }
 
 void QueryDetailsDialog::onExportClicked() {

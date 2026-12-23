@@ -3,6 +3,7 @@
 #include "ui/widgets/HelpButton.h"
 
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QAbstractItemView>
 #include <QBrush>
 #include <QEvent>
@@ -45,7 +46,10 @@ void PoolDialog::buildUi() {
     FormFields::selectData(strategyCombo_, QString::fromStdString(pool_.strategy));
 
     form->addRow(tr("Pool Name:"), nameEdit_);
-    form->addRow(tr("Strategy:"), strategyCombo_);
+    form->addRow(tr("Strategy:"), FormFields::withHelp(strategyCombo_, new HelpButton(
+        QCoreApplication::translate("ServersPoolsPage",
+            "Pools group DNS servers and pick one per query using a balancing strategy. "
+            "Use a pool as the default target or from a rule."), this)));
     root->addLayout(form);
 
     auto* memberHeadingRow = new QHBoxLayout();

@@ -65,7 +65,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-`9ns_1.5.4_amd64.deb` या `9ns-1.5.4.x86_64.rpm` बनाने के लिए `-DNS9_FORMAT=DEB` या `-DNS9_FORMAT=RPM` और `cpack` का उपयोग करें। पूरी टूलचेन पिन और पैकेजिंग नियमों के लिए [CONTRIBUTING.md](../../CONTRIBUTING.md) देखें।
+`9ns_1.5.5_amd64.deb` या `9ns-1.5.5.x86_64.rpm` बनाने के लिए `-DNS9_FORMAT=DEB` या `-DNS9_FORMAT=RPM` और `cpack` का उपयोग करें। पूरी टूलचेन पिन और पैकेजिंग नियमों के लिए [CONTRIBUTING.md](../../CONTRIBUTING.md) देखें।
 
 Linux पर, [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) मूल बिल्ड के लिए अब ज़रूरी नहीं है; यह Linux से Windows बाइनरी क्रॉस-बिल्ड करने के लिए रहता है। बिल्ड, परीक्षण और पैकेजिंग के लिए [CONTRIBUTING.md](../../CONTRIBUTING.md) देखें।
 
@@ -92,9 +92,9 @@ Windows पर, ऐप्लिकेशन कॉन्फ़िगरेशन
 
 ## इंस्टॉल करना और हटाना
 
-Windows पर, मूल सेटअप विज़ार्ड (`9NS-Setup-1.5.4.exe`) और MSI पैकेज (`9NS-Setup-1.5.4.msi`) इंस्टॉलेशन, अपग्रेड, मरम्मत और अनइंस्टॉल का समर्थन करते हैं। पोर्टेबल ZIP (`9ns-windows-x64.zip`) भी प्रकाशित होता है।
+Windows पर, मूल सेटअप विज़ार्ड (`9NS-Setup-1.5.5.exe`) और MSI पैकेज (`9NS-Setup-1.5.5.msi`) इंस्टॉलेशन, अपग्रेड, मरम्मत और अनइंस्टॉल का समर्थन करते हैं। पोर्टेबल ZIP (`9ns-windows-x64.zip`) भी प्रकाशित होता है।
 
-Linux पर, डिस्ट्रिब्यूशन पैकेज `sudo apt install ./9ns_1.5.4_amd64.deb` या `sudo dnf install ./9ns-1.5.4.x86_64.rpm` से इंस्टॉल करें। पैकेज डेस्कटॉप ऐप (`/usr/bin/9ns`), हेडलेस रिज़ॉल्वर (`/usr/libexec/9ns/9nsd`) और दो systemd यूनिट देता है। इंस्टॉल के समय कुछ भी सक्षम या शुरू नहीं होता: `/usr/share/9ns/config.json` के नमूने से `/etc/9ns/config.json` बनाएँ, फिर `sudo systemctl enable --now 9ns.service` चलाएँ। अलग `9ns-dns.service` वैकल्पिक है और होस्ट DNS को रिज़ॉल्वर की ओर इंगित करता है।
+Linux पर, डिस्ट्रिब्यूशन पैकेज `sudo apt install ./9ns_1.5.5_amd64.deb` या `sudo dnf install ./9ns-1.5.5.x86_64.rpm` से इंस्टॉल करें। पैकेज डेस्कटॉप ऐप (`/usr/bin/9ns`), हेडलेस रिज़ॉल्वर (`/usr/libexec/9ns/9nsd`) और दो systemd यूनिट देता है। इंस्टॉल के समय कुछ भी सक्षम या शुरू नहीं होता: `/usr/share/9ns/config.json` के नमूने से `/etc/9ns/config.json` बनाएँ, फिर `sudo systemctl enable --now 9ns.service` चलाएँ। अलग `9ns-dns.service` वैकल्पिक है और होस्ट DNS को रिज़ॉल्वर की ओर इंगित करता है।
 
 पूर्वशर्तों, कमांड-लाइन विकल्पों, डेटा-प्रतिधारण व्यवहार और रिकवरी नोटों के लिए [install.md](../install/install.hi.md) देखें।
 

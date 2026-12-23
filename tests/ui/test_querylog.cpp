@@ -2,6 +2,8 @@
 
 #include <QtTest/QtTest>
 
+#include <QBrush>
+#include <QColor>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QSignalSpy>
@@ -74,6 +76,7 @@ private slots:
     void sortingByTimestampIsChronological();
     void filterWhileDataArrives();
     void filterDuringEviction();
+    void failedResolverActionsAreRed();
 };
 
 void TestQueryLog::addInsertsRowAtTop() {
@@ -196,6 +199,19 @@ void TestQueryLog::domainAndStatusCombineWithAnd() {
     proxy.setStatusFilter(QStringLiteral("Blocked"));
     QCOMPARE(proxy.rowCount(), 1);
     QCOMPARE(proxy.data(proxy.index(0, QueryLogModel::ColDomain)).toString(), QStringLiteral("ads.example"));
+}
+
+void TestQueryLog::failedResolverActionsAreRed() {
+    QueryLogModel model;
+    model.addEvent(makeEvent("ok.example", "Resolved"));
+    model.addEvent(makeEvent("timeout.example", "Timeout"));
+    model.addEvent(makeEvent("err.example", "Error"));
+    QCOMPARE(model.data(model.index(0, QueryLogModel::ColAction), Qt::ForegroundRole).value<QBrush>().color(),
+             QColor(Qt::red));
+    QCOMPARE(model.data(model.index(1, QueryLogModel::ColAction), Qt::ForegroundRole).value<QBrush>().color(),
+             QColor(Qt::red));
+    QCOMPARE(model.data(model.index(2, QueryLogModel::ColAction), Qt::ForegroundRole).value<QBrush>().color(),
+             QColor(34, 139, 34));
 }
 
 void TestQueryLog::filterMatchesAllActionValues() {

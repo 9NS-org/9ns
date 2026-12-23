@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.de.md)
 
-Diese Anleitung gilt für das native Windows-Installationsprogramm für alle Benutzer `9NS-Setup-1.5.4.exe`, das MSI-Paket `9NS-Setup-1.5.4.msi`, das portable Archiv `9ns-windows-x64.zip` sowie die nativen Linux-Pakete `9ns_1.5.4_amd64.deb`, `9ns-1.5.4.x86_64.rpm` und das AppImage. Der Windows-Assistent und die Kommandozeilenoptionen sind vom optionalen Inno-Setup-Skript getrennt.
+Diese Anleitung gilt für das native Windows-Installationsprogramm für alle Benutzer `9NS-Setup-1.5.5.exe`, das MSI-Paket `9NS-Setup-1.5.5.msi`, das portable Archiv `9ns-windows-x64.zip` sowie die nativen Linux-Pakete `9ns_1.5.5_amd64.deb`, `9ns-1.5.5.x86_64.rpm` und das AppImage. Der Windows-Assistent und die Kommandozeilenoptionen sind vom optionalen Inno-Setup-Skript getrennt.
 
 ## Linux-Pakete
 
@@ -21,7 +21,7 @@ Die Debian- und RPM-Pakete installieren denselben Inhalt:
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Desktop-Eintrag und Symbol. |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0-Lizenztext. |
 
-Installieren Sie mit `sudo apt install ./9ns_1.5.4_amd64.deb` oder `sudo dnf install ./9ns-1.5.4.x86_64.rpm`. Die Installation aktiviert oder startet keine Unit und verändert `/etc/resolv.conf` nicht.
+Installieren Sie mit `sudo apt install ./9ns_1.5.5_amd64.deb` oder `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Die Installation aktiviert oder startet keine Unit und verändert `/etc/resolv.conf` nicht.
 
 ### Systemdienst konfigurieren und starten
 
@@ -49,7 +49,7 @@ Er schreibt `/etc/9ns/dns-override.conf` und fasst keine Datei an, die er nicht 
 ### Aktualisierung und Entfernung
 
 ```bash
-sudo apt install ./9ns_1.5.4_amd64.deb   # oder: sudo dnf upgrade -y ./9ns-1.5.4.x86_64.rpm
+sudo apt install ./9ns_1.5.5_amd64.deb   # oder: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
 sudo apt remove 9ns                        # oder: sudo dnf remove 9ns
 ```
 
@@ -57,11 +57,11 @@ Aktualisierungen stoppen den Dienst vor dem Austausch des Helfers und lassen ihn
 
 ### Weitere Linux-Artefakte
 
-Für Distributionen ohne passendes DEB/RPM erscheint außerdem ein AppImage (`9ns-1.5.4-x86_64.AppImage`). Machen Sie es ausführbar und starten Sie es direkt; es wird nicht bei systemd registriert. Das portable Windows-Archiv `9ns-windows-x64.zip` ist ein Build-Artefakt für den Setup-Generator und die manuelle Verteilung; für den Normalbetrieb bevorzugen Sie den nativen Installer.
+Für Distributionen ohne passendes DEB/RPM erscheint außerdem ein AppImage (`9ns-1.5.5-x86_64.AppImage`). Machen Sie es ausführbar und starten Sie es direkt; es wird nicht bei systemd registriert. Das portable Windows-Archiv `9ns-windows-x64.zip` ist ein Build-Artefakt für den Setup-Generator und die manuelle Verteilung; für den Normalbetrieb bevorzugen Sie den nativen Installer.
 
 ## Windows-Installer
 
-Es erscheinen zwei native Pakete: `9NS-Setup-1.5.4.exe` (der unten beschriebene Assistent und Kommandozeilen-Installer) und `9NS-Setup-1.5.4.msi` (ein MSI-Wrapper für Enterprise-Bereitstellung). Das MSI stellt die Eigenschaften `INSTALLSERVICE` und `INSTALLDRIVER` bereit und folgt denselben Komponentenstandards wie die EXE. Bevorzugen Sie die EXE für interaktive Installationen und das MSI, wenn Ihre Bereitstellungswerkzeuge MSI erfordern.
+Es erscheinen zwei native Pakete: `9NS-Setup-1.5.5.exe` (der unten beschriebene Assistent und Kommandozeilen-Installer) und `9NS-Setup-1.5.5.msi` (ein MSI-Wrapper für Enterprise-Bereitstellung). Das MSI stellt die Eigenschaften `INSTALLSERVICE` und `INSTALLDRIVER` bereit und folgt denselben Komponentenstandards wie die EXE. Bevorzugen Sie die EXE für interaktive Installationen und das MSI, wenn Ihre Bereitstellungswerkzeuge MSI erfordern.
 
 ## Voraussetzungen
 
@@ -73,7 +73,7 @@ Das Programm prüft Windows und x64, das mitgelieferte `tar.exe`, Ziel und Berec
 
 ## Installation
 
-1. Starten Sie `9NS-Setup-1.5.4.exe` und lesen Sie die Lizenz.
+1. Starten Sie `9NS-Setup-1.5.5.exe` und lesen Sie die Lizenz.
 2. Wählen Sie **Typical** für die Vorgaben oder **Custom** für Zielordner und Komponenten.
 3. Prüfen Sie Ihre Auswahl und warten Sie auf den Abschluss. 9NS startet nur, wenn Sie bei aktivierter Startoption auf **Finish** klicken.
 
@@ -100,7 +100,7 @@ Das Setup startet weder den Dienst noch Windows neu. Es aktiviert keine Testsign
 Starten Sie PowerShell als Administrator. Die Installation mit `/silent` erfordert `/acceptlicense`. Die Benutzerkontensteuerung bleibt aktiv und die App startet auch bei `/launch=yes` nicht.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.4.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru

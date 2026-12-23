@@ -17,7 +17,6 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QPushButton>
-#include <QSettings>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QStringList>
@@ -53,18 +52,6 @@ namespace {
 
 QString qstr(const std::string& text) {
     return QString::fromStdString(text);
-}
-
-bool loadSidebarCollapsed() {
-    const QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
-                             QStringLiteral("9NS"), QStringLiteral("9NS"));
-    return settings.value(QStringLiteral("ui/sidebarCollapsed"), false).toBool();
-}
-
-void saveSidebarCollapsed(bool collapsed) {
-    QSettings settings(QSettings::defaultFormat(), QSettings::UserScope,
-                       QStringLiteral("9NS"), QStringLiteral("9NS"));
-    settings.setValue(QStringLiteral("ui/sidebarCollapsed"), collapsed);
 }
 
 }  // namespace
@@ -196,18 +183,7 @@ void MainWindow::quitApp() {
 }
 void MainWindow::onSessionChanged() {
     rebuildErrorBanner();
-    if (headerDirtyLabel_) {
-        if (session_.writesBlocked()) {
-            headerDirtyLabel_->setText(tr("Configuration blocked"));
-            headerDirtyLabel_->setStyleSheet(QStringLiteral("color: #B91C1C; font-size: 11px; font-weight: bold;"));
-        } else if (session_.isDirty()) {
-            headerDirtyLabel_->setText(tr("Unsaved changes — takes effect on next start"));
-            headerDirtyLabel_->setStyleSheet(QStringLiteral("color: #B45309; font-size: 11px; font-weight: bold;"));
-        } else {
-            headerDirtyLabel_->setText(tr("Saved"));
-            headerDirtyLabel_->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
-        }
-    }
+    chrome_->setConfigState(session_.writesBlocked(), session_.isDirty());
     updateState();
 }
 void MainWindow::onFlushCache() {
@@ -230,7 +206,7 @@ void MainWindow::onToggleEngine() {
     if (service_) {
         service_->refreshWindowsServiceStatus();
         if (service_->serviceRunning()) {
-            showError(tr("Stop the background service before starting the desktop DNS engine; both use the same DNS listener."));
+            showError(tr("Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port."));
             return;
         }
     }
