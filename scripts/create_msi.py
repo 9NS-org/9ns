@@ -3,7 +3,7 @@
 9NS Windows MSI Installer Generator
 Builds dist/9NS-Setup-<VERSION>.msi with the WiX Toolset (3.14): harvests the
 portable package (dist/9ns-windows-x64) with heat, compiles packaging/9ns.wxs
-with candle, and links an embedded-cab MSI with light (WixUI_InstallDir).
+with candle, and links an embedded-cab MSI with light (WixUI_Minimal).
 Service and driver installation are opt-in via INSTALLSERVICE=1 / INSTALLDRIVER=1.
 """
 
@@ -12,6 +12,8 @@ import sys
 import glob
 import shutil
 import subprocess
+import tempfile
+from installer_art import render
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST_DIR = os.path.join(ROOT_DIR, "dist")
@@ -90,9 +92,18 @@ def main():
         "-out", HARVEST_WXS
     ], check=True)
 
+    import xml.etree.ElementTree as ET
+    files = ET.parse(HARVEST_WXS).findall(".//{*}File")
+    app, = [f.attrib["Id"] for f in files if f.get("Source") == r"$(var.PackageDir)\9ns.exe"]
+    with tempfile.TemporaryDirectory(dir=DIST_DIR) as directory:
+        render(directory)
+        link_msi(candle, light, app, os.path.join(directory, 'progress.bmp'))
+def link_msi(candle, light, app, bitmap):
     print("Compiling installer sources (candle)...")
     subprocess.run([
         candle, "-nologo", "-arch", "x64",
+        f"-dProgressBitmap={bitmap}",
+        f"-dAppFile={app}",
         f"-dPackageDir={PACKAGE_DIR}",
         f"-dLicenseRtf={LICENSE_RTF}",
         f"-dVersion={VERSION}",
@@ -104,11 +115,31 @@ def main():
     subprocess.run([
         light, "-nologo",
         "-ext", "WixUIExtension",
+        "-ext", "WixUtilExtension",
         "-out", MSI_OUTPUT,
         os.path.join(DIST_DIR, "9ns.wixobj"),
         os.path.join(DIST_DIR, "PackageFiles.wixobj")
     ], check=True)
 
+    subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', r'''
+$ErrorActionPreference = 'Stop'
+$installer = New-Object -ComObject WindowsInstaller.Installer
+$db = $installer.OpenDatabase($env:NS9_MSI, 1)
+$view = $db.OpenView("INSERT INTO ``Control`` (``Dialog_``,``Control``,``Type``,``X``,``Y``,``Width``,``Height``,``Attributes``,``Text``) VALUES ('ProgressDlg','Artwork','Bitmap',135,129,100,100,1,'QueryIdle')")
+$view.Execute()
+$view.Close()
+foreach ($sql in @(
+    "INSERT INTO ``Control`` (``Dialog_``,``Control``,``Type``,``X``,``Y``,``Width``,``Height``,``Attributes``,``Text``,``Control_Next``) VALUES ('ExitDialog','Donate','PushButton',10,243,65,17,2,'&Donate','Cancel')",
+    "UPDATE ``Control`` SET ``Control_Next``='Donate' WHERE ``Dialog_``='ExitDialog' AND ``Control``='Finish'",
+    "INSERT INTO ``ControlCondition`` (``Dialog_``,``Control_``,``Action``,``Condition``) VALUES ('ExitDialog','Donate','Show','NOT Installed AND NOT REMOVE')",
+    "INSERT INTO ``ControlEvent`` (``Dialog_``,``Control_``,``Event``,``Argument``,``Condition``,``Ordering``) VALUES ('ExitDialog','Donate','DoAction','OpenDonationPage','NOT Installed AND NOT REMOVE',1)"
+)) {
+    $view = $db.OpenView($sql)
+    $view.Execute()
+    $view.Close()
+}
+$db.Commit()
+'''], check=True, env=dict(os.environ, NS9_MSI=MSI_OUTPUT))
     size_mb = os.path.getsize(MSI_OUTPUT) / (1024 * 1024)
     print(f"\n[SUCCESS] Windows MSI Installer generated successfully:")
     print(f"  Installer: {MSI_OUTPUT} ({size_mb:.2f} MB)")

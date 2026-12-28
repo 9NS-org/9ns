@@ -17,7 +17,15 @@
 
     <Property Id="INSTALLSERVICE" Value="0" Secure="yes" />
     <Property Id="INSTALLDRIVER" Value="0" Secure="yes" />
-    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
+    <Property Id="DRIVERPRESENT" Secure="yes">
+      <RegistrySearch Id="DriverService" Root="HKLM" Win64="yes" Type="raw"
+                      Key="SYSTEM\CurrentControlSet\Services\NineNsFlt" Name="ImagePath" />
+    </Property>
+    <Property Id="NATIVEINSTALL" Secure="yes">
+      <RegistrySearch Id="NativeLocation" Root="HKLM" Win64="yes" Type="raw"
+                      Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\9NS" Name="InstallLocation" />
+    </Property>
+    <Condition Message="Uninstall the EXE edition of 9NS before installing the MSI edition.">Installed OR NOT NATIVEINSTALL</Condition>
     <Property Id="ARPNOREPAIR" Value="1" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
     <Icon Id="AppIcon.exe" SourceFile="$(var.PackageDir)\9ns.exe" />
@@ -40,7 +48,7 @@
         <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="9NS"
                   Description="9NS - Advanced System DNS Client"
                   Target="[INSTALLDIR]9ns.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon.exe" />
-        <RemoveFolder Id="RemoveProgramMenuFolder" On="uninstall" />
+        <ServiceControl Id="Remove9NSService" Name="9NSService" Stop="uninstall" Remove="uninstall" Wait="yes" />
         <RegistryValue Root="HKCU" Key="Software\9NS" Name="Shortcuts" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </DirectoryRef>
@@ -50,7 +58,11 @@
       <ComponentRef Id="AppShortcuts" />
     </Feature>
 
-    <UIRef Id="WixUI_InstallDir" />
+    <UIRef Id="WixUI_Minimal" />
+    <Property Id="WixShellExecTarget" Value="https://github.com/9NS-org/9ns#donate" />
+    <CustomAction Id="OpenDonationPage" BinaryKey="WixCA" DllEntry="WixShellExec" Return="ignore" Impersonate="yes" />
+    <Binary Id="QueryIdle" SourceFile="$(var.ProgressBitmap)" />
+
     <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
 
     <!-- Service registration matches service::installService: auto-start,
@@ -62,12 +74,8 @@
     <CustomAction Id="InstallServiceDescription" Directory="INSTALLDIR"
                   ExeCommand="[SystemFolder]sc.exe description 9NSService &quot;System-level secure DNS proxy with DoH, DoT, DNSCrypt, and rule routing.&quot;"
                   Execute="deferred" Impersonate="no" Return="ignore" />
-    <CustomAction Id="UninstallServiceStop" Directory="INSTALLDIR"
-                  ExeCommand="[SystemFolder]sc.exe stop 9NSService"
-                  Execute="deferred" Impersonate="no" Return="ignore" />
-    <CustomAction Id="UninstallServiceDelete" Directory="INSTALLDIR"
-                  ExeCommand="[SystemFolder]sc.exe delete 9NSService"
-                  Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="RestoreDns" FileKey="$(var.AppFile)" ExeCommand="--restore-dns --quiet"
+                  Execute="deferred" Impersonate="no" Return="check" />
 
     <!-- The INF DefaultInstall/DefaultUninstall sections copy the driver to
          System32\Drivers and add/remove the NineNsFlt service. Test-signed:
@@ -83,9 +91,8 @@
       <Custom Action="InstallService" After="InstallFiles">INSTALLSERVICE=1</Custom>
       <Custom Action="InstallServiceDescription" After="InstallService">INSTALLSERVICE=1</Custom>
       <Custom Action="InstallDriver" After="InstallFiles">INSTALLDRIVER=1</Custom>
-      <Custom Action="UninstallDriver" Before="RemoveFiles">Installed AND REMOVE="ALL"</Custom>
-      <Custom Action="UninstallServiceStop" After="UninstallDriver">Installed AND REMOVE="ALL"</Custom>
-      <Custom Action="UninstallServiceDelete" After="UninstallServiceStop">Installed AND REMOVE="ALL"</Custom>
+      <Custom Action="RestoreDns" After="StopServices">Installed AND REMOVE="ALL"</Custom>
+      <Custom Action="UninstallDriver" Before="RemoveFiles">Installed AND REMOVE="ALL" AND DRIVERPRESENT</Custom>
     </InstallExecuteSequence>
   </Product>
 </Wix>

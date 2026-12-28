@@ -57,6 +57,10 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
     }
     LocalFree(argv);
     g_registeredDir = registeredLocation();
+    wchar_t image[32768] = {};
+    if (!g_registeredDir.empty() && GetModuleFileNameW(nullptr, image, 32768) &&
+        protected_paths::normalizePath(image) == protected_paths::normalizePath(g_registeredDir + L"\\uninstall.exe"))
+        g_options.mode = setup::Mode::Uninstall;
     wchar_t programFiles[MAX_PATH] = {};
     if (SHGetFolderPathW(nullptr, CSIDL_PROGRAM_FILES, nullptr, 0, programFiles) != S_OK) return 1;
     g_options.destination = g_registeredDir.empty() ? std::wstring(programFiles) + L"\\9NS" : g_registeredDir;

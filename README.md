@@ -43,7 +43,7 @@ The repository also contains the Linux-only companion DNS server under `src/dnss
 - **Server health visibility:** Unresponsive DNS servers are shown in red in the DNS Servers table, pools containing them are highlighted in red, and failed query-log results are shown in red.
 - **Optional integrations:** Run a Windows background service or Linux systemd resolver with live service state in the footer, enable the kernel DNS guard driver, or provide a loopback-only SOCKS/HTTP CONNECT forwarding proxy.
 
-### New in 1.5.5
+### New in 1.5.7
 
 - Standardized SVG help buttons across Settings, DNS Servers & Pools, Rules, Pool, Rule, and setup wizard dialogs.
 - Added **Add to current saved rule** to the Query Log context menu.
@@ -90,7 +90,7 @@ ctest --test-dir build --output-on-failure
 
 The standalone server/resolver can be built separately from the repository root with its checked-in server-only presets: `cmake --preset gcc16-cxx26`, then `cmake --build --preset gcc16-cxx26`, then `ctest --preset gcc16-cxx26 --output-on-failure`. See [docs/dnsserver/SERVER.md](docs/dnsserver/SERVER.md#quick-start) for the quick start and example configuration.
 
-The full desktop build can produce `9ns_1.5.5_amd64.deb` or `9ns-1.5.5-1.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. The server-only preset builds its packages separately with `(cd build/gcc16-cxx26 && cpack -G DEB)` or `cpack -G RPM`; see [docs/dnsserver/RELEASE.md](docs/dnsserver/RELEASE.md) for server package contents and [CONTRIBUTING.md](CONTRIBUTING.md) for the desktop toolchain pin and packaging rules.
+The full desktop build can produce `9ns_1.5.7_amd64.deb` or `9ns-1.5.7-1.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. The server-only preset builds its packages separately with `(cd build/gcc16-cxx26 && cpack -G DEB)` or `cpack -G RPM`; see [docs/dnsserver/RELEASE.md](docs/dnsserver/RELEASE.md) for server package contents and [CONTRIBUTING.md](CONTRIBUTING.md) for the desktop toolchain pin and packaging rules.
 
 On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) is no longer required for a native build; it remains for cross-building the Windows binary from Linux. See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and packaging details.
 
@@ -117,9 +117,9 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 
 ## Installation and removal
 
-On Windows, the native setup wizard (`9NS-Setup-1.5.5.exe`) and the MSI package (`9NS-Setup-1.5.5.msi`) support installation, upgrades, repair, and uninstall. A portable ZIP is also published.
+On Windows, the native setup wizard (`9NS-Setup-1.5.7.exe`) and the MSI package (`9NS-Setup-1.5.7.msi`) support installation, upgrades, repair, and uninstall. A portable ZIP is also published.
 
-On Linux, install the distribution package with `sudo apt install ./9ns_1.5.5_amd64.deb` or `sudo dnf install ./9ns-1.5.5-1.x86_64.rpm` (an AppImage is available for other distributions). The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
+On Linux, install the distribution package with `sudo apt install ./9ns_1.5.7_amd64.deb` or `sudo dnf install ./9ns-1.5.7-1.x86_64.rpm` (an AppImage is available for other distributions). The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
 
 For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 

@@ -134,6 +134,12 @@ Completion performUninstall() {
     protected_paths::InstallManifest manifest;
     if (!readPreviousManifest(dest, manifest, error)) { report(0, error); return {3, error}; }
 
+    protected_paths::DeletionPlan plan;
+    const auto planned = protected_paths::planTeardown(manifest, dest, plan);
+    if (!planned.ok) return {3, widen(planned.error)};
+    if (isReparsePoint(dest)) return {3, L"The installation folder is a reparse point."};
+    if (!parentChainIsProtected(dest, error) || !validateExtractedTree(dest, error)) return {3, error};
+
     DetectedState detected;
     detectState(detected);
     logLine(L"Detected: gui=" + std::to_wstring(detected.guiRunning) +
@@ -153,20 +159,17 @@ Completion performUninstall() {
         std::wstring serviceError;
         if (!stopOwnedService(service::kServiceName, dest + L"\\9ns.exe", true, serviceError) &&
             serviceError.find(L"does not match") == std::wstring::npos)
-            warn(serviceError);
+            return {1, serviceError};
     }
     report(18, L"Waiting for 9NS and its DNS watchdog to exit...");
     {
-        const ULONGLONG deadline = GetTickCount64() + 10000;
+        const ULONGLONG deadline = GetTickCount64() + 15000;
         for (;;) {
             AppProcesses remaining;
-            if (!findInstalledProcesses(remaining, error)) { warn(error); break; }
+            if (!findInstalledProcesses(remaining, error)) return {1, error};
             if (remaining.entries.empty()) break;
-            if (GetTickCount64() >= deadline) {
-                for (const auto& entry : remaining.entries) TerminateProcess(entry.second, 0);
-                Sleep(300);
-                break;
-            }
+            if (GetTickCount64() >= deadline)
+                return {1, L"Exit 9NS from the tray and retry uninstall. No files were removed."};
             Sleep(200);
         }
     }
@@ -175,9 +178,9 @@ Completion performUninstall() {
         DWORD exitCode = 1;
         std::wstring runError;
         if (!runAndWait(dest + L"\\9ns.exe", L"--restore-dns --quiet", 30000, exitCode, runError) || exitCode != 0)
-            warn(L"Adapter DNS could not be restored automatically (" +
-                 (runError.empty() ? L"9ns.exe returned " + std::to_wstring(exitCode) : runError) +
-                 L"). Check each adapter's DNS servers and set them manually.");
+            return {1, L"Adapter DNS could not be restored (" +
+                    (runError.empty() ? L"9ns.exe returned " + std::to_wstring(exitCode) : runError) +
+                    L"). Files and DNS backup were kept. Check adapter settings and retry uninstall."};
         else
             logLine(L"Adapter DNS restored and the leak-prevention policy cleared.");
     }
@@ -210,24 +213,13 @@ Completion performUninstall() {
             warn(folderId == CSIDL_COMMON_PROGRAMS ? L"The Start Menu shortcut could not be deleted."
                                                   : L"The Desktop shortcut could not be deleted.");
     }
-    if (RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\9NS") != ERROR_SUCCESS &&
-        GetLastError() != ERROR_FILE_NOT_FOUND && GetLastError() != ERROR_PATH_NOT_FOUND)
+    const auto settings = RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\9NS");
+    if (settings != ERROR_SUCCESS && settings != ERROR_FILE_NOT_FOUND && settings != ERROR_PATH_NOT_FOUND)
         warn(L"HKEY_CURRENT_USER\\Software\\9NS could not be removed.");
 
     report(60, L"Removing installed files...");
-    protected_paths::DeletionPlan plan;
-    const auto planned = protected_paths::planTeardown(manifest, dest, plan);
-    if (!planned.ok) { report(60, widen(planned.error)); return {3, widen(planned.error)}; }
-    const std::wstring normalizedRoot = protected_paths::normalizePath(dest);
-    const std::wstring runningImage = dest + L"\\uninstall.exe";
     bool fileFailure = false;
     for (const std::wstring& file : plan.files) {
-        const std::wstring relative =
-            file.size() > normalizedRoot.size() + 1
-                ? std::wstring(file.begin() + static_cast<std::ptrdiff_t>(normalizedRoot.size() + 1), file.end())
-                : std::wstring();
-        if (setup::preserveExistingFile(relative)) continue;
-        if (protected_paths::normalizePath(file) == protected_paths::normalizePath(runningImage)) continue;
         if (PathFileExistsW(file.c_str()) && !DeleteFileW(file.c_str())) {
             fileFailure = true;
             warn(L"Cannot delete " + file + L" (Windows error " + std::to_wstring(GetLastError()) + L").");
@@ -241,6 +233,7 @@ Completion performUninstall() {
         }
     }
 
+    if (fileFailure) return {1, warnings + L"Close applications using these files and retry uninstall. Recovery files were kept."};
     bool dataPurged = false;
     if (!g_options.keepData) {
         report(72, L"Removing settings, logs and the DNS backup in %ProgramData%\\9NS...");
@@ -270,27 +263,26 @@ Completion performUninstall() {
                 warn(L"%ProgramData%\\9NS was kept because it still contains files 9NS did not create.");
         }
     }
-    bool arpRemoved = false;
-    if (!fileFailure) {
-        report(80, L"Removing the Add/Remove Programs entry...");
-        if (RegDeleteTreeW(HKEY_LOCAL_MACHINE, kUninstallKey) == ERROR_SUCCESS) arpRemoved = true;
-        else if (GetLastError() != ERROR_FILE_NOT_FOUND && GetLastError() != ERROR_PATH_NOT_FOUND)
-            warn(L"The Add/Remove Programs entry could not be removed.");
-    } else {
-        warn(L"The Add/Remove Programs entry was kept so you can retry the uninstall.");
+    report(80, L"Removing the Add/Remove Programs entry...");
+    const auto status = RegDeleteTreeW(HKEY_LOCAL_MACHINE, kUninstallKey);
+    if (status != ERROR_SUCCESS && status != ERROR_FILE_NOT_FOUND && status != ERROR_PATH_NOT_FOUND)
+        return {1, L"Could not remove the Add/Remove Programs entry. Retry uninstall."};
+    const std::wstring native = dest + L"\\uninstall.exe";
+    const std::wstring recovery = dest + L"\\install-manifest.txt";
+    if (!DeleteFileW(recovery.c_str())) warn(L"Could not remove " + recovery);
+    if (std::any_of(manifest.files.begin(), manifest.files.end(), [](const auto& entry) {
+            return _wcsicmp(entry.c_str(), L"uninstall.exe") == 0;
+        }) && !DeleteFileW(native.c_str()) && GetLastError() != ERROR_FILE_NOT_FOUND) {
+        std::string nonce;
+        if (!randomHex(nonce, 16)) return {4, L"Could not remove " + native};
+        const auto retired = dest + L"-removed-" + widen(nonce) + L".tmp";
+        if (!MoveFileW(native.c_str(), retired.c_str())) warn(L"Could not move " + native);
+        else if (!MoveFileExW(retired.c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT))
+            warn(L"Delete this file after closing setup: " + retired);
     }
-    {
-        wchar_t module[32768] = {};
-        const DWORD length = GetModuleFileNameW(nullptr, module, 32768);
-        if (length && length < 32768) {
-            const std::wstring running = module;
-            if (PathFileExistsW(running.c_str()) &&
-                protected_paths::normalizePath(running) != protected_paths::normalizePath(dest + L"\\9ns.exe")) {
-                if (!MoveFileExW(running.c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT))
-                    warn(L"This uninstaller could not be scheduled for deletion: " + running);
-            }
-        }
-    }
+    SetCurrentDirectoryW(systemHelperPath(L"").c_str());
+    if (!RemoveDirectoryW(dest.c_str()) && GetLastError() != ERROR_DIR_NOT_EMPTY)
+        warn(L"Could not remove the installation folder: " + dest);
 
     const std::wstring kept = g_options.keepData
         ? L"Your settings, logs and DNS backup in %ProgramData%\\9NS were kept."
@@ -301,8 +293,7 @@ Completion performUninstall() {
         : L"9NS was partially removed. Review the following before retrying:";
     if (!warnings.empty()) {
         report(100, intro);
-        return {4, intro + L"\r\n\r\n" + warnings + L"\r\n" + kept +
-                       (arpRemoved ? L"" : L"\r\nThe Add/Remove Programs entry was retained.")};
+        return {4, intro + L"\r\n\r\n" + warnings + L"\r\n" + kept};
     }
     report(100, L"9NS was removed successfully.");
     return {0, intro + L"\r\n\r\n" + kept +

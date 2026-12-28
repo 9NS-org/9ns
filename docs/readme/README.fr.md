@@ -33,7 +33,7 @@ Consultez [install.md](../install/install.fr.md) pour installer, mettre à jour,
 
 [features.md](../features/features.fr.md) détaille les protocoles, les outils de l’interface, les imports et les limites du proxy.
 
-### Nouveautés de la version 1.5.5
+### Nouveautés de la version 1.5.7
 
 Vous pouvez réduire la barre latérale et consulter l’état du service au bas de la fenêtre. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
@@ -69,7 +69,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Créez `9ns_1.5.5_amd64.deb` ou `9ns-1.5.5.x86_64.rpm` avec `-DNS9_FORMAT=DEB` ou `-DNS9_FORMAT=RPM` et `cpack`. Consultez [CONTRIBUTING.md](../../CONTRIBUTING.md) pour la chaîne d’outils complète et les règles d’empaquetage.
+Créez `9ns_1.5.7_amd64.deb` ou `9ns-1.5.7.x86_64.rpm` avec `-DNS9_FORMAT=DEB` ou `-DNS9_FORMAT=RPM` et `cpack`. Consultez [CONTRIBUTING.md](../../CONTRIBUTING.md) pour la chaîne d’outils complète et les règles d’empaquetage.
 
 Sous Linux, [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) n’est plus nécessaire pour une compilation native ; le script reste utile pour la compilation croisée du binaire Windows depuis Linux. Consultez [CONTRIBUTING.md](../../CONTRIBUTING.md) pour la compilation, les tests et la création des paquets.
 
@@ -96,9 +96,9 @@ Le navigateur de résolveurs se synchronise avec le [dépôt officiel des résol
 
 ## Installation et désinstallation
 
-Sous Windows, l’assistant natif (`9NS-Setup-1.5.5.exe`) et le paquet MSI (`9NS-Setup-1.5.5.msi`) prennent en charge l’installation, la mise à jour, la réparation et la désinstallation. Un ZIP portable (`9ns-windows-x64.zip`) est également publié.
+Sous Windows, l’assistant natif (`9NS-Setup-1.5.7.exe`) et le paquet MSI (`9NS-Setup-1.5.7.msi`) prennent en charge l’installation, la mise à jour, la réparation et la désinstallation. Un ZIP portable (`9ns-windows-x64.zip`) est également publié.
 
-Sous Linux, installez le paquet de distribution avec `sudo apt install ./9ns_1.5.5_amd64.deb` ou `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Le paquet fournit l’application de bureau (`/usr/bin/9ns`), le résolveur sans interface (`/usr/libexec/9ns/9nsd`) et deux unités systemd. Rien n’est activé ni démarré à l’installation : créez `/etc/9ns/config.json` à partir de l’exemple dans `/usr/share/9ns/config.json`, puis lancez `sudo systemctl enable --now 9ns.service`. Le service distinct `9ns-dns.service` est facultatif et oriente le DNS de l’hôte vers le résolveur.
+Sous Linux, installez le paquet de distribution avec `sudo apt install ./9ns_1.5.7_amd64.deb` ou `sudo dnf install ./9ns-1.5.7.x86_64.rpm`. Le paquet fournit l’application de bureau (`/usr/bin/9ns`), le résolveur sans interface (`/usr/libexec/9ns/9nsd`) et deux unités systemd. Rien n’est activé ni démarré à l’installation : créez `/etc/9ns/config.json` à partir de l’exemple dans `/usr/share/9ns/config.json`, puis lancez `sudo systemctl enable --now 9ns.service`. Le service distinct `9ns-dns.service` est facultatif et oriente le DNS de l’hôte vers le résolveur.
 
 Pour les prérequis, les options en ligne de commande, la conservation des données et les procédures de récupération, consultez [install.md](../install/install.fr.md).
 

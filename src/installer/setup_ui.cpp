@@ -39,6 +39,26 @@
 #include "installer/setup_internal.h"
 
 namespace setup_impl {
+namespace {
+constexpr UINT_PTR kOrbitTimer = 71;
+constexpr int kArtwork = 121;
+ULONGLONG orbitStart = 0;
+
+void drawOrbit(const DRAWITEMSTRUCT& item) {
+    const auto elapsed = orbitStart ? GetTickCount64() - orbitStart : 0;
+    const int frame = static_cast<int>((elapsed % 36000) * 432 / 36000);
+    HRSRC resource = FindResourceW(nullptr, MAKEINTRESOURCEW(1000 + frame), RT_RCDATA);
+    HGLOBAL data = resource ? LoadResource(nullptr, resource) : nullptr;
+    if (!data) return;
+    const int side = item.rcItem.right - item.rcItem.left;
+    HICON icon = CreateIconFromResourceEx(static_cast<PBYTE>(LockResource(data)), SizeofResource(nullptr, resource),
+                                         TRUE, 0x30000, side, side, LR_DEFAULTCOLOR);
+    if (!icon) return;
+    DrawIconEx(item.hDC, 0, 0, icon, side, side, 0, GetSysColorBrush(COLOR_BTNFACE), DI_NORMAL);
+    DestroyIcon(icon);
+}
+}
+
 HWND addControl(Page page, const wchar_t* type, const wchar_t* text, DWORD style,
                 int x, int y, int width, int height, int id = 0, DWORD extended = 0) {
     HWND control = CreateWindowExW(extended, type, text, WS_CHILD | style, x, y, width, height,
@@ -66,19 +86,32 @@ std::wstring summary() {
 }
 std::vector<Page> pageSequence() {
     switch (g_options.mode) {
-        case setup::Mode::Uninstall: return {Page::Welcome, Page::Remove, Page::Progress, Page::Finish};
-        case setup::Mode::Repair: return {Page::Welcome, Page::Review, Page::Progress, Page::Finish};
+        case setup::Mode::Uninstall: return {Page::Remove, Page::Progress, Page::Finish};
+        case setup::Mode::Repair: return {Page::Review, Page::Progress, Page::Finish};
         default:
-            return {Page::Welcome, Page::License, Page::Mode, Page::Destination, Page::Components,
-                    Page::Review, Page::Progress, Page::Finish};
+            if (!g_custom) return {Page::License, Page::Progress, Page::Finish};
+            return {Page::License, Page::Destination, Page::Components, Page::Review, Page::Progress, Page::Finish};
     }
 }
 
+constexpr int kDonate = 122;
+
+bool canDonate() {
+    return g_page == Page::Finish && g_options.mode == setup::Mode::Install && g_exitCode == 0;
+}
+
 void showPage(Page page) {
+    KillTimer(g_hWnd, kOrbitTimer);
+    orbitStart = 0;
+    BOOL animate = TRUE;
+    if (page == Page::Progress && SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &animate, 0) && animate) {
+        orbitStart = GetTickCount64();
+        SetTimer(g_hWnd, kOrbitTimer, 83, nullptr);
+    }
     g_page = page;
     for (int i = 0; i < kPageCount; ++i)
         for (HWND control : g_pages[i]) ShowWindow(control, i == static_cast<int>(page) ? SW_SHOW : SW_HIDE);
-    const wchar_t* titles[] = {L"Welcome to 9NS Setup", L"License agreement", L"Choose setup type",
+    const wchar_t* titles[kPageCount] = {L"Install 9NS",
                                L"Installation folder", L"Components and shortcuts", L"Ready to install",
                                L"Remove 9NS", L"Installing 9NS", L"Setup complete"};
     const std::vector<Page> sequence = pageSequence();
@@ -89,16 +122,18 @@ void showPage(Page page) {
         : page == Page::Progress && g_options.mode == setup::Mode::Repair ? L"Repairing 9NS"
         : titles[static_cast<int>(page)];
     SetWindowTextW(g_hTitle, title);
-    const std::wstring step = std::wstring(L"9NS ") + kAppVersion + L"  |  " + std::to_wstring(index + 1) + L" of " +
-                              std::to_wstring(sequence.size());
+    const std::wstring step = std::wstring(L"9NS ") + kAppVersion +
+        (g_custom ? L"  |  Custom installation" : L"");
     SetWindowTextW(g_hSubtitle, step.c_str());
     ShowWindow(g_hBtnBack, index > 0 && page != Page::Progress && page != Page::Finish ? SW_SHOW : SW_HIDE);
     ShowWindow(g_hBtnCancel, page == Page::Finish ? SW_HIDE : SW_SHOW);
+    ShowWindow(GetDlgItem(g_hWnd, kDonate), canDonate() ? SW_SHOW : SW_HIDE);
     EnableWindow(g_hBtnCancel, page != Page::Progress);
     EnableWindow(g_hBtnInstall, page != Page::Progress && (page != Page::License || checked(g_hAccept)));
     const bool uninstall = g_options.mode == setup::Mode::Uninstall;
     const bool repair = g_options.mode == setup::Mode::Repair;
-    SetWindowTextW(g_hBtnInstall, page == Page::Review && uninstall ? L"Remove"
+    SetWindowTextW(g_hBtnInstall, page == Page::Remove ? L"Remove"
+                                  : page == Page::License && !g_custom ? L"Install"
                                   : page == Page::Review && repair ? L"Repair"
                                   : page == Page::Review ? L"Install"
                                   : page == Page::Finish ? L"Finish" : L"Next >");
@@ -119,45 +154,20 @@ std::wstring licenseText() {
 }
 
 void createPages() {
-    addControl(Page::Welcome, L"STATIC", L"Encrypted DNS. System-wide protection. Your choice of integration.", 0, 28, 100, 620, 40);
-    std::wstring welcome;
-    std::wstring advice;
-    if (g_options.mode == setup::Mode::Uninstall) {
-        welcome = g_registeredDir.empty()
-            ? L"9NS is not installed on this computer."
-            : L"This wizard removes 9NS from:\r\n" + g_registeredDir;
-        advice = L"Setup stops 9NS and its background service, restores adapter DNS, and then removes "
-                 L"the installed files. Your settings in %ProgramData%\\9NS are kept unless you clear the option "
-                 L"on the next page.";
-    } else if (g_options.mode == setup::Mode::Repair) {
-        welcome = g_registeredDir.empty()
-            ? L"9NS is not installed on this computer."
-            : L"This wizard repairs the 9NS installation in:\r\n" + g_registeredDir;
-        advice = L"Setup stops 9NS, restores adapter DNS, re-extracts and verifies the application files, "
-                 L"and re-registers the shortcuts, background service and driver you selected.\r\n\r\n"
-                 L"Your settings, logs and DNS backup in %ProgramData%\\9NS are never modified.";
-    } else {
-        welcome = g_registeredDir.empty()
-            ? L"This wizard installs 9NS for all users on this computer. Administrator privileges are required."
-            : L"An existing 9NS installation was found in:\r\n" + g_registeredDir + L"\r\n\r\nSetup will upgrade or reinstall it in place.";
-        advice = L"Before installing, exit 9NS from its tray menu and stop its background service if running. "
-                 L"This lets 9NS restore adapter DNS normally.\r\n\r\nExisting settings are preserved. The kernel driver is optional and is not selected by default.";
-    }
-    addControl(Page::Welcome, L"STATIC", welcome.c_str(), 0, 28, 155, 620, 110);
-    addControl(Page::Welcome, L"STATIC", advice.c_str(), 0, 28, 290, 620, 130);
+
     const std::wstring license = licenseText();
+    const std::wstring folder = L"Install for all users in " + g_options.destination;
+    addControl(Page::License, L"STATIC", folder.c_str(), SS_PATHELLIPSIS | SS_NOPREFIX, 28, 95, 620, 25);
+    addControl(Page::License, L"STATIC", L"Exit 9NS before installing. Existing settings are preserved.", 0, 28, 125, 620, 25);
     addControl(Page::License, L"EDIT", license.c_str(), ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP,
-               28, 100, 620, 285, 0, WS_EX_CLIENTEDGE);
+               28, 160, 620, 200, 0, WS_EX_CLIENTEDGE);
     g_hAccept = addControl(Page::License, L"BUTTON", L"I accept the GNU Affero General Public License v3.0", BS_AUTOCHECKBOX | WS_TABSTOP,
-                           28, 400, 620, 26, 110);
+                           28, 370, 620, 26, 110);
+    g_hCustom = addControl(Page::License, L"BUTTON", L"Customize folder, shortcuts, service and driver", BS_AUTOCHECKBOX | WS_TABSTOP,
+                           28, 405, 620, 26, 112);
     check(g_hAccept, g_options.acceptLicense);
     if (license.empty()) EnableWindow(g_hAccept, FALSE);
-    g_hTypical = addControl(Page::Mode, L"BUTTON", L"Typical", BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP, 28, 110, 620, 26, 111);
-    addControl(Page::Mode, L"STATIC", L"Use the current folder and integration defaults. Review all choices before installing. "
-               L"On a fresh install, only desktop and Start Menu shortcuts are selected; the service and driver are optional.", 0, 52, 147, 585, 80);
-    g_hCustom = addControl(Page::Mode, L"BUTTON", L"Custom", BS_AUTORADIOBUTTON | WS_TABSTOP, 28, 255, 620, 26, 112);
-    addControl(Page::Mode, L"STATIC", L"Choose the installation folder, shortcuts, background service and optional kernel DNS guard.", 0, 52, 292, 585, 65);
-    check(g_hTypical, true);
+
     addControl(Page::Destination, L"STATIC", L"Choose a dedicated folder under a protected local directory, such as Program Files. "
                L"Upgrades use the existing registered location. Network shares and reparse points are not supported.", 0, 28, 100, 620, 75);
     g_hEditDest = addControl(Page::Destination, L"EDIT", g_options.destination.c_str(), ES_AUTOHSCROLL | WS_TABSTOP,
@@ -186,14 +196,15 @@ void createPages() {
     g_hChkRemoveData = addControl(Page::Remove, L"BUTTON",
                                   L"Also remove my settings, logs and DNS backup in %ProgramData%\\9NS",
                                   BS_AUTOCHECKBOX | WS_TABSTOP, 28, 380, 620, 26, 120);
-    check(g_hChkRemoveData, false);
+    check(g_hChkRemoveData, !g_options.keepData);
     detectState(g_detected);
     SetWindowTextW(g_hDetected, detectedSummary(g_detected).c_str());
-    g_hProgress = addControl(Page::Progress, PROGRESS_CLASSW, L"", PBS_SMOOTH, 28, 110, 620, 22);
+    addControl(Page::Progress, L"STATIC", L"", SS_OWNERDRAW, 225, 85, 240, 240, kArtwork);
+    g_hProgress = addControl(Page::Progress, PROGRESS_CLASSW, L"", PBS_SMOOTH, 28, 328, 620, 16);
     SendMessageW(g_hProgress, PBM_SETRANGE, 0, MAKELPARAM(0, 100));
-    g_hStatus = addControl(Page::Progress, L"STATIC", L"Preparing...", 0, 28, 150, 620, 60);
+    g_hStatus = addControl(Page::Progress, L"STATIC", L"Preparing...", SS_CENTER | SS_NOPREFIX, 28, 352, 620, 40);
     g_hDetails = addControl(Page::Progress, L"EDIT", L"", ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP,
-                            28, 220, 620, 200, 0, WS_EX_CLIENTEDGE);
+                            28, 397, 620, 50, 0, WS_EX_CLIENTEDGE);
     SendMessageW(g_hDetails, EM_SETLIMITTEXT, 128000, 0);
     g_hFinish = addControl(Page::Finish, L"EDIT", L"", ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP,
                            28, 100, 620, 330, 0, WS_EX_CLIENTEDGE);
@@ -203,28 +214,7 @@ void nextPage() {
     const std::vector<Page> sequence = pageSequence();
     const auto position = std::find(sequence.begin(), sequence.end(), g_page);
     if (position == sequence.end()) return;
-    const auto advance = [&sequence, &position]() {
-        return position + 1 < sequence.end() ? *(position + 1) : Page::Finish;
-    };
     switch (g_page) {
-        case Page::Welcome: showPage(advance()); break;
-        case Page::Remove: {
-            g_options.keepData = !checked(g_hChkRemoveData);
-            g_installing = true;
-            showPage(Page::Progress);
-            HANDLE thread = CreateThread(nullptr, 0, installThread, nullptr, 0, nullptr);
-            if (!thread) {
-                auto* failure = new Completion{1, L"The uninstall worker could not be started."};
-                PostMessageW(g_hWnd, kCompleteMessage, 0, reinterpret_cast<LPARAM>(failure));
-            } else CloseHandle(thread);
-            break;
-        }
-        case Page::License:
-            if (checked(g_hAccept)) { g_options.acceptLicense = true; showPage(Page::Mode); }
-            break;
-        case Page::Mode:
-            g_custom = checked(g_hCustom);
-            showPage(g_custom ? Page::Destination : Page::Review); break;
         case Page::Destination: {
             wchar_t path[MAX_PATH] = {};
             GetWindowTextW(g_hEditDest, path, MAX_PATH);
@@ -241,7 +231,14 @@ void nextPage() {
             g_options.service = checked(g_hChkService); g_options.driver = checked(g_hChkDriver);
             g_options.launch = checked(g_hChkLaunch);
             showPage(Page::Review); break;
+        case Page::License:
+            if (!checked(g_hAccept)) break;
+            g_options.acceptLicense = true;
+            if (g_custom) { showPage(Page::Destination); break; }
+            [[fallthrough]];
+        case Page::Remove:
         case Page::Review: {
+            if (g_page == Page::Remove) g_options.keepData = !checked(g_hChkRemoveData);
             g_installing = true;
             showPage(Page::Progress);
             HANDLE thread = CreateThread(nullptr, 0, installThread, nullptr, 0, nullptr);
@@ -311,6 +308,7 @@ void scaleControls(UINT dpi) {
 }
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+    static const setup::Options initialOptions = g_options;
     switch (msg) {
         case WM_CREATE: {
             g_hWnd = hWnd;
@@ -331,10 +329,21 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             g_hBtnBack = button(L"< Back", 300, 103);
             g_hBtnInstall = button(L"Next >", 420, IDOK);
             g_hBtnCancel = button(L"Cancel", 540, IDCANCEL);
+            button(L"&Donate", 28, kDonate);
             SendMessageW(g_hBtnInstall, BM_SETSTYLE, BS_DEFPUSHBUTTON, TRUE);
             scaleControls(windowDpi(hWnd));
-            showPage(Page::Welcome); break;
+            showPage(pageSequence().front()); break;
         }
+        case WM_TIMER:
+            if (wParam == kOrbitTimer && g_page == Page::Progress && !IsIconic(hWnd))
+                InvalidateRect(GetDlgItem(hWnd, kArtwork), nullptr, FALSE);
+            break;
+        case WM_DRAWITEM:
+            if (wParam == kArtwork) {
+                drawOrbit(*reinterpret_cast<const DRAWITEMSTRUCT*>(lParam));
+                return TRUE;
+            }
+            return DefWindowProcW(hWnd, msg, wParam, lParam);
         case WM_DPICHANGED: {
             scaleControls(HIWORD(wParam));
             const RECT* rect = reinterpret_cast<const RECT*>(lParam);
@@ -344,7 +353,16 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         }
         case WM_COMMAND: {
             const int id = LOWORD(wParam);
-            if (id == 110) EnableWindow(g_hBtnInstall, checked(g_hAccept));
+            if (id == kDonate && HIWORD(wParam) == BN_CLICKED && canDonate()) {
+                constexpr auto url = L"https://github.com/9NS-org/9ns#donate";
+                if (reinterpret_cast<INT_PTR>(ShellExecuteW(hWnd, L"open", url, nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
+                    MessageBoxW(hWnd, url, L"Donate to 9NS — open this link in your browser", MB_ICONINFORMATION);
+            }
+            else if (id == 110) EnableWindow(g_hBtnInstall, checked(g_hAccept));
+            else if (id == 112 && g_page == Page::License) {
+                g_custom = checked(g_hCustom);
+                showPage(Page::License);
+            }
             else if (id == 101 && !g_installing) {
                 BROWSEINFOW bi{}; bi.hwndOwner = hWnd; bi.lpszTitle = L"Select a dedicated 9NS installation folder";
                 bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
@@ -358,12 +376,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             else if (id == 103 && !g_installing) {
                 const std::vector<Page> sequence = pageSequence();
                 const auto position = std::find(sequence.begin(), sequence.end(), g_page);
-                if (g_options.mode == setup::Mode::Install) {
-                    if (g_page == Page::Review) showPage(g_custom ? Page::Components : Page::Mode);
-                    else if (g_page == Page::Components) showPage(Page::Destination);
-                    else if (g_page == Page::Destination) showPage(Page::Mode);
-                    else showPage(Page::Welcome);
-                } else if (position != sequence.end() && position != sequence.begin()) {
+                if (position != sequence.end() && position != sequence.begin()) {
+                    if (g_page == Page::Destination) g_options = initialOptions;
                     showPage(*(position - 1));
                 }
             } else if (id == IDCANCEL && !g_installing) DestroyWindow(hWnd);

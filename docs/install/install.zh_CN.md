@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.zh_CN.md)
 
-本指南涵盖面向所有 Windows 用户的原生安装程序 `9NS-Setup-1.5.5.exe`、MSI 包 `9NS-Setup-1.5.5.msi`、便携归档 `9ns-windows-x64.zip`、原生 Linux 包 `9ns_1.5.5_amd64.deb`、`9ns-1.5.5.x86_64.rpm` 以及 AppImage。Windows 向导和命令行选项与可选的 Inno Setup 脚本相互独立。
+本指南涵盖面向所有 Windows 用户的原生安装程序 `9NS-Setup-1.5.7.exe`、MSI 包 `9NS-Setup-1.5.7.msi`、便携归档 `9ns-windows-x64.zip`、原生 Linux 包 `9ns_1.5.7_amd64.deb`、`9ns-1.5.7.x86_64.rpm` 以及 AppImage。Windows 向导和命令行选项与可选的 Inno Setup 脚本相互独立。
 
 ## Linux 软件包
 
@@ -21,7 +21,7 @@ Debian 和 RPM 软件包安装相同的内容：
 | `/usr/share/applications/9ns.desktop`、`/usr/share/icons/hicolor/scalable/apps/9ns.svg` | 桌面项和图标。 |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 许可证文本。 |
 
-使用 `sudo apt install ./9ns_1.5.5_amd64.deb` 或 `sudo dnf install ./9ns-1.5.5.x86_64.rpm` 安装。安装过程不会启用或启动任何单元，也不会触碰 `/etc/resolv.conf`。
+使用 `sudo apt install ./9ns_1.5.7_amd64.deb` 或 `sudo dnf install ./9ns-1.5.7.x86_64.rpm` 安装。安装过程不会启用或启动任何单元，也不会触碰 `/etc/resolv.conf`。
 
 ### 配置并启动系统服务
 
@@ -49,7 +49,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### 升级与移除
 
 ```bash
-sudo apt install ./9ns_1.5.5_amd64.deb   # 或: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
+sudo apt install ./9ns_1.5.7_amd64.deb   # 或: sudo dnf upgrade -y ./9ns-1.5.7.x86_64.rpm
 sudo apt remove 9ns                        # 或: sudo dnf remove 9ns
 ```
 
@@ -57,11 +57,11 @@ sudo apt remove 9ns                        # 或: sudo dnf remove 9ns
 
 ### 其他 Linux 制品
 
-对于没有匹配 DEB/RPM 的发行版，还发布 AppImage（`9ns-1.5.5-x86_64.AppImage`）。将其标记为可执行并直接运行；它不会注册到 systemd。Windows 便携归档 `9ns-windows-x64.zip` 是供安装生成器和手动部署使用的构建产物；日常使用请优先选择原生安装程序。
+对于没有匹配 DEB/RPM 的发行版，还发布 AppImage（`9ns-1.5.7-x86_64.AppImage`）。将其标记为可执行并直接运行；它不会注册到 systemd。Windows 便携归档 `9ns-windows-x64.zip` 是供安装生成器和手动部署使用的构建产物；日常使用请优先选择原生安装程序。
 
 ## Windows 安装程序
 
-发布两个原生包：`9NS-Setup-1.5.5.exe`（下文所述的向导和命令行安装程序）和 `9NS-Setup-1.5.5.msi`（用于企业部署的 MSI 封装）。MSI 暴露 `INSTALLSERVICE` 和 `INSTALLDRIVER` 属性，并遵循与 EXE 相同的组件默认值。交互式安装请优先使用 EXE；当部署工具要求 MSI 时使用 MSI。
+发布两个原生包：`9NS-Setup-1.5.7.exe`（下文所述的向导和命令行安装程序）和 `9NS-Setup-1.5.7.msi`（用于企业部署的 MSI 封装）。MSI 暴露 `INSTALLSERVICE` 和 `INSTALLDRIVER` 属性，并遵循与 EXE 相同的组件默认值。交互式安装请优先使用 EXE；当部署工具要求 MSI 时使用 MSI。
 
 ## 系统要求
 
@@ -73,8 +73,8 @@ sudo apt remove 9ns                        # 或: sudo dnf remove 9ns
 
 ## 安装
 
-1. 运行 `9NS-Setup-1.5.5.exe` 并阅读许可协议。
-2. 选择 **Typical** 使用默认设置，或选择 **Custom** 指定目录和组件。
+1. 运行 `9NS-Setup-1.5.7.exe` 并阅读许可协议。
+2. 接受许可协议，点击 **Install**。如需更改安装目录或组件，请先勾选 **Customize**。
 3. 确认选择并等待安装完成。只有勾选启动选项并单击 **Finish** 时才会启动应用。
 
 首次安装默认创建桌面和开始菜单快捷方式。后台服务和内核 DNS 防护驱动默认不选。安装驱动需要兼容的签名驱动或正确配置的测试机。
@@ -100,7 +100,7 @@ sudo apt remove 9ns                        # 或: sudo dnf remove 9ns
 以管理员身份打开 PowerShell。使用 `/silent` 安装时必须提供 `/acceptlicense`。静默模式不会绕过 UAC，即使指定 `/launch=yes` 也不会启动应用。
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.7.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
@@ -176,7 +176,7 @@ $remove.ExitCode
 | `4` | 有警告，请查看日志和完成报告。 |
 | `1602` | 已取消 |
 
-只有缺少 `uninstall.exe` 时才应紧急使用 `uninstall.bat`。它不能恢复网卡 DNS，也不提供同等的清理和日志保障。请趁程序仍可用时先运行 `9ns.exe --restore-dns`，再以管理员权限运行脚本。服务命令支持 `--quiet` 来隐藏模态对话框。
+`uninstall.bat` 会启动 `uninstall.exe`。若该文件丢失，请用 `9NS-Setup-1.5.7.exe /uninstall` 卸载 EXE 版。请从 Windows 的“已安装的应用”卸载 MSI 版。
 
 ## 修复
 

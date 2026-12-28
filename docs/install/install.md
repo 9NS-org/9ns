@@ -2,7 +2,7 @@
 
 **English** · [العربية](install.ar.md) · [Deutsch](install.de.md) · [Español](install.es.md) · [فارسی](install.fa.md) · [Français](install.fr.md) · [हिन्दी](install.hi.md) · [Հայերեն](install.hy.md) · [日本語](install.ja.md) · [한국어](install.ko.md) · [Bahasa Melayu](install.ms.md) · [Русский](install.ru.md) · [Türkçe](install.tr.md) · [简体中文](install.zh_CN.md)
 
-This guide covers the native all-users Windows installer, `9NS-Setup-1.5.5.exe`, the MSI package `9NS-Setup-1.5.5.msi`, the portable archive `9ns-windows-x64.zip`, and the native Linux packages `9ns_1.5.5_amd64.deb`, `9ns-1.5.5.x86_64.rpm`, and the AppImage. The Windows wizard and command-line options are separate from the optional Inno Setup script.
+This guide covers the native all-users Windows installer, `9NS-Setup-1.5.7.exe`, the MSI package `9NS-Setup-1.5.7.msi`, the portable archive `9ns-windows-x64.zip`, and the native Linux packages `9ns_1.5.7_amd64.deb`, `9ns-1.5.7.x86_64.rpm`, and the AppImage. The Windows wizard and command-line options are separate from the optional Inno Setup script.
 
 ## Linux packages
 
@@ -19,7 +19,7 @@ The Debian and RPM packages install the same payload:
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Desktop entry and icon. |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 licence text. |
 
-Install with `sudo apt install ./9ns_1.5.5_amd64.deb` or `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Installation never enables or starts a unit and never touches `/etc/resolv.conf`.
+Install with `sudo apt install ./9ns_1.5.7_amd64.deb` or `sudo dnf install ./9ns-1.5.7.x86_64.rpm`. Installation never enables or starts a unit and never touches `/etc/resolv.conf`.
 
 ### Configure and start the system service
 
@@ -47,7 +47,7 @@ It writes `/etc/9ns/dns-override.conf` and refuses to touch any file it did not 
 ### Upgrade and removal
 
 ```bash
-sudo apt install ./9ns_1.5.5_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
+sudo apt install ./9ns_1.5.7_amd64.deb   # or: sudo dnf upgrade -y ./9ns-1.5.7.x86_64.rpm
 sudo apt remove 9ns                        # or: sudo dnf remove 9ns
 ```
 
@@ -55,11 +55,11 @@ Upgrades stop the service before replacing the helper and leave it stopped for r
 
 ### Other Linux artifacts
 
-An AppImage (`9ns-1.5.5-x86_64.AppImage`) is also published for distributions without a matching DEB/RPM. Mark it executable and run it directly; it is not registered with systemd. The portable Windows archive `9ns-windows-x64.zip` is a build artifact used by the setup generator and for manual deployment; prefer the native installer for normal use.
+An AppImage (`9ns-1.5.7-x86_64.AppImage`) is also published for distributions without a matching DEB/RPM. Mark it executable and run it directly; it is not registered with systemd. The portable Windows archive `9ns-windows-x64.zip` is a build artifact used by the setup generator and for manual deployment; prefer the native installer for normal use.
 
 ## Windows installer
 
-Two native packages are published: `9NS-Setup-1.5.5.exe` (the wizard and command-line installer described below) and `9NS-Setup-1.5.5.msi` (an MSI wrapper for enterprise deployment). The MSI exposes `INSTALLSERVICE` and `INSTALLDRIVER` properties and follows the same component defaults as the EXE. Prefer the EXE for interactive installs and the MSI when your deployment tooling requires MSI.
+Two native packages are published: `9NS-Setup-1.5.7.exe` (the wizard and command-line installer described below) and `9NS-Setup-1.5.7.msi` (an MSI wrapper for enterprise deployment). The MSI exposes `INSTALLSERVICE` and `INSTALLDRIVER` properties and follows the same component defaults as the EXE. Prefer the EXE for interactive installs and the MSI when your deployment tooling requires MSI.
 
 ## Requirements
 
@@ -71,9 +71,7 @@ The installer checks Windows/x64 compatibility, the inbox `tar.exe`, destination
 
 ## Install
 
-1. Run `9NS-Setup-1.5.5.exe` and review the license.
-2. Choose **Typical** for the current defaults or **Custom** to select the destination and components.
-3. Review the choices and allow setup to finish. The app launches only when you select **Finish** with launch enabled.
+Review the license, accept it and select **Install** on the first screen of either installer. In the EXE, select **Customize** first to change the destination or components. Select **Finish** to launch the app if launch is enabled. Uninstall the current edition before switching between EXE and MSI.
 
 Fresh installations select desktop and Start Menu shortcuts by default. The background service and kernel DNS guard are not selected by default. Installing the driver requires a compatible signed driver or an appropriately configured test machine.
 
@@ -98,7 +96,7 @@ Setup does not start the background service, reboot Windows, enable test signing
 Run unattended installation from an elevated PowerShell session. `/silent` requires `/acceptlicense` for installation, does not bypass UAC, and never launches the app even if `/launch=yes` is supplied.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.7.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
@@ -161,7 +159,7 @@ Teardown stops the installed GUI, stops and deletes its service, waits for its w
 
 Unknown files and a root-level `config.json` in the installation folder are always preserved. `/keepdata=no` removes only `config.json`, `system-dns-backup.json`, `service.log`, `9ns.log`, and recognized log rotations inside the protected runtime directory. A nonempty directory is kept. No portable copy outside the registered folder is intentionally stopped.
 
-DNS-restore and driver-removal failures are reported as warnings. Review the log before assuming adapter DNS and driver state are clean. A failed file removal retains the ARP entry for retry.
+A DNS restore failure stops removal and preserves the backup. A failed payload deletion leaves the registration, manifest and native uninstaller for retry. Driver-removal warnings require manual review.
 
 Uninstaller exit codes:
 
@@ -174,7 +172,7 @@ Uninstaller exit codes:
 | `4` | Warnings; review the log and completion report. |
 | `1602` | Cancelled. |
 
-`uninstall.bat` is an emergency fallback only if `uninstall.exe` is missing. It is **not equivalent** to the native uninstaller: it does not restore adapter DNS and does not provide the same cleanup or logging guarantees. Run it elevated, and restore DNS first with `9ns.exe --restore-dns` while that executable is still available. Service command-line operations also accept `--quiet` to suppress modal dialogs.
+`uninstall.bat` launches the native uninstaller. If `uninstall.exe` is missing, use `9NS-Setup-1.5.7.exe /uninstall` for the registered EXE edition. Use Windows Installed apps for the MSI edition.
 
 ## Repair
 

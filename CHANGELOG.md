@@ -2,7 +2,7 @@
 
 Notable changes to 9NS are recorded here.
 
-## [Unreleased]
+## [1.5.7] - 2026-12-28
 
 - Preserve the previous DNS and HTTP services on failed reloads and settings updates. Restart HTTP outside the listener after sending its response, and reject nonpositive timeouts.
 - Separate cached DNS responses by upstream route and outgoing client subnet. Reserve time for TCP fallback when UDP upstreams are silent.

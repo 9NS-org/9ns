@@ -11,6 +11,8 @@ import os
 import sys
 import subprocess
 import shutil
+import tempfile
+from installer_art import render
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST_DIR = os.path.join(ROOT_DIR, "dist")
@@ -51,12 +53,14 @@ def main():
     try:
         # 3. Compile Windows resource (icon, manifest, embedded zip)
         print("Compiling installer resources (manifest, icon, zip payload)...")
-        subprocess.run([
-            WINDRES,
-            "-i", os.path.join(INSTALLER_DIR, "setup.rc"),
-            "-o", res_obj,
-            "-O", "coff"
-        ], check=True, cwd=INSTALLER_DIR)
+        with tempfile.TemporaryDirectory(dir=DIST_DIR) as directory:
+            render(directory, 432)
+            subprocess.run([
+                WINDRES, "-I", directory,
+                "-i", os.path.join(INSTALLER_DIR, "setup.rc"),
+                "-o", res_obj,
+                "-O", "coff"
+            ], check=True, cwd=INSTALLER_DIR)
 
         # 4. Compile native Win32 Setup executable
         print("Compiling native Windows Win32 Setup installer with MinGW-w64...")
