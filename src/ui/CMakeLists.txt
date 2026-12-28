@@ -1,7 +1,11 @@
 set(NS9_UI_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/ConfigLoadSave.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/models/ConfigSession.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/models/DnsChecker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/models/DnsCheckerCsv.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/models/UpstreamTestFeedback.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/Donate.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/widgets/QrCode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/ForwardProxyStatusWidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/widgets/HelpButton.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/MainWindow.cpp
@@ -33,6 +37,7 @@ set(NS9_UI_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/TrayLifecycle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shell/WindowChrome.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/dialogs/WizardDialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/pages/DnsCheckerPage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/pages/QueryLogPage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/pages/RulesPage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/pages/ServersPoolsPage.cpp
@@ -108,6 +113,9 @@ target_include_directories(9ns PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 add_library(ns9_ui_models STATIC
     models/ConfigSession.cpp
+    models/DnsChecker.cpp
+    models/DnsCheckerCsv.cpp
+    models/UpstreamTestFeedback.cpp
     models/QueryLogModel.cpp
     models/QueryLogFilterProxyModel.cpp
     models/ResolverJobs.cpp
@@ -125,6 +133,7 @@ add_library(ns9_ui_widgets STATIC
     widgets/LatencyTable.cpp
     widgets/PacketView.cpp
     widgets/Donate.cpp
+    widgets/QrCode.cpp
     widgets/HelpButton.cpp
     theme/Localization.cpp
 )
@@ -146,6 +155,7 @@ target_include_directories(ns9_ui_dialogs PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(ns9_ui_dialogs PUBLIC ns9_ui_models ns9_ui_widgets ns9_web)
 
 add_library(ns9_ui_pages STATIC
+    pages/DnsCheckerPage.cpp
     pages/OverviewPage.cpp
     pages/QueryLogPage.cpp
     pages/RulesPage.cpp
@@ -156,3 +166,22 @@ add_library(ns9_ui_pages STATIC
 )
 target_include_directories(ns9_ui_pages PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(ns9_ui_pages PUBLIC ns9_ui_dialogs ns9_ui_models ns9_ui_widgets)
+
+find_path(LIBSSH_INCLUDE_DIR libssh/libssh.h)
+find_library(LIBSSH_LIBRARY NAMES ssh libssh)
+if(LIBSSH_INCLUDE_DIR AND LIBSSH_LIBRARY)
+    find_package(Qt6 REQUIRED COMPONENTS Network Concurrent)
+    add_library(ns9_personal STATIC personal/Remote.cpp personal/Ssh.cpp personal/PersonalPage.cpp)
+    target_include_directories(ns9_personal PRIVATE ${CMAKE_SOURCE_DIR}/src ${LIBSSH_INCLUDE_DIR})
+    target_link_libraries(ns9_personal PUBLIC Qt6::Widgets PRIVATE Qt6::Network Qt6::Concurrent ${LIBSSH_LIBRARY})
+    set_source_files_properties(pages/ServersPoolsPage.cpp PROPERTIES COMPILE_DEFINITIONS NS9_PERSONAL_DNS)
+    target_link_libraries(9ns PRIVATE ns9_personal)
+    target_link_libraries(ns9_ui_pages PUBLIC ns9_personal)
+elseif(WIN32)
+    message(FATAL_ERROR
+        "The Windows desktop requires libssh for Personal DNS Servers. "
+        "Install mingw-w64-ucrt-x86_64-libssh in MSYS2 UCRT64 or set "
+        "LIBSSH_INCLUDE_DIR and LIBSSH_LIBRARY for your toolchain.")
+else()
+    message(STATUS "Personal DNS disabled: libssh development files unavailable")
+endif()

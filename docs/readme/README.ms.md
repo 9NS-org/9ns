@@ -33,6 +33,10 @@ Rujuk [install.md](../install/install.ms.md) untuk pemasangan, naik taraf, pemas
 
 Rujuk [features.md](../features/features.ms.md) untuk butiran protokol, alat antara muka, import senarai dan had proksi.
 
+### Baharu dalam 1.5.5
+
+Anda boleh meruntuhkan bar sisi dan melihat status perkhidmatan di bahagian bawah tetingkap. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## Keperluan
 
 ### Windows
@@ -49,7 +53,7 @@ Rujuk [features.md](../features/features.ms.md) untuk butiran protokol, alat ant
 
 ## Pembinaan
 
-Bina dari shell MSYS2 UCRT64 dengan CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium dan nlohmann-json:
+Bina dari shell MSYS2 UCRT64 dengan CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh dan nlohmann-json:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

@@ -35,6 +35,10 @@
 
 يوضح [features.md](../features/features.ar.md) المرجع الكامل للميزات، بما فيها تفاصيل البروتوكولات وأدوات الواجهة واستيراد المحلِّلات وقيود الوكيل.
 
+### الجديد في 1.5.5
+
+يمكنك طي الشريط الجانبي ومتابعة حالة الخدمة أسفل النافذة. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## المتطلبات
 
 ### Windows
@@ -51,7 +55,7 @@
 
 ## البناء
 
-ابنِ من بيئة MSYS2 UCRT64 باستخدام CMake وNinja وQt 6.12.1 وGCC 16.2.x وC++26 وOpenSSL وlibsodium وnlohmann-json:
+ابنِ من بيئة MSYS2 UCRT64 باستخدام CMake وNinja وQt 6.12.1 وGCC 16.2.x وC++26 وOpenSSL وlibsodium وlibssh وnlohmann-json:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

@@ -33,6 +33,10 @@
 
 प्रोटोकॉल विवरण, इंटरफ़ेस टूल, रिज़ॉल्वर आयात और प्रॉक्सी की सीमाओं सहित पूरी विशेषता सूची के लिए [features.md](../features/features.hi.md) देखें।
 
+### 1.5.5 में नया
+
+अब आप साइडबार समेट सकते हैं और विंडो के नीचे सेवा की स्थिति देख सकते हैं। [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## ज़रूरी शर्तें
 
 ### Windows
@@ -49,7 +53,7 @@
 
 ## बिल्ड
 
-CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium और nlohmann-json इंस्टॉल करें। MSYS2 UCRT64 शेल में प्रोजेक्ट के मूल फ़ोल्डर से ये कमांड चलाएँ।
+CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh और nlohmann-json इंस्टॉल करें। MSYS2 UCRT64 शेल में प्रोजेक्ट के मूल फ़ोल्डर से ये कमांड चलाएँ।
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

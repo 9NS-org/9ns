@@ -10,7 +10,9 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QDialog>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QKeySequence>
 #include <QLabel>
 #include <QListWidget>
@@ -32,7 +34,7 @@
 #include "ui/models/QueryLogSettings.h"
 #include "ui/models/ResolverJobs.h"
 #include "ui/models/ServerProbe.h"
-#include "ui/models/ServerTestSummary.h"
+#include "ui/models/UpstreamTestFeedback.h"
 #include "ui/shell/ServiceControl.h"
 #include "ui/shell/StatusPresenter.h"
 #include "ui/theme/Theme.h"
@@ -58,8 +60,22 @@ void MainWindow::addUpstream() {
     }
 }
 
-void MainWindow::editUpstreamById(const QString& id) {
+void MainWindow::addPersonalUpstream(const QString& name, quint16 port) {
     if (!guardWrites()) return;
+    UpstreamConfig server;
+    server.name = name.toStdString();
+    server.type = "plain";
+    server.address = "127.0.0.1";
+    server.port = port;
+    if (config_->commitNewUpstream(server)) {
+        refreshUpstreams();
+        refreshDefaultTargetCombo();
+    }
+}
+
+void MainWindow::editUpstreamById(const QString& id) {
+    if (!config_->guardUpstreamWrites()) return;
+    serversPoolsPage_->setUpstreamActionMessage(QString());
     const auto it = std::find_if(draft().upstreams.begin(), draft().upstreams.end(),
                                 [&](const UpstreamConfig& u) {
                                     return QString::fromStdString(u.name) == id;
@@ -71,16 +87,18 @@ void MainWindow::editUpstreamById(const QString& id) {
     const int row = static_cast<int>(std::distance(draft().upstreams.begin(), it));
     UpstreamConfig server = *it;
     if (serversPoolsPage_->runUpstreamDialog(server, session_.saved().testHostname)) {
-        commitEditedUpstream(server, row);
-        refreshUpstreams();
-        refreshDefaultTargetCombo();
-        refreshPools();
-        refreshRules();
+        if (commitEditedUpstream(server, row)) {
+            refreshUpstreams();
+            refreshDefaultTargetCombo();
+            refreshPools();
+            refreshRules();
+        }
     }
 }
 
 void MainWindow::deleteUpstreams(const QStringList& ids) {
-    if (!guardWrites()) return;
+    if (!config_->guardUpstreamWrites()) return;
+    serversPoolsPage_->setUpstreamActionMessage(QString());
     if (ids.isEmpty()) return;
     if (!serversPoolsPage_->confirmDelete(tr("Delete Servers"), ids.size())) return;
     config_->deleteUpstreams(ids);
@@ -95,16 +113,15 @@ void MainWindow::testUpstreams(const QStringList& ids) {
     if (ids.isEmpty()) return;
     resolverJobs_->setConcurrentChecks(session_.saved().concurrentServerChecks);
     resolverJobs_->setProbe(serverProbe(session_.saved().testHostname));
-    bulkTestPending_.clear();
-    bulkTestResults_.clear();
     for (const QString& id : ids) {
         const auto it = std::find_if(draft().upstreams.begin(), draft().upstreams.end(),
                                     [&](const UpstreamConfig& u) {
                                         return QString::fromStdString(u.name) == id;
                                     });
         if (it == draft().upstreams.end()) continue;
-        serversPoolsPage_->setUpstreamStatus(id, tr("Testing…"), false);
-        bulkTestPending_.insert(id);
+        const auto feedback = upstreamtest::pendingFeedback(*it);
+        serversPoolsPage_->setUpstreamStatus(feedback.id, feedback.text,
+                                              ServersPoolsPage::UpstreamStatusStyle::Neutral);
         resolverJobs_->startPing(*it, pingRequests_.begin(*it));
     }
 }
@@ -230,35 +247,54 @@ void MainWindow::openPublicResolversBrowser() {
     });
 }
 void MainWindow::onAbout() {
-    QMessageBox msg(this);
-    msg.setWindowTitle(tr("About 9NS"));
-    msg.setIconPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(64, 64));
-    msg.setText(tr("<h3>9NS v%1</h3>"
-                   "<p>Modern Encrypted System DNS Client & Proxy.</p>"
-                   "<ul>"
-                   "<li><b>Protocols:</b> Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.</li>"
-                   "<li><b>Routing:</b> Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).</li>"
-                   "<li><b>Pools:</b> Failover, Round Robin, Fastest (Lowest Latency), Random strategies.</li>"
-                   "<li><b>Security:</b> Full DNSSEC AD validation & signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.</li>"
-                   "<li><b>Public Resolvers:</b> Live repository browser supporting 1,000+ public resolvers and relays.</li>"
-                   "<li><b>Service:</b> Windows background service support.</li>"
-                   "</ul>"
-                   "<p><b>Donate (BTC):</b> <a href=\"bitcoin:%2\">%2</a></p>")
-                    .arg(QString::fromLatin1(NS9_VERSION),
-                         QString::fromLatin1(Donate::kBtcAddress)));
-    msg.setTextInteractionFlags(Qt::TextBrowserInteraction);
-    msg.exec();
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("About 9NS"));
+    dlg.setWindowIcon(QIcon(QStringLiteral(":/icons/9ns-mark.svg")));
+
+    auto* layout = new QVBoxLayout(&dlg);
+
+    auto* content = new QHBoxLayout();
+    auto* iconLabel = new QLabel(&dlg);
+    iconLabel->setPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(64, 64));
+    iconLabel->setFixedSize(64, 64);
+    content->addWidget(iconLabel, 0, Qt::AlignTop);
+
+    auto* summary = new QLabel(&dlg);
+    summary->setTextFormat(Qt::RichText);
+    summary->setWordWrap(true);
+    summary->setTextInteractionFlags(Qt::TextBrowserInteraction);
+    summary->setOpenExternalLinks(true);
+    summary->setMinimumWidth(520);
+    summary->setText(tr("<h3>9NS v%1</h3>"
+                        "<p>Modern Encrypted System DNS Client & Proxy.</p>"
+                        "<ul>"
+                        "<li><b>Protocols:</b> Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.</li>"
+                        "<li><b>Routing:</b> Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).</li>"
+                        "<li><b>Pools:</b> Failover, Round Robin, Fastest (Lowest Latency), Random strategies.</li>"
+                        "<li><b>Security:</b> Full DNSSEC AD validation & signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.</li>"
+                        "<li><b>Public Resolvers:</b> Live repository browser supporting 1,000+ public resolvers and relays.</li>"
+                        "<li><b>Service:</b> Windows background service support.</li>"
+                        "</ul>"
+                        "<p><b>Donate (BTC):</b> <a href=\"bitcoin:%2\">%2</a></p>")
+                      .arg(QString::fromLatin1(NS9_VERSION),
+                           QString::fromLatin1(Donate::kBtcAddress)));
+    content->addWidget(summary, 1);
+    layout->addLayout(content);
+
+    layout->addWidget(Donate::createBtcAddressSection(&dlg));
+
+    auto* buttons = new QHBoxLayout();
+    buttons->addStretch(1);
+    auto* closeBtn = new QPushButton(QObject::tr("Close"), &dlg);
+    closeBtn->setDefault(true);
+    connect(closeBtn, &QPushButton::clicked, &dlg, &QDialog::accept);
+    buttons->addWidget(closeBtn);
+    layout->addLayout(buttons);
+
+    dlg.exec();
 }
 // --- delegates: the shell keeps its slots and private helpers as one-line
 // forwards so menu/shortcut wiring and call sites are unchanged (P7) ---
-void MainWindow::setupTrayIcon() {
-    tray_->setup();
-}
-
-void MainWindow::onTrayActivated(int reason) {
-    tray_->onActivated(reason);
-}
-
 void MainWindow::applyRuntimeConfig(const Config& config) {
     runtimeConfig_ = config;
 }

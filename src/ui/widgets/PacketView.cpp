@@ -1,4 +1,4 @@
-// Packet rendering helpers 
+// Packet rendering helpers
 
 #include "ui/widgets/PacketView.h"
 

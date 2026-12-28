@@ -26,6 +26,7 @@
 #include <QItemSelectionModel>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QMessageBox>
 #include <QMetaObject>
 #include <QProgressBar>
@@ -135,7 +136,7 @@ void PublicResolversDialog::buildUi() {
     table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(6, QHeaderView::Stretch);
     table_->horizontalHeader()->setSortIndicator(5, Qt::AscendingOrder);
-    table_->horizontalHeaderItem(5)->setToolTip(QStringLiteral(
+    table_->horizontalHeaderItem(5)->setToolTip(tr(
         "<qt><span style='color:#006633'>●</span> &lt;50 ms&nbsp;&nbsp;"
         "<span style='color:#92400E'>●</span> 50–149 ms&nbsp;&nbsp;"
         "<span style='color:%1'>●</span> ≥150 ms</qt>").arg(Theme::danger().name()));
@@ -157,6 +158,38 @@ void PublicResolversDialog::buildUi() {
         const auto command = item->checkState() == Qt::Checked ? QItemSelectionModel::Select
                                                                : QItemSelectionModel::Deselect;
         table_->selectionModel()->select(table_->indexFromItem(item), command | QItemSelectionModel::Rows);
+    });
+    table_->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(table_, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
+        const QModelIndex index = table_->indexAt(pos);
+        if (!index.isValid()) return;
+        auto* clicked = table_->item(index.row(), 0);
+        if (!clicked) return;
+        if (!clicked->isSelected()) {
+            table_->clearSelection();
+            table_->selectRow(index.row());
+        }
+        const auto indices = selectedItemIndices();
+        if (indices.empty()) return;
+        QMenu menu(this);
+        menu.setObjectName(QStringLiteral("resolverContextMenu"));
+        QAction* pingAction = menu.addAction(tr("Test Latency (Ping)"));
+        QAction* copyStampAction = menu.addAction(tr("Copy Stamp"));
+        copyStampAction->setEnabled(indices.size() == 1);
+        menu.addSeparator();
+        QAction* addAction = menu.addAction(tr("Add to My Servers"));
+        QAction* poolAction = menu.addAction(tr("Create Pool from Selection..."));
+        poolAction->setEnabled(indices.size() >= 2);
+        QAction* chosen = menu.exec(table_->viewport()->mapToGlobal(pos));
+        if (chosen == pingAction) {
+            onPingSelected();
+        } else if (chosen == copyStampAction) {
+            onCopyStamp();
+        } else if (chosen == addAction) {
+            onAddSelectedToServers();
+        } else if (chosen == poolAction) {
+            onCreatePoolFromSelected();
+        }
     });
     mainLayout->addWidget(table_);
     progressBar_ = new QProgressBar(this);

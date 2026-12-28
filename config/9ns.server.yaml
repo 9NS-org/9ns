@@ -1,0 +1,23 @@
+dns:
+  upstream_mode: parallel
+  addresses:
+    - 0.0.0.0:53
+  bootstrap_dns:
+    - 1.1.1.1
+    - 9.9.9.9
+  upstream_dns:
+    - udp://1.1.1.1
+    - udp://9.9.9.9
+    - tcp://8.8.8.8
+  dns64_prefixes: []
+  upstream_timeout: 3s
+  ratelimit: 50
+  cache_size: 67108864
+  queue_limit: 1024
+  dnssec: true
+  bootstrap_prefer_ipv6: false
+  refuse_any: true
+  use_dns64: false
+log:
+  verbose: false
+schema_version: 35

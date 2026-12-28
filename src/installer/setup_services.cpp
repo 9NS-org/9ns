@@ -168,25 +168,6 @@ bool serviceIsStopped(const wchar_t* name, std::wstring& error) {
     return true;
 }
 
-bool maintenancePreflight(protected_paths::InstallManifest& previous, std::wstring& error) {
-    if (!IsUserAnAdmin()) { error = L"Run setup as Administrator."; return false; }
-    const auto check = protected_paths::validateInstallDestination(g_options.destination);
-    if (!check.ok) { error = widen(check.error); return false; }
-    if (!g_registeredDir.empty() && protected_paths::normalizePath(g_registeredDir) != protected_paths::normalizePath(g_options.destination)) {
-        error = L"The requested folder does not match the registered installation."; return false;
-    }
-    if (isReparsePoint(g_options.destination) || !PathIsDirectoryW(g_options.destination.c_str()) ||
-        !parentChainIsProtected(g_options.destination + L"\\maintenance-check", error)) {
-        if (error.empty()) error = L"The installation directory is missing or untrusted.";
-        return false;
-    }
-    if (!validateExtractedTree(g_options.destination, error) || !readPreviousManifest(g_options.destination, previous, error)) return false;
-    protected_paths::DeletionPlan plan;
-    const auto result = protected_paths::planTeardown(previous, g_options.destination, plan);
-    if (!result.ok) { error = widen(result.error); return false; }
-    return true;
-}
-
 bool stopOwnedService(const wchar_t* name, const std::wstring& expectedExe, bool remove, std::wstring& error) {
     SC_HANDLE manager = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
     if (!manager) { error = L"Cannot open Service Control Manager."; return false; }
@@ -275,30 +256,6 @@ BOOL CALLBACK requestAppShutdown(HWND window, LPARAM data) {
     return TRUE;
 }
 
-bool quiesceInstallation(bool removing, std::wstring& error) {
-    AppProcesses processes;
-    if (!findInstalledProcesses(processes, error)) return false;
-    report(10, L"Requesting graceful GUI shutdown and stopping the background service...");
-    EnumWindows(requestAppShutdown, reinterpret_cast<LPARAM>(&processes));
-    if (!stopOwnedService(service::kServiceName, g_options.destination + L"\\9ns.exe", removing, error)) return false;
-    report(15, L"Waiting for the application and its DNS watchdog to exit...");
-    const ULONGLONG deadline = GetTickCount64() + 60000;
-    for (;;) {
-        AppProcesses remaining;
-        if (!findInstalledProcesses(remaining, error)) return false;
-        if (remaining.entries.empty()) break;
-        if (GetTickCount64() >= deadline) {
-            error = L"9NS or its watchdog is still running. Exit 9NS from its tray menu and retry. Nothing was force-terminated.";
-            return false;
-        }
-        Sleep(200);
-    }
-    report(20, L"Restoring saved adapter DNS and clearing the leak-prevention policy...");
-    if (!runHidden(g_options.destination + L"\\9ns.exe", L"--restore-dns --quiet")) {
-        error = L"DNS restoration failed. Installation files and recovery data were retained. See the service log."; return false;
-    }
-    return true;
-}
 bool runAndWait(const std::wstring& application, const std::wstring& arguments, DWORD timeoutMs,
                 DWORD& exitCode, std::wstring& error) {
     const std::wstring cmd =

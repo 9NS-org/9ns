@@ -1,11 +1,13 @@
 #include <QtTest/QtTest>
 
+#include <QApplication>
 #include <QClipboard>
 #include <QColor>
 #include <QComboBox>
 #include <QGuiApplication>
 #include <QHeaderView>
 #include <QLineEdit>
+#include <QMenu>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QSignalSpy>
@@ -59,6 +61,39 @@ void clickNameCheckbox(QTableWidget* table, int row) {
     const auto indicator = table->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &option, table);
     QVERIFY(indicator.isValid());
     QTest::mouseClick(table->viewport(), Qt::LeftButton, Qt::NoModifier, indicator.center());
+}
+
+struct MenuCapture {
+    QString objectName;
+    QStringList entries;
+    QStringList disabled;
+};
+
+MenuCapture openContextMenu(QWidget& owner, QTableWidget* view, const QPoint& pos, const QString& choose) {
+    MenuCapture capture;
+    QTimer::singleShot(0, &owner, [&] {
+        auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+        if (!menu) return;
+        capture.objectName = menu->objectName();
+        for (QAction* action : menu->actions()) {
+            capture.entries << (action->isSeparator() ? QStringLiteral("-") : action->text());
+            if (!action->isSeparator() && !action->isEnabled()) capture.disabled << action->text();
+        }
+        if (!choose.isEmpty()) {
+            for (QAction* action : menu->actions()) {
+                if (action->isSeparator() || action->text() != choose) continue;
+                if (!action->isEnabled()) {
+                    menu->close();
+                    return;
+                }
+                QTest::mouseClick(menu, Qt::LeftButton, Qt::NoModifier, menu->actionGeometry(action).center());
+                return;
+            }
+        }
+        menu->close();
+    });
+    view->customContextMenuRequested(pos);
+    return capture;
 }
 
 }  // namespace
@@ -529,6 +564,62 @@ private slots:
         QVERIFY(current.pools.empty());
         QCOMPARE(warnings.size(), 1);
         QVERIFY(warnings[0].contains(QStringLiteral("distinct")));
+    }
+
+    void contextMenuSelectsAndActsOnClickedRow() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        PublicResolversDialog dialog(
+            current, services({item(0x02, "first", "first.example"), item(0x02, "second", "second.example")},
+                               probes, warnings));
+        QSignalSpy modified(&dialog, &PublicResolversDialog::configurationModified);
+        dialog.show();
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QTRY_COMPARE(table->rowCount(), 2);
+        QCOMPARE(table->contextMenuPolicy(), Qt::CustomContextMenu);
+        const auto rowFor = [table](const QString& name) {
+            for (int row = 0; row < table->rowCount(); ++row) {
+                if (table->item(row, 0)->text() == name) return row;
+            }
+            return -1;
+        };
+        const int firstRow = rowFor(QStringLiteral("first"));
+        const int secondRow = rowFor(QStringLiteral("second"));
+        QVERIFY(firstRow >= 0 && secondRow >= 0);
+        const QPoint secondPos = table->visualItemRect(table->item(secondRow, 0)).center();
+
+        const MenuCapture single = openContextMenu(dialog, table, secondPos, QString());
+        QCOMPARE(single.objectName, QStringLiteral("resolverContextMenu"));
+        QCOMPARE(single.entries,
+                 QStringList({QStringLiteral("Test Latency (Ping)"), QStringLiteral("Copy Stamp"),
+                              QStringLiteral("-"), QStringLiteral("Add to My Servers"),
+                              QStringLiteral("Create Pool from Selection...")}));
+        QCOMPARE(single.disabled, QStringList({QStringLiteral("Create Pool from Selection...")}));
+        QVERIFY(table->item(secondRow, 0)->isSelected());
+        QVERIFY(!table->item(firstRow, 0)->isSelected());
+
+        openContextMenu(dialog, table, secondPos, QStringLiteral("Test Latency (Ping)"));
+        QTRY_COMPARE(probes.load(), 1);
+
+        const int selectedRow = rowFor(QStringLiteral("second"));
+        QVERIFY(selectedRow >= 0);
+        openContextMenu(dialog, table, table->visualItemRect(table->item(selectedRow, 0)).center(),
+                         QStringLiteral("Add to My Servers"));
+        QCOMPARE(current.upstreams.size(), size_t(2));
+        QCOMPARE(current.upstreams.back().name, std::string("second"));
+        QCOMPARE(modified.count(), 1);
+
+        selectRows(table, 0, 1);
+        const MenuCapture multi = openContextMenu(dialog, table, secondPos, QString());
+        QCOMPARE(multi.disabled, QStringList({QStringLiteral("Copy Stamp")}));
+        QVERIFY(table->item(firstRow, 0)->isSelected());
+        QVERIFY(table->item(secondRow, 0)->isSelected());
+        openContextMenu(dialog, table, secondPos, QStringLiteral("Create Pool from Selection..."));
+        QCOMPARE(current.pools.size(), size_t(1));
+        QCOMPARE(current.pools[0].servers.size(), size_t(2));
+        QCOMPARE(modified.count(), 2);
     }
 };
 

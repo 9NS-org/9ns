@@ -143,7 +143,7 @@ private:
             if (count <= 0) continue;
             receivedQuery_ = true;
             if (count >= static_cast<int>(dns::kHeaderSize)) {
-                buffer[2] |= 0x80; 
+                buffer[2] |= 0x80;
                 sendto(socket_, reinterpret_cast<const char*>(buffer.data()), count, 0,
                        reinterpret_cast<const sockaddr*>(&peer), peerLength);
             }

@@ -33,6 +33,10 @@ Consulta [install.md](../install/install.es.md) para instalar, actualizar, autom
 
 Consulta [features.md](../features/features.es.md) para conocer los protocolos, las herramientas de la interfaz, la importación de listas y las limitaciones del proxy.
 
+### Novedades de 1.5.5
+
+Puede contraer la barra lateral y consultar el estado del servicio al pie de la ventana. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## Requisitos
 
 ### Windows
@@ -49,7 +53,7 @@ Consulta [features.md](../features/features.es.md) para conocer los protocolos, 
 
 ## Compilación
 
-Ejecuta estos comandos en la raíz del proyecto desde MSYS2 UCRT64 con CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium y nlohmann-json.
+Ejecuta estos comandos en la raíz del proyecto desde MSYS2 UCRT64 con CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh y nlohmann-json.
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

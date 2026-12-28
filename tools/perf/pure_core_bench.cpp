@@ -95,7 +95,7 @@ dns::Bytes ednsQuery(const std::string& name, uint16_t payload) {
     dns::Bytes q = dns::makeQuery(0x1234, name, dns::kTypeA);
     q[10] = 0;
     q[11] = 1;
-    q.push_back(0);  
+    q.push_back(0);
     append_u16(q, dns::kTypeOpt);
     append_u16(q, payload);
     append_u32(q, 0);

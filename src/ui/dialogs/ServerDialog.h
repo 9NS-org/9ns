@@ -102,6 +102,8 @@ private:
 
     QPushButton* testButton_ = nullptr;
     QLabel* testResultLabel_ = nullptr;
+    QLabel* nameErrorLabel_ = nullptr;
+    QLabel* serverErrorLabel_ = nullptr;
 };
 
 #endif

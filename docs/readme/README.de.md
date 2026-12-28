@@ -33,6 +33,10 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 
 [features.md](../features/features.de.md) erläutert Protokolle, Bedienelemente, Listenimport und Einschränkungen des Proxys.
 
+### Neu in 1.5.5
+
+Die Seitenleiste lässt sich einklappen. In der Fußleiste sehen Sie den Dienststatus. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## Voraussetzungen
 
 ### Windows
@@ -49,7 +53,7 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 
 ## Kompilieren
 
-Führen Sie die folgenden Befehle in einer MSYS2-UCRT64-Shell aus. Sie benötigen CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium und nlohmann-json:
+Führen Sie die folgenden Befehle in einer MSYS2-UCRT64-Shell aus. Sie benötigen CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh und nlohmann-json:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

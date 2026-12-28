@@ -129,7 +129,7 @@ Setzen Sie Argumente mit Leerzeichen vollständig in Anführungszeichen, etwa `"
 
 Standardmäßig protokolliert `%TEMP%\9NS-Setup-<random>.log` die einzelnen Phasen, Vorprüfungsfehler und Integrationswarnungen. Der eindeutige Pfad erscheint am Ende und in der Konsole.
 
-### Exitcodes bei der Installation
+**Exitcodes bei der Installation**
 
 | Code | Bedeutung |
 | --- | --- |
@@ -165,7 +165,7 @@ Fremde Dateien und `config.json` im Installationsstamm bleiben immer erhalten. `
 
 Prüfen Sie bei Warnungen zur DNS-Wiederherstellung oder Treiberentfernung das Protokoll. Schlägt die Dateilöschung fehl, bleibt der ARP-Eintrag für einen erneuten Versuch bestehen.
 
-### Exitcodes bei der Deinstallation
+**Exitcodes bei der Deinstallation**
 
 | Code | Bedeutung |
 | --- | --- |

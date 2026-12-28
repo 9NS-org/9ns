@@ -1,4 +1,5 @@
 #include "ui/widgets/LatencyTable.h"
+#include <QCoreApplication>
 #include <QTextDocument>
 #include <Qt>
 #include "ui/theme/Theme.h"
@@ -21,10 +22,10 @@ bool LatencyTableWidgetItem::operator<(const QTableWidgetItem& other) const {
 
 LatencyStyle latencyStyle(uint32_t rttMs) {
     if (rttMs < 50) {
-        return {QColor(0, 102, 51), QColor(220, 252, 231), QStringLiteral("<50 ms")};
+        return {QColor(0, 102, 51), QColor(220, 252, 231), QCoreApplication::translate("LatencyTable", "<50 ms")};
     }
     if (rttMs < 150) {
-        return {QColor(146, 64, 14), QColor(254, 243, 199), QStringLiteral("50–149 ms")};
+        return {QColor(146, 64, 14), QColor(254, 243, 199), QCoreApplication::translate("LatencyTable", "50–149 ms")};
     }
-    return {Theme::danger(), QColor(254, 226, 226), QStringLiteral("≥150 ms")};
+    return {Theme::danger(), QColor(254, 226, 226), QCoreApplication::translate("LatencyTable", "≥150 ms")};
 }

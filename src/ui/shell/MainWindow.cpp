@@ -30,13 +30,13 @@
 #include "ui/models/QueryLogSettings.h"
 #include "ui/models/ResolverJobs.h"
 #include "ui/models/ServerProbe.h"
-#include "ui/models/ServerTestSummary.h"
 #include "ui/shell/ServiceControl.h"
 #include "ui/shell/ServiceStatus.h"
 #include "ui/shell/StatusPresenter.h"
 #include "ui/theme/Theme.h"
 #include "ui/shell/TrayLifecycle.h"
 #include "ui/shell/RuleSelection.h"
+#include "ui/pages/DnsCheckerPage.h"
 #include "ui/pages/QueryLogPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
@@ -45,6 +45,7 @@
 #include "ui/dialogs/WizardDialog.h"
 #include "version.h"
 #include "core/config/CacheClear.h"
+#include "core/net/Upstream.h"
 #include "core/shared/Text.h"
 #include "core/platform/SystemDns.h"
 
@@ -76,6 +77,9 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
             [this](const QString& message) { showError(message); },
             [this](const QString& message) { showStatus(message); },
             [this](const QString& title, const QString& message) { showPlainInfo(title, message); },
+            [this](const QString& message) {
+                if (serversPoolsPage_) serversPoolsPage_->setUpstreamActionMessage(message, true);
+            },
             [this] { rebuildErrorBanner(); },
             [this] { populate(); },
             [this] { updateState(); },
@@ -91,6 +95,14 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
         [this] { quitApp(); },
         [this] { onFlushCache(); },
         [this] { openPublicResolversBrowser(); },
+        [this] {
+            navigateToForm(1);
+            if (serversPoolsPage_) serversPoolsPage_->showPersonalTab();
+        },
+        [this] {
+            navigateToForm(1);
+            if (serversPoolsPage_) serversPoolsPage_->showDnsCheckerTab();
+        },
         [this] { runFirstStartWizard(); },
         [this] { addUpstream(); },
         [this] { addPool(); },
@@ -286,4 +298,28 @@ void MainWindow::blockDomainFromLog(const QString& domain) {
 
 void MainWindow::bypassDomainFromLog(const QString& domain) {
     config_->bypassDomain(domain);
+}
+
+DnsChecker::Endpoint MainWindow::engineEndpoint() const {
+    DnsChecker::Endpoint endpoint;
+    if (!engine_.running() || engine_.port() == 0) {
+        return endpoint;
+    }
+    const uint16_t port = engine_.port();
+    const std::string address = "127.0.0.1:" + std::to_string(port);
+    endpoint.resolver = QStringLiteral("127.0.0.1:%1").arg(port);
+    endpoint.exchange = [address](const dns::Bytes& query, dns::Bytes& response,
+                                   std::string& error) {
+        UpstreamConfig config;
+        config.name = "9NS DNS Checker";
+        config.type = "plain";
+        config.address = address;
+        auto upstream = Upstream::create(config);
+        if (!upstream) {
+            error = "No upstream is available";
+            return false;
+        }
+        return upstream->exchange(query, response, error);
+    };
+    return endpoint;
 }

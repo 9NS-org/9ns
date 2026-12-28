@@ -257,7 +257,7 @@ bool ServiceControl::queryPlatformStatus(ServiceStatus& status) {
     const QString enabled = runSystemctl({QStringLiteral("is-enabled"), QStringLiteral("9ns.service")}, enabledOk);
     if (active.isEmpty() && enabled.isEmpty()) {
         status.queryOk = false;
-        status.error = QStringLiteral("systemctl could not query 9ns.service");
+        status.error = QCoreApplication::translate("MainWindow", "systemctl could not query 9ns.service");
         return false;
     }
     status.queryOk = true;

@@ -69,7 +69,7 @@ void PublicResolversDialog::populateTable() {
         f.setBold(true);
         nameItem->setFont(f);
         table_->setItem(row, 0, nameItem);
-        auto* protoItem = new QTableWidgetItem(qstr(item.protocol));
+        auto* protoItem = new QTableWidgetItem(item.protocol == "Invalid" ? tr("Invalid") : qstr(item.protocol));
         protoItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
         if (item.protocol == "DoH") {
             protoItem->setForeground(QColor(0, 102, 204));

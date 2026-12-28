@@ -1,4 +1,3 @@
-# Keep native Linux and UCRT64 builds on the same release toolchain.
 set(_ns9_ucrt64_toolchain OFF)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(_ns9_ucrt64_toolchain ON)

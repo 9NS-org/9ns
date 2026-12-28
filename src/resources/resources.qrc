@@ -5,6 +5,8 @@
     <file alias="icons/query-idle.svg">icons/query-idle.svg</file>
     <file alias="icons/dashboard.svg">icons/dashboard.svg</file>
     <file alias="icons/servers.svg">icons/servers.svg</file>
+    <file alias="icons/personal-dns.svg">icons/personal-dns.svg</file>
+    <file alias="icons/dns-checker.svg">icons/dns-checker.svg</file>
     <file alias="icons/rules.svg">icons/rules.svg</file>
     <file alias="icons/settings.svg">icons/settings.svg</file>
     <file alias="icons/system-log.svg">icons/system-log.svg</file>

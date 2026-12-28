@@ -1,0 +1,275 @@
+name: Linux build and tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-gcc-cxx26:
+    name: Debian Trixie container / GCC 16.2 / C++26
+    runs-on: ubuntu-24.04
+    container:
+      image: gcc:16.2.0-trixie
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            cmake ninja-build libssl-dev python3 python3-pip pkg-config dpkg-dev file
+      - name: Check formatting hygiene
+        run: python3 scripts/check_whitespace.py
+      - name: Check clang-format
+        run: |
+          python3 -m pip install --break-system-packages --quiet clang-format==23.1.8
+          clang-format --version
+          find src -name '*.cpp' -o -name '*.hpp' | xargs clang-format --dry-run --Werror
+      - name: Record toolchain versions
+        run: |
+          gcc --version
+          g++ --version
+          cmake --version
+          pkg-config --modversion openssl || true
+          dpkg-query -W libssl-dev
+      - name: Configure
+        run: cmake --preset gcc16-cxx26 -DCMAKE_CXX_COMPILER=g++ -DNINE_ENABLE_GCC_ANALYZER=ON -DNINE_WARNINGS_AS_ERRORS=ON
+      - name: Build
+        run: python3 scripts/ci_build.py gcc16-cxx26 --parallel 2
+      - name: Test
+        run: |
+          if ! ctest --preset gcc16-cxx26 --output-on-failure; then
+            failed_tests="$(cat build/gcc16-cxx26/Testing/Temporary/LastTestsFailed.log 2>/dev/null | tr '\n' ',' || true)"
+            failures="$(grep -aiE 'FAIL |failed|error:|AddressSanitizer|runtime error|Segmentation fault|Direct leak|Indirect leak' build/gcc16-cxx26/Testing/Temporary/LastTest.log 2>/dev/null | tail -n 60 | tr '\n' ' ' || true)"
+            echo "::error title=CTest failure::Failed tests: ${failed_tests}; Diagnostics: ${failures}"
+            exit 1
+          fi
+      - name: Exercise controlled DNS end-to-end diagnostics
+        run: |
+          python3 tests/integration/integration_smoke.py build/gcc16-cxx26/9ns \
+            --diagnostics build/gcc16-cxx26/end-to-end
+          {
+            printf 'commit: %s\n' "$GITHUB_SHA"
+            uname -a
+            g++ --version
+            pkg-config --modversion openssl
+            grep -m 1 'model name' /proc/cpuinfo || true
+          } > build/gcc16-cxx26/end-to-end/environment.txt
+      - name: Upload controlled DNS diagnostics
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: end-to-end-diagnostics
+          path: build/gcc16-cxx26/end-to-end/
+          if-no-files-found: error
+      - name: Build archive and smoke-test CMake install
+        run: |
+          cmake --build --preset gcc16-cxx26 --target package
+          prefix="$(mktemp -d)"
+          trap 'rm -rf "$prefix"' EXIT
+          cmake --install build/gcc16-cxx26 --prefix "$prefix"
+          "$prefix/bin/9ns" --version
+          "$prefix/bin/9ns" \
+            --config "$prefix/share/9ns/9ns.example.yaml" \
+            --check-config
+          "$prefix/bin/9ns" \
+            --config config/9ns.server.yaml \
+            --check-config
+          test -n "$(find build/gcc16-cxx26 -maxdepth 1 -type f \
+            -name '9ns-*.tar.gz' -print -quit)"
+          test -n "$(find build/gcc16-cxx26 -maxdepth 1 -type f \
+            -name '9ns-*.tar.gz.sha256' -print -quit)"
+      - name: Build .deb package and smoke-test its contents
+        run: |
+          (cd build/gcc16-cxx26 && cpack -G DEB)
+          deb="$(find build/gcc16-cxx26 -maxdepth 1 -type f -name '9ns_*.deb' -print -quit)"
+          test -n "$deb"
+          dpkg-deb --info "$deb"
+          root="$(mktemp -d)"
+          trap 'rm -rf "$root"' EXIT
+          dpkg-deb -x "$deb" "$root"
+          "$root/usr/bin/9ns" --version
+          "$root/usr/bin/9ns" \
+            --config "$root/usr/share/9ns/9ns.example.yaml" \
+            --check-config
+          test -f "$root/usr/lib/systemd/system/9ns.service"
+          test -f "$root/usr/lib/sysusers.d/9ns.conf"
+
+  linux-coverage:
+    name: Debian Trixie container / GCC 16.2 / coverage
+    runs-on: ubuntu-24.04
+    container:
+      image: gcc:16.2.0-trixie
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            cmake ninja-build libssl-dev python3 python3-pip pkg-config
+      - name: Check formatting hygiene
+        run: python3 scripts/check_whitespace.py
+      - name: Configure coverage build
+        run: cmake --preset gcc16-cxx26 -DCMAKE_CXX_COMPILER=g++ -DNINE_ENABLE_COVERAGE=ON
+      - name: Build
+        run: python3 scripts/ci_build.py gcc16-cxx26 --parallel 2
+      - name: Test
+        run: ctest --preset gcc16-cxx26 --output-on-failure
+      - name: Generate coverage report
+        run: |
+          python3 -m pip install --break-system-packages --quiet gcovr
+          # Coverage floor ratchets up as tests are added (P6.3).
+          gcovr --root "$PWD" --object-directory build/gcc16-cxx26 \
+            --exclude 'tests/.*' \
+            --fail-under-line 50 \
+            --xml-pretty coverage.xml \
+            --print-summary | tee coverage-summary.txt
+          cat coverage-summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: code-coverage
+          path: |
+            coverage.xml
+            coverage-summary.txt
+          if-no-files-found: error
+
+  linux-clang-tidy:
+    name: Debian Trixie container / clang-tidy gate
+    runs-on: ubuntu-24.04
+    container:
+      image: gcc:16.2.0-trixie
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            cmake ninja-build libssl-dev python3 python3-pip pkg-config
+          python3 -m pip install --break-system-packages --quiet clang-tidy==23.1.8
+      - name: Configure (compile_commands.json)
+        run: cmake --preset gcc16-cxx26 -DCMAKE_CXX_COMPILER=g++
+      - name: Check changed sources (P6.3)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            files=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- 'src/dnsserver/*.cpp' 'src/dnsserver/**/*.cpp' || true)
+          else
+            files=$(find src/dnsserver -name '*.cpp' | sort)
+          fi
+          if [ -z "$files" ]; then
+            echo "No changed sources to analyze"
+            exit 0
+          fi
+          echo "$files"
+          # .clang-tidy enables bugprone/cert/concurrency/performance and fails
+          # on its WarningsAsErrors high-signal subset.
+          clang-tidy -p build/gcc16-cxx26 --quiet $files
+
+  linux-asan:
+    name: Debian Trixie container / GCC 16.2 / ASan + UBSan
+    runs-on: ubuntu-24.04
+    container:
+      image: gcc:16.2.0-trixie
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            cmake ninja-build libssl-dev python3
+      - name: Check formatting hygiene
+        run: python3 scripts/check_whitespace.py
+      - name: Configure sanitizer build
+        run: cmake --preset gcc16-cxx26-asan -DCMAKE_CXX_COMPILER=g++
+      - name: Build
+        run: python3 scripts/ci_build.py gcc16-cxx26-asan --parallel 2
+      - name: Test
+        run: |
+          if ! ctest --preset gcc16-cxx26-asan --output-on-failure; then
+            python3 scripts/ci_sanitizer_trace.py build/gcc16-cxx26-asan/Testing/Temporary/LastTest.log
+            failed_tests="$(cat build/gcc16-cxx26-asan/Testing/Temporary/LastTestsFailed.log 2>/dev/null | tr '\n' ',' || true)"
+            failures="$(grep -aiE 'FAIL |failed|error:|AddressSanitizer|runtime error|Segmentation fault|Direct leak|Indirect leak' build/gcc16-cxx26-asan/Testing/Temporary/LastTest.log 2>/dev/null | tail -n 60 | tr '\n' ' ' || true)"
+            echo "::error title=CTest failure::Failed tests: ${failed_tests}; Diagnostics: ${failures}"
+            exit 1
+          fi
+
+  linux-tsan:
+    name: Debian Trixie container / GCC 16.2 / TSan
+    runs-on: ubuntu-24.04
+    container:
+      image: gcc:16.2.0-trixie
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            cmake ninja-build libssl-dev python3
+      - name: Check formatting hygiene
+        run: python3 scripts/check_whitespace.py
+      - name: Configure thread-sanitizer build
+        run: cmake --preset gcc16-cxx26-tsan -DCMAKE_CXX_COMPILER=g++
+      - name: Build
+        run: python3 scripts/ci_build.py gcc16-cxx26-tsan --parallel 2
+      - name: Test
+        run: |
+          if ! ctest --preset gcc16-cxx26-tsan --output-on-failure; then
+            python3 scripts/ci_sanitizer_trace.py build/gcc16-cxx26-tsan/Testing/Temporary/LastTest.log
+            failed_tests="$(cat build/gcc16-cxx26-tsan/Testing/Temporary/LastTestsFailed.log 2>/dev/null | tr '\n' ',' || true)"
+            failures="$(grep -aiE 'FAIL |failed|error:|ThreadSanitizer|WARNING: ThreadSanitizer|data race' build/gcc16-cxx26-tsan/Testing/Temporary/LastTest.log 2>/dev/null | tail -n 60 | tr '\n' ' ' || true)"
+            echo "::error title=CTest failure::Failed tests: ${failed_tests}; Diagnostics: ${failures}"
+            exit 1
+          fi
+
+  linux-rpm-fedora:
+    name: Fedora Rawhide container / GCC 16.2 / RPM package
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:rawhide
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install build dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            gcc gcc-c++ cmake ninja-build openssl-devel zlib-devel \
+            libxcrypt-devel python3 pkgconf-pkg-config rpm-build cpio
+      - name: Check formatting hygiene
+        run: python3 scripts/check_whitespace.py
+      - name: Record toolchain versions
+        run: |
+          gcc --version
+          g++ --version
+          cmake --version
+          pkg-config --modversion openssl || true
+          rpmbuild --version
+      - name: Configure
+        run: cmake --preset gcc16-cxx26 -DCMAKE_CXX_COMPILER=g++
+      - name: Build
+        run: python3 scripts/ci_build.py gcc16-cxx26 --parallel 2
+      - name: Build .rpm package and smoke-test its contents
+        run: |
+          (cd build/gcc16-cxx26 && cpack -G RPM)
+          rpm_file="$PWD/$(find build/gcc16-cxx26 -maxdepth 1 -type f -name '9ns-*.rpm' -print -quit)"
+          test -f "$rpm_file"
+          rpm -qpi "$rpm_file"
+          root="$(mktemp -d)"
+          trap 'rm -rf "$root"' EXIT
+          (cd "$root" && rpm2cpio "$rpm_file" | cpio -idmv --quiet)
+          "$root/usr/bin/9ns" --version
+          "$root/usr/bin/9ns" \
+            --config "$root/usr/share/9ns/9ns.example.yaml" \
+            --check-config
+          test -f "$root/usr/lib/systemd/system/9ns.service"
+          test -f "$root/usr/lib/sysusers.d/9ns.conf"

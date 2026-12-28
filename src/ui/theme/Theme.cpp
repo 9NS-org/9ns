@@ -281,4 +281,4 @@ void apply(QApplication& app) {
     app.setStyleSheet(applicationStyleSheet());
 }
 
-} 
+}

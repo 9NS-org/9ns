@@ -33,6 +33,10 @@
 
 有关协议、界面工具、列表导入和代理限制的详细信息，请参阅 [features.md](../features/features.zh_CN.md)。
 
+### 1.5.5 新功能
+
+现在可以折叠侧边栏，并在窗口底部查看服务状态。 [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## 系统要求
 
 ### Windows
@@ -49,7 +53,7 @@
 
 ## 构建
 
-在 MSYS2 UCRT64 终端中安装 CMake、Ninja、Qt 6.12.1、GCC 16.2.x、C++26、OpenSSL、libsodium 和 nlohmann-json 后构建：
+在 MSYS2 UCRT64 终端中安装 CMake、Ninja、Qt 6.12.1、GCC 16.2.x、C++26、OpenSSL、libsodium、libssh 和 nlohmann-json 后构建：
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

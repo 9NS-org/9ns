@@ -26,7 +26,12 @@
 
 For installation, upgrades, unattended setup, repair, and removal, see the **[Installation and Uninstallation Guide](docs/install/install.md)**.
 
+The repository also contains the Linux-only companion DNS server under `src/dnsserver/`, a standalone C++26 build of the `9ns` server used by Personal DNS Servers. It provides plain UDP/TCP DNS forwarding, DNSSEC validation, caching, rate limiting, DNS64, and a local Unix-socket control CLI (`9ns personal ...`); it has no HTTP or web interface. Its reference is in [docs/dnsserver/SERVER.md](docs/dnsserver/SERVER.md), with supporting guides for [Linux installation](docs/dnsserver/INSTALL_LINUX.md), [configuration](docs/dnsserver/CONFIGURATION.md), [control protocol](docs/dnsserver/API.md), [architecture](docs/dnsserver/ARCHITECTURE.md), [public headers](docs/dnsserver/PUBLIC_HEADERS.md), [development](docs/dnsserver/DEVELOPMENT.md), [testing](docs/dnsserver/TESTING.md), [benchmarks](docs/dnsserver/BENCHMARKS.md), [OSS-Fuzz](docs/dnsserver/OSS_FUZZ.md), [troubleshooting](docs/dnsserver/TROUBLESHOOTING.md), and [release/packaging](docs/dnsserver/RELEASE.md).
+
 ## Features
+
+- **Headless DNS server backend (`src/dnsserver/`):** The Linux-only `9ns` server is the companion server for Personal DNS Servers. It provides plain UDP/TCP DNS forwarding, DNSSEC validation, response caching, rate limiting, queue limiting, DNS64, and a local Unix-socket control CLI (`9ns personal ...`) over a typed YAML config (`schema_version: 35`). It has no HTTP API, web UI, DHCP server, query log, statistics, or TUI. See [docs/dnsserver/SERVER.md](docs/dnsserver/SERVER.md).
+- **Personal DNS Servers:** Press Ctrl+2 and choose **Set up personal server…** to add a Linux resolver. Manage it under **Personal DNS Servers**. Windows desktop builds require libssh. Linux builds include this feature when libssh is installed at build time. Deployment requires root SSH access, systemd, a trusted Linux server executable and its SHA-256 digest. Linux users can save passwords with systemd-creds. An optional domain must resolve to the saved server IP. The private resolver uses a loopback tunnel while the desktop client is connected. Disconnecting or exiting the app leaves saved upstream entries unavailable until you reconnect.
 
 - **Encrypted DNS:** DNS over HTTPS (DoH), DoH over HTTP/3 (DoH3 type is saved but not yet implemented), DNS over TLS (DoT), DNS over QUIC (DoQ), DNSCrypt, and Oblivious DoH (ODoH); plain DNS is also available.
 - **Resolver selection:** Configure upstream servers and pools using failover, fastest-server, round-robin, or random selection. Per-upstream EDNS options cover payload size, client subnet prefixes, NSID, cookies, and custom options.
@@ -61,12 +66,13 @@ See [features.md](docs/features/features.md) for the full feature reference, inc
 ### Linux
 
 - An x86_64 distribution with systemd (Debian, Ubuntu, Fedora and RHEL are the qualified targets).
-- Qt 6.12.1, OpenSSL 3 with QUIC and HPKE, libsodium, libcurl and libsystemd.
+- Qt 6.12.1, OpenSSL 3 with QUIC and HPKE, libsodium, libssh, libcurl and libsystemd.
+- For the `src/dnsserver/` backend: GCC 16.2+ (GNU only), CMake 3.25+, Ninja, OpenSSL 3.5+ development files, and Python 3.8+ for integration tests.
 - Administrator rights to run the packaged `9ns.service` on port 53. The desktop app runs as a normal user and previews on port 1053.
 
 ## Build
 
-Build from an MSYS2 UCRT64 shell with CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, and nlohmann-json:
+Build from an MSYS2 UCRT64 shell with CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh, and nlohmann-json:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"
@@ -82,7 +88,9 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Build `9ns_1.5.5_amd64.deb` or `9ns-1.5.5.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full toolchain pin and packaging rules.
+The standalone server/resolver can be built separately from the repository root with its checked-in server-only presets: `cmake --preset gcc16-cxx26`, then `cmake --build --preset gcc16-cxx26`, then `ctest --preset gcc16-cxx26 --output-on-failure`. See [docs/dnsserver/SERVER.md](docs/dnsserver/SERVER.md#quick-start) for the quick start and example configuration.
+
+The full desktop build can produce `9ns_1.5.5_amd64.deb` or `9ns-1.5.5-1.x86_64.rpm` with `-DNS9_FORMAT=DEB` or `-DNS9_FORMAT=RPM` and `cpack`. The server-only preset builds its packages separately with `(cd build/gcc16-cxx26 && cpack -G DEB)` or `cpack -G RPM`; see [docs/dnsserver/RELEASE.md](docs/dnsserver/RELEASE.md) for server package contents and [CONTRIBUTING.md](CONTRIBUTING.md) for the desktop toolchain pin and packaging rules.
 
 On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) is no longer required for a native build; it remains for cross-building the Windows binary from Linux. See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and packaging details.
 
@@ -111,7 +119,7 @@ The resolver browser synchronizes with the official [DNSCrypt public resolvers a
 
 On Windows, the native setup wizard (`9NS-Setup-1.5.5.exe`) and the MSI package (`9NS-Setup-1.5.5.msi`) support installation, upgrades, repair, and uninstall. A portable ZIP is also published.
 
-On Linux, install the distribution package with `sudo apt install ./9ns_1.5.5_amd64.deb` or `sudo dnf install ./9ns-1.5.5.x86_64.rpm` (an AppImage is available for other distributions). The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
+On Linux, install the distribution package with `sudo apt install ./9ns_1.5.5_amd64.deb` or `sudo dnf install ./9ns-1.5.5-1.x86_64.rpm` (an AppImage is available for other distributions). The package ships the desktop app (`/usr/bin/9ns`), the headless resolver (`/usr/libexec/9ns/9nsd`), and two systemd units. Nothing is enabled or started at install time: create `/etc/9ns/config.json` from the sample in `/usr/share/9ns/config.json`, then `sudo systemctl enable --now 9ns.service`. The separate `9ns-dns.service` is opt-in and points host DNS at the resolver.
 
 For prerequisites, command-line options, data-retention behavior, and recovery notes, consult [install.md](docs/install/install.md).
 

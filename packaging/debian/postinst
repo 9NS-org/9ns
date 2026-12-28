@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+  configure)
+    if ! id 9ns >/dev/null 2>&1; then
+      if command -v systemd-sysusers >/dev/null 2>&1; then
+        systemd-sysusers /usr/lib/sysusers.d/9ns.conf >/dev/null 2>&1 || true
+      fi
+    fi
+    if ! id 9ns >/dev/null 2>&1; then
+      useradd --system --no-create-home --home-dir /var/lib/9ns \
+              --shell /usr/sbin/nologin 9ns || true
+    fi
+    if command -v systemctl >/dev/null 2>&1; then
+      systemctl daemon-reload >/dev/null 2>&1 || true
+    fi
+    ;;
+  abort-upgrade|abort-remove|abort-deconfigure)
+    ;;
+  *)
+    echo "postinst called with unknown argument '$1'" >&2
+    exit 1
+    ;;
+esac
+
+exit 0

@@ -129,7 +129,7 @@ Entourez de guillemets tout argument contenant des espaces, par exemple `"/dir=C
 
 Le journal par défaut `%TEMP%\9NS-Setup-<random>.log` porte un nom unique et consigne les étapes, les erreurs préalables et les avertissements d’intégration. Son chemin apparaît à la fin et dans la console.
 
-### Codes de sortie de l’installation
+**Codes de sortie de l’installation**
 
 | Code | Fonction |
 | --- | --- |
@@ -165,7 +165,7 @@ Les fichiers inconnus et `config.json` à la racine de l’installation sont tou
 
 En cas d’avertissement sur la restauration du DNS ou le retrait du pilote, vérifiez le journal. Si la suppression des fichiers échoue, l’entrée ARP permet de réessayer.
 
-### Codes de sortie de la désinstallation
+**Codes de sortie de la désinstallation**
 
 | Code | Fonction |
 | --- | --- |

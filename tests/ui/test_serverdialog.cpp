@@ -2,8 +2,11 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDialogButtonBox>
 #include <QGroupBox>
+#include <QLabel>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QSpinBox>
 #include "ui/dialogs/ServerDialog.h"
 #include "core/net/Upstream.h"
@@ -18,6 +21,7 @@ class TestServerDialog : public QObject {
 private slots:
     void editPrefillsEveryWidget();
     void ednsGroupFollowsEnableCheckbox();
+    void validationStaysInlineAndClearsOnRetry();
 };
 
 void TestServerDialog::editPrefillsEveryWidget() {
@@ -84,6 +88,52 @@ void TestServerDialog::ednsGroupFollowsEnableCheckbox() {
     ednsEnabled->click();
     QCOMPARE(ednsEnabled->isChecked(), false);
     QVERIFY(!ednsGroup->isVisibleTo(&dialog));
+}
+
+void TestServerDialog::validationStaysInlineAndClearsOnRetry() {
+    UpstreamConfig server;
+    server.name = "resolver";
+    server.type = "plain";
+    server.address = "192.0.2.53";
+
+    ServerDialog dialog(server);
+    auto* name = dialog.findChild<QLineEdit*>(QStringLiteral("serverName"));
+    auto* address = dialog.findChild<QLineEdit*>(QStringLiteral("serverAddress"));
+    auto* nameError = dialog.findChild<QLabel*>(QStringLiteral("serverNameError"));
+    auto* serverError = dialog.findChild<QLabel*>(QStringLiteral("serverValidationError"));
+    auto* buttons = dialog.findChild<QDialogButtonBox*>();
+    QVERIFY(name && address && nameError && serverError && buttons);
+    QPushButton* save = buttons->button(QDialogButtonBox::Save);
+    QVERIFY(save);
+    QVERIFY(!nameError->isVisibleTo(&dialog));
+    QVERIFY(!serverError->isVisibleTo(&dialog));
+
+    name->clear();
+    save->click();
+    QVERIFY(!QApplication::activeModalWidget());
+    QCOMPARE(dialog.result(), 0);
+    QVERIFY(nameError->isVisibleTo(&dialog));
+    QCOMPARE(nameError->textFormat(), Qt::PlainText);
+    QVERIFY(nameError->text().contains(QStringLiteral("name")));
+    QVERIFY(!serverError->isVisibleTo(&dialog));
+
+    name->setText(QStringLiteral("resolver"));
+    address->clear();
+    save->click();
+    QVERIFY(!QApplication::activeModalWidget());
+    QCOMPARE(dialog.result(), 0);
+    QVERIFY(!nameError->isVisibleTo(&dialog));
+    QVERIFY(serverError->isVisibleTo(&dialog));
+    QCOMPARE(serverError->textFormat(), Qt::PlainText);
+    QVERIFY(serverError->text().contains(QStringLiteral("address is required")));
+
+    address->setText(QStringLiteral("192.0.2.53"));
+    save->click();
+    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+    QVERIFY(!nameError->isVisibleTo(&dialog));
+    QVERIFY(!serverError->isVisibleTo(&dialog));
+    QCOMPARE(server.name, std::string("resolver"));
+    QCOMPARE(server.address, std::string("192.0.2.53"));
 }
 
 QTEST_MAIN(TestServerDialog)

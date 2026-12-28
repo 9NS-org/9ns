@@ -37,7 +37,6 @@ public:
     int itemAtVisibleRow(int row) const {
         return (row >= 0 && row < static_cast<int>(visible_.size())) ? visible_[static_cast<size_t>(row)] : -1;
     }
-    int visibleRowForItem(int itemIndex) const;
     bool matches(int itemIndex, const Filter& filter) const;
     quint64 loadGeneration() const { return loadGeneration_; }
 

@@ -1,0 +1,38 @@
+[Unit]
+Description=9ns C++ DNS service (private trial configuration)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=9ns
+Group=9ns
+StateDirectory=9ns
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/9ns
+# Bare executable name: systemd resolves it via PATH (/usr/bin for the
+# .deb/.rpm packages, /usr/local/bin for a prefix install). Pin an absolute
+# path with a drop-in if your install prefix is unusual.
+ExecStart=9ns --config=/var/lib/9ns/config.yaml --work-dir=/var/lib/9ns
+Restart=on-failure
+RestartSec=3s
+KillSignal=SIGTERM
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallFilter=@system-service
+PrivateDevices=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

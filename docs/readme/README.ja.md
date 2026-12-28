@@ -33,6 +33,10 @@
 
 プロトコル、画面の操作、リストの取り込み、プロキシの制限については [features.md](../features/features.ja.md) をご覧ください。
 
+### 1.5.5 の新機能
+
+サイドバーを折りたたみ、ウィンドウ下部でサービスの状態を確認できます。 [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## 動作要件
 
 ### Windows
@@ -49,7 +53,7 @@
 
 ## ビルド
 
-MSYS2 UCRT64 シェルで CMake、Ninja、Qt 6.12.1、GCC 16.2.x、C++26、OpenSSL、libsodium、nlohmann-json を用意してビルドします。
+MSYS2 UCRT64 シェルで CMake、Ninja、Qt 6.12.1、GCC 16.2.x、C++26、OpenSSL、libsodium、libssh、nlohmann-json を用意してビルドします。
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

@@ -1,13 +1,19 @@
 #include "web/PublicResolverCatalog.h"
+
 #include <exception>
 #include <utility>
+
+#include <QCoreApplication>
 #include <QMetaObject>
 #include <QRunnable>
 #include <QThreadPool>
+
 #include "core/config/Stamp.h"
+
 PublicResolverCatalog::~PublicResolverCatalog() {
     cancelCurrentLoad();
 }
+
 void PublicResolverCatalog::cancelCurrentLoad() {
     if (!activeLoad_) return;
     std::shared_ptr<LoadContext> context = std::move(activeLoad_);
@@ -16,6 +22,7 @@ void PublicResolverCatalog::cancelCurrentLoad() {
     context->cancelled.store(true, std::memory_order_release);
     context->catalog = nullptr;
 }
+
 void PublicResolverCatalog::invalidate() {
     ++loadGeneration_;
     cancelCurrentLoad();
@@ -34,12 +41,12 @@ void PublicResolverCatalog::load(bool forceRefresh, Fetch fetch) {
         std::vector<PublicDnsItem> items;
         try {
             if (fetch) items = fetch(forceRefresh, error);
-            else error = "resolver loader is not configured";
+            else error = QCoreApplication::translate("PublicResolverCatalog", "resolver loader is not configured").toStdString();
         } catch (const std::exception& ex) {
             error = ex.what();
             items.clear();
         } catch (...) {
-            error = "unknown error while loading resolvers";
+            error = QCoreApplication::translate("PublicResolverCatalog", "unknown error while loading resolvers").toStdString();
             items.clear();
         }
         if (context->cancelled.load(std::memory_order_acquire)) return;
@@ -93,11 +100,4 @@ bool PublicResolverCatalog::matches(int itemIndex, const Filter& filter) const {
         }
     }
     return true;
-}
-
-int PublicResolverCatalog::visibleRowForItem(int itemIndex) const {
-    for (int row = 0; row < static_cast<int>(visible_.size()); ++row) {
-        if (visible_[static_cast<size_t>(row)] == itemIndex) return row;
-    }
-    return -1;
 }

@@ -186,10 +186,23 @@ void WindowChrome::buildSidebar(QHBoxLayout* body) {
         button->setObjectName(name);
         button->setToolTip(tip);
         button->setAccessibleName(label);
+        button->setAccessibleDescription(tip);
+        button->setFocusPolicy(Qt::StrongFocus);
         button->setCursor(Qt::PointingHandCursor);
         sidebarLayout->addWidget(button);
         return button;
     };
+    widgets_.personalDnsBtn = addTool(QStringLiteral("personalDnsServers"),
+        QIcon(QStringLiteral(":/icons/personal-dns.svg")),
+        QCoreApplication::translate("MainWindow", "Personal DNS Servers"),
+        QCoreApplication::translate("MainWindow", "Manage Personal DNS Servers"));
+    QObject::connect(widgets_.personalDnsBtn, &QPushButton::clicked, window_, [this] { actions_.openPersonalDns(); });
+    widgets_.personalDnsBtn->setVisible(false);
+    widgets_.dnsCheckerBtn = addTool(QStringLiteral("dnsChecker"),
+        QIcon(QStringLiteral(":/icons/dns-checker.svg")),
+        QCoreApplication::translate("MainWindow", "DNS Checker"),
+        QCoreApplication::translate("MainWindow", "Check DNS records for a domain or URL"));
+    QObject::connect(widgets_.dnsCheckerBtn, &QPushButton::clicked, window_, [this] { actions_.openDnsChecker(); });
     widgets_.publicResolversBtn = addTool(QStringLiteral("publicResolvers"), QIcon(QStringLiteral(":/icons/globe.svg")),
         QCoreApplication::translate("MainWindow", "Public Resolvers"),
         QCoreApplication::translate("MainWindow", "Browse & Benchmark Public DNS Resolvers (Ctrl+R)"));
@@ -207,6 +220,13 @@ void WindowChrome::buildSidebar(QHBoxLayout* body) {
     setSidebarCollapsed(loadSidebarCollapsed());
 }
 
+void WindowChrome::setPersonalDnsAvailable(bool available) {
+    if (!widgets_.personalDnsBtn) return;
+    widgets_.personalDnsBtn->setVisible(available);
+    widgets_.personalDnsBtn->setEnabled(available);
+    setSidebarCollapsed(widgets_.sidebarCollapsed);
+}
+
 void WindowChrome::setSidebarCollapsed(bool collapsed) {
     widgets_.sidebarCollapsed = collapsed;
     Theme::setState(widgets_.sidebar, collapsed ? "icons" : "labels");
@@ -221,10 +241,14 @@ void WindowChrome::setSidebarCollapsed(bool collapsed) {
     widgets_.sidebarToggle->setAccessibleName(collapsed ? QCoreApplication::translate("MainWindow", "Expand sidebar")
                                                 : QCoreApplication::translate("MainWindow", "Collapse sidebar"));
     int width = Theme::sidebarWidth();
-    for (auto* button : {widgets_.publicResolversBtn, widgets_.flushCacheBtn, widgets_.sidebarToggle}) {
+    for (auto* button : {widgets_.personalDnsBtn, widgets_.dnsCheckerBtn, widgets_.publicResolversBtn,
+                          widgets_.flushCacheBtn, widgets_.sidebarToggle}) {
+        if (!button) continue;
         button->setText(collapsed ? QString() : button->accessibleName());
         Theme::setState(button, collapsed ? "icons" : "labels");
-        width = qMax(width, button->sizeHint().width() + 20);
+        if (!button->isHidden() || collapsed) {
+            width = qMax(width, button->sizeHint().width() + 20);
+        }
     }
     widgets_.sidebarPanel->setFixedWidth(collapsed ? 64 : width);
 }

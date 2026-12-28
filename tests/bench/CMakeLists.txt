@@ -1,0 +1,2 @@
+add_executable(nine_bench_tests bench.cpp)
+target_link_libraries(nine_bench_tests PRIVATE nine_core nine_test_warnings)

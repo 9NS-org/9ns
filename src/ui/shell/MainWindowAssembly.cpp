@@ -33,12 +33,13 @@
 #include "ui/models/QueryLogSettings.h"
 #include "ui/models/ResolverJobs.h"
 #include "ui/models/ServerProbe.h"
-#include "ui/models/ServerTestSummary.h"
+#include "ui/models/UpstreamTestFeedback.h"
 #include "ui/shell/RuleSelection.h"
 #include "ui/shell/ServiceControl.h"
 #include "ui/shell/StatusPresenter.h"
 #include "ui/theme/Theme.h"
 #include "ui/shell/TrayLifecycle.h"
+#include "ui/pages/DnsCheckerPage.h"
 #include "ui/pages/QueryLogPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
@@ -116,6 +117,10 @@ void MainWindow::buildUi() {
     logsTabs_->addTab(systemLogPage_, QIcon(QStringLiteral(":/icons/system-log.svg")), tr("System Log"));
     serversPoolsPage_ = new ServersPoolsPage(stack_);
     rulesPage_ = serversPoolsPage_->rulesPage();
+    chrome_->setPersonalDnsAvailable(serversPoolsPage_->personalAvailable());
+    if (DnsCheckerPage* checkerPage = serversPoolsPage_->dnsCheckerPage()) {
+        checkerPage->setEndpointProvider([this] { return engineEndpoint(); });
+    }
     settingsPage_ = new SettingsPage(stack_);
 
     stack_->addWidget(logsTabs_);
@@ -148,34 +153,17 @@ void MainWindow::buildUi() {
     // come back on this thread and are matched by stable upstream identity.
     resolverJobs_ = new ResolverJobs(serverProbe(session_.saved().testHostname), this);
     connect(resolverJobs_, &ResolverJobs::pingFinished, this, [this](const PingResult& result) {
-        if (!pingRequests_.accept(result, draft().upstreams)) {
-            return;  // superseded request or changed endpoint
+        const auto feedback =
+            upstreamtest::completionFeedback(pingRequests_, result, draft().upstreams);
+        if (!feedback) {
+            return;
         }
-        const QString id = QString::fromStdString(result.config.name);
-        bool exists = false;
-        for (const auto& up : draft().upstreams) {
-            if (up.name == result.config.name) {
-                exists = true;
-                break;
-            }
-        }
-        if (!exists) {
-            return;  // the upstream was edited, renamed or deleted while testing
-        }
-        if (result.ok) {
-            serversPoolsPage_->setUpstreamStatus(id, tr("%1 ms").arg(result.rttMs), false);
-        } else {
-            serversPoolsPage_->setUpstreamStatus(id, tr("Failed"), true);
-        }
-        if (!bulkTestPending_.remove(id)) return;
-        bulkTestResults_.insert(id, result.ok);
-        if (!bulkTestPending_.isEmpty()) return;
-        QVector<QPair<QString, bool>> summary;
-        summary.reserve(bulkTestResults_.size());
-        for (auto it = bulkTestResults_.cbegin(); it != bulkTestResults_.cend(); ++it) {
-            summary.append({it.key(), it.value()});
-        }
-        serversPoolsPage_->showInfoBox(tr("Server Test"), summarizeTestResults(summary));
+        const auto style = feedback->status == upstreamtest::Status::Success
+                                ? ServersPoolsPage::UpstreamStatusStyle::Success
+                            : feedback->status == upstreamtest::Status::Failure
+                                ? ServersPoolsPage::UpstreamStatusStyle::Failure
+                                : ServersPoolsPage::UpstreamStatusStyle::Neutral;
+        serversPoolsPage_->setUpstreamStatus(feedback->id, feedback->text, style);
     });
 
     wirePages();
@@ -242,6 +230,7 @@ void MainWindow::wirePages() {
 
     // Servers & Pools
     connect(serversPoolsPage_, &ServersPoolsPage::addUpstreamRequested, this, &MainWindow::addUpstream);
+    connect(serversPoolsPage_, &ServersPoolsPage::addPersonalRequested, this, &MainWindow::addPersonalUpstream);
     connect(serversPoolsPage_, &ServersPoolsPage::editUpstreamRequested, this, &MainWindow::editUpstreamById);
     connect(serversPoolsPage_, &ServersPoolsPage::deleteUpstreamsRequested, this, &MainWindow::deleteUpstreams);
     connect(serversPoolsPage_, &ServersPoolsPage::testUpstreamsRequested, this, &MainWindow::testUpstreams);

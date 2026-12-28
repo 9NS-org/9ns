@@ -206,7 +206,7 @@ private slots:
         const Config config;
         QCOMPARE(config.cacheEntries, size_t{4096});
         QCOMPARE(config.concurrentServerChecks, 10);
-        QCOMPARE(Config::maxConcurrentChecks, 64); 
+        QCOMPARE(Config::maxConcurrentChecks, 64);
         QCOMPARE(config.forwardProxy.maxClients, uint16_t{128});
         QCOMPARE(config.forwardProxy.idleTimeoutSeconds, uint16_t{120});
     }

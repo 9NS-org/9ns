@@ -1,0 +1,5 @@
+9ns is a network-level DNS server and filtering resolver for Linux.
+This package is built for Debian-based (.deb) and Fedora-based (.rpm)
+distributions; Linux is the only supported operating system.
+The service runs unprivileged under systemd; see
+share/doc/9ns/INSTALL_LINUX.md for the one-time config setup.

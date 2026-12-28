@@ -71,6 +71,135 @@
     </message>
 </context>
 <context>
+    <name>DnsChecker</name>
+    <message>
+        <location filename="../src/ui/models/DnsChecker.cpp" line="+337"/>
+        <source>Could not build the DNS query</source>
+        <translation>No se pudo crear la consulta DNS.</translation>
+    </message>
+    <message>
+        <location line="+79"/>
+        <source>Start 9NS to check DNS</source>
+        <translation>Inicie 9NS para comprobar DNS.</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <location line="+51"/>
+        <source>Timed out</source>
+        <translation>Tiempo de espera agotado.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Malformed response</source>
+        <translation>Respuesta con formato incorrecto.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response did not match the question</source>
+        <translation>La respuesta no coincide con la consulta.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Truncated response</source>
+        <translation>Respuesta truncada.</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>No records</source>
+        <translation>Sin registros.</translation>
+    </message>
+</context>
+<context>
+    <name>DnsCheckerPage</name>
+    <message>
+        <location filename="../src/ui/pages/DnsCheckerPage.cpp" line="+51"/>
+        <source>URL or domain</source>
+        <translation>URL o dominio.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Check</source>
+        <translation>Comprobar.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+220"/>
+        <source>Export CSV</source>
+        <translation>Exportar CSV.</translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>DNS checker results</source>
+        <translation>Resultados del comprobador de DNS.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Name</source>
+        <translation>Nombre.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Type</source>
+        <translation>Tipo.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>TTL (seconds)</source>
+        <translation>TTL (segundos).</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Value</source>
+        <translation>Valor.</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Copy Value</source>
+        <translation>Copiar valor.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+69"/>
+        <source>Host: %1</source>
+        <translation>Host: %1.</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+69"/>
+        <source>Resolver: %1</source>
+        <translation>Resolver: %1.</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+5"/>
+        <location line="+65"/>
+        <source>Completed %1 of %2</source>
+        <translation>Completado %1 de %2.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>No records</source>
+        <translation>Sin registros.</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>CSV Files (*.csv)</source>
+        <translation>Archivos CSV (*.csv).</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+4"/>
+        <source>Could not write %1: %2</source>
+        <translation>No se pudo escribir %1: %2.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Saved %1</source>
+        <translation>Guardado %1.</translation>
+    </message>
+</context>
+<context>
     <name>ForwardProxyStatusWidget</name>
     <message>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+16"/>
@@ -95,6 +224,24 @@
         <location line="+17"/>
         <source>Help</source>
         <translation>Ayuda</translation>
+    </message>
+</context>
+<context>
+    <name>LatencyTable</name>
+    <message>
+        <location filename="../src/ui/widgets/LatencyTable.cpp" line="+25"/>
+        <source>&lt;50 ms</source>
+        <translation>&lt;50 ms</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>50–149 ms</source>
+        <translation>50–149 ms</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>≥150 ms</source>
+        <translation>≥150 ms</translation>
     </message>
 </context>
 <context>
@@ -198,7 +345,7 @@
         <translation>Para recibir consultas de Windows, activa el DNS del sistema en Configuración → DNS y reinicia el motor.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+141"/>
         <source>Cannot open log file: %1</source>
         <translation>No se puede abrir el archivo de registro: %1</translation>
     </message>
@@ -229,7 +376,7 @@
         <translation>Cambios sin guardar — se aplicarán en el próximo inicio</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+233"/>
         <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>Guardado</translation>
@@ -335,7 +482,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+57"/>
         <source>Expand sidebar labels</source>
         <translation>Expandir las etiquetas de la barra lateral</translation>
     </message>
@@ -355,7 +502,7 @@
         <translation>Contraer barra lateral</translation>
     </message>
     <message>
-        <location line="-149"/>
+        <location line="-169"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;Borrar registro de consultas en vivo</translation>
     </message>
@@ -406,7 +553,7 @@
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+78"/>
         <source>Flush Cache</source>
         <translation>Vaciar caché</translation>
     </message>
@@ -426,7 +573,7 @@
         <translation>Explorar &amp; comparar resolvedores DNS públicos (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+55"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - Cliente DNS avanzado del sistema</translation>
     </message>
@@ -451,7 +598,7 @@
         <translation>Registro del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-38"/>
         <source>Primary navigation</source>
         <translation>Navegación principal</translation>
     </message>
@@ -461,7 +608,7 @@
         <translation>Registro de consultas</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+71"/>
         <source>Rules</source>
         <translation>Reglas</translation>
     </message>
@@ -472,26 +619,18 @@
         <translation>Configuración</translation>
     </message>
     <message>
-        <location line="-35"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+59"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="+23"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+2"/>
+        <location line="+3"/>
         <location filename="../src/ui/shell/ServiceControl.cpp" line="+286"/>
         <source>Failed</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+10"/>
-        <source>Server Test</source>
-        <translation>Server Test</translation>
-    </message>
-    <message>
-        <location line="+26"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+3"/>
         <source>Find in Query Log</source>
         <translation>Buscar en el registro de consultas</translation>
     </message>
@@ -533,13 +672,14 @@
     </message>
     <message>
         <location line="+8"/>
+        <location line="+10"/>
         <source>The configuration file could not be loaded (%1), so changes are disabled.
 Repair the file in the data folder or import a replacement configuration.</source>
         <translation>No se pudo cargar el archivo de configuración (%1), por lo que los cambios están deshabilitados.
 Repara el archivo en la carpeta de datos o importa una configuración de reemplazo.</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+29"/>
         <source>Unsaved Changes</source>
         <translation>Cambios sin guardar</translation>
     </message>
@@ -573,7 +713,7 @@ Replace the current configuration?</source>
 ¿Reemplazar la configuración actual?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <location line="+172"/>
         <source>Every upstream needs a name.</source>
         <translation>Todos los servidores upstream necesitan un nombre.</translation>
@@ -608,7 +748,7 @@ Replace the current configuration?</source>
         <translation>El grupo editado no es válido: %1</translation>
     </message>
     <message>
-        <location line="+219"/>
+        <location line="+220"/>
         <source>No saved rule is available. Create a rule first, then add the domain to it.</source>
         <translation>No hay ninguna regla guardada disponible. Cree primero una regla y luego añada el dominio.</translation>
     </message>
@@ -618,24 +758,22 @@ Replace the current configuration?</source>
         <translation>Se añadió «%1» a la regla «%2».</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+87"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;No se pudo cargar la configuración:&lt;/b&gt; %1&lt;br&gt;Los cambios, el guardado y el asistente de configuración están deshabilitados hasta que se resuelva este problema.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+167"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+30"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[Grupo] %1</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+4"/>
         <source>[Server] %1</source>
         <translation>[Servidor] %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-228"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-229"/>
         <source>Error saving settings: %1</source>
         <translation>Error al guardar la configuración: %1</translation>
     </message>
@@ -677,29 +815,24 @@ Replace the current configuration?</source>
         <translation>No se pudo recargar la configuración: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
         <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
         <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
         <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
         <translation>Detenga el servicio en segundo plano antes de iniciar el motor DNS de escritorio. Ambos no pueden ejecutarse simultáneamente porque usan el mismo puerto de escucha DNS.</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
+        <location line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>Se ha vaciado la caché de respuestas.</translation>
     </message>
     <message>
-        <location line="-22"/>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+25"/>
+        <location line="+25"/>
         <location line="+13"/>
         <source>Cannot start engine: %1</source>
         <translation>No se puede iniciar el motor: %1</translation>
     </message>
     <message>
         <location line="-7"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>No se puede iniciar el motor: no se guardó la configuración (%1)</translation>
     </message>
@@ -724,7 +857,7 @@ Replace the current configuration?</source>
         <translation>● Activo — Puerto %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+509"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
@@ -732,33 +865,30 @@ Replace the current configuration?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="-108"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-116"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-115"/>
         <source>Delete Servers</source>
         <translation>Delete Servers</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+102"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+103"/>
         <location line="+5"/>
         <location line="+27"/>
         <source>%1 (used by %2)</source>
         <translation>%1 (used by %2)</translation>
     </message>
     <message>
-        <location line="-17"/>
-        <location line="+27"/>
+        <location line="-16"/>
+        <location line="+26"/>
         <source>Deleted %1 of %2. Skipped: %3</source>
         <translation>Deleted %1 of %2. Skipped: %3</translation>
     </message>
     <message>
-        <location line="-24"/>
-        <location line="+27"/>
+        <location line="+3"/>
         <source>none</source>
         <translation>none</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+37"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+59"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+58"/>
         <source>Delete Pools</source>
         <translation>Delete Pools</translation>
     </message>
@@ -805,7 +935,7 @@ Replace the current configuration?</source>
         <translation>○ Protección detenida</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-58"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-59"/>
         <source>The new server is not usable: %1</source>
         <translation>El nuevo servidor no se puede usar: %1</translation>
     </message>
@@ -828,23 +958,22 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-15"/>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+19"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+20"/>
         <source>the last upstream cannot be removed</source>
         <translation>the last upstream cannot be removed</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-103"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="-35"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="-16"/>
         <source>Testing…</source>
         <translation>Probando…</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-13"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>El asistente de configuración reemplaza la configuración actual.</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-130"/>
         <source>DNS Servers</source>
         <translation>Servidores DNS</translation>
     </message>
@@ -1095,7 +1224,7 @@ Replace the current configuration?</source>
         <translation>Se creó una regla para omitir &apos;%1&apos; mediante el adaptador predeterminado del sistema. Forma parte de los cambios sin guardar; usa Guardar para conservarla.</translation>
     </message>
     <message>
-        <location line="-205"/>
+        <location line="-206"/>
         <location line="+3"/>
         <source>Importing a configuration replaces your current one.</source>
         <translation>Al importar una configuración, se reemplaza la actual.</translation>
@@ -1154,7 +1283,7 @@ Replace the current configuration?</source>
         <translation>Acerca de 9NS</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+17"/>
         <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Cliente DNS cifrado moderno del sistema &amp; proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocolos:&lt;/b&gt; DNS sin cifrar, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, relés anonimizados.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Enrutamiento:&lt;/b&gt; Reglas comodín flexibles, archivos hosts, acciones personalizadas (proceso, bloquear, omitir, IP local).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Grupos:&lt;/b&gt; Estrategias de conmutación por error, round robin, menor latencia y aleatoria.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Seguridad:&lt;/b&gt; Validación DNSSEC AD completa &amp; comprobación de firmas, protección contra fugas de DNS (supresión de resolución en equipos con varias interfaces de red), redirección DNS del sistema de doble pila.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resolutores públicos:&lt;/b&gt; Explorador de repositorio en tiempo real compatible con más de 1.000 resolutores y relés públicos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Servicio:&lt;/b&gt; Compatibilidad con el servicio en segundo plano de Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donar (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
@@ -1177,6 +1306,36 @@ Replace the current configuration?</source>
         <location filename="../src/ui/shell/RuleSelection.h" line="+24"/>
         <source>Rule</source>
         <translation>Regla</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ServiceControl.cpp" line="+217"/>
+        <source>systemctl could not query 9ns.service</source>
+        <translation>systemctl no pudo consultar 9ns.service</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+14"/>
+        <source>Personal DNS Servers</source>
+        <translation>Servidores DNS personales.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manage Personal DNS Servers</source>
+        <translation>Administrar servidores DNS personales.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>Comprobador de DNS.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Check DNS records for a domain or URL</source>
+        <translation>Comprobar registros DNS de un dominio o URL.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+72"/>
+        <source>No server was deleted.</source>
+        <translation>No se eliminó ningún servidor.</translation>
     </message>
 </context>
 <context>
@@ -1249,7 +1408,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-148"/>
         <source>Not tested</source>
         <translation>Sin probar</translation>
     </message>
@@ -1293,7 +1452,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-315"/>
         <source>Failover (Priority order)</source>
         <translation>Conmutación por error (orden de prioridad)</translation>
     </message>
@@ -1449,6 +1608,52 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>PublicResolverCatalog</name>
+    <message>
+        <location filename="../src/web/PublicResolverCatalog.cpp" line="+44"/>
+        <source>resolver loader is not configured</source>
+        <translation>El cargador de resolvedores no está configurado</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>unknown error while loading resolvers</source>
+        <translation>Error desconocido al cargar los resolvedores</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolverImport</name>
+    <message>
+        <location filename="../src/web/PublicResolverImport.cpp" line="+17"/>
+        <source>Resolver &apos;%1&apos;: %2</source>
+        <translation>Resolvedor &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&apos;%1&apos; is a relay, not a standalone resolver. Copy its stamp to configure a relay separately.</source>
+        <translation>&apos;%1&apos; es un relé, no un resolvedor independiente. Copie su stamp para configurar un relé por separado.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Every selected resolver needs a name</source>
+        <translation>Cada resolvedor seleccionado necesita un nombre</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Select at least one resolver</source>
+        <translation>Seleccione al menos un resolvedor</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Pool name &apos;%1&apos; is empty or already used by a server or pool</source>
+        <translation>El nombre del grupo &apos;%1&apos; está vacío o ya lo usa un servidor o grupo</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>A pool requires at least two distinct resolvers</source>
+        <translation>Un grupo requiere al menos dos resolvedores distintos</translation>
+    </message>
+</context>
+<context>
     <name>PublicResolversDialog</name>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+66"/>
@@ -1465,7 +1670,7 @@ Replace the current configuration?</source>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+58"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>Navegador de resolutores públicos &amp; relés</translation>
     </message>
@@ -1544,22 +1749,26 @@ Replace the current configuration?</source>
         <translation>Se puede seleccionar toda la fila. Haz clic con Ctrl o Mayús para seleccionar varias filas. La casilla junto al nombre refleja la selección.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
+        <location line="+28"/>
         <source>Test Latency (Ping)</source>
         <translation>Probar latencia (ping)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-27"/>
+        <location line="+32"/>
         <source>Copy Stamp</source>
         <translation>Copiar sello</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-29"/>
+        <location line="+34"/>
         <source>Add to My Servers</source>
         <translation>Añadir a mis servidores</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-33"/>
+        <location line="+38"/>
         <source>Create Pool from Selection...</source>
         <translation>Crear grupo a partir de la selección...</translation>
     </message>
@@ -1664,7 +1873,7 @@ Replace the current configuration?</source>
         <translation>Se creó el grupo &apos;%1&apos; con %2 servidores y la estrategia &apos;más rápido&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-107"/>
         <source>Import from File…</source>
         <translation>Importar desde archivo…</translation>
     </message>
@@ -1709,12 +1918,156 @@ Replace the current configuration?</source>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>Elija un archivo Markdown (.md o .markdown), CSV (.csv) o TXT (.txt).</translation>
     </message>
+    <message>
+        <location line="+127"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 ms — %2</source>
+        <translation>%1 ms — %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+62"/>
+        <source>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 ms&lt;/qt&gt;</source>
+        <translation>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 ms&lt;/qt&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-226"/>
+        <source>Fast-Public-Pool</source>
+        <translation>Fast-Public-Pool</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogModel.cpp" line="-45"/>
+        <source>Invalid</source>
+        <translation>No válido</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolversLoader</name>
+    <message>
+        <location filename="../src/web/PublicResolversLoader.cpp" line="+42"/>
+        <source>ProgramData lookup failed</source>
+        <translation>Error al buscar ProgramData</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData lookup failed or changed size</source>
+        <translation>Error al buscar ProgramData o el tamaño cambió</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData path is not absolute</source>
+        <translation>La ruta de ProgramData no es absoluta</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache directory is not absolute</source>
+        <translation>El directorio de caché no es una ruta absoluta</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>cannot read cache &apos;%1&apos;: %2</source>
+        <translation>No se puede leer la caché &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache read failed: %1</source>
+        <translation>Error al leer la caché: %1</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>cannot create cache directory &apos;%1&apos;: %2</source>
+        <translation>No se puede crear el directorio de caché &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>cannot replace cache &apos;%1&apos;: %2</source>
+        <translation>No se puede reemplazar la caché &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+70"/>
+        <source>CSV contains an unterminated quoted field</source>
+        <translation>El CSV contiene un campo entre comillas sin cerrar</translation>
+    </message>
+    <message>
+        <location line="+159"/>
+        <location line="+83"/>
+        <source>resolver list exceeds 8 MiB limit</source>
+        <translation>La lista de resolvedores supera el límite de 8 MiB</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>resolver list is empty</source>
+        <translation>La lista de resolvedores está vacía</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>resolver list read made no progress</source>
+        <translation>La lectura de la lista de resolvedores no avanzó</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>%1 failed (WinHTTP %2)</source>
+        <translation>Error en %1 (WinHTTP %2)</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>resolver list URL must use HTTPS</source>
+        <translation>La URL de la lista de resolvedores debe usar HTTPS</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>HTTP error %1</source>
+        <translation>Error HTTP %1</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>HTTP body length does not match Content-Length</source>
+        <translation>La longitud del cuerpo HTTP no coincide con Content-Length</translation>
+    </message>
+    <message>
+        <location line="+82"/>
+        <source>file exceeds 8 MiB limit</source>
+        <translation>El archivo supera el límite de 8 MiB</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>supported file types are .md, .markdown, .csv, and .txt</source>
+        <translation>Los tipos de archivo admitidos son .md, .markdown, .csv y .txt</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>file contains no resolver or relay entries</source>
+        <translation>El archivo no contiene entradas de resolvedor o relé</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>cannot inspect cache &apos;%1&apos;: %2</source>
+        <translation>No se puede inspeccionar la caché &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>download is empty or exceeds 8 MiB</source>
+        <translation>La descarga está vacía o supera 8 MiB</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>download has no usable resolver stamps</source>
+        <translation>La descarga no contiene stamps de resolvedor utilizables</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Failed to download resolvers: %1</source>
+        <translation>Error al descargar resolvedores: %1</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="+42"/>
-        <location line="+28"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+45"/>
+        <location line="+76"/>
         <source>Donate to 9NS</source>
         <translation>Donar a 9NS</translation>
     </message>
@@ -1729,17 +2082,20 @@ Replace the current configuration?</source>
         <translation>9NS es un software gratuito y de código abierto con licencia GNU AGPL v3. Si se ha ganado un lugar en tu equipo, una donación en Bitcoin ayuda a mantenerlo.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+43"/>
         <source>Copy Address</source>
         <translation>Copiar dirección</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-39"/>
+        <location line="+43"/>
         <source>Address copied to clipboard.</source>
         <translation>Dirección copiada al portapapeles.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+20"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+4"/>
         <source>Close</source>
         <translation>Cerrar</translation>
     </message>
@@ -1911,7 +2267,7 @@ Replace the current configuration?</source>
         <translation>(paquete vacío)</translation>
     </message>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="-61"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="-109"/>
         <source>Enjoying 9NS?</source>
         <translation>¿Te gusta 9NS?</translation>
     </message>
@@ -1932,9 +2288,80 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/core/platform/Autostart.h" line="+15"/>
-        <location filename="../src/linux/Desktop.h" line="+23"/>
         <source>The autostart file was not created by 9NS.</source>
         <translation>El archivo de inicio automático no fue creado por 9NS.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+73"/>
+        <source>Cannot read key or file exceeds 64 KiB.</source>
+        <translation>No se puede leer la clave o el archivo supera los 64 KiB.</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <source>Choose private key…</source>
+        <translation>Elegir clave privada…</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Enter valid SSH credentials.</source>
+        <translation>Introduzca credenciales SSH válidas.</translation>
+    </message>
+    <message>
+        <location line="-49"/>
+        <source>Host</source>
+        <translation>Host</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Passphrase (optional)</source>
+        <translation>Frase de contraseña (opcional)</translation>
+    </message>
+    <message>
+        <location line="-20"/>
+        <location line="+9"/>
+        <location line="+11"/>
+        <source>Password</source>
+        <translation>Contraseña</translation>
+    </message>
+    <message>
+        <location line="-16"/>
+        <source>Paste a private key or choose a file</source>
+        <translation>Pegue una clave privada o elija un archivo</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Private key</source>
+        <translation>Clave privada</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Remember password on this computer</source>
+        <translation>Recordar contraseña en este equipo</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>SSH agent</source>
+        <translation>Agente SSH</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>SSH authentication</source>
+        <translation>Autenticación SSH</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>SSH private key</source>
+        <translation>Clave privada SSH</translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <source>Sign in with</source>
+        <translation>Iniciar sesión con</translation>
     </message>
 </context>
 <context>
@@ -2159,6 +2586,14 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>QueryIdleArtwork</name>
+    <message>
+        <location filename="../src/ui/widgets/QueryIdleArtwork.cpp" line="+44"/>
+        <source>Idle query illustration</source>
+        <translation>Ilustración de consulta inactiva</translation>
+    </message>
+</context>
+<context>
     <name>QueryLogModel</name>
     <message>
         <location filename="../src/ui/models/QueryLogModel.cpp" line="+49"/>
@@ -2256,16 +2691,21 @@ Replace the current configuration?</source>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
+    <message>
+        <location line="-37"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
 </context>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+161"/>
         <source>Reset filters</source>
         <translation>Restablecer filtros</translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-123"/>
         <source>&amp;Domain:</source>
         <translation>&amp;Dominio:</translation>
     </message>
@@ -2365,7 +2805,7 @@ Replace the current configuration?</source>
         <translation>Copiar nombre de dominio</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+108"/>
         <source>No queries recorded yet.</source>
         <translation>Aún no hay consultas registradas.</translation>
     </message>
@@ -2466,7 +2906,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+19"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+21"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>Proceso (reenviar al servidor/grupo)</translation>
     </message>
@@ -2667,27 +3107,31 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Lista de reglas (gana la primera coincidencia)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+42"/>
         <source>Add Rule…</source>
         <translation>Añadir regla…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-23"/>
+        <location line="+25"/>
         <source>Edit…</source>
         <translation>Editar…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-21"/>
+        <location line="+25"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-28"/>
+        <location line="+32"/>
         <source>Move Up</source>
         <translation>Subir</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-31"/>
+        <location line="+36"/>
         <source>Move Down</source>
         <translation>Bajar</translation>
     </message>
@@ -2736,7 +3180,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+53"/>
         <source>Add DNS Server</source>
         <translation>Añadir servidor DNS</translation>
     </message>
@@ -2746,12 +3190,12 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Editar servidor DNS</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+27"/>
         <source>DNS over HTTPS 3 (HTTP/3)</source>
         <translation>DNS over HTTPS 3 (HTTP/3)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+24"/>
         <source>Default</source>
         <translation>Predeterminado</translation>
     </message>
@@ -2771,7 +3215,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Verificar certificados TLS</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Server Name:</source>
         <translation>Nombre del servidor:</translation>
     </message>
@@ -2781,7 +3225,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Protocolo:</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Address / URL:</source>
         <translation>Dirección / URL:</translation>
     </message>
@@ -2896,19 +3340,9 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Error: </translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Invalid Name</source>
-        <translation>Nombre no válido</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+11"/>
         <source>Please provide a name for this upstream.</source>
         <translation>Indica un nombre para este servidor upstream.</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Invalid Server</source>
-        <translation>Invalid Server</translation>
     </message>
 </context>
 <context>
@@ -2929,13 +3363,13 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Las consultas sin regla coincidente usan este servidor superior o grupo. Las reglas siempre tienen prioridad.</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <location line="+56"/>
+        <location line="+28"/>
+        <location line="+86"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-86"/>
         <source>Protocol</source>
         <translation>Protocolo</translation>
     </message>
@@ -2965,35 +3399,40 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>EDNS</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+55"/>
+        <location line="+17"/>
+        <location line="+18"/>
+        <location line="+67"/>
+        <location line="+15"/>
         <source>Edit…</source>
         <translation>Editar…</translation>
     </message>
     <message>
-        <location line="-50"/>
-        <location line="+55"/>
+        <location line="-97"/>
+        <location line="+20"/>
+        <location line="+64"/>
+        <location line="+18"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location line="-50"/>
+        <location line="-104"/>
+        <location line="+27"/>
         <source>Test</source>
         <translation>Prueba</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+50"/>
+        <location line="+77"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-85"/>
+        <location line="-136"/>
         <source>Public Resolvers…</source>
         <translation>Resolutores públicos…</translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+94"/>
         <source>Strategy</source>
         <translation>Estrategia</translation>
     </message>
@@ -3003,7 +3442,7 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Miembros</translation>
     </message>
     <message numerus="yes">
-        <location line="+167"/>
+        <location line="+227"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -3012,46 +3451,42 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         </translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-234"/>
         <source>Server pools</source>
         <translation>Grupos de servidores</translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-131"/>
         <source>Default Target</source>
         <translation>Destino predeterminado</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+104"/>
+        <location line="+160"/>
         <source>DNS Servers</source>
         <translation>Servidores DNS</translation>
     </message>
     <message>
-        <location line="-97"/>
+        <location line="-153"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>Resolutores cifrados o simples que responden consultas</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+49"/>
         <source>Add DNS Server…</source>
         <translation>Agregar servidor DNS…</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+47"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>Los grupos reúnen servidores DNS y eligen uno por consulta con una estrategia de equilibrio. Use un grupo como destino predeterminado o desde una regla.</translation>
     </message>
     <message>
         <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
-        <location line="+45"/>
+        <location line="+66"/>
         <source>Pools</source>
         <translation>Grupos</translation>
-    </message>
-    <message>
-        <source>Balancing groups of DNS servers</source>
-        <translation type="vanished">Grupos de equilibrio de servidores DNS</translation>
     </message>
     <message>
         <location line="-23"/>
@@ -3064,9 +3499,24 @@ Ejemplos: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Reglas</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+55"/>
         <source>Default</source>
         <translation>Predeterminado</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Set up personal server…</source>
+        <translation>Configurar servidor personal…</translation>
+    </message>
+    <message>
+        <location line="+160"/>
+        <source>Personal DNS Servers</source>
+        <translation>Servidores DNS personales</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>Comprobador de DNS.</translation>
     </message>
 </context>
 <context>
@@ -3714,6 +4164,11 @@ Los cambios de DNS del sistema se aplican al iniciar el motor. Detenga el motor 
         <source>Open Data Folder</source>
         <translation>Abrir la carpeta de datos</translation>
     </message>
+    <message>
+        <location line="+49"/>
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
 </context>
 <context>
     <name>WizardDialog</name>
@@ -3808,10 +4263,726 @@ Los cambios de DNS del sistema se aplican al iniciar el motor. Detenga el motor 
         <translation>Finalizar</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-162"/>
         <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
         <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
         <translation>Elige el protocolo e introduce la dirección o URL correspondiente de tu proveedor de DNS.</translation>
+    </message>
+</context>
+<context>
+    <name>personal::PersonalPage</name>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+179"/>
+        <source>%1@%2 • SSH port %3 • Created %4
+%5
+%6</source>
+        <translation>%1@%2 • Puerto SSH %3 • Creado el %4
+%5
+%6</translation>
+    </message>
+    <message>
+        <location line="+112"/>
+        <source>A 64-character SHA-256 digest is required.</source>
+        <translation>Se requiere un hash SHA-256 de 64 caracteres.</translation>
+    </message>
+    <message>
+        <location line="+194"/>
+        <source>Add connected resolver to DNS Servers</source>
+        <translation>Añadir el resolutor conectado a Servidores DNS</translation>
+    </message>
+    <message>
+        <location line="-419"/>
+        <source>Address</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <location line="+316"/>
+        <source>Apply and restart DNS</source>
+        <translation>Aplicar y reiniciar DNS</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Cache size (bytes)</source>
+        <translation>Tamaño de caché (bytes)</translation>
+    </message>
+    <message>
+        <location line="+88"/>
+        <source>Cannot remove saved password</source>
+        <translation>No se puede eliminar la contraseña guardada</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check health</source>
+        <translation>Comprobar estado</translation>
+    </message>
+    <message>
+        <location line="-214"/>
+        <location line="+11"/>
+        <source>Choose libstdc++.so.6…</source>
+        <translation>Elegir libstdc++.so.6…</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Compare this fingerprint with the provider console for %1 before trusting it.
+
+%2</source>
+        <translation>Compare esta huella con la de la consola del proveedor para %1 antes de confiar en ella.
+
+%2</translation>
+    </message>
+    <message>
+        <location line="-51"/>
+        <source>Confirm deployment</source>
+        <translation>Confirmar despliegue</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Confirm operation</source>
+        <translation>Confirmar operación</translation>
+    </message>
+    <message>
+        <location line="-239"/>
+        <location line="+116"/>
+        <location line="+280"/>
+        <source>Connect DNS</source>
+        <translation>Conectar DNS</translation>
+    </message>
+    <message>
+        <location line="-25"/>
+        <source>Connect DNS first. The tunnel requires 9ns to remain open.</source>
+        <translation>Conecte DNS primero. El túnel requiere mantener 9ns abierto.</translation>
+    </message>
+    <message>
+        <location line="-73"/>
+        <source>Connecting</source>
+        <translation>Conectando</translation>
+    </message>
+    <message>
+        <location line="-118"/>
+        <source>Could not remove the saved password.</source>
+        <translation>No se pudo eliminar la contraseña guardada.</translation>
+    </message>
+    <message>
+        <location line="-93"/>
+        <source>Could not save profiles. Check local permissions.</source>
+        <translation>No se pudieron guardar los perfiles. Compruebe los permisos locales.</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Create DNS Server</source>
+        <translation>Crear servidor DNS</translation>
+    </message>
+    <message>
+        <location line="-131"/>
+        <location line="+39"/>
+        <location line="+401"/>
+        <source>Create DNS Server…</source>
+        <translation>Crear servidor DNS…</translation>
+    </message>
+    <message>
+        <location line="-314"/>
+        <source>Create a profile for a Linux server you administer. No changes are made until you confirm deployment.</source>
+        <translation>Cree un perfil para un servidor Linux que administre. No se harán cambios hasta que confirme el despliegue.</translation>
+    </message>
+    <message>
+        <location line="+181"/>
+        <location line="+24"/>
+        <source>DNS settings</source>
+        <translation>Configuración de DNS</translation>
+    </message>
+    <message>
+        <location line="+97"/>
+        <source>DNS settings…</source>
+        <translation>Configuración de DNS…</translation>
+    </message>
+    <message>
+        <location line="-417"/>
+        <source>DNS tunnel</source>
+        <translation>Túnel DNS</translation>
+    </message>
+    <message>
+        <location line="+169"/>
+        <source>Delete the local profile and its ownership ID? Any remote service and saved upstream will remain. This profile cannot be recovered.</source>
+        <translation>¿Eliminar el perfil local y su identificador de propiedad? Se conservarán el servicio remoto y el servidor ascendente guardado. El perfil no podrá recuperarse.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Deploy to %1</source>
+        <translation>Desplegar en %1</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deployment</source>
+        <translation>Despliegue</translation>
+    </message>
+    <message>
+        <location line="-233"/>
+        <location line="+395"/>
+        <source>Deploy…</source>
+        <translation>Desplegar…</translation>
+    </message>
+    <message>
+        <location line="-79"/>
+        <source>Disabled</source>
+        <translation>Desactivado</translation>
+    </message>
+    <message>
+        <location line="-199"/>
+        <location line="+280"/>
+        <source>Disconnect DNS</source>
+        <translation>Desconectar DNS</translation>
+    </message>
+    <message>
+        <location line="-204"/>
+        <source>Disconnect DNS before changing this server.</source>
+        <translation>Desconecte DNS antes de modificar este servidor.</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <location line="+160"/>
+        <source>Disconnected</source>
+        <translation>Desconectado</translation>
+    </message>
+    <message>
+        <location line="-127"/>
+        <source>Domain (optional)</source>
+        <translation>Dominio (opcional)</translation>
+    </message>
+    <message>
+        <location line="+225"/>
+        <source>Domain updated. The next connection will verify the address.</source>
+        <translation>Dominio actualizado. Se verificará la dirección en la próxima conexión.</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>Edit domain…</source>
+        <translation>Editar dominio…</translation>
+    </message>
+    <message>
+        <location line="-273"/>
+        <location line="+209"/>
+        <source>Enter a hostname without a protocol, port or path.</source>
+        <translation>Introduzca un nombre de host sin protocolo, puerto ni ruta.</translation>
+    </message>
+    <message>
+        <location line="-198"/>
+        <source>Enter a unique name and remote IP, port and valid SSH username.</source>
+        <translation>Introduzca un nombre único, la IP remota, el puerto y un usuario SSH válido.</translation>
+    </message>
+    <message>
+        <location line="+109"/>
+        <source>Failed</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location line="+137"/>
+        <source>Forget password</source>
+        <translation>Olvidar contraseña</translation>
+    </message>
+    <message>
+        <location line="-231"/>
+        <location line="+4"/>
+        <source>Forget profile</source>
+        <translation>Olvidar perfil</translation>
+    </message>
+    <message>
+        <location line="+254"/>
+        <source>Forget profile…</source>
+        <translation>Olvidar perfil…</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Forget saved password…</source>
+        <translation>Olvidar contraseña guardada…</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>History</source>
+        <translation>Historial</translation>
+    </message>
+    <message>
+        <location line="-148"/>
+        <source>Host key not accepted</source>
+        <translation>Clave de host rechazada</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Host key pinned</source>
+        <translation>Clave de host fijada</translation>
+    </message>
+    <message>
+        <location line="-144"/>
+        <source>IPv4 or IPv6 address</source>
+        <translation>Dirección IPv4 o IPv6</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>If supplied, the domain must resolve to this IP.</source>
+        <translation>El dominio indicado debe resolverse a esta IP.</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>Install or replace 9ns-personal and start it at boot.
+DNS and management stay on remote loopback.
+New installations use 1.1.1.1 as the upstream.
+Existing personal configuration is preserved.</source>
+        <translation>Instalar o reemplazar 9ns-personal e iniciarlo al arrancar.
+DNS y la gestión seguirán limitados a la interfaz de bucle local del servidor.
+Las nuevas instalaciones usarán 1.1.1.1 como servidor ascendente.
+Se conservará la configuración personal existente.</translation>
+    </message>
+    <message>
+        <location line="-167"/>
+        <source>Interrupted • check health</source>
+        <translation>Interrumpido • comprobar estado</translation>
+    </message>
+    <message>
+        <location line="+94"/>
+        <location line="+209"/>
+        <source>Invalid domain</source>
+        <translation>Dominio no válido</translation>
+    </message>
+    <message>
+        <location line="-237"/>
+        <source>Keep 9ns open. Choose Manage to add this private resolver to DNS Servers.</source>
+        <translation>Mantenga 9ns abierto. Elija Gestionar para añadir este resolutor privado a Servidores DNS.</translation>
+    </message>
+    <message>
+        <location line="-114"/>
+        <source>Last check</source>
+        <translation>Última comprobación</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Last result</source>
+        <translation>Último resultado</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>Manage</source>
+        <translation>Gestionar</translation>
+    </message>
+    <message>
+        <location line="+308"/>
+        <source>One address per line</source>
+        <translation>Una dirección por línea</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Optional domain resolving to %1. Leave blank to use the IP alone.</source>
+        <translation>Dominio opcional que se resuelve a %1. Deje el campo vacío para usar solo la IP.</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Private DNS</source>
+        <translation>DNS privado</translation>
+    </message>
+    <message>
+        <location line="-157"/>
+        <source>Private runtime (optional)</source>
+        <translation>Entorno de ejecución privado (opcional)</translation>
+    </message>
+    <message>
+        <location line="+114"/>
+        <source>Provide 1 to 64 upstream addresses.</source>
+        <translation>Introduzca entre 1 y 64 direcciones de servidores ascendentes.</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Queries per second</source>
+        <translation>Consultas por segundo</translation>
+    </message>
+    <message>
+        <location line="+87"/>
+        <source>Remove the saved SSH password from this computer?</source>
+        <translation>¿Eliminar la contraseña SSH guardada de este equipo?</translation>
+    </message>
+    <message>
+        <location line="-265"/>
+        <source>Requires Linux, systemd and root for installation.</source>
+        <translation>La instalación requiere Linux, systemd y permisos de root.</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Restart DNS on %1?</source>
+        <translation>¿Reiniciar DNS en %1?</translation>
+    </message>
+    <message>
+        <location line="+191"/>
+        <source>Restart service…</source>
+        <translation>Reiniciar servicio…</translation>
+    </message>
+    <message>
+        <location line="-289"/>
+        <source>SSH port</source>
+        <translation>Puerto SSH</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>SSH username</source>
+        <translation>Usuario SSH</translation>
+    </message>
+    <message>
+        <location line="+268"/>
+        <source>Saved password removed</source>
+        <translation>Contraseña guardada eliminada</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Select trusted Linux 9ns server executable</source>
+        <translation>Seleccione un ejecutable de confianza del servidor 9ns para Linux</translation>
+    </message>
+    <message>
+        <location line="-195"/>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <location line="+185"/>
+        <source>Server busy</source>
+        <translation>Servidor ocupado</translation>
+    </message>
+    <message>
+        <location line="+162"/>
+        <source>Server domain</source>
+        <translation>Dominio del servidor</translation>
+    </message>
+    <message>
+        <location line="-218"/>
+        <source>Server name</source>
+        <translation>Nombre del servidor</translation>
+    </message>
+    <message>
+        <location line="+292"/>
+        <source>Start service</source>
+        <translation>Iniciar servicio</translation>
+    </message>
+    <message>
+        <location line="-190"/>
+        <source>Stop DNS on %1?</source>
+        <translation>¿Detener DNS en %1?</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Stop service…</source>
+        <translation>Detener servicio…</translation>
+    </message>
+    <message>
+        <location line="-432"/>
+        <location line="+394"/>
+        <source>Test SSH</source>
+        <translation>Probar SSH</translation>
+    </message>
+    <message>
+        <location line="-174"/>
+        <source>Trusted Linux libstdc++ for the server</source>
+        <translation>Biblioteca libstdc++ de confianza para el servidor Linux</translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <source>Trusted SHA-256</source>
+        <translation>SHA-256 de confianza</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Trusted library SHA-256</source>
+        <translation>SHA-256 de confianza de la biblioteca</translation>
+    </message>
+    <message>
+        <location line="+221"/>
+        <source>Uninstall service…</source>
+        <translation>Desinstalar servicio…</translation>
+    </message>
+    <message>
+        <location line="-196"/>
+        <source>Uninstall the service and binary from %1? Configuration and ownership will be retained.</source>
+        <translation>¿Desinstalar el servicio y el ejecutable de %1? Se conservarán la configuración y la propiedad.</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>Unlimited</source>
+        <translation>Sin límite</translation>
+    </message>
+    <message>
+        <location line="-156"/>
+        <source>Unverified</source>
+        <translation>Sin verificar</translation>
+    </message>
+    <message>
+        <location line="+163"/>
+        <source>Upstream servers</source>
+        <translation>Servidores ascendentes</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Validate DNSSEC</source>
+        <translation>Validar DNSSEC</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Verify SSH host key</source>
+        <translation>Verificar clave de host SSH</translation>
+    </message>
+    <message>
+        <location line="-133"/>
+        <source>Verify host</source>
+        <translation>Verificar host</translation>
+    </message>
+    <message>
+        <location line="-136"/>
+        <source>Version</source>
+        <translation>Versión</translation>
+    </message>
+    <message>
+        <location line="+124"/>
+        <source>dns.example.com</source>
+        <translation>dns.example.com</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Remote</name>
+    <message>
+        <location filename="../src/ui/personal/Remote.cpp" line="+218"/>
+        <source>Another profile owns this installation.</source>
+        <translation>Otro perfil es propietario de esta instalación.</translation>
+    </message>
+    <message>
+        <location line="+55"/>
+        <source>Cannot read runtime library or it exceeds 64 MiB.</source>
+        <translation>No se puede leer la biblioteca de ejecución o supera 64 MiB.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Check the C++ library architecture and SHA-256 digest.</source>
+        <translation>Compruebe la arquitectura y el resumen SHA-256 de la biblioteca C++.</translation>
+    </message>
+    <message>
+        <location line="-10"/>
+        <source>Check the binary architecture and trusted SHA-256 digest.</source>
+        <translation>Compruebe la arquitectura y el resumen SHA-256 de confianza del ejecutable.</translation>
+    </message>
+    <message>
+        <location line="-66"/>
+        <source>Checking compatibility</source>
+        <translation>Comprobando compatibilidad</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>DNS verification failed. Check upstream connectivity.</source>
+        <translation>Error de verificación DNS. Compruebe la conectividad con el servidor ascendente.</translation>
+    </message>
+    <message>
+        <location line="+231"/>
+        <source>Deployment failed.</source>
+        <translation>Error de despliegue.</translation>
+    </message>
+    <message>
+        <location line="-117"/>
+        <source>Inactive</source>
+        <translation>Inactivo</translation>
+    </message>
+    <message>
+        <location line="+52"/>
+        <source>Insufficient free space in /opt.</source>
+        <translation>Espacio libre insuficiente en /opt.</translation>
+    </message>
+    <message>
+        <location line="-175"/>
+        <source>Invalid DNS response.</source>
+        <translation>Respuesta DNS no válida.</translation>
+    </message>
+    <message>
+        <location line="+155"/>
+        <source>Invalid operation.</source>
+        <translation>Operación no válida.</translation>
+    </message>
+    <message>
+        <location line="-137"/>
+        <source>Local DNS port already in use.</source>
+        <translation>El puerto DNS local ya está en uso.</translation>
+    </message>
+    <message>
+        <location line="+135"/>
+        <source>Managed</source>
+        <translation>Gestionado</translation>
+    </message>
+    <message>
+        <location line="-168"/>
+        <source>Management API rejected the request.</source>
+        <translation>La API de gestión rechazó la solicitud.</translation>
+    </message>
+    <message>
+        <location line="+167"/>
+        <source>Port 15353 is already in use.</source>
+        <translation>El puerto 15353 ya está en uso.</translation>
+    </message>
+    <message>
+        <location line="-55"/>
+        <source>Provisioning and management require a root SSH session.</source>
+        <translation>El aprovisionamiento y la gestión requieren una sesión SSH de root.</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Ready</source>
+        <translation>Listo</translation>
+    </message>
+    <message>
+        <location line="-143"/>
+        <source>Running</source>
+        <translation>En ejecución</translation>
+    </message>
+    <message>
+        <location line="+148"/>
+        <source>Select a Linux 9ns binary under 128 MiB.</source>
+        <translation>Seleccione un ejecutable de 9ns para Linux de menos de 128 MiB.</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Service name conflict.</source>
+        <translation>Conflicto de nombre de servicio.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Settings</source>
+        <translation>Configuración</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>Starting service</source>
+        <translation>Iniciando servicio</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Stopped</source>
+        <translation>Detenido</translation>
+    </message>
+    <message>
+        <location line="-154"/>
+        <source>Unexpected management reply.</source>
+        <translation>Respuesta de gestión inesperada.</translation>
+    </message>
+    <message>
+        <location line="+150"/>
+        <source>Uninstalled</source>
+        <translation>Desinstalado</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Unrecognized installation. No changes made.</source>
+        <translation>Instalación no reconocida. No se realizaron cambios.</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Unsupported CPU architecture.</source>
+        <translation>Arquitectura de CPU no compatible.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Unsupported DNS setting.</source>
+        <translation>Configuración DNS no compatible.</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Upload checksum mismatch. Retry deployment.</source>
+        <translation>La suma de comprobación de la carga no coincide. Reintente el despliegue.</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>Upload interrupted. Deploy again to resume.</source>
+        <translation>Carga interrumpida. Vuelva a desplegar para reanudar.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Uploading resolver</source>
+        <translation>Subiendo resolutor</translation>
+    </message>
+    <message>
+        <location line="+156"/>
+        <source>Verification failed. Previous binary restored if present. Check runtime dependencies and DNS.</source>
+        <translation>Error de verificación. Se restauró el ejecutable anterior si estaba presente. Compruebe las dependencias de ejecución y el DNS.</translation>
+    </message>
+    <message>
+        <location line="-30"/>
+        <source>Verifying DNS and management</source>
+        <translation>Verificando DNS y gestión</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Ssh</name>
+    <message>
+        <location filename="../src/ui/personal/Ssh.cpp" line="+206"/>
+        <source>Authenticating</source>
+        <translation>Autenticando</translation>
+    </message>
+    <message>
+        <location line="-97"/>
+        <source>Cannot connect. Check SSH address and port.</source>
+        <translation>No se puede conectar. Compruebe la dirección y el puerto SSH.</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Cannot save the password. Retry without remembering it.</source>
+        <translation>No se puede guardar la contraseña. Reintente sin recordarla.</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Cannot unlock the saved password. Use Manage to forget it and sign in again.</source>
+        <translation>No se puede desbloquear la contraseña guardada. Use Gestionar para olvidarla e inicie sesión de nuevo.</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Check your private key and passphrase.</source>
+        <translation>Compruebe su clave privada y frase de contraseña.</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Checking domain</source>
+        <translation>Comprobando dominio</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Connecting</source>
+        <translation>Conectando</translation>
+    </message>
+    <message>
+        <location line="-69"/>
+        <source>Enter your SSH password.</source>
+        <translation>Introduzca su contraseña SSH.</translation>
+    </message>
+    <message>
+        <location line="+62"/>
+        <source>Invalid SSH endpoint or profile.</source>
+        <translation>Punto de conexión SSH o perfil no válido.</translation>
+    </message>
+    <message>
+        <location line="-52"/>
+        <source>SSH authentication failed. Check your credentials.</source>
+        <translation>Error de autenticación SSH. Compruebe sus credenciales.</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <source>SSH channel failed. Check permissions and connection.</source>
+        <translation>Error del canal SSH. Compruebe los permisos y la conexión.</translation>
+    </message>
+    <message>
+        <location line="+153"/>
+        <source>SSH host key changed. Verify the server identity before reconnecting.</source>
+        <translation>La clave del host SSH cambió. Verifique la identidad del servidor antes de reconectar.</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Server busy or flock unavailable. Retry later.</source>
+        <translation>Servidor ocupado o flock no disponible. Reintente más tarde.</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>The domain does not resolve to the saved IP. Check DNS or edit the domain.</source>
+        <translation>El dominio no se resuelve a la IP guardada. Compruebe el DNS o edite el dominio.</translation>
     </message>
 </context>
 </TS>

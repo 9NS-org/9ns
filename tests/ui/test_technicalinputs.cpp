@@ -50,7 +50,7 @@ private:
     Qt::LayoutDirection original_;
 };
 
-} 
+}
 
 class TestTechnicalInputs : public QObject {
     Q_OBJECT

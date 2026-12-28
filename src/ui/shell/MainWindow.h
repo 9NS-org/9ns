@@ -12,6 +12,7 @@
 #include "core/resolver/Engine.h"
 #include "core/shared/Logger.h"
 #include "ui/models/ConfigSession.h"
+#include "ui/models/DnsChecker.h"
 #include "ui/models/QueryLogModel.h"
 #include "ui/models/ResolverJobs.h"
 #include "ui/shell/TrayLifecycle.h"
@@ -55,11 +56,11 @@ private slots:
     void onReloadConfig();
     void onFlushCache();
     void onClearLog();
-    void onTrayActivated(int reason);
     void appendLog(const QString& line);
     void onEventHandled(const ResolveEvent& ev);
     void onSessionChanged();
     void addUpstream();
+    void addPersonalUpstream(const QString& name, quint16 port);
     void editUpstreamById(const QString& id);
     void deleteUpstreams(const QStringList& ids);
     void testUpstreams(const QStringList& ids);
@@ -92,7 +93,6 @@ private slots:
 private:
     void buildUi();
     void wirePages();
-    void setupTrayIcon();
     void navigateToForm(int sidebarRow);
     void loadConfigFile();
     void populate();
@@ -113,6 +113,7 @@ private:
     void rebuildErrorBanner();
     bool commitEditedUpstream(const UpstreamConfig& server, int row);
     bool commitEditedPool(const PoolConfig& pool, int row);
+    DnsChecker::Endpoint engineEndpoint() const;
     std::vector<TrayLifecycle::RuleItem> trayRuleItems();
     void selectRuleFromTray(int row);
     Config& draft() { return session_.draft(); }
@@ -142,7 +143,5 @@ private:
     QueryLogFilterProxyModel* queryFilterProxy_ = nullptr;
     ResolverJobs* resolverJobs_ = nullptr;
     PingRequestTracker pingRequests_;
-    QSet<QString> bulkTestPending_;
-    QHash<QString, bool> bulkTestResults_;
     QTimer* metricsTimer_ = nullptr;
 };

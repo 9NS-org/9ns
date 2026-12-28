@@ -7,10 +7,11 @@ For the product overview, see [README.md](README.md); [features.md](docs/feature
 describes application capabilities, and [install.md](docs/install/install.md) covers the
 native Windows setup, repair, and uninstall workflows.
 
+
 ## Getting the code
 
 ```bash
-git clone https://github.com/amini8/9ns.git 9ns
+git clone https://github.com/9NS-org/9ns.git 9ns
 cd 9ns
 ```
 
@@ -21,7 +22,7 @@ build uses the MSYS2 UCRT64 toolchain. Install the toolchain packages in an
 MSYS2 UCRT64 shell:
 
 ```bash
-pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-svg,qt6-tools,qt6-declarative,openssl,libsodium,nlohmann-json} python
+pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-svg,qt6-tools,qt6-declarative,openssl,libsodium,libssh,nlohmann-json} python
 ```
 
 Native UCRT64 builds require Qt 6.12.1, GCC 16.2.x and CMake with C++26
@@ -47,7 +48,7 @@ cmake --build build-win
 
 The repository ships `CMakePresets.json` so Qt Creator can configure the same UCRT64 toolchain without copying the command line by hand.
 
-1. Install the **MSYS2 UCRT64** packages listed above (Qt **6.12.1**, GCC **16.2.x**, Ninja, CMake, OpenSSL, libsodium, nlohmann-json).
+1. Install the **MSYS2 UCRT64** packages listed above (Qt **6.12.1**, GCC **16.2.x**, Ninja, CMake, OpenSSL, libsodium, libssh, nlohmann-json).
 2. Register the UCRT64 CMake in Qt Creator: **Edit → Preferences → Kits → CMake → Add…** and select `…/ucrt64/bin/cmake.exe` (for example `C:\Users\<you>\scoop\apps\msys2\<ver>\ucrt64\bin\cmake.exe`). Without this, preset setup reports *“No CMake Tool available”*.
 3. Optionally add the same `ucrt64/bin` directory to a custom kit’s compiler (`gcc.exe` / `c++.exe`) and Qt 6.12.1 from that prefix.
 4. Copy or edit **`CMakeUserPresets.json`** so `MSYSTEM_PREFIX` and the `CMAKE_*_COMPILER` / `CMAKE_MAKE_PROGRAM` cache entries point at your UCRT64 prefix. That file is gitignored. The checked-in `local-ucrt64` sample already uses absolute paths for a scoop MSYS2 layout.
@@ -94,6 +95,12 @@ Three build shapes are supported:
 reset it explicitly when switching shapes. A core-only tree does not register
 the Linux socket, TLS or HTTPS cases, so a green core run says nothing about
 `test_socketdeadline`, `test_linuxtrust` or `test_linuxhttp`.
+
+These commands package the Qt desktop application. The server-only preset
+(`NINE_BUILD_SERVER=ON`, `NS9_BUILD_DESKTOP=OFF`) has its own CPack settings
+in `cmake/Packaging.cmake`; build those packages with `cpack -G DEB` /
+`cpack -G RPM` from `build/gcc16-cxx26` as described in
+[docs/dnsserver/RELEASE.md](docs/dnsserver/RELEASE.md).
 
 Build packages one format at a time and inspect the result, not the filename:
 
@@ -278,6 +285,63 @@ Please match the surrounding code:
   in every header.
 - Every new `.cpp` must be listed in `CMakeLists.txt` or it will not build.
 
+## DNS server (`src/dnsserver/`)
+
+Thanks for working on the server side too. The short version: build with the
+checked-in server-only presets at the repository root, keep the layering rules
+intact, run the tests, and update the docs in the same change. All paths below
+are relative to the repository root.
+
+### Server prerequisites
+
+- Linux, **GCC 16.2+ (GNU only)**, CMake 3.25+, Ninja, OpenSSL 3.5+ dev,
+  Python 3.8+ (tests).
+- The configure step rejects anything else on purpose — see
+  [docs/dnsserver/DEVELOPMENT.md](docs/dnsserver/DEVELOPMENT.md#toolchain-non-negotiable).
+  CI uses `gcc:16.2.0-trixie`; using that container locally is the fastest
+  way to match CI.
+
+### Server workflow
+
+```sh
+cmake --preset gcc16-cxx26
+cmake --build --preset gcc16-cxx26
+ctest --preset gcc16-cxx26 --output-on-failure
+python3 scripts/check_whitespace.py
+```
+
+1. Branch from the current development branch; keep changes focused.
+2. Implement in the lowest layer that can own it ([docs/dnsserver/ARCHITECTURE.md](docs/dnsserver/ARCHITECTURE.md#target-graph-enforced)
+   — `cmake/ArchitectureChecks.cmake` will fail configure otherwise).
+3. Register new sources in their CMake target (`src/dnsserver/CMakeLists.txt`)
+   and new unit suites with `nine_add_test()` in the relevant
+   `tests/unit/<component>/CMakeLists.txt`.
+4. Add/adjust tests: transport-neutral handler calls and injected fakes
+   first; real sockets in the integration smoke test. Run ASan+UBSan/TSan
+   presets for memory/threading work.
+5. Update docs in the same change: flags → `9ns --help` + CONFIGURATION,
+   control operations → API, schema → example config + RELEASE checklist,
+   behaviour → `CHANGELOG.md` (*Unreleased*).
+6. No trailing whitespace anywhere (`scripts/check_whitespace.py` is a CI
+   gate and runs first).
+
+### Server compatibility rules
+
+- The server has one CLI (`src/dnsserver/app/main.cpp`); update the option
+  table, usage text, and `docs/dnsserver/CONFIGURATION.md` together.
+- `kLastSchemaVersion` has one canonical definition in `config/schema.hpp`
+  (`nine::configmgr`) — update it, the example config, CONFIGURATION.md and
+  CHANGELOG.md together.
+- The control protocol (`core/service/ctlsvc.cpp`) is the server's only
+  management interface: update the desktop client
+  (`src/ui/personal/Remote.cpp`) and its test (`tests/ui/test_personal.cpp`)
+  in the same change.
+- All 13 Qt translation catalogs include the desktop client's strings; run
+  `python scripts/validate_translations.py` after changing a `tr()` literal.
+
+Server contributions are licensed under the same
+[GNU Affero General Public License v3.0](LICENSE).
+
 ## Commits and pull requests
 
 - Commits are terse lowercase one-liners.
@@ -291,10 +355,21 @@ Please match the surrounding code:
 
 Open a GitHub issue with:
 
-- 9NS version and Windows version
+- 9NS version and Windows version for the desktop app
 - The `config.json` (redact anything private) and relevant log lines from
   `%ProgramData%\9NS\9ns.log`
 - Steps to reproduce and expected versus actual behavior
+
+For the DNS server under `src/dnsserver/`, also include: `9ns --version` (and
+`-v`), exact command line, `--check-config` output, relevant log lines
+(`--verbose`), preset/compiler/OpenSSL versions for build failures, and a
+minimal reproduction (config snippet with secrets removed). See
+[docs/dnsserver/TROUBLESHOOTING.md](docs/dnsserver/TROUBLESHOOTING.md) first — several common
+failures (port 53 privileges, default-shell upstream schemes, parsed-but-unused
+flags) are documented there.
+
+Security vulnerabilities: do **not** open a public issue — follow
+[SECURITY.md](SECURITY.md).
 
 ## License
 

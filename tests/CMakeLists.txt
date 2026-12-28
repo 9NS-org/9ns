@@ -1,3 +1,65 @@
+# Shared registration helper for the DNS server test executables. Component
+# suites are defined next to their sources under unit/; optional non-unit
+# suites live in dedicated directories below.
+#
+# nine_add_test(<target> <source>
+#               [LINK <library>...]     libraries to link (in addition to
+#                                       nine_test_warnings)
+#               [SOURCE_DIR]            define NINE_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+#               [STRICT_WARNINGS]       build this suite with
+#                                       nine_test_strict_warnings
+#                                       (-Wconversion -Wshadow) instead of
+#                                       nine_test_warnings
+#               [ARGS <arg>...]         arguments passed to the test command
+#               [LABELS <label>...])    CTest labels; defaults to `unit`
+
+if(NINE_BUILD_SERVER)
+  function(nine_add_test target source)
+    cmake_parse_arguments(NINE_TEST "SOURCE_DIR;STRICT_WARNINGS" "" "LINK;ARGS;LABELS" ${ARGN})
+    add_executable(${target} "${source}")
+    if(NINE_TEST_STRICT_WARNINGS)
+      target_link_libraries(${target} PRIVATE ${NINE_TEST_LINK} nine_test_strict_warnings)
+    else()
+      target_link_libraries(${target} PRIVATE ${NINE_TEST_LINK} nine_test_warnings)
+    endif()
+    target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/tests")
+    if(NINE_TEST_SOURCE_DIR)
+      target_compile_definitions(${target} PRIVATE NINE_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+    endif()
+    add_test(NAME ${target} COMMAND ${target} ${NINE_TEST_ARGS})
+    if(NINE_TEST_LABELS)
+      set_tests_properties(${target} PROPERTIES LABELS "${NINE_TEST_LABELS}")
+    else()
+      set_tests_properties(${target} PROPERTIES LABELS unit)
+    endif()
+  endfunction()
+
+  add_subdirectory(unit)
+  add_subdirectory(cmake)
+
+  # Fuzz targets: deterministic standalone driver (GCC smoke test), or
+  # libFuzzer binaries when NINE_FUZZ_LIBFUZZER=ON (see docs/dnsserver/TESTING.md).
+  if(NINE_BUILD_FUZZ_SMOKE OR NINE_FUZZ_LIBFUZZER)
+    add_subdirectory(fuzz)
+  endif()
+
+  # Opt-in microbenchmarks; benchmarks are not correctness tests and are not
+  # registered with CTest.
+  if(NINE_BUILD_BENCHMARKS)
+    add_subdirectory(bench)
+  endif()
+
+  # Local integration smoke test: the real 9ns binary against an in-process
+  # fake upstream, loopback only.
+  if(NINE_BUILD_INTEGRATION_TESTS)
+    add_subdirectory(integration)
+  endif()
+endif()
+
+if(NOT NS9_BUILD_DESKTOP)
+  return()
+endif()
+
 # Offline regression tests. Linked only when BUILD_TESTING is ON.
 # The tests directory stays an include root so fixture headers resolve unchanged.
 # These tests must never touch ProgramData, real adapters, the registry, Windows
@@ -59,6 +121,19 @@ target_link_libraries(test_rules PRIVATE ns9_core)
 
 if(NS9_CORE_ONLY)
     return()
+endif()
+
+if(TARGET ns9_personal)
+    find_package(Qt6 ${NS9_QT_REQUIREMENT} REQUIRED COMPONENTS Network)
+    add_executable(test_personal ui/test_personal.cpp fixtures/UpstreamCreateStub.cpp
+        ${CMAKE_SOURCE_DIR}/src/resources/resources.qrc)
+    target_include_directories(test_personal PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    target_link_libraries(test_personal PRIVATE ns9_ui_pages ns9_config ns9_dns_wire Qt6::Test Qt6::Network)
+    if(WIN32)
+        target_link_libraries(test_personal PRIVATE winhttp ws2_32)
+    endif()
+    add_test(NAME test_personal COMMAND test_personal)
+    set_tests_properties(test_personal PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 endif()
 
 if(NOT WIN32)
@@ -146,6 +221,12 @@ target_compile_definitions(test_selectabletable PRIVATE UNICODE _UNICODE NOMINMA
 target_link_libraries(test_selectabletable PRIVATE Qt6::Test Qt6::Widgets ns9_ui_widgets)
 add_test(NAME test_selectabletable COMMAND test_selectabletable)
 set_tests_properties(test_selectabletable PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
+add_executable(test_btcaddress ${CMAKE_CURRENT_SOURCE_DIR}/ui/test_btcaddress.cpp)
+target_include_directories(test_btcaddress PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_btcaddress PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_btcaddress PRIVATE Qt6::Test Qt6::Widgets ns9_ui_widgets)
+add_test(NAME test_btcaddress COMMAND test_btcaddress)
+set_tests_properties(test_btcaddress PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 add_executable(test_querydetails
     ${CMAKE_CURRENT_SOURCE_DIR}/ui/test_querydetails.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/UpstreamCreateStub.cpp
@@ -159,6 +240,9 @@ set_tests_properties(test_querydetails PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=o
 add_executable(test_settingspages
     ${CMAKE_CURRENT_SOURCE_DIR}/ui/test_settingspages.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/UpstreamCreateStub.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/ServiceControlStub.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/shell/ConfigLoadSave.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/shell/WindowChrome.cpp
     ${CMAKE_SOURCE_DIR}/src/resources/resources.qrc
 )
 target_include_directories(test_settingspages PRIVATE ${CMAKE_SOURCE_DIR}/src)
@@ -182,6 +266,17 @@ qt_add_resources(test_settingspages test_settingspage_numerus_translation
 )
 add_test(NAME test_settingspages COMMAND test_settingspages)
 set_tests_properties(test_settingspages PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
+add_executable(test_dnschecker
+    ${CMAKE_CURRENT_SOURCE_DIR}/ui/test_dnschecker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/UpstreamCreateStub.cpp
+    ${CMAKE_SOURCE_DIR}/src/resources/resources.qrc
+)
+target_include_directories(test_dnschecker PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_dnschecker PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_dnschecker PRIVATE Qt6::Test Qt6::Widgets
+    ns9_config ns9_dns_wire ns9_ui_models ns9_ui_pages nlohmann_json::nlohmann_json winhttp ws2_32)
+add_test(NAME test_dnschecker COMMAND test_dnschecker)
+set_tests_properties(test_dnschecker PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
 # Rule editor uses fixture interface data: no SystemDns implementation or adapter access.
 add_executable(test_ruledialog

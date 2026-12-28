@@ -8,7 +8,7 @@ Usage: scripts/setup-msys2.sh [--help]
 
 Run this script from an up-to-date MSYS2 UCRT64 shell at the repository root.
 It installs the compiler, CMake/Ninja, Qt 6 (including LinguistTools), OpenSSL,
-libsodium, nlohmann-json, and Python for translation validation.
+libsodium, libssh, nlohmann-json, and Python for translation validation.
 
 If MSYS2 reports a partial-upgrade error, run `pacman -Syu`, close all MSYS2
 terminals if prompted, reopen the UCRT64 shell, and run this script again.
@@ -48,6 +48,7 @@ packages=(
     mingw-w64-ucrt-x86_64-qt6-declarative
     mingw-w64-ucrt-x86_64-openssl
     mingw-w64-ucrt-x86_64-libsodium
+    mingw-w64-ucrt-x86_64-libssh
     mingw-w64-ucrt-x86_64-nlohmann-json
     python
 )

@@ -64,7 +64,7 @@ PublicResolversDialog::PublicResolversDialog(Config& config, Services services, 
     if (!services_.poolName) services_.poolName = [this](QString& name) {
         bool ok = false;
         name = QInputDialog::getText(this, tr("Create DNS Server Pool"), tr("Enter a name for the new pool:"),
-                                     QLineEdit::Normal, QStringLiteral("Fast-Public-Pool"), &ok);
+                                     QLineEdit::Normal, tr("Fast-Public-Pool"), &ok);
         return ok;
     };
     connect(&catalog_, &PublicResolverCatalog::loaded, this, &PublicResolversDialog::onLoadFinished);
@@ -287,10 +287,10 @@ void PublicResolversDialog::onPingFinished(const PingResult& result) {
         }
         if (result.ok) {
             const auto style = latencyStyle(result.rttMs);
-            latItem->setText(QStringLiteral("%1 ms").arg(result.rttMs));
+            latItem->setText(tr("%1 ms").arg(result.rttMs));
             latItem->setForeground(style.foreground);
             latItem->setBackground(style.background);
-            latItem->setToolTip(QStringLiteral("%1 ms — %2").arg(result.rttMs).arg(style.range));
+            latItem->setToolTip(tr("%1 ms — %2").arg(result.rttMs).arg(style.range));
         } else {
             latItem->setText(result.error.isEmpty() ? tr("Timeout") : result.error);
             latItem->setForeground(Theme::danger());
