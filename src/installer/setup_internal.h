@@ -24,8 +24,8 @@ inline constexpr wchar_t kAppVersion[] = L"" NS9_VERSION;
 inline constexpr wchar_t kUninstallKey[] =
     L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\9NS";
 
-enum class Page { Welcome, License, Mode, Destination, Components, Review, Remove, Progress, Finish };
-constexpr int kPageCount = 9;
+enum class Page { License, Destination, Components, Review, Remove, Progress, Finish };
+constexpr int kPageCount = static_cast<int>(Page::Finish) + 1;
 
 struct StatusUpdate {
     int progress;
@@ -78,7 +78,7 @@ extern HWND g_hBtnBack;
 extern HWND g_hTitle;
 extern HWND g_hSubtitle;
 extern HWND g_hAccept;
-extern HWND g_hTypical;
+
 extern HWND g_hCustom;
 extern HWND g_hReview;
 extern HWND g_hDetails;

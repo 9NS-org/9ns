@@ -293,7 +293,10 @@ PolicyResult planTeardown(const InstallManifest& manifest, const std::wstring& r
         }
     }
     const auto config = normalizePath(root) + L"\\config.json";
-    planned.files.erase(std::remove(planned.files.begin(), planned.files.end(), config), planned.files.end());
+    const auto base = normalizePath(root) + L"\\";
+    std::erase_if(planned.files, [&](const std::wstring& file) {
+        return file == config || file == base + L"install-manifest.txt" || file == base + L"uninstall.exe";
+    });
     planned.directories.erase(std::remove(planned.directories.begin(), planned.directories.end(), config), planned.directories.end());
     out = std::move(planned);
     return policyPass();

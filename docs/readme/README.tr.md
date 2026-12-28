@@ -33,7 +33,7 @@ Kurulum, yükseltme, katılımsız kurulum, onarım ve kaldırma için **[Kurulu
 
 Protokol ayrıntıları, arayüz araçları, çözümleyici içe aktarmaları ve vekil sunucusu sınırlamaları dahil tam özellik başvurusu için [features.md](../features/features.tr.md) belgesine bakın.
 
-### 1.5.5 sürümündeki yenilikler
+### 1.5.7 sürümündeki yenilikler
 
 Kenar çubuğunu daraltabilir ve pencerenin altında hizmet durumunu görebilirsiniz. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
@@ -69,7 +69,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-`-DNS9_FORMAT=DEB` veya `-DNS9_FORMAT=RPM` ve `cpack` ile `9ns_1.5.5_amd64.deb` veya `9ns-1.5.5.x86_64.rpm` oluşturun. Tam araç zinciri sabitlemesi ve paketleme kuralları için [CONTRIBUTING.md](../../CONTRIBUTING.md) belgesine bakın.
+`-DNS9_FORMAT=DEB` veya `-DNS9_FORMAT=RPM` ve `cpack` ile `9ns_1.5.7_amd64.deb` veya `9ns-1.5.7.x86_64.rpm` oluşturun. Tam araç zinciri sabitlemesi ve paketleme kuralları için [CONTRIBUTING.md](../../CONTRIBUTING.md) belgesine bakın.
 
 Linux üzerinde [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) artık yerel derleme için gerekli değildir; Linux'tan Windows ikilisini çapraz derlemek için kalır. Derleme, test ve paketleme ayrıntıları için [CONTRIBUTING.md](../../CONTRIBUTING.md) belgesine bakın.
 
@@ -96,9 +96,9 @@ Windows'ta uygulama yapılandırması `%ProgramData%\9NS\config.json` dosyasınd
 
 ## Kurulum ve kaldırma
 
-Windows'ta yerel kurulum sihirbazı (`9NS-Setup-1.5.5.exe`) ve MSI paketi (`9NS-Setup-1.5.5.msi`) kurulum, yükseltme, onarım ve kaldırmayı destekler. Taşınabilir bir ZIP (`9ns-windows-x64.zip`) de yayımlanır.
+Windows'ta yerel kurulum sihirbazı (`9NS-Setup-1.5.7.exe`) ve MSI paketi (`9NS-Setup-1.5.7.msi`) kurulum, yükseltme, onarım ve kaldırmayı destekler. Taşınabilir bir ZIP (`9ns-windows-x64.zip`) de yayımlanır.
 
-Linux'ta dağıtım paketini `sudo apt install ./9ns_1.5.5_amd64.deb` veya `sudo dnf install ./9ns-1.5.5.x86_64.rpm` ile kurun. Paket masaüstü uygulamasını (`/usr/bin/9ns`), başlıksız çözümleyiciyi (`/usr/libexec/9ns/9nsd`) ve iki systemd birimini içerir. Kurulum sırasında hiçbir şey etkinleştirilmez veya başlatılmaz: `/usr/share/9ns/config.json` örneğinden `/etc/9ns/config.json` oluşturun, ardından `sudo systemctl enable --now 9ns.service` çalıştırın. Ayrı `9ns-dns.service` isteğe bağlıdır ve ana bilgisayar DNS'ini çözümleyiciye yönlendirir.
+Linux'ta dağıtım paketini `sudo apt install ./9ns_1.5.7_amd64.deb` veya `sudo dnf install ./9ns-1.5.7.x86_64.rpm` ile kurun. Paket masaüstü uygulamasını (`/usr/bin/9ns`), başlıksız çözümleyiciyi (`/usr/libexec/9ns/9nsd`) ve iki systemd birimini içerir. Kurulum sırasında hiçbir şey etkinleştirilmez veya başlatılmaz: `/usr/share/9ns/config.json` örneğinden `/etc/9ns/config.json` oluşturun, ardından `sudo systemctl enable --now 9ns.service` çalıştırın. Ayrı `9ns-dns.service` isteğe bağlıdır ve ana bilgisayar DNS'ini çözümleyiciye yönlendirir.
 
 Ön koşullar, komut satırı seçenekleri, veri saklama davranışı ve kurtarma notları için [install.md](../install/install.tr.md) belgesine bakın.
 

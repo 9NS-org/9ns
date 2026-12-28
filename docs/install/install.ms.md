@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ms.md)
 
-Panduan ini merangkumi pemasang asli Windows `9NS-Setup-1.5.5.exe` untuk semua pengguna, pakej MSI `9NS-Setup-1.5.5.msi`, arkib mudah alih `9ns-windows-x64.zip`, pakej Linux natif `9ns_1.5.5_amd64.deb`, `9ns-1.5.5.x86_64.rpm`, dan AppImage. Bestari dan pilihan baris perintah Windows berasingan daripada skrip Inno Setup pilihan.
+Panduan ini merangkumi pemasang asli Windows `9NS-Setup-1.5.7.exe` untuk semua pengguna, pakej MSI `9NS-Setup-1.5.7.msi`, arkib mudah alih `9ns-windows-x64.zip`, pakej Linux natif `9ns_1.5.7_amd64.deb`, `9ns-1.5.7.x86_64.rpm`, dan AppImage. Bestari dan pilihan baris perintah Windows berasingan daripada skrip Inno Setup pilihan.
 
 ## Pakej Linux
 
@@ -21,7 +21,7 @@ Pakej Debian dan RPM memasang muatan yang sama:
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Masukan desktop dan ikon. |
 | `/usr/share/doc/9ns/copyright` | Teks lesen AGPL-3.0. |
 
-Pasang dengan `sudo apt install ./9ns_1.5.5_amd64.deb` atau `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Pemasangan tidak pernah mendayakan atau memulakan unit dan tidak pernah menyentuh `/etc/resolv.conf`.
+Pasang dengan `sudo apt install ./9ns_1.5.7_amd64.deb` atau `sudo dnf install ./9ns-1.5.7.x86_64.rpm`. Pemasangan tidak pernah mendayakan atau memulakan unit dan tidak pernah menyentuh `/etc/resolv.conf`.
 
 ### Konfigurasikan dan mulakan perkhidmatan sistem
 
@@ -49,7 +49,7 @@ Ia menulis `/etc/9ns/dns-override.conf` dan enggan menyentuh fail yang tidak dic
 ### Naik taraf dan penyingkiran
 
 ```bash
-sudo apt install ./9ns_1.5.5_amd64.deb   # atau: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
+sudo apt install ./9ns_1.5.7_amd64.deb   # atau: sudo dnf upgrade -y ./9ns-1.5.7.x86_64.rpm
 sudo apt remove 9ns                        # atau: sudo dnf remove 9ns
 ```
 
@@ -57,11 +57,11 @@ Naik taraf menghentikan perkhidmatan sebelum menggantikan pembantu dan membiarka
 
 ### Artifak Linux lain
 
-AppImage (`9ns-1.5.5-x86_64.AppImage`) turut diterbitkan untuk edisi tanpa DEB/RPM yang sepadan. Tandakan ia boleh laksana dan jalankan terus; ia tidak didaftarkan dengan systemd. Arkib mudah alih Windows `9ns-windows-x64.zip` ialah artifak binaan yang digunakan oleh penjana pemasangan dan untuk penempatan manual; utamakan pemasang asli untuk kegunaan biasa.
+AppImage (`9ns-1.5.7-x86_64.AppImage`) turut diterbitkan untuk edisi tanpa DEB/RPM yang sepadan. Tandakan ia boleh laksana dan jalankan terus; ia tidak didaftarkan dengan systemd. Arkib mudah alih Windows `9ns-windows-x64.zip` ialah artifak binaan yang digunakan oleh penjana pemasangan dan untuk penempatan manual; utamakan pemasang asli untuk kegunaan biasa.
 
 ## Pemasang Windows
 
-Dua pakej asli diterbitkan: `9NS-Setup-1.5.5.exe` (bestari dan pemasang baris perintah yang diterangkan di bawah) dan `9NS-Setup-1.5.5.msi` (balut MSI untuk penempatan perusahaan). MSI mendedahkan sifat `INSTALLSERVICE` dan `INSTALLDRIVER` dan mengikut lalai komponen yang sama seperti EXE. Utamakan EXE untuk pemasangan interaktif dan MSI apabila alat penempatan anda memerlukan MSI.
+Dua pakej asli diterbitkan: `9NS-Setup-1.5.7.exe` (bestari dan pemasang baris perintah yang diterangkan di bawah) dan `9NS-Setup-1.5.7.msi` (balut MSI untuk penempatan perusahaan). MSI mendedahkan sifat `INSTALLSERVICE` dan `INSTALLDRIVER` dan mengikut lalai komponen yang sama seperti EXE. Utamakan EXE untuk pemasangan interaktif dan MSI apabila alat penempatan anda memerlukan MSI.
 
 ## Keperluan
 
@@ -73,8 +73,8 @@ Pemasang menyemak keserasian Windows dan x64, `tar.exe` terbina dalam, destinasi
 
 ## Pemasangan
 
-1. Jalankan `9NS-Setup-1.5.5.exe` dan baca lesen.
-2. Pilih **Typical** untuk tetapan lalai atau **Custom** untuk memilih folder dan komponen.
+1. Jalankan `9NS-Setup-1.5.7.exe` dan baca lesen.
+2. Terima lesen dan pilih **Install**. Untuk menukar folder atau komponen, pilih **Customize** dahulu.
 3. Semak pilihan dan tunggu hingga selesai. Aplikasi hanya dibuka apabila anda menekan **Finish** dengan pilihan pelancaran aktif.
 
 Pemasangan baharu memilih pintasan desktop dan menu Mula secara lalai. Perkhidmatan latar dan pengawal DNS kernel tidak dipilih secara lalai. Memasang pemacu memerlukan pemacu bertandatangan yang serasi atau komputer ujian yang dikonfigurasi dengan betul.
@@ -100,7 +100,7 @@ Pemasangan tidak memulakan perkhidmatan latar, memulakan semula Windows, mengakt
 Jalankan pemasangan tanpa pengawasan dari sesi PowerShell yang ditinggikan. `/silent` memerlukan `/acceptlicense` untuk pemasangan, tidak memintas UAC, dan tidak pernah melancarkan aplikasi walaupun `/launch=yes` diberikan.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.7.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
@@ -176,7 +176,7 @@ Kod keluar penyahpasang:
 | `4` | Amaran; semak log dan laporan akhir. |
 | `1602` | Dibatalkan. |
 
-`uninstall.bat` hanyalah sandaran kecemasan jika `uninstall.exe` hilang. Ia **tidak setara** dengan penyahpasang asli: ia tidak memulihkan DNS penyesuai dan tidak memberikan jaminan pembersihan atau pengelogan yang sama. Jalankan ia sebagai pentadbir, dan pulihkan DNS dahulu dengan `9ns.exe --restore-dns` selagi boleh laksana itu masih tersedia. Operasi baris perintah perkhidmatan juga menerima `--quiet` untuk menyekat dialog modal.
+`uninstall.bat` menjalankan `uninstall.exe`. Jika fail itu hilang, gunakan `9NS-Setup-1.5.7.exe /uninstall` untuk edisi EXE. Nyahpasang edisi MSI melalui Aplikasi dipasang dalam Windows.
 
 ## Pembaikan
 

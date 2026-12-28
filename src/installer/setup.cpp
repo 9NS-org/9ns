@@ -44,7 +44,7 @@
 
 namespace setup_impl {
 
-Page g_page = Page::Welcome;
+Page g_page = Page::License;
 std::vector<HWND> g_pages[kPageCount];
 setup::Options g_options;
 std::wstring g_registeredDir;
@@ -69,7 +69,7 @@ HWND g_hBtnBack = nullptr;
 HWND g_hTitle = nullptr;
 HWND g_hSubtitle = nullptr;
 HWND g_hAccept = nullptr;
-HWND g_hTypical = nullptr;
+
 HWND g_hCustom = nullptr;
 HWND g_hReview = nullptr;
 HWND g_hDetails = nullptr;
@@ -119,10 +119,6 @@ bool registerUninstaller(const std::wstring& destDir) {
     return false;
 }
 
-// Writes install-manifest.txt and the manifest-driven uninstall script. The
-// script deletes only product-owned entries (explicit del lines and plain rd),
-// so unknown files in the tree survive an uninstall. The manifest is validated
-// against the install root before anything is written.
 bool createUninstallFiles(const std::wstring& destDir, protected_paths::InstallManifest& manifest,
                           std::wstring& errorOut) {
     for (const auto* recovery : {L"install-manifest.txt", L"uninstall.exe", L"uninstall.bat"}) {
@@ -142,11 +138,8 @@ bool createUninstallFiles(const std::wstring& destDir, protected_paths::InstallM
         return false;
     }
     const std::string manifestText = protected_paths::buildManifestFileContent(manifest);
-    const std::wstring script = protected_paths::buildUninstallScript(manifest);
-    if (script.empty()) {
-        errorOut = L"The uninstall script could not be planned from the manifest.";
-        return false;
-    }
+    const std::wstring script = L"@echo off\r\nsetlocal DisableDelayedExpansion\r\n"
+                                L"start \"\" \"%~dp0uninstall.exe\" /uninstall\r\n";
     std::string random;
     if (!randomHex(random, 16)) { errorOut = L"Cannot create atomic recovery filenames."; return false; }
     const std::wstring tempManifest = destDir + L"\\manifest-" + widen(random) + L".tmp";

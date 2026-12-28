@@ -148,7 +148,8 @@ private slots:
         const QByteArray manifestBytes = readFile(destination.filePath("install-manifest.txt"));
         const QByteArray scriptBytes = readFile(destination.filePath("uninstall.bat"));
         QVERIFY(!manifestBytes.isEmpty());
-        QVERIFY(!scriptBytes.isEmpty());
+        QVERIFY(scriptBytes.contains("\"%~dp0uninstall.exe\" /uninstall"));
+        QVERIFY(!scriptBytes.contains("reg delete"));
         QVERIFY(!manifestBytes.contains("config.json"));
         QVERIFY(!scriptBytes.contains("config.json"));
         protected_paths::InstallManifest recovered;
@@ -208,7 +209,7 @@ private slots:
         QVERIFY(setup_test::writeRecovery(dest, replacement, error));
         QCOMPARE(readFile(manifestPath), QByteArray::fromStdString(protected_paths::buildManifestFileContent(replacement)));
         QVERIFY(readFile(manifestPath) != manifestBytes);
-        QVERIFY(readFile(scriptPath) != scriptBytes);
+        QCOMPARE(readFile(scriptPath), scriptBytes);
         QCOMPARE(QDir(destination.path()).entryList(QDir::Files | QDir::Hidden), entries);
         protected_paths::InstallManifest afterRetry;
         QVERIFY(setup_test::readRecovery(dest, afterRetry, error));

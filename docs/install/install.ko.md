@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.ko.md)
 
-이 안내서는 모든 Windows 사용자용 기본 설치 프로그램 `9NS-Setup-1.5.5.exe`, MSI 패키지 `9NS-Setup-1.5.5.msi`, 휴대용 아카이브 `9ns-windows-x64.zip`, 기본 Linux 패키지 `9ns_1.5.5_amd64.deb`, `9ns-1.5.5.x86_64.rpm` 및 AppImage를 다룹니다. Windows 마법사와 명령줄 옵션은 선택 사항인 Inno Setup 스크립트와 별개입니다.
+이 안내서는 모든 Windows 사용자용 기본 설치 프로그램 `9NS-Setup-1.5.7.exe`, MSI 패키지 `9NS-Setup-1.5.7.msi`, 휴대용 아카이브 `9ns-windows-x64.zip`, 기본 Linux 패키지 `9ns_1.5.7_amd64.deb`, `9ns-1.5.7.x86_64.rpm` 및 AppImage를 다룹니다. Windows 마법사와 명령줄 옵션은 선택 사항인 Inno Setup 스크립트와 별개입니다.
 
 ## Linux 패키지
 
@@ -21,7 +21,7 @@ Debian과 RPM 패키지는 동일한 내용을 설치합니다:
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | 데스크톱 항목과 아이콘. |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 라이선스 본문. |
 
-`sudo apt install ./9ns_1.5.5_amd64.deb` 또는 `sudo dnf install ./9ns-1.5.5.x86_64.rpm`으로 설치합니다. 설치 시 유닛을 활성화하거나 시작하지 않으며 `/etc/resolv.conf`를 건드리지 않습니다.
+`sudo apt install ./9ns_1.5.7_amd64.deb` 또는 `sudo dnf install ./9ns-1.5.7.x86_64.rpm`으로 설치합니다. 설치 시 유닛을 활성화하거나 시작하지 않으며 `/etc/resolv.conf`를 건드리지 않습니다.
 
 ### 시스템 서비스 구성 및 시작
 
@@ -49,7 +49,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### 업그레이드 및 제거
 
 ```bash
-sudo apt install ./9ns_1.5.5_amd64.deb   # 또는: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
+sudo apt install ./9ns_1.5.7_amd64.deb   # 또는: sudo dnf upgrade -y ./9ns-1.5.7.x86_64.rpm
 sudo apt remove 9ns                        # 또는: sudo dnf remove 9ns
 ```
 
@@ -57,11 +57,11 @@ sudo apt remove 9ns                        # 또는: sudo dnf remove 9ns
 
 ### 기타 Linux 아티팩트
 
-일치하는 DEB/RPM이 없는 배포판을 위해 AppImage(`9ns-1.5.5-x86_64.AppImage`)도 제공합니다. 실행 권한을 부여하고 직접 실행하세요. systemd에는 등록되지 않습니다. Windows용 휴대용 아카이브 `9ns-windows-x64.zip`은 설치 생성기와 수동 배포에 사용되는 빌드 산출물입니다. 일반 사용에는 기본 설치 프로그램을 권장합니다.
+일치하는 DEB/RPM이 없는 배포판을 위해 AppImage(`9ns-1.5.7-x86_64.AppImage`)도 제공합니다. 실행 권한을 부여하고 직접 실행하세요. systemd에는 등록되지 않습니다. Windows용 휴대용 아카이브 `9ns-windows-x64.zip`은 설치 생성기와 수동 배포에 사용되는 빌드 산출물입니다. 일반 사용에는 기본 설치 프로그램을 권장합니다.
 
 ## Windows 설치 프로그램
 
-두 개의 기본 패키지가 제공됩니다: `9NS-Setup-1.5.5.exe`(아래에 설명된 마법사 및 명령줄 설치 프로그램)와 `9NS-Setup-1.5.5.msi`(기업 배포용 MSI 래퍼). MSI는 `INSTALLSERVICE` 및 `INSTALLDRIVER` 속성을 노출하며 EXE와 동일한 구성 요소 기본값을 따릅니다. 대화형 설치에는 EXE를, 배포 도구가 MSI를 요구할 때는 MSI를 사용하세요.
+두 개의 기본 패키지가 제공됩니다: `9NS-Setup-1.5.7.exe`(아래에 설명된 마법사 및 명령줄 설치 프로그램)와 `9NS-Setup-1.5.7.msi`(기업 배포용 MSI 래퍼). MSI는 `INSTALLSERVICE` 및 `INSTALLDRIVER` 속성을 노출하며 EXE와 동일한 구성 요소 기본값을 따릅니다. 대화형 설치에는 EXE를, 배포 도구가 MSI를 요구할 때는 MSI를 사용하세요.
 
 ## 요구 사항
 
@@ -73,8 +73,8 @@ Windows와 x64 호환성, 기본 `tar.exe`, 설치 경로, 권한, 여유 공간
 
 ## 설치
 
-1. `9NS-Setup-1.5.5.exe` 파일을 실행하고 라이선스를 검토하세요.
-2. 기본 설정은 **Typical**, 경로와 구성 요소를 직접 선택하려면 **Custom** 을 선택하세요.
+1. `9NS-Setup-1.5.7.exe` 파일을 실행하고 라이선스를 검토하세요.
+2. 라이선스에 동의하고 **Install** 을 선택하세요. 설치 폴더와 구성 요소를 변경하려면 먼저 **Customize** 를 선택하세요.
 3. 선택 내용을 검토하고 기다리세요. 실행 옵션을 켜고 **Finish** 를 누를 때만 앱이 열립니다.
 
 새 설치에서는 바탕 화면과 시작 메뉴 바로 가기가 기본 선택됩니다. 백그라운드 서비스와 커널 DNS 보호는 기본 해제됩니다. 드라이버 설치에는 호환되는 서명 드라이버 또는 적절히 설정한 테스트 PC가 필요합니다.
@@ -100,7 +100,7 @@ Windows와 x64 호환성, 기본 `tar.exe`, 설치 경로, 권한, 여유 공간
 관리자 PowerShell에서 실행하세요. `/silent` 설치에는 `/acceptlicense` 가 필요합니다. UAC는 유지되고 `/launch=yes` 를 지정해도 앱은 실행되지 않습니다.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.7.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
@@ -176,7 +176,7 @@ DNS 복원이나 드라이버 제거 경고가 발생하면 로그를 확인하�
 | `4` | 경고 발생. 로그와 완료 보고서를 확인하세요. |
 | `1602` | 취소됨 |
 
-`uninstall.bat` 는 `uninstall.exe` 가 없을 때만 사용하는 비상 수단입니다. DNS를 복원하지 않으며 정리와 기록 범위가 제한적입니다. 실행 파일이 있을 때 `9ns.exe --restore-dns` 를 먼저 실행한 뒤 관리자 권한으로 스크립트를 실행하세요. 서비스 명령의 `--quiet` 옵션은 모달 대화 상자를 숨깁니다.
+`uninstall.bat` 는 `uninstall.exe` 를 실행합니다. 해당 파일이 없으면 `9NS-Setup-1.5.7.exe /uninstall` 로 EXE 버전을 제거하세요. MSI 버전은 Windows의 설치된 앱에서 제거하세요.
 
 ## 복구
 

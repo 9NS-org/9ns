@@ -142,7 +142,8 @@ private slots:
         DeletionPlan plan;
         QVERIFY(protected_paths::planTeardown(manifest, L"C:\\Program Files\\9NS", plan).ok);
         QVERIFY(contains(plan.files, L"c:\\program files\\9ns\\9ns.exe"));
-        QVERIFY(contains(plan.files, L"c:\\program files\\9ns\\uninstall.exe"));
+        QVERIFY(!contains(plan.files, L"c:\\program files\\9ns\\uninstall.exe"));
+        QVERIFY(!contains(plan.files, L"c:\\program files\\9ns\\install-manifest.txt"));
         // Root config.json is user data and is never planned for deletion.
         QVERIFY(!contains(plan.files, L"c:\\program files\\9ns\\config.json"));
     }

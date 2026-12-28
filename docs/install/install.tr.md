@@ -4,7 +4,7 @@
 
 [9NS · README](../readme/README.tr.md)
 
-Bu kılavuz tüm Windows kullanıcıları için yerel `9NS-Setup-1.5.5.exe` yükleyicisini, MSI paketi `9NS-Setup-1.5.5.msi` dosyasını, taşınabilir arşiv `9ns-windows-x64.zip` dosyasını ve yerel Linux paketleri `9ns_1.5.5_amd64.deb`, `9ns-1.5.5.x86_64.rpm` ile AppImage dosyasını kapsar. Windows sihirbazı ve komut satırı seçenekleri, isteğe bağlı Inno Setup betiğinden ayrıdır.
+Bu kılavuz tüm Windows kullanıcıları için yerel `9NS-Setup-1.5.7.exe` yükleyicisini, MSI paketi `9NS-Setup-1.5.7.msi` dosyasını, taşınabilir arşiv `9ns-windows-x64.zip` dosyasını ve yerel Linux paketleri `9ns_1.5.7_amd64.deb`, `9ns-1.5.7.x86_64.rpm` ile AppImage dosyasını kapsar. Windows sihirbazı ve komut satırı seçenekleri, isteğe bağlı Inno Setup betiğinden ayrıdır.
 
 ## Linux paketleri
 
@@ -21,7 +21,7 @@ Debian ve RPM paketleri aynı yükü kurar:
 | `/usr/share/applications/9ns.desktop`, `/usr/share/icons/hicolor/scalable/apps/9ns.svg` | Masaüstü girdisi ve simge. |
 | `/usr/share/doc/9ns/copyright` | AGPL-3.0 lisans metni. |
 
-`sudo apt install ./9ns_1.5.5_amd64.deb` veya `sudo dnf install ./9ns-1.5.5.x86_64.rpm` ile kurun. Kurulum hiçbir birimi etkinleştirmez veya başlatmaz ve `/etc/resolv.conf` dosyasına dokunmaz.
+`sudo apt install ./9ns_1.5.7_amd64.deb` veya `sudo dnf install ./9ns-1.5.7.x86_64.rpm` ile kurun. Kurulum hiçbir birimi etkinleştirmez veya başlatmaz ve `/etc/resolv.conf` dosyasına dokunmaz.
 
 ### Sistem hizmetini yapılandırma ve başlatma
 
@@ -49,7 +49,7 @@ sudo systemctl enable --now 9ns-dns.service
 ### Yükseltme ve kaldırma
 
 ```bash
-sudo apt install ./9ns_1.5.5_amd64.deb   # veya: sudo dnf upgrade -y ./9ns-1.5.5.x86_64.rpm
+sudo apt install ./9ns_1.5.7_amd64.deb   # veya: sudo dnf upgrade -y ./9ns-1.5.7.x86_64.rpm
 sudo apt remove 9ns                        # veya: sudo dnf remove 9ns
 ```
 
@@ -57,11 +57,11 @@ Yükseltmeler, yardımı değiştirmeden önce hizmeti durdurur ve inceleme içi
 
 ### Diğer Linux artıkları
 
-Eşleşen DEB/RPM olmayan dağıtımlar için bir AppImage (`9ns-1.5.5-x86_64.AppImage`) de yayımlanır. Çalıştırılabilir işaretleyip doğrudan çalıştırın; systemd ile kayıtlı değildir. Taşınabilir Windows arşivi `9ns-windows-x64.zip`, kurulum oluşturucusu ve elle dağıtım için kullanılan bir derleme artığıdır; normal kullanım için yerel yükleyiciyi tercih edin.
+Eşleşen DEB/RPM olmayan dağıtımlar için bir AppImage (`9ns-1.5.7-x86_64.AppImage`) de yayımlanır. Çalıştırılabilir işaretleyip doğrudan çalıştırın; systemd ile kayıtlı değildir. Taşınabilir Windows arşivi `9ns-windows-x64.zip`, kurulum oluşturucusu ve elle dağıtım için kullanılan bir derleme artığıdır; normal kullanım için yerel yükleyiciyi tercih edin.
 
 ## Windows yükleyicisi
 
-İki yerel paket yayımlanır: `9NS-Setup-1.5.5.exe` (aşağıda anlatılan sihirbaz ve komut satırı yükleyicisi) ve `9NS-Setup-1.5.5.msi` (kurumsal dağıtım için MSI sarmalayıcısı). MSI, `INSTALLSERVICE` ve `INSTALLDRIVER` özelliklerini açığa çıkarır ve EXE ile aynı bileşen varsayılanlarını izler. Etkileşimli kurulumlar için EXE'yi, dağıtım araçlarınız MSI gerektiriyorsa MSI'yi tercih edin.
+İki yerel paket yayımlanır: `9NS-Setup-1.5.7.exe` (aşağıda anlatılan sihirbaz ve komut satırı yükleyicisi) ve `9NS-Setup-1.5.7.msi` (kurumsal dağıtım için MSI sarmalayıcısı). MSI, `INSTALLSERVICE` ve `INSTALLDRIVER` özelliklerini açığa çıkarır ve EXE ile aynı bileşen varsayılanlarını izler. Etkileşimli kurulumlar için EXE'yi, dağıtım araçlarınız MSI gerektiriyorsa MSI'yi tercih edin.
 
 ## Gereksinimler
 
@@ -73,8 +73,8 @@ Windows ve x64 uyumu, sistemdeki `tar.exe`, hedef, izinler, boş alan ve çalı�
 
 ## Kurulum
 
-1. `9NS-Setup-1.5.5.exe` dosyasını çalıştırıp lisansı okuyun.
-2. Varsayılanlar için **Typical**, klasör ve bileşen seçimi için **Custom** seçeneğini kullanın.
+1. `9NS-Setup-1.5.7.exe` dosyasını çalıştırıp lisansı okuyun.
+2. Lisansı kabul edip **Install** düğmesine tıklayın. Klasörü veya bileşenleri değiştirmek için önce **Customize** seçeneğini işaretleyin.
 3. Seçimleri kontrol edip bekleyin. Uygulama yalnızca başlatma seçiliyken **Finish** düğmesine tıklarsanız açılır.
 
 Yeni kurulumda masaüstü ve Başlat kısayolları seçilidir. Arka plan hizmeti ve çekirdek DNS koruması varsayılan olarak seçili değildir. Sürücü kurulumu uyumlu imzalı bir sürücü veya uygun şekilde yapılandırılmış bir test makinesi gerektirir.
@@ -100,7 +100,7 @@ Kurulum arka plan hizmetini başlatmaz, Windows'u yeniden başlatmaz, test imzal
 Katılımsız kurulumu yükseltilmiş bir PowerShell oturumundan çalıştırın. `/silent` ile kurulum `/acceptlicense` gerektirir, UAC'yi atlamaz ve `/launch=yes` verilse bile uygulamayı asla açmaz.
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.5.5.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.5.7.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
@@ -176,7 +176,7 @@ Kaldırıcı çıkış kodları:
 | `4` | Uyarılar; günlüğü ve tamamlama raporunu inceleyin. |
 | `1602` | İptal edildi. |
 
-`uninstall.bat` yalnızca `uninstall.exe` yoksa acil durum yedeğidir. Yerel kaldırıcıya **eşdeğer değildir**: bağdaştırıcı DNS'ini geri yüklemez ve aynı temizlik veya günlük güvencelerini sağlamaz. Yönetici olarak çalıştırın ve bu yürütebilir dosya hâlâ mevcutken önce `9ns.exe --restore-dns` ile DNS'i geri yükleyin. Hizmet komut satırı işlemleri ayrıca modal iletişim kutularını gizlemek için `--quiet` kabul eder.
+`uninstall.bat`, `uninstall.exe` dosyasını başlatır. Dosya yoksa EXE sürümünü kaldırmak için `9NS-Setup-1.5.7.exe /uninstall` kullanın. MSI sürümünü Windows'un Yüklü uygulamalar bölümünden kaldırın.
 
 ## Onarım
 

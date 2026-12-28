@@ -33,7 +33,7 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 
 [features.md](../features/features.de.md) erläutert Protokolle, Bedienelemente, Listenimport und Einschränkungen des Proxys.
 
-### Neu in 1.5.5
+### Neu in 1.5.7
 
 Die Seitenleiste lässt sich einklappen. In der Fußleiste sehen Sie den Dienststatus. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
@@ -69,7 +69,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Erstellen Sie `9ns_1.5.5_amd64.deb` oder `9ns-1.5.5.x86_64.rpm` mit `-DNS9_FORMAT=DEB` bzw. `-DNS9_FORMAT=RPM` und `cpack`. Die vollständige Toolchain-Festlegung und die Paketierungsregeln stehen in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Erstellen Sie `9ns_1.5.7_amd64.deb` oder `9ns-1.5.7.x86_64.rpm` mit `-DNS9_FORMAT=DEB` bzw. `-DNS9_FORMAT=RPM` und `cpack`. Die vollständige Toolchain-Festlegung und die Paketierungsregeln stehen in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Unter Linux ist [`scripts/setup-mxe-cross.sh`](../../scripts/setup-mxe-cross.sh) für einen nativen Build nicht mehr erforderlich; das Skript bleibt für den Cross-Build der Windows-Binärdatei unter Linux erhalten. Build-, Test- und Paketierungsdetails stehen in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
@@ -96,9 +96,9 @@ Der Resolver-Browser synchronisiert sich mit dem offiziellen [DNSCrypt-Repositor
 
 ## Installation und Deinstallation
 
-Unter Windows unterstützen der native Setup-Assistent (`9NS-Setup-1.5.5.exe`) und das MSI-Paket (`9NS-Setup-1.5.5.msi`) Installation, Aktualisierung, Reparatur und Deinstallation. Zusätzlich wird ein portables ZIP (`9ns-windows-x64.zip`) veröffentlicht.
+Unter Windows unterstützen der native Setup-Assistent (`9NS-Setup-1.5.7.exe`) und das MSI-Paket (`9NS-Setup-1.5.7.msi`) Installation, Aktualisierung, Reparatur und Deinstallation. Zusätzlich wird ein portables ZIP (`9ns-windows-x64.zip`) veröffentlicht.
 
-Unter Linux installieren Sie das Distributionspaket mit `sudo apt install ./9ns_1.5.5_amd64.deb` oder `sudo dnf install ./9ns-1.5.5.x86_64.rpm`. Das Paket enthält die Desktop-App (`/usr/bin/9ns`), den Headless-Resolver (`/usr/libexec/9ns/9nsd`) und zwei systemd-Units. Bei der Installation wird nichts aktiviert oder gestartet: Erstellen Sie `/etc/9ns/config.json` aus der Beispieldatei in `/usr/share/9ns/config.json` und führen Sie dann `sudo systemctl enable --now 9ns.service` aus. Der separate `9ns-dns.service` ist optional und zeigt den Host-DNS auf den Resolver.
+Unter Linux installieren Sie das Distributionspaket mit `sudo apt install ./9ns_1.5.7_amd64.deb` oder `sudo dnf install ./9ns-1.5.7.x86_64.rpm`. Das Paket enthält die Desktop-App (`/usr/bin/9ns`), den Headless-Resolver (`/usr/libexec/9ns/9nsd`) und zwei systemd-Units. Bei der Installation wird nichts aktiviert oder gestartet: Erstellen Sie `/etc/9ns/config.json` aus der Beispieldatei in `/usr/share/9ns/config.json` und führen Sie dann `sudo systemctl enable --now 9ns.service` aus. Der separate `9ns-dns.service` ist optional und zeigt den Host-DNS auf den Resolver.
 
 Voraussetzungen, Kommandozeilenoptionen, Datenaufbewahrung und Wiederherstellung beschreibt [install.md](../install/install.de.md).
 
