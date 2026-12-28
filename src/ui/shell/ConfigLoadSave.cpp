@@ -60,6 +60,32 @@ bool ConfigLoadSave::guardWrites() {
     return true;
 }
 
+bool ConfigLoadSave::guardUpstreamWrites() {
+    if (session_.writesBlocked()) {
+        const QString message = QCoreApplication::translate("MainWindow",
+            "The configuration file could not be loaded (%1), so changes are disabled.\n"
+            "Repair the file in the data folder or import a replacement configuration.")
+                                  .arg(session_.loadError());
+        if (ui_.upstreamError) {
+            ui_.upstreamError(message);
+        } else {
+            ui_.error(message);
+        }
+        return false;
+    }
+    return true;
+}
+
+namespace {
+void reportUpstreamError(const ConfigLoadSave::Ui& ui, const QString& message) {
+    if (ui.upstreamError) {
+        ui.upstreamError(message);
+    } else {
+        ui.error(message);
+    }
+}
+}
+
 bool ConfigLoadSave::confirmDiscardDraft(const QString& reason) {
     if (!session_.isDirty()) {
         return true;
@@ -86,8 +112,9 @@ bool ConfigLoadSave::confirmReplacement(const QString& reason) {
                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
 }
 bool ConfigLoadSave::commitEditedUpstream(const UpstreamConfig& server, int row) {
+    if (!guardUpstreamWrites()) return false;
     if (server.name.empty()) {
-        ui_.error(QCoreApplication::translate("MainWindow", "Every upstream needs a name."));
+        reportUpstreamError(ui_, QCoreApplication::translate("MainWindow", "Every upstream needs a name."));
         return false;
     }
     const std::string oldName = draft().upstreams[static_cast<size_t>(row)].name;
@@ -95,13 +122,13 @@ bool ConfigLoadSave::commitEditedUpstream(const UpstreamConfig& server, int row)
     if (renamed) {
         for (const auto& other : draft().upstreams) {
             if (other.name == server.name) {
-                ui_.error(QCoreApplication::translate("MainWindow", "An upstream named '%1' already exists.").arg(QString::fromStdString(server.name)));
+                reportUpstreamError(ui_, QCoreApplication::translate("MainWindow", "An upstream named '%1' already exists.").arg(QString::fromStdString(server.name)));
                 return false;
             }
         }
         for (const auto& pool : draft().pools) {
             if (pool.name == server.name) {
-                ui_.error(QCoreApplication::translate("MainWindow", "A pool named '%1' already exists.").arg(QString::fromStdString(server.name)));
+                reportUpstreamError(ui_, QCoreApplication::translate("MainWindow", "A pool named '%1' already exists.").arg(QString::fromStdString(server.name)));
                 return false;
             }
         }
@@ -114,7 +141,7 @@ bool ConfigLoadSave::commitEditedUpstream(const UpstreamConfig& server, int row)
     try {
         validateConfig(candidate);
     } catch (const std::exception& e) {
-        ui_.error(QCoreApplication::translate("MainWindow", "The edited server is not usable: %1").arg(QString::fromUtf8(e.what())));
+        reportUpstreamError(ui_, QCoreApplication::translate("MainWindow", "The edited server is not usable: %1").arg(QString::fromUtf8(e.what())));
         return false;
     }
 
@@ -290,6 +317,7 @@ bool ConfigLoadSave::commitNewUpstream(const UpstreamConfig& server) {
 }
 
 void ConfigLoadSave::deleteUpstreams(const QStringList& ids) {
+    if (!guardUpstreamWrites()) return;
     const auto plan = planUpstreamDeletion(draft(), ids);
     QStringList deleted, skipped;
     for (const auto& candidate : plan) {
@@ -309,16 +337,16 @@ void ConfigLoadSave::deleteUpstreams(const QStringList& ids) {
         });
         deleted << candidate.id;
     }
-    const QString summary = QCoreApplication::translate("MainWindow", "Deleted %1 of %2. Skipped: %3")
-                                .arg(deleted.size())
-                                .arg(ids.size())
-                                .arg(skipped.isEmpty() ? QCoreApplication::translate("MainWindow", "none")
-                                                       : skipped.join(QStringLiteral("; ")));
-    if (deleted.isEmpty()) {
-        ui_.error(summary);
-    } else {
-        ui_.status(summary);
+    if (!skipped.isEmpty()) {
+        const QString summary = QCoreApplication::translate("MainWindow", "Deleted %1 of %2. Skipped: %3")
+                                    .arg(deleted.size())
+                                    .arg(ids.size())
+                                    .arg(skipped.join(QStringLiteral("; ")));
+        reportUpstreamError(ui_, summary);
+    } else if (deleted.isEmpty()) {
+        reportUpstreamError(ui_, QCoreApplication::translate("MainWindow", "No server was deleted."));
     }
+    // Successful deletions only refresh the dependent views; no notification.
 }
 
 void ConfigLoadSave::deletePools(const QStringList& ids) {

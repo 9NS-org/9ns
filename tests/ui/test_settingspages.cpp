@@ -1,11 +1,15 @@
 #include <QtTest/QtTest>
 
+#include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QGroupBox>
+#include <QHBoxLayout>
 #include <QLineEdit>
+#include <QMainWindow>
+#include <QMenu>
 #include <QSpinBox>
 #include <QStyle>
 #include <QStyleOptionViewItem>
@@ -31,6 +35,7 @@
 #include <QProcess>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QTimer>
 #include <QTranslator>
 #include <QXmlStreamWriter>
 
@@ -39,12 +44,17 @@
 #include <utility>
 
 #include "core/config/Config.h"
+#include "core/shared/Logger.h"
+#include "ui/models/ConfigSession.h"
 #include "ui/models/DeletionPlan.h"
 #include "ui/models/QueryLogSettings.h"
 #include "ui/models/ServerTestSummary.h"
+#include "ui/models/UpstreamTestFeedback.h"
 #include "ui/theme/Theme.h"
+#include "ui/shell/ConfigLoadSave.h"
 #include "ui/shell/ServiceStatus.h"
 #include "ui/shell/StatusPresenter.h"
+#include "ui/shell/WindowChrome.h"
 #include "ui/widgets/ForwardProxyStatusWidget.h"
 #include "ui/widgets/HelpButton.h"
 #include "ui/theme/Localization.h"
@@ -53,6 +63,7 @@
 #include "ui/dialogs/ServerDialog.h"
 #include "ui/dialogs/WizardDialog.h"
 #include "ui/widgets/StatusMetricsWidget.h"
+#include "ui/pages/DnsCheckerPage.h"
 #include "ui/pages/OverviewPage.h"
 #include "ui/pages/QueryLogPage.h"
 #include "ui/pages/RulesPage.h"
@@ -110,6 +121,49 @@ struct SettingsIsolation {
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, dir.path());
     }
 };
+
+struct MenuCapture {
+    QString objectName;
+    QStringList entries;
+    QStringList disabled;
+};
+
+MenuCapture openUpstreamContextMenu(QWidget& owner, QTableWidget* view, const QPoint& pos,
+                                     const QString& choose) {
+    MenuCapture capture;
+    QTimer::singleShot(0, &owner, [&] {
+        auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+        if (!menu) return;
+        capture.objectName = menu->objectName();
+        for (QAction* action : menu->actions()) {
+            capture.entries << (action->isSeparator() ? QStringLiteral("-") : action->text());
+            if (!action->isSeparator() && !action->isEnabled()) {
+                capture.disabled << action->text();
+            }
+        }
+        if (!choose.isEmpty()) {
+            for (QAction* action : menu->actions()) {
+                if (action->isSeparator() || action->text() != choose) continue;
+                if (!action->isEnabled()) {
+                    menu->close();
+                    return;
+                }
+                QTest::mouseClick(menu, Qt::LeftButton, Qt::NoModifier,
+                                   menu->actionGeometry(action).center());
+                return;
+            }
+        }
+        menu->close();
+    });
+    view->customContextMenuRequested(pos);
+    return capture;
+}
+
+ServersPoolsPage::UpstreamStatusStyle feedbackStyle(upstreamtest::Status status) {
+    if (status == upstreamtest::Status::Success) return ServersPoolsPage::UpstreamStatusStyle::Success;
+    if (status == upstreamtest::Status::Failure) return ServersPoolsPage::UpstreamStatusStyle::Failure;
+    return ServersPoolsPage::UpstreamStatusStyle::Neutral;
+}
 
 Config routingConfig() {
     Config config;
@@ -396,6 +450,13 @@ private slots:
     void defaultTargetPopulationIsSilent();
     void serverAndPoolSelection();
     void serversFormIncludesRulesTab();
+    void contextMenuTargetsClickedSortedServer();
+    void poolContextMenuTargetsClickedSortedPool();
+    void ruleContextMenuTargetsClickedRow();
+    void upstreamTestFeedbackUsesStatusColumnStyles();
+    void personalTabNavigationIsStable();
+    void sidebarToolOrderAndCollapse();
+    void upstreamEditFailuresStayInline();
     void editPrefersTheSelectedRecord();
     void sortedRoutingRows();
     void selectAllShortcut();
@@ -661,7 +722,7 @@ void TestSettingsPages::proxySettingsExplainRolesAndUseTypeSpecificDefaultPorts(
     Config config;
     config.forwardProxy.enabled = true;
     config.upstreamProxy.type = "socks5";
-    config.upstreamProxy.port = 0;  
+    config.upstreamProxy.port = 0;
     page.setValues(config);
 
     auto* type = page.findChild<QComboBox*>("upstreamProxyType");
@@ -1406,11 +1467,18 @@ void TestSettingsPages::serversFormIncludesRulesTab() {
     ServersPoolsPage page;
     auto* tabs = page.findChild<QTabWidget*>(QStringLiteral("serversPoolsTabs"));
     QVERIFY(tabs);
-    QCOMPARE(tabs->count(), 3);
+    QCOMPARE(tabs->count(), page.personalAvailable() ? 5 : 4);
+    if (page.personalAvailable()) {
+        QCOMPARE(tabs->tabText(3), QStringLiteral("Personal DNS Servers"));
+        QCOMPARE(tabs->tabText(4), QStringLiteral("DNS Checker"));
+    } else {
+        QCOMPARE(tabs->tabText(3), QStringLiteral("DNS Checker"));
+    }
     QCOMPARE(tabs->tabText(0), QStringLiteral("DNS Servers"));
     QCOMPARE(tabs->tabText(1), QStringLiteral("Pools"));
     QCOMPARE(tabs->tabText(2), QStringLiteral("Rules"));
     QVERIFY(page.rulesPage());
+    QVERIFY(page.dnsCheckerPage());
 
     page.showDnsServersTab();
     QCOMPARE(page.currentTab(), 0);
@@ -1418,6 +1486,8 @@ void TestSettingsPages::serversFormIncludesRulesTab() {
     QCOMPARE(page.currentTab(), 1);
     page.showRulesTab();
     QCOMPARE(page.currentTab(), 2);
+    page.showDnsCheckerTab();
+    QCOMPARE(tabs->currentWidget(), static_cast<QWidget*>(page.dnsCheckerPage()));
 
     RuleConfig work;
     work.name = "work";
@@ -1434,6 +1504,589 @@ void TestSettingsPages::serversFormIncludesRulesTab() {
     ruleTable->cellDoubleClicked(0, 0);
     QCOMPARE(edits.count(), 1);
     QCOMPARE(edits.at(0).at(0).toInt(), 0);
+}
+
+void TestSettingsPages::contextMenuTargetsClickedSortedServer() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.resize(900, 700);
+    page.setUpstreams({{"zeta", "plain", "192.0.2.1"}, {"alpha", "plain", "192.0.2.2"}});
+    page.setPools({{"priority", "failover", {"alpha"}}});
+    page.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&page));
+    QCoreApplication::processEvents();
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* p = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(u && p);
+    u->sortItems(0, Qt::DescendingOrder);
+    QCOMPARE(u->item(0, 0)->data(Qt::UserRole).toString(), QStringLiteral("zeta"));
+    QCOMPARE(u->item(1, 0)->data(Qt::UserRole).toString(), QStringLiteral("alpha"));
+    QVERIFY(p->contextMenuPolicy() == Qt::CustomContextMenu);
+
+    QSignalSpy edits(&page, &ServersPoolsPage::editUpstreamRequested);
+    QSignalSpy tests(&page, &ServersPoolsPage::testUpstreamsRequested);
+    QSignalSpy deletes(&page, &ServersPoolsPage::deleteUpstreamsRequested);
+    QVERIFY(edits.isValid() && tests.isValid() && deletes.isValid());
+
+    page.selectUpstream(QStringLiteral("alpha"));
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("alpha")});
+    const QPoint zetaPos = u->visualItemRect(u->item(0, 0)).center();
+    const QPoint alphaPos = u->visualItemRect(u->item(1, 0)).center();
+    const MenuCapture dismissed = openUpstreamContextMenu(page, u, zetaPos, QString());
+    QCOMPARE(dismissed.objectName, QStringLiteral("upstreamContextMenu"));
+    QCOMPARE(dismissed.entries,
+             (QStringList{QStringLiteral("Edit…"), QStringLiteral("Test"), QStringLiteral("-"),
+                           QStringLiteral("Delete")}));
+    QCOMPARE(edits.count(), 0);
+    QCOMPARE(tests.count(), 0);
+    QCOMPARE(deletes.count(), 0);
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("zeta")});
+
+    openUpstreamContextMenu(page, u, zetaPos, QStringLiteral("Edit…"));
+    QCOMPARE(edits.count(), 1);
+    QCOMPARE(edits.at(0).at(0).toString(), QStringLiteral("zeta"));
+    QCOMPARE(tests.count(), 0);
+    QCOMPARE(deletes.count(), 0);
+    openUpstreamContextMenu(page, u, alphaPos, QStringLiteral("Test"));
+    QCOMPARE(tests.count(), 1);
+    QCOMPARE(tests.at(0).at(0).toStringList(), QStringList{QStringLiteral("alpha")});
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("alpha")});
+
+    openUpstreamContextMenu(page, u, alphaPos, QStringLiteral("Delete"));
+    QCOMPARE(deletes.count(), 1);
+    QCOMPARE(deletes.at(0).at(0).toStringList(), QStringList{QStringLiteral("alpha")});
+    u->selectionModel()->select(u->model()->index(0, 0),
+                                 QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    u->selectionModel()->select(u->model()->index(1, 0),
+                                 QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    QCoreApplication::processEvents();
+    QCOMPARE(page.selectedUpstreamIds().size(), 2);
+    auto* editButton = page.findChild<QPushButton*>("editUpstreamButton");
+    auto* deleteButton = page.findChild<QPushButton*>("deleteUpstreamButton");
+    auto* testButton = page.findChild<QPushButton*>("testUpstreamButton");
+    QVERIFY(editButton && deleteButton && testButton);
+    QVERIFY(!editButton->isEnabled());
+    QVERIFY(deleteButton->isEnabled());
+    QVERIFY(testButton->isEnabled());
+    openUpstreamContextMenu(page, u, zetaPos, QStringLiteral("Test"));
+    QCOMPARE(tests.count(), 2);
+    QCOMPARE(tests.at(1).at(0).toStringList(), QStringList{QStringLiteral("zeta")});
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("zeta")});
+    const QPoint blank(5, u->viewport()->height() - 2);
+    QVERIFY(!u->indexAt(blank).isValid());
+    const int editCount = edits.count();
+    const int testCount = tests.count();
+    const int deleteCount = deletes.count();
+    u->customContextMenuRequested(blank);
+    QCoreApplication::processEvents();
+    QCOMPARE(edits.count(), editCount);
+    QCOMPARE(tests.count(), testCount);
+    QCOMPARE(deletes.count(), deleteCount);
+    QCOMPARE(page.selectedUpstreamIds(), QStringList{QStringLiteral("zeta")});
+    u->doubleClicked(u->model()->index(1, 0));
+    QCOMPARE(edits.count(), editCount + 1);
+    QCOMPARE(edits.last().at(0).toString(), QStringLiteral("alpha"));
+}
+
+void TestSettingsPages::poolContextMenuTargetsClickedSortedPool() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    page.resize(900, 700);
+    page.setUpstreams({{"alpha", "plain", "192.0.2.1"}, {"zeta", "plain", "192.0.2.2"}});
+    page.setPools({{"zeta", "failover", {"alpha"}}, {"alpha", "round_robin", {"zeta"}}});
+    page.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&page));
+    QCoreApplication::processEvents();
+    auto* pools = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(pools);
+
+    pools->sortItems(1, Qt::DescendingOrder);
+    QCOMPARE(pools->item(0, 0)->data(Qt::UserRole).toString(), QStringLiteral("zeta"));
+    QCOMPARE(pools->item(1, 0)->data(Qt::UserRole).toString(), QStringLiteral("alpha"));
+
+    QSignalSpy edits(&page, &ServersPoolsPage::editPoolRequested);
+    QSignalSpy deletes(&page, &ServersPoolsPage::deletePoolsRequested);
+    QVERIFY(edits.isValid() && deletes.isValid());
+
+    pools->selectRow(1);
+    QCoreApplication::processEvents();
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("alpha")});
+    const QPoint zetaPos = pools->visualItemRect(pools->item(0, 0)).center();
+    const QPoint alphaPos = pools->visualItemRect(pools->item(1, 0)).center();
+
+    const MenuCapture dismissed = openUpstreamContextMenu(page, pools, zetaPos, QString());
+    QCOMPARE(dismissed.objectName, QStringLiteral("poolContextMenu"));
+    QCOMPARE(dismissed.entries,
+             (QStringList{QStringLiteral("Edit…"), QStringLiteral("-"), QStringLiteral("Delete")}));
+    QVERIFY(dismissed.disabled.isEmpty());
+    QCOMPARE(edits.count(), 0);
+    QCOMPARE(deletes.count(), 0);
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("zeta")});
+
+    openUpstreamContextMenu(page, pools, zetaPos, QStringLiteral("Edit…"));
+    QCOMPARE(edits.count(), 1);
+    QCOMPARE(edits.at(0).at(0).toString(), QStringLiteral("zeta"));
+    QCOMPARE(deletes.count(), 0);
+
+    openUpstreamContextMenu(page, pools, alphaPos, QStringLiteral("Delete"));
+    QCOMPARE(edits.count(), 1);
+    QCOMPARE(deletes.count(), 1);
+    QCOMPARE(deletes.at(0).at(0).toStringList(), QStringList{QStringLiteral("alpha")});
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("alpha")});
+
+    // Multi-selection: right-click targets only the clicked pool.
+    pools->selectionModel()->select(pools->model()->index(0, 0),
+                                     QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    pools->selectionModel()->select(pools->model()->index(1, 0),
+                                     QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    QCoreApplication::processEvents();
+    QCOMPARE(page.selectedPoolIds().size(), 2);
+    openUpstreamContextMenu(page, pools, zetaPos, QStringLiteral("Edit…"));
+    QCOMPARE(edits.count(), 2);
+    QCOMPARE(edits.at(1).at(0).toString(), QStringLiteral("zeta"));
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("zeta")});
+
+    // Blank space does nothing.
+    const QPoint blank(5, pools->viewport()->height() - 2);
+    QVERIFY(!pools->indexAt(blank).isValid());
+    const int editCount = edits.count();
+    const int deleteCount = deletes.count();
+    pools->customContextMenuRequested(blank);
+    QCoreApplication::processEvents();
+    QCOMPARE(edits.count(), editCount);
+    QCOMPARE(deletes.count(), deleteCount);
+    QCOMPARE(page.selectedPoolIds(), QStringList{QStringLiteral("zeta")});
+}
+
+void TestSettingsPages::ruleContextMenuTargetsClickedRow() {
+    RuleConfig first;
+    first.name = "first";
+    first.hostnames = {"first.example"};
+    RuleConfig second;
+    second.name = "second";
+    second.hostnames = {"second.example"};
+    RuleConfig third;
+    third.name = "third";
+    third.hostnames = {"third.example"};
+    RuleConfig fallback;
+    fallback.name = "Default";
+    fallback.hostnames = {"*"};
+    fallback.isDefaultRule = true;
+    RulesPage page;
+    page.resize(900, 600);
+    page.setRules({first, second, third, fallback});
+    page.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&page));
+    QCoreApplication::processEvents();
+    auto* table = accessibleChild<QTableWidget>(page, "Rule list (first match wins)");
+    QVERIFY(table);
+    QCOMPARE(table->rowCount(), 4);
+    QVERIFY(table->contextMenuPolicy() == Qt::CustomContextMenu);
+
+    QSignalSpy edits(&page, &RulesPage::editRequested);
+    QSignalSpy deletes(&page, &RulesPage::deleteRequested);
+    QSignalSpy moves(&page, &RulesPage::moveRequested);
+    QVERIFY(edits.isValid() && deletes.isValid() && moves.isValid());
+
+    const QPoint firstPos = table->visualItemRect(table->item(0, 0)).center();
+    const QPoint secondPos = table->visualItemRect(table->item(1, 0)).center();
+    const QPoint thirdPos = table->visualItemRect(table->item(2, 0)).center();
+    const QPoint defaultPos = table->visualItemRect(table->item(3, 0)).center();
+
+    const MenuCapture firstMenu = openUpstreamContextMenu(page, table, firstPos, QString());
+    QCOMPARE(firstMenu.objectName, QStringLiteral("ruleContextMenu"));
+    QCOMPARE(firstMenu.entries,
+             (QStringList{QStringLiteral("Edit…"), QStringLiteral("Move Up"), QStringLiteral("Move Down"),
+                           QStringLiteral("-"), QStringLiteral("Delete")}));
+    QCOMPARE(firstMenu.disabled, QStringList{QStringLiteral("Move Up")});
+    QCOMPARE(page.selectedRow(), 0);
+    QCOMPARE(edits.count(), 0);
+    QCOMPARE(deletes.count(), 0);
+    QCOMPARE(moves.count(), 0);
+
+    const MenuCapture secondMenu = openUpstreamContextMenu(page, table, secondPos, QString());
+    QVERIFY(secondMenu.disabled.isEmpty());
+    QCOMPARE(page.selectedRow(), 1);
+
+    const MenuCapture thirdMenu = openUpstreamContextMenu(page, table, thirdPos, QString());
+    QCOMPARE(thirdMenu.disabled, QStringList{QStringLiteral("Move Down")});
+    QCOMPARE(page.selectedRow(), 2);
+
+    const MenuCapture defaultMenu = openUpstreamContextMenu(page, table, defaultPos, QString());
+    QCOMPARE(defaultMenu.disabled,
+             (QStringList{QStringLiteral("Move Up"), QStringLiteral("Move Down"), QStringLiteral("Delete")}));
+    QCOMPARE(page.selectedRow(), 3);
+
+    openUpstreamContextMenu(page, table, secondPos, QStringLiteral("Edit…"));
+    QCOMPARE(edits.count(), 1);
+    QCOMPARE(edits.at(0).at(0).toInt(), 1);
+    openUpstreamContextMenu(page, table, secondPos, QStringLiteral("Move Up"));
+    QCOMPARE(moves.count(), 1);
+    QCOMPARE(moves.at(0).at(0).toInt(), 1);
+    QCOMPARE(moves.at(0).at(1).toInt(), -1);
+    openUpstreamContextMenu(page, table, secondPos, QStringLiteral("Move Down"));
+    QCOMPARE(moves.count(), 2);
+    QCOMPARE(moves.at(1).at(0).toInt(), 1);
+    QCOMPARE(moves.at(1).at(1).toInt(), 1);
+    openUpstreamContextMenu(page, table, secondPos, QStringLiteral("Delete"));
+    QCOMPARE(deletes.count(), 1);
+    QCOMPARE(deletes.at(0).at(0).toInt(), 1);
+
+    // The default rule can still be edited from its context menu.
+    openUpstreamContextMenu(page, table, defaultPos, QStringLiteral("Edit…"));
+    QCOMPARE(edits.count(), 2);
+    QCOMPARE(edits.at(1).at(0).toInt(), 3);
+
+    // Blank space does nothing.
+    const QPoint blank(5, table->viewport()->height() - 2);
+    QVERIFY(!table->indexAt(blank).isValid());
+    const int editCount = edits.count();
+    const int deleteCount = deletes.count();
+    const int moveCount = moves.count();
+    table->customContextMenuRequested(blank);
+    QCoreApplication::processEvents();
+    QCOMPARE(edits.count(), editCount);
+    QCOMPARE(deletes.count(), deleteCount);
+    QCOMPARE(moves.count(), moveCount);
+}
+
+void TestSettingsPages::upstreamTestFeedbackUsesStatusColumnStyles() {
+    const SettingsIsolation isolation;
+    const std::vector<UpstreamConfig> upstreams{
+        {"alpha", "plain", "192.0.2.1"},
+        {"beta", "plain", "192.0.2.2"},
+        {"gamma", "dot", "192.0.2.3", "", 853}};
+    ServersPoolsPage page;
+    page.setPools({{"priority", "failover", {"alpha", "beta"}}});
+    page.setUpstreams(upstreams);
+    auto* u = accessibleChild<QTableWidget>(page, "Upstream servers");
+    auto* p = accessibleChild<QTableWidget>(page, "Server pools");
+    QVERIFY(u && p);
+    const auto rowFor = [](QTableWidget* table, const QString& id) {
+        for (int row = 0; row < table->rowCount(); ++row) {
+            if (table->item(row, 0)->data(Qt::UserRole).toString() == id) return row;
+        }
+        return -1;
+    };
+    const int alphaRow = rowFor(u, QStringLiteral("alpha"));
+    const int betaRow = rowFor(u, QStringLiteral("beta"));
+    const int gammaRow = rowFor(u, QStringLiteral("gamma"));
+    QVERIFY(alphaRow >= 0 && betaRow >= 0 && gammaRow >= 0);
+
+    const auto pendingAlpha = upstreamtest::pendingFeedback(upstreams[0]);
+    QCOMPARE(pendingAlpha.id, QStringLiteral("alpha"));
+    QCOMPARE(pendingAlpha.text, QString::fromUtf8("Testing…"));
+    QCOMPARE(pendingAlpha.status, upstreamtest::Status::Neutral);
+    page.setUpstreamStatus(pendingAlpha.id, pendingAlpha.text, feedbackStyle(pendingAlpha.status));
+    QCOMPARE(u->item(alphaRow, 6)->text(), QString::fromUtf8("Testing…"));
+    QCOMPARE(u->item(alphaRow, 6)->foreground().color(), Theme::textMuted());
+    QCOMPARE(u->item(alphaRow, 1)->foreground().style(), Qt::NoBrush);
+
+    PingRequestTracker tracker;
+    PingResult successResult;
+    successResult.config = upstreams[0];
+    successResult.generation = tracker.begin(upstreams[0]);
+    successResult.ok = true;
+    successResult.rttMs = 17;
+    const auto success = upstreamtest::completionFeedback(tracker, successResult, upstreams);
+    QVERIFY(success.has_value());
+    QCOMPARE(success->id, QStringLiteral("alpha"));
+    QCOMPARE(success->text, QStringLiteral("17 ms"));
+    QCOMPARE(success->status, upstreamtest::Status::Success);
+    page.setUpstreamStatus(success->id, success->text, feedbackStyle(success->status));
+    QCOMPARE(u->item(alphaRow, 6)->text(), QStringLiteral("17 ms"));
+    QCOMPARE(u->item(alphaRow, 6)->foreground().color(), Theme::success());
+    QCOMPARE(u->item(alphaRow, 1)->foreground().style(), Qt::NoBrush);
+    QCOMPARE(p->item(0, 1)->foreground().style(), Qt::NoBrush);
+
+    PingResult failedResult;
+    failedResult.config = upstreams[1];
+    failedResult.generation = tracker.begin(upstreams[1]);
+    failedResult.ok = false;
+    failedResult.error = QStringLiteral("timeout");
+    const auto failure = upstreamtest::completionFeedback(tracker, failedResult, upstreams);
+    QVERIFY(failure.has_value());
+    QCOMPARE(failure->text, QStringLiteral("Failed"));
+    QCOMPARE(failure->status, upstreamtest::Status::Failure);
+    page.setUpstreamStatus(failure->id, failure->text, feedbackStyle(failure->status));
+    QCOMPARE(u->item(betaRow, 6)->text(), QStringLiteral("Failed"));
+    QCOMPARE(u->item(betaRow, 6)->foreground().color(), Theme::danger());
+    QCOMPARE(u->item(betaRow, 1)->foreground().color(), Theme::danger());
+    QCOMPARE(p->item(0, 1)->foreground().color(), Theme::danger());
+    QCOMPARE(u->item(alphaRow, 6)->text(), QStringLiteral("17 ms"));
+
+    const auto pendingGamma = upstreamtest::pendingFeedback(upstreams[2]);
+    page.setUpstreamStatus(pendingGamma.id, pendingGamma.text, feedbackStyle(pendingGamma.status));
+    QCOMPARE(u->item(gammaRow, 6)->text(), QString::fromUtf8("Testing…"));
+    QCOMPARE(u->item(gammaRow, 6)->foreground().color(), Theme::textMuted());
+    QCOMPARE(u->item(gammaRow, 1)->foreground().style(), Qt::NoBrush);
+    const quint64 newerGeneration = tracker.begin(upstreams[0]);
+    QVERIFY(!upstreamtest::completionFeedback(tracker, successResult, upstreams).has_value());
+    PingResult newerResult;
+    newerResult.config = upstreams[0];
+    newerResult.generation = newerGeneration;
+    newerResult.ok = true;
+    newerResult.rttMs = 9;
+    QVERIFY(upstreamtest::completionFeedback(tracker, newerResult, upstreams).has_value());
+    PingResult gammaResult;
+    gammaResult.config = upstreams[2];
+    gammaResult.generation = tracker.begin(upstreams[2]);
+    gammaResult.ok = true;
+    gammaResult.rttMs = 3;
+    auto withoutGamma = upstreams;
+    withoutGamma.pop_back();
+    QVERIFY(!upstreamtest::completionFeedback(tracker, gammaResult, withoutGamma).has_value());
+    PingResult changedGamma;
+    changedGamma.config = upstreams[2];
+    changedGamma.generation = tracker.begin(upstreams[2]);
+    changedGamma.ok = true;
+    changedGamma.rttMs = 3;
+    auto changed = upstreams;
+    changed[2].address = "192.0.2.99";
+    QVERIFY(!upstreamtest::completionFeedback(tracker, changedGamma, changed).has_value());
+
+    QVERIFY(!QApplication::activeModalWidget());
+}
+
+void TestSettingsPages::personalTabNavigationIsStable() {
+    const SettingsIsolation isolation;
+    ServersPoolsPage page;
+    auto* tabs = page.findChild<QTabWidget*>(QStringLiteral("serversPoolsTabs"));
+    QVERIFY(tabs);
+    const int tabCount = tabs->count();
+    QWidget* personal = nullptr;
+    for (int i = 0; i < tabs->count(); ++i) {
+        if (tabs->tabText(i) == QStringLiteral("Personal DNS Servers")) personal = tabs->widget(i);
+    }
+    if (!page.personalAvailable()) {
+        QVERIFY(!personal);
+        page.showPersonalTab();
+        QCOMPARE(tabs->count(), tabCount);
+        QCOMPARE(tabs->currentIndex(), 0);
+        return;
+    }
+    QVERIFY(personal);
+    QCOMPARE(tabs->tabText(0), QStringLiteral("DNS Servers"));
+    QCOMPARE(tabs->tabText(1), QStringLiteral("Pools"));
+    QCOMPARE(tabs->tabText(2), QStringLiteral("Rules"));
+    auto* setup = page.findChild<QPushButton*>(QStringLiteral("setupPersonalServerButton"));
+    QVERIFY(setup);
+    QCOMPARE(setup->text(), QStringLiteral("Set up personal server…"));
+
+    page.showDnsServersTab();
+    page.showPersonalTab();
+    QCOMPARE(tabs->currentWidget(), personal);
+    const int currentCount = tabs->count();
+    page.showPersonalTab();
+    page.showPersonalTab();
+    QCOMPARE(tabs->currentWidget(), personal);
+    QCOMPARE(tabs->count(), currentCount);
+    QCOMPARE(tabs->tabText(0), QStringLiteral("DNS Servers"));
+    QCOMPARE(tabs->tabText(1), QStringLiteral("Pools"));
+    QCOMPARE(tabs->tabText(2), QStringLiteral("Rules"));
+    QCOMPARE(setup->text(), QStringLiteral("Set up personal server…"));
+}
+
+void TestSettingsPages::sidebarToolOrderAndCollapse() {
+    const SettingsIsolation isolation;
+    int personalCalls = 0;
+    int checkerCalls = 0;
+    int publicCalls = 0;
+    int flushCalls = 0;
+    WindowChrome::Actions actions;
+    actions.onFlushCache = [&] { ++flushCalls; };
+    actions.openPublicResolversBrowser = [&] { ++publicCalls; };
+    actions.openPersonalDns = [&] { ++personalCalls; };
+    actions.openDnsChecker = [&] { ++checkerCalls; };
+    QMainWindow window;
+    auto* central = new QWidget(&window);
+    auto* body = new QHBoxLayout(central);
+    WindowChrome chrome(&window, actions);
+    chrome.buildMenuBar();
+    chrome.buildSidebar(body);
+    window.setCentralWidget(central);
+    WindowChrome::Widgets& widgets = chrome.widgets();
+    QVERIFY(widgets.sidebar && widgets.sidebarPanel && widgets.personalDnsBtn &&
+            widgets.dnsCheckerBtn && widgets.publicResolversBtn && widgets.flushCacheBtn &&
+            widgets.sidebarToggle);
+    QCOMPARE(widgets.sidebar->count(), 3);
+    QVERIFY(!widgets.personalDnsBtn->icon().isNull());
+    QVERIFY(!widgets.dnsCheckerBtn->icon().isNull());
+    QVERIFY(!widgets.publicResolversBtn->icon().isNull());
+    const auto indexOf = [&](QPushButton* button) {
+        return widgets.sidebarPanel->layout()->indexOf(button);
+    };
+    QVERIFY(indexOf(widgets.personalDnsBtn) < indexOf(widgets.dnsCheckerBtn));
+    QVERIFY(indexOf(widgets.dnsCheckerBtn) < indexOf(widgets.publicResolversBtn));
+    QVERIFY(indexOf(widgets.publicResolversBtn) < indexOf(widgets.flushCacheBtn));
+    QVERIFY(widgets.personalDnsBtn->isHidden());
+
+    const auto trMain = [](const char* text) {
+        return QCoreApplication::translate("MainWindow", text);
+    };
+    chrome.setPersonalDnsAvailable(true);
+    QVERIFY(!widgets.personalDnsBtn->isHidden());
+    QCOMPARE(widgets.personalDnsBtn->accessibleName(), trMain("Personal DNS Servers"));
+    QCOMPARE(widgets.personalDnsBtn->toolTip(), trMain("Manage Personal DNS Servers"));
+    QCOMPARE(widgets.dnsCheckerBtn->accessibleName(), trMain("DNS Checker"));
+    QCOMPARE(widgets.dnsCheckerBtn->toolTip(), trMain("Check DNS records for a domain or URL"));
+    QCOMPARE(widgets.publicResolversBtn->accessibleName(), trMain("Public Resolvers"));
+    QCOMPARE(widgets.publicResolversBtn->toolTip(),
+             trMain("Browse & Benchmark Public DNS Resolvers (Ctrl+R)"));
+
+    window.resize(1120, 760);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    widgets.personalDnsBtn->click();
+    QCOMPARE(personalCalls, 1);
+    QCOMPARE(checkerCalls, 0);
+    QCOMPARE(publicCalls, 0);
+    widgets.dnsCheckerBtn->click();
+    QCOMPARE(checkerCalls, 1);
+    QCOMPARE(publicCalls, 0);
+    QTest::keyClick(widgets.dnsCheckerBtn, Qt::Key_Space);
+    QCOMPARE(checkerCalls, 2);
+    widgets.publicResolversBtn->click();
+    QCOMPARE(publicCalls, 1);
+    QCOMPARE(flushCalls, 0);
+    widgets.flushCacheBtn->click();
+    QCOMPARE(flushCalls, 1);
+
+    widgets.sidebarToggle->click();
+    QCOMPARE(widgets.sidebarPanel->minimumWidth(), 64);
+    QCOMPARE(widgets.sidebarPanel->maximumWidth(), 64);
+    QVERIFY(widgets.sidebar->item(0)->text().isEmpty());
+    QVERIFY(widgets.personalDnsBtn->text().isEmpty());
+    QVERIFY(widgets.dnsCheckerBtn->text().isEmpty());
+    QVERIFY(widgets.publicResolversBtn->text().isEmpty());
+    QVERIFY(widgets.flushCacheBtn->text().isEmpty());
+    QCOMPARE(widgets.personalDnsBtn->accessibleName(), trMain("Personal DNS Servers"));
+    QCOMPARE(widgets.personalDnsBtn->toolTip(), trMain("Manage Personal DNS Servers"));
+    QCOMPARE(widgets.dnsCheckerBtn->accessibleName(), trMain("DNS Checker"));
+    QCOMPARE(widgets.dnsCheckerBtn->toolTip(), trMain("Check DNS records for a domain or URL"));
+    QCOMPARE(widgets.sidebarToggle->accessibleName(), trMain("Expand sidebar"));
+
+    widgets.sidebarToggle->click();
+    QCOMPARE(widgets.sidebar->item(0)->text(), trMain("Logs"));
+    QCOMPARE(widgets.personalDnsBtn->text(), trMain("Personal DNS Servers"));
+    QCOMPARE(widgets.dnsCheckerBtn->text(), trMain("DNS Checker"));
+    QCOMPARE(widgets.publicResolversBtn->text(), trMain("Public Resolvers"));
+    QCOMPARE(widgets.flushCacheBtn->text(), trMain("Flush Cache"));
+    QVERIFY(widgets.sidebarPanel->minimumWidth() > 64);
+    QCOMPARE(widgets.sidebarToggle->accessibleName(), trMain("Collapse sidebar"));
+
+    chrome.setPersonalDnsAvailable(false);
+    QVERIFY(widgets.personalDnsBtn->isHidden());
+    widgets.publicResolversBtn->click();
+    QCOMPARE(publicCalls, 2);
+}
+
+void TestSettingsPages::upstreamEditFailuresStayInline() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto path = configFilePath(dir.filePath(QStringLiteral("config.json")));
+    Config base;
+    base.upstreams = {{"used", "plain", "192.0.2.1"}, {"free", "plain", "192.0.2.2"}};
+    base.defaultTarget = "used";
+    base.defaultUpstream = "used";
+    PoolConfig pool;
+    pool.name = "priority";
+    pool.strategy = "failover";
+    pool.servers = {"used"};
+    base.pools = {pool};
+    RuleConfig rule;
+    rule.name = "route";
+    rule.hostnames = {"*.example"};
+    rule.upstream = "used";
+    base.rules = {rule};
+
+    ConfigSession session(path);
+    session.setDraft(base);
+    Logger logger;
+    QStringList inlineErrors;
+    QStringList globalErrors;
+    QStringList statuses;
+    ConfigLoadSave::Ui ui;
+    ui.error = [&](const QString& message) { globalErrors << message; };
+    ui.status = [&](const QString& message) { statuses << message; };
+    ui.upstreamError = [&](const QString& message) { inlineErrors << message; };
+    ConfigLoadSave writer(session, logger, path, [] { return Config{}; }, ui, nullptr);
+
+    UpstreamConfig edited = base.upstreams[1];
+    edited.name = "used";
+    QVERIFY(!writer.commitEditedUpstream(edited, 1));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("already exists")));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("used")));
+    QCOMPARE(session.draft().upstreams[1].name, std::string("free"));
+    QVERIFY(globalErrors.isEmpty());
+
+    edited.name = "priority";
+    QVERIFY(!writer.commitEditedUpstream(edited, 1));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("pool named 'priority'")));
+    QCOMPARE(session.draft().upstreams[1].name, std::string("free"));
+
+    edited.name.clear();
+    QVERIFY(!writer.commitEditedUpstream(edited, 1));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("Every upstream needs a name.")));
+    QCOMPARE(session.draft().upstreams[1].name, std::string("free"));
+
+    edited.name = "free";
+    edited.address.clear();
+    QVERIFY(!writer.commitEditedUpstream(edited, 1));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("address is required")));
+    QCOMPARE(session.draft().upstreams[1].address, std::string("192.0.2.2"));
+
+    const int errorCount = inlineErrors.size();
+    edited.address = "192.0.2.9";
+    QVERIFY(writer.commitEditedUpstream(edited, 1));
+    QCOMPARE(inlineErrors.size(), errorCount);
+    QCOMPARE(session.draft().upstreams[1].address, std::string("192.0.2.9"));
+    QVERIFY(globalErrors.isEmpty());
+    QVERIFY(statuses.isEmpty());
+
+    session.setDraft(base);
+    writer.deleteUpstreams({QStringLiteral("used"), QStringLiteral("free")});
+    QCOMPARE(session.draft().upstreams.size(), size_t(1));
+    QCOMPARE(session.draft().upstreams[0].name, std::string("used"));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("Deleted 1 of 2")));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("used (used by")));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("the default target")));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("pool 'priority'")));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("rule 'route'")));
+    QVERIFY(globalErrors.isEmpty());
+
+    Config single;
+    single.upstreams = {{"only", "plain", "192.0.2.1"}};
+    single.defaultTarget = "only";
+    single.defaultUpstream = "only";
+    session.setDraft(single);
+    writer.deleteUpstreams({QStringLiteral("only")});
+    QCOMPARE(session.draft().upstreams.size(), size_t(1));
+    QVERIFY(inlineErrors.last().contains(QStringLiteral("the last upstream cannot be removed")));
+
+    QFile broken(path);
+    QVERIFY(broken.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    broken.write("{ not valid json");
+    broken.close();
+    ConfigSession blockedSession(path);
+    QCOMPARE(blockedSession.state(), ConfigSession::State::Failed);
+    blockedSession.setDraft(base);
+    QStringList blockedInline;
+    QStringList blockedGlobal;
+    ConfigLoadSave::Ui blockedUi;
+    blockedUi.error = [&](const QString& message) { blockedGlobal << message; };
+    blockedUi.upstreamError = [&](const QString& message) { blockedInline << message; };
+    ConfigLoadSave blockedWriter(blockedSession, logger, path, [] { return Config{}; }, blockedUi,
+                                  nullptr);
+    QVERIFY(!blockedWriter.guardUpstreamWrites());
+    QVERIFY(blockedInline.last().contains(QStringLiteral("could not be loaded")));
+    QVERIFY(blockedGlobal.isEmpty());
+    const UpstreamConfig blockedEdit = base.upstreams[1];
+    QVERIFY(!blockedWriter.commitEditedUpstream(blockedEdit, 1));
+    QCOMPARE(blockedSession.draft().upstreams[1].name, std::string("free"));
+    blockedWriter.deleteUpstreams({QStringLiteral("free")});
+    QCOMPARE(blockedSession.draft().upstreams.size(), size_t(2));
+    QVERIFY(blockedGlobal.isEmpty());
 }
 
 void TestSettingsPages::editPrefersTheSelectedRecord() {

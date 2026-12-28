@@ -1,0 +1,18 @@
+# Minimal configuration for the desktop app's personal DNS server.
+dns:
+  upstream_mode: parallel
+  addresses:
+    - 127.0.0.1:15353
+  bootstrap_dns: []
+  upstream_dns:
+    - udp://1.1.1.1
+  dns64_prefixes: []
+  upstream_timeout: 3s
+  ratelimit: 0
+  cache_size: 0
+  bootstrap_prefer_ipv6: false
+  refuse_any: true
+  use_dns64: false
+log:
+  verbose: false
+schema_version: 35

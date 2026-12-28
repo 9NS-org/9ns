@@ -107,7 +107,7 @@ QTreeWidgetItem* treeItemContaining(QTreeWidget* tree, const QString& text) {
     return nullptr;
 }
 
-}  
+}
 std::string dnsSecStatusToString(DnsSecStatus status) {
     switch (status) {
         case DnsSecStatus::Secure: return "Secure";
@@ -250,14 +250,14 @@ void TestQueryDetails::explainsMissingResponseAndUndecodablePackets() {
 void TestQueryDetails::exposesRawHexForOpaqueRecordData() {
     ResolveEvent event = makeEvent(false);
     event.query = sampleQuery();
-    event.queryType = 16;  // TXT: the parser retains this RDATA but only formats its byte count.
+    event.queryType = 99;
     event.query[event.query.size() - 4] = 0;
-    event.query[event.query.size() - 3] = 16;
+    event.query[event.query.size() - 3] = 99;
     event.response = event.query;
     event.response[2] = 0x81;  // QR=1, RD=1
     event.response[3] = 0x80;  // RA=1, NOERROR
     event.response[7] = 1;     // one answer
-    const dns::Bytes answer{0xC0, 0x0C, 0x00, 0x10, 0x00, 0x01, 0x00, 0x00,
+    const dns::Bytes answer{0xC0, 0x0C, 0x00, 0x63, 0x00, 0x01, 0x00, 0x00,
                             0x00, 0x3C, 0x00, 0x04, 0x03, 't', 'x', 't'};
     event.response.insert(event.response.end(), answer.begin(), answer.end());
 

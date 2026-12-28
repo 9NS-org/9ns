@@ -52,6 +52,9 @@ if(NS9_FORMAT STREQUAL "DEB")
     set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ${NS9_DEB_SHLIBDEPS})
     set(CPACK_DEBIAN_PACKAGE_DEPENDS
         "ca-certificates, python3, systemd, libqt6svg6, qt6-qpa-plugins")
+    if(TARGET ns9_personal)
+        string(APPEND CPACK_DEBIAN_PACKAGE_DEPENDS ", libssh-4")
+    endif()
     set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA
         "${NS9_PACKAGING_DIR}/postinst;${NS9_PACKAGING_DIR}/prerm;${NS9_PACKAGING_DIR}/postrm")
     set(CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION TRUE)

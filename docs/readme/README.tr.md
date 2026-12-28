@@ -33,6 +33,10 @@ Kurulum, yükseltme, katılımsız kurulum, onarım ve kaldırma için **[Kurulu
 
 Protokol ayrıntıları, arayüz araçları, çözümleyici içe aktarmaları ve vekil sunucusu sınırlamaları dahil tam özellik başvurusu için [features.md](../features/features.tr.md) belgesine bakın.
 
+### 1.5.5 sürümündeki yenilikler
+
+Kenar çubuğunu daraltabilir ve pencerenin altında hizmet durumunu görebilirsiniz. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## Gereksinimler
 
 ### Windows
@@ -49,7 +53,7 @@ Protokol ayrıntıları, arayüz araçları, çözümleyici içe aktarmaları ve
 
 ## Derleme
 
-MSYS2 UCRT64 kabuğunda CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium ve nlohmann-json ile derleyin:
+MSYS2 UCRT64 kabuğunda CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh ve nlohmann-json ile derleyin:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

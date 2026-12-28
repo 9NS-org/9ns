@@ -33,6 +33,10 @@
 
 Արձանագրությունների մանրամասների, միջերեսի գործիքների, լուծիչների ներմուծման և միջնորդ սերվերի սահմանափակումների համար տես [features.md](../features/features.hy.md)։
 
+### Նորույթներ 1.5.5-ում
+
+Կարող եք ծալել կողագոտին և պատուհանի ներքևում տեսնել ծառայության վիճակը։ [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## Պահանջներ
 
 ### Windows
@@ -49,7 +53,7 @@
 
 ## Կառուցում
 
-Տեղադրեք CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium և nlohmann-json բաղադրիչները։ MSYS2 UCRT64 միջավայրում նախագծի արմատային պանակից կատարեք հետևյալ հրամանները։
+Տեղադրեք CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh և nlohmann-json բաղադրիչները։ MSYS2 UCRT64 միջավայրում նախագծի արմատային պանակից կատարեք հետևյալ հրամանները։
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

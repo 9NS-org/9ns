@@ -1,0 +1,8 @@
+Product: 9ns C++ port
+Version: @NINE_VERSION@
+Channel: @NINE_CHANNEL@
+OS family: @CMAKE_SYSTEM_NAME@
+Architecture: @CMAKE_SYSTEM_PROCESSOR@
+C++ standard: C++26
+Compiler: @CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@
+OpenSSL: @OPENSSL_VERSION@

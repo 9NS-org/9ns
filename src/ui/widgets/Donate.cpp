@@ -9,10 +9,13 @@
 #include <QLabel>
 #include <QMessageBox>
 #include <QObject>
+#include <QPixmap>
 #include <QPushButton>
 #include <QSettings>
 #include <QString>
 #include <QVBoxLayout>
+
+#include "ui/widgets/QrCode.h"
 
 namespace Donate {
 
@@ -59,6 +62,54 @@ bool shouldOpenDonationDetails(QWidget* parent) {
     return prompt.clickedButton() == donateButton;
 }
 
+}
+
+QString btcUri() {
+    return QStringLiteral("bitcoin:") + QString::fromLatin1(kBtcAddress);
+}
+
+QPixmap btcQrCode(int sizePx) {
+    return QrCode::encodePixmap(btcUri(), sizePx);
+}
+
+QWidget* createBtcAddressSection(QWidget* parent) {
+    auto* section = new QWidget(parent);
+    auto* layout = new QVBoxLayout(section);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(8);
+
+    auto* qrLabel = new QLabel(section);
+    qrLabel->setObjectName(QStringLiteral("btcQrCode"));
+    qrLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    const QPixmap qr = btcQrCode();
+    if (!qr.isNull()) {
+        qrLabel->setPixmap(qr);
+    }
+    layout->addWidget(qrLabel);
+
+    const QString address = QString::fromLatin1(kBtcAddress);
+
+    auto* addressLabel = new QLabel(address, section);
+    addressLabel->setObjectName(QStringLiteral("btcAddress"));
+    addressLabel->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    addressLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    addressLabel->setStyleSheet(QStringLiteral("padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px;"));
+    layout->addWidget(addressLabel);
+
+    auto* statusLabel = new QLabel(section);
+    statusLabel->setObjectName(QStringLiteral("btcCopyStatus"));
+    statusLabel->setStyleSheet(QStringLiteral("color: #64748B; font-size: 12px;"));
+    layout->addWidget(statusLabel);
+
+    auto* copyBtn = new QPushButton(QObject::tr("Copy Address"), section);
+    copyBtn->setObjectName(QStringLiteral("btcCopyAddress"));
+    QObject::connect(copyBtn, &QPushButton::clicked, section, [address, statusLabel] {
+        QGuiApplication::clipboard()->setText(address);
+        statusLabel->setText(QObject::tr("Address copied to clipboard."));
+    });
+    layout->addWidget(copyBtn, 0, Qt::AlignLeft);
+
+    return section;
 }
 
 void showDialog(QWidget* parent) {

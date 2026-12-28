@@ -137,7 +137,7 @@ void SystemLogPage::refresh() {
 
 void SystemLogPage::updateStatus() {
     const int visible = logView_->document()->isEmpty() ? 0 : logView_->blockCount();
-    count_->setText(QStringLiteral("%1 / %2").arg(visible).arg(history_.size()));
+    count_->setText(tr("%1 / %2").arg(visible).arg(history_.size()));
     copy_->setEnabled(visible > 0);
     clear_->setEnabled(!history_.isEmpty());
     logView_->setPlaceholderText(history_.isEmpty() ? tr("Waiting for log entries…") : tr("No matching entries"));

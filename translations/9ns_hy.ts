@@ -71,6 +71,135 @@
     </message>
 </context>
 <context>
+    <name>DnsChecker</name>
+    <message>
+        <location filename="../src/ui/models/DnsChecker.cpp" line="+337"/>
+        <source>Could not build the DNS query</source>
+        <translation>Չհաջողվեց ստեղծել DNS հարցումը։</translation>
+    </message>
+    <message>
+        <location line="+79"/>
+        <source>Start 9NS to check DNS</source>
+        <translation>DNS-ը ստուգելու համար գործարկեք 9NS-ը։</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <location line="+51"/>
+        <source>Timed out</source>
+        <translation>Տեղի ունեցավ ժամանակի սպառում։</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Malformed response</source>
+        <translation>Սխալ ձևաչափով պատասխան։</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response did not match the question</source>
+        <translation>Պատասխանը չի համապատասխանում հարցմանը։</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Truncated response</source>
+        <translation>Կրճատված պատասխան։</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>No records</source>
+        <translation>Գրառումներ չկան։</translation>
+    </message>
+</context>
+<context>
+    <name>DnsCheckerPage</name>
+    <message>
+        <location filename="../src/ui/pages/DnsCheckerPage.cpp" line="+51"/>
+        <source>URL or domain</source>
+        <translation>URL կամ դոմեն։</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Check</source>
+        <translation>Ստուգել։</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+220"/>
+        <source>Export CSV</source>
+        <translation>Արտահանել CSV։</translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>DNS checker results</source>
+        <translation>DNS ստուգիչի արդյունքները։</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Name</source>
+        <translation>Անուն։</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Type</source>
+        <translation>Տեսակ։</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>TTL (seconds)</source>
+        <translation>TTL (վայրկյան)։</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Value</source>
+        <translation>Արժեք։</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Copy Value</source>
+        <translation>Պատճենել արժեքը։</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+69"/>
+        <source>Host: %1</source>
+        <translation>Հոսթ: %1։</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+69"/>
+        <source>Resolver: %1</source>
+        <translation>Լուծիչ: %1։</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+5"/>
+        <location line="+65"/>
+        <source>Completed %1 of %2</source>
+        <translation>Ավարտված է %2-ից %1։</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>No records</source>
+        <translation>Գրառումներ չկան։</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV ֆայլեր (*.csv)։</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+4"/>
+        <source>Could not write %1: %2</source>
+        <translation>Չհաջողվեց գրել %1՝ %2։</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Saved %1</source>
+        <translation>Պահպանվեց %1։</translation>
+    </message>
+</context>
+<context>
     <name>ForwardProxyStatusWidget</name>
     <message>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+16"/>
@@ -95,6 +224,24 @@
         <location line="+17"/>
         <source>Help</source>
         <translation>Օգնություն</translation>
+    </message>
+</context>
+<context>
+    <name>LatencyTable</name>
+    <message>
+        <location filename="../src/ui/widgets/LatencyTable.cpp" line="+25"/>
+        <source>&lt;50 ms</source>
+        <translation>&lt;50 մվրկ</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>50–149 ms</source>
+        <translation>50–149 մվրկ</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>≥150 ms</source>
+        <translation>≥150 մվրկ</translation>
     </message>
 </context>
 <context>
@@ -198,7 +345,7 @@
         <translation>Windows-ի հարցումների համար միացրեք համակարգային DNS-ը Կարգավորումներ → DNS բաժնում և վերագործարկեք շարժիչը։</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+141"/>
         <source>Cannot open log file: %1</source>
         <translation>Հնարավոր չէ բացել մատյան ֆայլը՝ %1</translation>
     </message>
@@ -229,7 +376,7 @@
         <translation>Չպահված փոփոխություններ — ուժի մեջ է մտնում հաջորդ մեկնարկից</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+233"/>
         <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>Պահպանված է</translation>
@@ -335,7 +482,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+57"/>
         <source>Expand sidebar labels</source>
         <translation>Ընդարձակել կողային վահանակի պիտակները</translation>
     </message>
@@ -355,7 +502,7 @@
         <translation>Ծալել կողային վահանակը</translation>
     </message>
     <message>
-        <location line="-149"/>
+        <location line="-169"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;Մաքրել կենդանի հարցումների մատյանը</translation>
     </message>
@@ -406,7 +553,7 @@
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+78"/>
         <source>Flush Cache</source>
         <translation>Flush Cache</translation>
     </message>
@@ -426,7 +573,7 @@
         <translation>Թերթիր &amp; Հենանիշ Հանրային DNS Լուծիչներ (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+55"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - Ընդլայնված համակարգ DNS Հաճախորդ</translation>
     </message>
@@ -451,7 +598,7 @@
         <translation>Համակարգի մատյան</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-38"/>
         <source>Primary navigation</source>
         <translation>Առաջնային նավարկություն</translation>
     </message>
@@ -461,7 +608,7 @@
         <translation>Հարցումների մատյան</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+71"/>
         <source>Rules</source>
         <translation>Կանոններ</translation>
     </message>
@@ -472,26 +619,18 @@
         <translation>Կարգավորումներ</translation>
     </message>
     <message>
-        <location line="-35"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+59"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="+23"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+2"/>
+        <location line="+3"/>
         <location filename="../src/ui/shell/ServiceControl.cpp" line="+286"/>
         <source>Failed</source>
         <translation>Չհաջողվեց</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+10"/>
-        <source>Server Test</source>
-        <translation>Server Test</translation>
-    </message>
-    <message>
-        <location line="+26"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+3"/>
         <source>Find in Query Log</source>
         <translation>Գտեք հարցումների մատյանում</translation>
     </message>
@@ -533,13 +672,14 @@
     </message>
     <message>
         <location line="+8"/>
+        <location line="+10"/>
         <source>The configuration file could not be loaded (%1), so changes are disabled.
 Repair the file in the data folder or import a replacement configuration.</source>
         <translation>Չհաջողվեց բեռնել կազմաձևման ֆայլը (%1), այնպես որ փոփոխություններն անջատված են:
 Վերանորոգեք ֆայլը տվյալների թղթապանակում կամ ներմուծեք փոխարինող կազմաձև:</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+29"/>
         <source>Unsaved Changes</source>
         <translation>Չպահված փոփոխություններ</translation>
     </message>
@@ -573,7 +713,7 @@ Replace the current configuration?</source>
 Փոխարինե՞լ ընթացիկ կոնֆիգուրացիան:</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <location line="+172"/>
         <source>Every upstream needs a name.</source>
         <translation>Յուրաքանչյուր հոսանքին հակառակ անուն է պետք:</translation>
@@ -608,7 +748,7 @@ Replace the current configuration?</source>
         <translation>Խմբագրված լողավազանն օգտագործելի չէ. %1</translation>
     </message>
     <message>
-        <location line="+219"/>
+        <location line="+220"/>
         <source>No saved rule is available. Create a rule first, then add the domain to it.</source>
         <translation>Պահպանված կանոն չկա։ Նախ ստեղծեք կանոն, ապա դրան ավելացրեք տիրույթը։</translation>
     </message>
@@ -618,24 +758,22 @@ Replace the current configuration?</source>
         <translation>&apos;%1&apos;-ը ավելացվել է &apos;%2&apos; կանոնին։</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+87"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;Չհաջողվեց բեռնել կարգավորումը՝&lt;/b&gt; %1&lt;br&gt;Փոփոխությունները, պահպանումը և տեղադրման մոգն անջատված են, քանի դեռ դա չի լուծվել:</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+167"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+30"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[Լողավազան] %1</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+4"/>
         <source>[Server] %1</source>
         <translation>[Սերվեր] %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-228"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-229"/>
         <source>Error saving settings: %1</source>
         <translation>Պարամետրերը պահելու սխալ՝ %1</translation>
     </message>
@@ -677,29 +815,24 @@ Replace the current configuration?</source>
         <translation>Չհաջողվեց վերաբեռնել կազմաձևը՝ %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
         <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
         <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
         <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
         <translation>Նախքան սեղանադիր DNS շարժիչը գործարկելը, դադարեցրեք ֆոնային ծառայությունը։ Երկուսն էլ չեն կարող միաժամանակ աշխատել, քանի որ օգտագործում են նույն DNS լսողի պորտը։</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
+        <location line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>Պատասխանների քեշը մաքրվել է:</translation>
     </message>
     <message>
-        <location line="-22"/>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+25"/>
+        <location line="+25"/>
         <location line="+13"/>
         <source>Cannot start engine: %1</source>
         <translation>Հնարավոր չէ գործարկել շարժիչը. %1</translation>
     </message>
     <message>
         <location line="-7"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>Հնարավոր չէ գործարկել շարժիչը. կոնֆիգուրացիան չի պահպանվել (%1)</translation>
     </message>
@@ -724,7 +857,7 @@ Replace the current configuration?</source>
         <translation>● Ակտիվ — Նավահանգիստ %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+509"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
@@ -732,33 +865,30 @@ Replace the current configuration?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="-108"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-116"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-115"/>
         <source>Delete Servers</source>
         <translation>Delete Servers</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+102"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+103"/>
         <location line="+5"/>
         <location line="+27"/>
         <source>%1 (used by %2)</source>
         <translation>%1 (used by %2)</translation>
     </message>
     <message>
-        <location line="-17"/>
-        <location line="+27"/>
+        <location line="-16"/>
+        <location line="+26"/>
         <source>Deleted %1 of %2. Skipped: %3</source>
         <translation>Deleted %1 of %2. Skipped: %3</translation>
     </message>
     <message>
-        <location line="-24"/>
-        <location line="+27"/>
+        <location line="+3"/>
         <source>none</source>
         <translation>none</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+37"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+59"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+58"/>
         <source>Delete Pools</source>
         <translation>Delete Pools</translation>
     </message>
@@ -805,7 +935,7 @@ Replace the current configuration?</source>
         <translation>○ Պաշտպանությունը դադարեցվել է</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-58"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-59"/>
         <source>The new server is not usable: %1</source>
         <translation>Նոր սերվերը օգտագործելի չէ. %1</translation>
     </message>
@@ -828,23 +958,22 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-15"/>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+19"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+20"/>
         <source>the last upstream cannot be removed</source>
         <translation>the last upstream cannot be removed</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-103"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="-35"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="-16"/>
         <source>Testing…</source>
         <translation>Փորձարկում…</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-13"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>Կարգավորման մոգը փոխարինում է ձեր ընթացիկ կոնֆիգուրացիան:</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-130"/>
         <source>DNS Servers</source>
         <translation>DNS սերվերներ</translation>
     </message>
@@ -1095,7 +1224,7 @@ Replace the current configuration?</source>
         <translation>Կանոնը ստեղծվել է շրջանցելու համար%1համակարգի լռելյայն ադապտերի միջոցով: Դա ձեր չպահված փոփոխությունների մի մասն է. օգտագործել Պահպանել այն պահպանելու համար:</translation>
     </message>
     <message>
-        <location line="-205"/>
+        <location line="-206"/>
         <location line="+3"/>
         <source>Importing a configuration replaces your current one.</source>
         <translation>Կազմաձևի ներմուծումը փոխարինում է ձեր ընթացիկին:</translation>
@@ -1154,7 +1283,7 @@ Replace the current configuration?</source>
         <translation>9NS-ի մասին</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+17"/>
         <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Ժամանակակից կոդավորված համակարգ DNS Հաճախորդ &amp; Վստահված անձ.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Արձանագրություններ:&lt;/b&gt; Պարզ DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Անանունացված ռելեներ:&lt;/li&gt;&lt;li&gt;&lt;b&gt;Երթուղիավորում:&lt;/b&gt; նիշերի ճկուն կանոններ, հյուրընկալող ֆայլեր, հատուկ գործողություններ (Գործընթաց, Արգելափակում, Շրջանցում, Տեղական IP)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Լողավազաններ:&lt;/b&gt; Failover, Round Robin, Ամենաարագ (Նվազագույն ուշացում), Պատահական ռազմավարություններ:&lt;/li&gt;&lt;li&gt;&lt;b&gt;Անվտանգություն:&lt;/b&gt; Լրիվ DNSSEC AD վավերացում &amp; ստորագրության ստուգումներ, DNS Արտահոսքի պաշտպանություն (բազմաբնակարանային լուծումների ճնշում), Համակարգ DNS կրկնակի կույտի վերահղում:&lt;/li&gt;&lt;li&gt;&lt;b&gt;Հանրային լուծողներ.&lt;/b&gt; Կենդանի պահոցի դիտարկիչ, որն աջակցում է 1000+ հանրային լուծիչներ և ռելեներ:&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ծառայություն:&lt;/b&gt; Windows ֆոնային ծառայության աջակցություն:&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Նվիրիր (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
@@ -1177,6 +1306,36 @@ Replace the current configuration?</source>
         <location filename="../src/ui/shell/RuleSelection.h" line="+24"/>
         <source>Rule</source>
         <translation>Կանոն</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ServiceControl.cpp" line="+217"/>
+        <source>systemctl could not query 9ns.service</source>
+        <translation>systemctl-ը չկարողացավ հարցում կատարել 9ns.service-ից</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+14"/>
+        <source>Personal DNS Servers</source>
+        <translation>Անձնական DNS սերվերներ։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manage Personal DNS Servers</source>
+        <translation>Կառավարել անձնական DNS սերվերները։</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>DNS ստուգիչ։</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Check DNS records for a domain or URL</source>
+        <translation>Ստուգել DNS գրառումները դոմենի կամ URL-ի համար։</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+72"/>
+        <source>No server was deleted.</source>
+        <translation>Ոչ մի սերվեր չի ջնջվել։</translation>
     </message>
 </context>
 <context>
@@ -1249,7 +1408,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-148"/>
         <source>Not tested</source>
         <translation>Չի փորձարկվել</translation>
     </message>
@@ -1293,7 +1452,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-315"/>
         <source>Failover (Priority order)</source>
         <translation>Failover (առաջնահերթության կարգ)</translation>
     </message>
@@ -1449,6 +1608,52 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>PublicResolverCatalog</name>
+    <message>
+        <location filename="../src/web/PublicResolverCatalog.cpp" line="+44"/>
+        <source>resolver loader is not configured</source>
+        <translation>Լուծիչների բեռնիչը կազմաձևված չէ</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>unknown error while loading resolvers</source>
+        <translation>Անհայտ սխալ՝ լուծիչները բեռնելիս</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolverImport</name>
+    <message>
+        <location filename="../src/web/PublicResolverImport.cpp" line="+17"/>
+        <source>Resolver &apos;%1&apos;: %2</source>
+        <translation>Լուծիչ &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&apos;%1&apos; is a relay, not a standalone resolver. Copy its stamp to configure a relay separately.</source>
+        <translation>&apos;%1&apos;-ը ռելե է, ոչ թե առանձին լուծիչ։ Ռելեն առանձին կարգավորելու համար պատճենեք դրա stamp-ը։</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Every selected resolver needs a name</source>
+        <translation>Յուրաքանչյուր ընտրված լուծիչ պետք է ունենա անուն</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Select at least one resolver</source>
+        <translation>Ընտրեք առնվազն մեկ լուծիչ</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Pool name &apos;%1&apos; is empty or already used by a server or pool</source>
+        <translation>Լողավազանի անունը &apos;%1&apos; դատարկ է կամ արդեն օգտագործվում է սերվերի կամ լողավազանի կողմից</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>A pool requires at least two distinct resolvers</source>
+        <translation>Լողավազանը պահանջում է առնվազն երկու տարբեր լուծիչ</translation>
+    </message>
+</context>
+<context>
     <name>PublicResolversDialog</name>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+66"/>
@@ -1465,7 +1670,7 @@ Replace the current configuration?</source>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+58"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>Հասարակական լուծողներ &amp; Ռելեների զննարկիչ</translation>
     </message>
@@ -1544,22 +1749,26 @@ Replace the current configuration?</source>
         <translation>Կարելի է ընտրել ամբողջ տողը։ Մի քանի տող ընտրելու համար սեղմած պահեք Ctrl-ը կամ Shift-ը և սեղմեք մկնիկը։ Անվան կողքի վանդակը ցույց է տալիս ընտրությունը։</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
+        <location line="+28"/>
         <source>Test Latency (Ping)</source>
         <translation>Փորձարկման ուշացում (Ping)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-27"/>
+        <location line="+32"/>
         <source>Copy Stamp</source>
         <translation>Պատճենել Նամականիշը</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-29"/>
+        <location line="+34"/>
         <source>Add to My Servers</source>
         <translation>Ավելացնել իմ սերվերներին</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-33"/>
+        <location line="+38"/>
         <source>Create Pool from Selection...</source>
         <translation>Ստեղծել լողավազան ընտրվածից...</translation>
     </message>
@@ -1664,7 +1873,7 @@ Replace the current configuration?</source>
         <translation>Լողավազան%1ստեղծվել է %2 սերվերներ և «ամենաարագ» ռազմավարություն:</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-107"/>
         <source>Import from File…</source>
         <translation>Ներմուծել ֆայլից…</translation>
     </message>
@@ -1709,12 +1918,156 @@ Replace the current configuration?</source>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>Ընտրեք Markdown (.md կամ .markdown), CSV (.csv) կամ TXT (.txt) ֆայլ։</translation>
     </message>
+    <message>
+        <location line="+127"/>
+        <source>%1 ms</source>
+        <translation>%1 մվրկ</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 ms — %2</source>
+        <translation>%1 մվրկ — %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+62"/>
+        <source>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 ms&lt;/qt&gt;</source>
+        <translation>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 մվրկ&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 մվրկ&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 մվրկ&lt;/qt&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-226"/>
+        <source>Fast-Public-Pool</source>
+        <translation>Fast-Public-Pool</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogModel.cpp" line="-45"/>
+        <source>Invalid</source>
+        <translation>Անվավեր</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolversLoader</name>
+    <message>
+        <location filename="../src/web/PublicResolversLoader.cpp" line="+42"/>
+        <source>ProgramData lookup failed</source>
+        <translation>ProgramData-ի որոնումը ձախողվեց</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData lookup failed or changed size</source>
+        <translation>ProgramData-ի որոնումը ձախողվեց կամ չափը փոխվեց</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData path is not absolute</source>
+        <translation>ProgramData-ի ուղին բացարձակ չէ</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache directory is not absolute</source>
+        <translation>Քեշի պանակը բացարձակ ուղի չէ</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>cannot read cache &apos;%1&apos;: %2</source>
+        <translation>Չհաջողվեց կարդալ քեշը &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache read failed: %1</source>
+        <translation>Քեշի ընթերցումը ձախողվեց: %1</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>cannot create cache directory &apos;%1&apos;: %2</source>
+        <translation>Չհաջողվեց ստեղծել քեշի պանակը &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>cannot replace cache &apos;%1&apos;: %2</source>
+        <translation>Չհաջողվեց փոխարինել քեշը &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+70"/>
+        <source>CSV contains an unterminated quoted field</source>
+        <translation>CSV-ն պարունակում է չփակված չակերտավոր դաշտ</translation>
+    </message>
+    <message>
+        <location line="+159"/>
+        <location line="+83"/>
+        <source>resolver list exceeds 8 MiB limit</source>
+        <translation>Լուծիչների ցանկը գերազանցում է 8 MiB սահմանը</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>resolver list is empty</source>
+        <translation>Լուծիչների ցանկը դատարկ է</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>resolver list read made no progress</source>
+        <translation>Լուծիչների ցանկի ընթերցումը չառաջադիմեց</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>%1 failed (WinHTTP %2)</source>
+        <translation>%1-ը ձախողվեց (WinHTTP %2)</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>resolver list URL must use HTTPS</source>
+        <translation>Լուծիչների ցանկի URL-ը պետք է օգտագործի HTTPS</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>HTTP error %1</source>
+        <translation>HTTP սխալ %1</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>HTTP body length does not match Content-Length</source>
+        <translation>HTTP մարմնի երկարությունը չի համընկնում Content-Length-ի հետ</translation>
+    </message>
+    <message>
+        <location line="+82"/>
+        <source>file exceeds 8 MiB limit</source>
+        <translation>Ֆայլը գերազանցում է 8 MiB սահմանը</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>supported file types are .md, .markdown, .csv, and .txt</source>
+        <translation>Աջակցվող ֆայլի տեսակներն են՝ .md, .markdown, .csv և .txt</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>file contains no resolver or relay entries</source>
+        <translation>Ֆայլը չի պարունակում լուծիչ կամ ռելե գրառումներ</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>cannot inspect cache &apos;%1&apos;: %2</source>
+        <translation>Չհաջողվեց ստուգել քեշը &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>download is empty or exceeds 8 MiB</source>
+        <translation>Ներբեռնումը դատարկ է կամ գերազանցում է 8 MiB-ը</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>download has no usable resolver stamps</source>
+        <translation>Ներբեռնումը չունի օգտագործելի լուծիչի stamp</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Failed to download resolvers: %1</source>
+        <translation>Չհաջողվեց ներբեռնել լուծիչները: %1</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="+42"/>
-        <location line="+28"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+45"/>
+        <location line="+76"/>
         <source>Donate to 9NS</source>
         <translation>Նվիրաբերեք 9NS-ին</translation>
     </message>
@@ -1729,17 +2082,20 @@ Replace the current configuration?</source>
         <translation>9NS-ը անվճար, բաց կոդով ծրագրակազմ է, որը լիցենզավորված է սույն օրենքի համաձայն GNU AGPL v3. Եթե ​​այն տեղ է գրավել ձեր մեքենայի վրա, ա Bitcoin նվիրատվությունը պահպանում է այն:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+43"/>
         <source>Copy Address</source>
         <translation>Պատճենել հասցեն</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-39"/>
+        <location line="+43"/>
         <source>Address copied to clipboard.</source>
         <translation>Հասցեն պատճենվեց clipboard-ում:</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+20"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+4"/>
         <source>Close</source>
         <translation>Փակել</translation>
     </message>
@@ -1911,7 +2267,7 @@ Replace the current configuration?</source>
         <translation>(դատարկ փաթեթ)</translation>
     </message>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="-61"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="-109"/>
         <source>Enjoying 9NS?</source>
         <translation>Ձեզ դո՞ւր է գալիս 9NS-ը։</translation>
     </message>
@@ -1932,9 +2288,80 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/core/platform/Autostart.h" line="+15"/>
-        <location filename="../src/linux/Desktop.h" line="+23"/>
         <source>The autostart file was not created by 9NS.</source>
         <translation>Ինքնագործարկման ֆայլը չի ստեղծվել 9NS-ի կողմից:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+73"/>
+        <source>Cannot read key or file exceeds 64 KiB.</source>
+        <translation>Բանալին չի կարդացվում կամ ֆայլը գերազանցում է 64 ԿիԲ-ը։</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <source>Choose private key…</source>
+        <translation>Ընտրել գաղտնի բանալի…</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Connect</source>
+        <translation>Միանալ</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Enter valid SSH credentials.</source>
+        <translation>Մուտքագրեք SSH-ի վավեր մուտքային տվյալներ։</translation>
+    </message>
+    <message>
+        <location line="-49"/>
+        <source>Host</source>
+        <translation>Հոսթ</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Passphrase (optional)</source>
+        <translation>Գաղտնաբառային արտահայտություն (ըստ ցանկության)</translation>
+    </message>
+    <message>
+        <location line="-20"/>
+        <location line="+9"/>
+        <location line="+11"/>
+        <source>Password</source>
+        <translation>Գաղտնաբառ</translation>
+    </message>
+    <message>
+        <location line="-16"/>
+        <source>Paste a private key or choose a file</source>
+        <translation>Տեղադրեք գաղտնի բանալին կամ ընտրեք ֆայլ</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Private key</source>
+        <translation>Գաղտնի բանալի</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Remember password on this computer</source>
+        <translation>Հիշել գաղտնաբառն այս համակարգչում</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>SSH agent</source>
+        <translation>SSH գործակալ</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>SSH authentication</source>
+        <translation>SSH նույնականացում</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>SSH private key</source>
+        <translation>SSH գաղտնի բանալի</translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <source>Sign in with</source>
+        <translation>Մուտքի եղանակ</translation>
     </message>
 </context>
 <context>
@@ -2159,6 +2586,14 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>QueryIdleArtwork</name>
+    <message>
+        <location filename="../src/ui/widgets/QueryIdleArtwork.cpp" line="+44"/>
+        <source>Idle query illustration</source>
+        <translation>Անգործ հարցման նկարազարդում</translation>
+    </message>
+</context>
+<context>
     <name>QueryLogModel</name>
     <message>
         <location filename="../src/ui/models/QueryLogModel.cpp" line="+49"/>
@@ -2256,16 +2691,21 @@ Replace the current configuration?</source>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
+    <message>
+        <location line="-37"/>
+        <source>%1 ms</source>
+        <translation>%1 մվրկ</translation>
+    </message>
 </context>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+161"/>
         <source>Reset filters</source>
         <translation>Վերակայել զտիչները</translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-123"/>
         <source>&amp;Domain:</source>
         <translation>&amp;Դոմեն:</translation>
     </message>
@@ -2365,7 +2805,7 @@ Replace the current configuration?</source>
         <translation>Պատճենել տիրույթի անունը</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+108"/>
         <source>No queries recorded yet.</source>
         <translation>Դեռևս ոչ մի հարցում չի գրանցվել:</translation>
     </message>
@@ -2466,7 +2906,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+19"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+21"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>Գործընթաց (Փոխանցում դեպի սերվեր/փողոց)</translation>
     </message>
@@ -2667,27 +3107,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Կանոնների ցանկ (առաջին խաղի հաղթանակներ)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+42"/>
         <source>Add Rule…</source>
         <translation>Ավելացնել կանոն…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-23"/>
+        <location line="+25"/>
         <source>Edit…</source>
         <translation>Խմբագրել…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-21"/>
+        <location line="+25"/>
         <source>Delete</source>
         <translation>Ջնջել</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-28"/>
+        <location line="+32"/>
         <source>Move Up</source>
         <translation>Շարժվել վերև</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-31"/>
+        <location line="+36"/>
         <source>Move Down</source>
         <translation>Տեղափոխվել ներքև</translation>
     </message>
@@ -2736,7 +3180,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+53"/>
         <source>Add DNS Server</source>
         <translation>Ավելացնել DNS Սերվեր</translation>
     </message>
@@ -2746,12 +3190,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Խմբագրել DNS Սերվեր</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+27"/>
         <source>DNS over HTTPS 3 (HTTP/3)</source>
         <translation>DNS over HTTPS 3 (HTTP/3)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+24"/>
         <source>Default</source>
         <translation>Կանխադրված</translation>
     </message>
@@ -2771,7 +3215,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Ստուգեք TLS վկայականներ</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Server Name:</source>
         <translation>Սերվերի անունը.</translation>
     </message>
@@ -2781,7 +3225,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Արձանագրություն:</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Address / URL:</source>
         <translation>Հասցե / URL:</translation>
     </message>
@@ -2896,19 +3340,9 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Չհաջողվեց: </translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Invalid Name</source>
-        <translation>Անվավեր անուն</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+11"/>
         <source>Please provide a name for this upstream.</source>
         <translation>Խնդրում ենք անուն տալ այս հոսանքին հակառակ:</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Invalid Server</source>
-        <translation>Invalid Server</translation>
     </message>
 </context>
 <context>
@@ -2929,13 +3363,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Առանց համընկնող կանոնի հարցումները օգտագործում են այս վերին հանգույցը կամ խումբը: Կանոնները միշտ առաջնահերթ են:</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <location line="+56"/>
+        <location line="+28"/>
+        <location line="+86"/>
         <source>Name</source>
         <translation>Անուն</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-86"/>
         <source>Protocol</source>
         <translation>Արձանագրություն</translation>
     </message>
@@ -2965,35 +3399,40 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>EDNS</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+55"/>
+        <location line="+17"/>
+        <location line="+18"/>
+        <location line="+67"/>
+        <location line="+15"/>
         <source>Edit…</source>
         <translation>Խմբագրել…</translation>
     </message>
     <message>
-        <location line="-50"/>
-        <location line="+55"/>
+        <location line="-97"/>
+        <location line="+20"/>
+        <location line="+64"/>
+        <location line="+18"/>
         <source>Delete</source>
         <translation>Ջնջել</translation>
     </message>
     <message>
-        <location line="-50"/>
+        <location line="-104"/>
+        <location line="+27"/>
         <source>Test</source>
         <translation>Փորձարկում</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+50"/>
+        <location line="+77"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-85"/>
+        <location line="-136"/>
         <source>Public Resolvers…</source>
         <translation>Հանրային լուծողները…</translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+94"/>
         <source>Strategy</source>
         <translation>Ռազմավարություն</translation>
     </message>
@@ -3003,7 +3442,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Անդամներ</translation>
     </message>
     <message numerus="yes">
-        <location line="+167"/>
+        <location line="+227"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -3012,46 +3451,42 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         </translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-234"/>
         <source>Server pools</source>
         <translation>Սերվերի լողավազաններ</translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-131"/>
         <source>Default Target</source>
         <translation>Լռելյայն թիրախ</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+104"/>
+        <location line="+160"/>
         <source>DNS Servers</source>
         <translation>DNS սերվերներ</translation>
     </message>
     <message>
-        <location line="-97"/>
+        <location line="-153"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>Ծածկագրված կամ պարզ լուծիչներ, որոնք պատասխանում են հարցումներին</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+49"/>
         <source>Add DNS Server…</source>
         <translation>Ավելացնել DNS սերվեր…</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+47"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>Խմբերը միավորում են DNS սերվերները և ըստ բեռնավորման ռազմավարության ընտրում են մեկը յուրաքանչյուր հարցման համար: Օգտագործեք խումբը որպես լռելյայն թիրախ կամ կանոնից:</translation>
     </message>
     <message>
         <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
-        <location line="+45"/>
+        <location line="+66"/>
         <source>Pools</source>
         <translation>Խմբեր</translation>
-    </message>
-    <message>
-        <source>Balancing groups of DNS servers</source>
-        <translation type="vanished">DNS սերվերների բեռնավորման խմբեր</translation>
     </message>
     <message>
         <location line="-23"/>
@@ -3064,9 +3499,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Կանոններ</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+55"/>
         <source>Default</source>
         <translation>Կանխադրված</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Set up personal server…</source>
+        <translation>Կարգավորել անձնական սերվերը…</translation>
+    </message>
+    <message>
+        <location line="+160"/>
+        <source>Personal DNS Servers</source>
+        <translation>Անձնական DNS սերվերներ</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>DNS ստուգիչ։</translation>
     </message>
 </context>
 <context>
@@ -3714,6 +4164,11 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <source>Open Data Folder</source>
         <translation>Բացեք տվյալների թղթապանակը</translation>
     </message>
+    <message>
+        <location line="+49"/>
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
 </context>
 <context>
     <name>WizardDialog</name>
@@ -3808,10 +4263,726 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>Ավարտել</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-162"/>
         <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
         <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
         <translation>Ընտրեք արձանագրությունը և մուտքագրեք ձեր DNS մատակարարի տրամադրած համապատասխան հասցեն կամ URL-ը։</translation>
+    </message>
+</context>
+<context>
+    <name>personal::PersonalPage</name>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+179"/>
+        <source>%1@%2 • SSH port %3 • Created %4
+%5
+%6</source>
+        <translation>%1@%2 • SSH պորտ %3 • Ստեղծվել է %4
+%5
+%6</translation>
+    </message>
+    <message>
+        <location line="+112"/>
+        <source>A 64-character SHA-256 digest is required.</source>
+        <translation>Պահանջվում է 64 նիշից բաղկացած SHA-256 հեշ։</translation>
+    </message>
+    <message>
+        <location line="+194"/>
+        <source>Add connected resolver to DNS Servers</source>
+        <translation>Միացված լուծիչն ավելացնել DNS սերվերներին</translation>
+    </message>
+    <message>
+        <location line="-419"/>
+        <source>Address</source>
+        <translation>Հասցե</translation>
+    </message>
+    <message>
+        <location line="+316"/>
+        <source>Apply and restart DNS</source>
+        <translation>Կիրառել և վերագործարկել DNS-ը</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Cache size (bytes)</source>
+        <translation>Քեշի չափը (բայթ)</translation>
+    </message>
+    <message>
+        <location line="+88"/>
+        <source>Cannot remove saved password</source>
+        <translation>Հնարավոր չէ ջնջել պահված գաղտնաբառը</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check health</source>
+        <translation>Ստուգել վիճակը</translation>
+    </message>
+    <message>
+        <location line="-214"/>
+        <location line="+11"/>
+        <source>Choose libstdc++.so.6…</source>
+        <translation>Ընտրել libstdc++.so.6…</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Compare this fingerprint with the provider console for %1 before trusting it.
+
+%2</source>
+        <translation>Վստահելուց առաջ այս մատնահետքը համեմատեք մատակարարի վահանակում %1-ի համար նշված մատնահետքի հետ։
+
+%2</translation>
+    </message>
+    <message>
+        <location line="-51"/>
+        <source>Confirm deployment</source>
+        <translation>Հաստատել տեղակայումը</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Confirm operation</source>
+        <translation>Հաստատել գործողությունը</translation>
+    </message>
+    <message>
+        <location line="-239"/>
+        <location line="+116"/>
+        <location line="+280"/>
+        <source>Connect DNS</source>
+        <translation>Միացնել DNS-ը</translation>
+    </message>
+    <message>
+        <location line="-25"/>
+        <source>Connect DNS first. The tunnel requires 9ns to remain open.</source>
+        <translation>Նախ միացրեք DNS-ը։ Թունելի աշխատանքի համար 9ns-ը բաց պահեք։</translation>
+    </message>
+    <message>
+        <location line="-73"/>
+        <source>Connecting</source>
+        <translation>Միացում</translation>
+    </message>
+    <message>
+        <location line="-118"/>
+        <source>Could not remove the saved password.</source>
+        <translation>Չհաջողվեց ջնջել պահված գաղտնաբառը։</translation>
+    </message>
+    <message>
+        <location line="-93"/>
+        <source>Could not save profiles. Check local permissions.</source>
+        <translation>Չհաջողվեց պահել պրոֆիլները։ Ստուգեք տեղական թույլտվությունները։</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Create DNS Server</source>
+        <translation>Ստեղծել DNS սերվեր</translation>
+    </message>
+    <message>
+        <location line="-131"/>
+        <location line="+39"/>
+        <location line="+401"/>
+        <source>Create DNS Server…</source>
+        <translation>Ստեղծել DNS սերվեր…</translation>
+    </message>
+    <message>
+        <location line="-314"/>
+        <source>Create a profile for a Linux server you administer. No changes are made until you confirm deployment.</source>
+        <translation>Ստեղծեք պրոֆիլ ձեր կառավարած Linux սերվերի համար։ Մինչև տեղակայումը չհաստատեք, փոփոխություններ չեն արվի։</translation>
+    </message>
+    <message>
+        <location line="+181"/>
+        <location line="+24"/>
+        <source>DNS settings</source>
+        <translation>DNS կարգավորումներ</translation>
+    </message>
+    <message>
+        <location line="+97"/>
+        <source>DNS settings…</source>
+        <translation>DNS կարգավորումներ…</translation>
+    </message>
+    <message>
+        <location line="-417"/>
+        <source>DNS tunnel</source>
+        <translation>DNS թունել</translation>
+    </message>
+    <message>
+        <location line="+169"/>
+        <source>Delete the local profile and its ownership ID? Any remote service and saved upstream will remain. This profile cannot be recovered.</source>
+        <translation>Ջնջե՞լ տեղական պրոֆիլը և սեփականության նույնացուցիչը։ Հեռակա ծառայությունն ու պահված վերադաս սերվերը կմնան։ Պրոֆիլը վերականգնել հնարավոր չի լինի։</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Deploy to %1</source>
+        <translation>Տեղակայել %1-ում</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deployment</source>
+        <translation>Տեղակայում</translation>
+    </message>
+    <message>
+        <location line="-233"/>
+        <location line="+395"/>
+        <source>Deploy…</source>
+        <translation>Տեղակայել…</translation>
+    </message>
+    <message>
+        <location line="-79"/>
+        <source>Disabled</source>
+        <translation>Անջատված</translation>
+    </message>
+    <message>
+        <location line="-199"/>
+        <location line="+280"/>
+        <source>Disconnect DNS</source>
+        <translation>Անջատել DNS-ը</translation>
+    </message>
+    <message>
+        <location line="-204"/>
+        <source>Disconnect DNS before changing this server.</source>
+        <translation>Այս սերվերը փոխելուց առաջ անջատեք DNS-ը։</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <location line="+160"/>
+        <source>Disconnected</source>
+        <translation>Կապն անջատված է</translation>
+    </message>
+    <message>
+        <location line="-127"/>
+        <source>Domain (optional)</source>
+        <translation>Տիրույթ (ըստ ցանկության)</translation>
+    </message>
+    <message>
+        <location line="+225"/>
+        <source>Domain updated. The next connection will verify the address.</source>
+        <translation>Տիրույթը թարմացվել է։ Հասցեն կստուգվի հաջորդ միացման ժամանակ։</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>Edit domain…</source>
+        <translation>Խմբագրել տիրույթը…</translation>
+    </message>
+    <message>
+        <location line="-273"/>
+        <location line="+209"/>
+        <source>Enter a hostname without a protocol, port or path.</source>
+        <translation>Մուտքագրեք հոսթի անունը՝ առանց արձանագրության, պորտի կամ ուղու։</translation>
+    </message>
+    <message>
+        <location line="-198"/>
+        <source>Enter a unique name and remote IP, port and valid SSH username.</source>
+        <translation>Մուտքագրեք եզակի անուն, հեռակա IP, պորտ և SSH օգտատիրոջ վավեր անուն։</translation>
+    </message>
+    <message>
+        <location line="+109"/>
+        <source>Failed</source>
+        <translation>Ձախողվեց</translation>
+    </message>
+    <message>
+        <location line="+137"/>
+        <source>Forget password</source>
+        <translation>Մոռանալ գաղտնաբառը</translation>
+    </message>
+    <message>
+        <location line="-231"/>
+        <location line="+4"/>
+        <source>Forget profile</source>
+        <translation>Մոռանալ պրոֆիլը</translation>
+    </message>
+    <message>
+        <location line="+254"/>
+        <source>Forget profile…</source>
+        <translation>Մոռանալ պրոֆիլը…</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Forget saved password…</source>
+        <translation>Մոռանալ պահված գաղտնաբառը…</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>History</source>
+        <translation>Պատմություն</translation>
+    </message>
+    <message>
+        <location line="-148"/>
+        <source>Host key not accepted</source>
+        <translation>Հոսթի բանալին մերժվել է</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Host key pinned</source>
+        <translation>Հոսթի բանալին ամրագրվել է</translation>
+    </message>
+    <message>
+        <location line="-144"/>
+        <source>IPv4 or IPv6 address</source>
+        <translation>IPv4 կամ IPv6 հասցե</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>If supplied, the domain must resolve to this IP.</source>
+        <translation>Նշված տիրույթը պետք է համապատասխանի այս IP-ին։</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>Install or replace 9ns-personal and start it at boot.
+DNS and management stay on remote loopback.
+New installations use 1.1.1.1 as the upstream.
+Existing personal configuration is preserved.</source>
+        <translation>Տեղադրել կամ փոխարինել 9ns-personal-ը և գործարկել համակարգի միացման պահին։
+DNS-ը և կառավարումը կմնան միայն հեռակա սերվերի հետադարձ միջերեսում։
+Նոր տեղադրումներում վերադաս սերվերը 1.1.1.1-ն է։
+Առկա անձնական կարգավորումները պահպանվում են։</translation>
+    </message>
+    <message>
+        <location line="-167"/>
+        <source>Interrupted • check health</source>
+        <translation>Ընդհատվել է • ստուգեք վիճակը</translation>
+    </message>
+    <message>
+        <location line="+94"/>
+        <location line="+209"/>
+        <source>Invalid domain</source>
+        <translation>Անվավեր տիրույթ</translation>
+    </message>
+    <message>
+        <location line="-237"/>
+        <source>Keep 9ns open. Choose Manage to add this private resolver to DNS Servers.</source>
+        <translation>Բաց պահեք 9ns-ը։ Ընտրեք «Կառավարել»՝ այս մասնավոր լուծիչը DNS սերվերներին ավելացնելու համար։</translation>
+    </message>
+    <message>
+        <location line="-114"/>
+        <source>Last check</source>
+        <translation>Վերջին ստուգում</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Last result</source>
+        <translation>Վերջին արդյունք</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>Manage</source>
+        <translation>Կառավարել</translation>
+    </message>
+    <message>
+        <location line="+308"/>
+        <source>One address per line</source>
+        <translation>Մեկ հասցե ամեն տողում</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Optional domain resolving to %1. Leave blank to use the IP alone.</source>
+        <translation>%1-ին համապատասխանող ոչ պարտադիր տիրույթ։ Միայն IP օգտագործելու համար թողեք դատարկ։</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Private DNS</source>
+        <translation>Մասնավոր DNS</translation>
+    </message>
+    <message>
+        <location line="-157"/>
+        <source>Private runtime (optional)</source>
+        <translation>Առանձին գործարկման միջավայր (ըստ ցանկության)</translation>
+    </message>
+    <message>
+        <location line="+114"/>
+        <source>Provide 1 to 64 upstream addresses.</source>
+        <translation>Նշեք 1-ից 64 վերադաս հասցե։</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Queries per second</source>
+        <translation>Հարցումներ վայրկյանում</translation>
+    </message>
+    <message>
+        <location line="+87"/>
+        <source>Remove the saved SSH password from this computer?</source>
+        <translation>Ջնջե՞լ պահված SSH գաղտնաբառն այս համակարգչից։</translation>
+    </message>
+    <message>
+        <location line="-265"/>
+        <source>Requires Linux, systemd and root for installation.</source>
+        <translation>Տեղադրման համար անհրաժեշտ են Linux, systemd և root իրավունքներ։</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Restart DNS on %1?</source>
+        <translation>Վերագործարկե՞լ DNS-ը %1-ում։</translation>
+    </message>
+    <message>
+        <location line="+191"/>
+        <source>Restart service…</source>
+        <translation>Վերագործարկել ծառայությունը…</translation>
+    </message>
+    <message>
+        <location line="-289"/>
+        <source>SSH port</source>
+        <translation>SSH պորտ</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>SSH username</source>
+        <translation>SSH օգտատիրոջ անուն</translation>
+    </message>
+    <message>
+        <location line="+268"/>
+        <source>Saved password removed</source>
+        <translation>Պահված գաղտնաբառը ջնջվել է</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Select trusted Linux 9ns server executable</source>
+        <translation>Ընտրեք 9ns սերվերի վստահելի գործարկվող ֆայլը Linux-ի համար</translation>
+    </message>
+    <message>
+        <location line="-195"/>
+        <source>Server</source>
+        <translation>Սերվեր</translation>
+    </message>
+    <message>
+        <location line="+185"/>
+        <source>Server busy</source>
+        <translation>Սերվերը զբաղված է</translation>
+    </message>
+    <message>
+        <location line="+162"/>
+        <source>Server domain</source>
+        <translation>Սերվերի տիրույթ</translation>
+    </message>
+    <message>
+        <location line="-218"/>
+        <source>Server name</source>
+        <translation>Սերվերի անուն</translation>
+    </message>
+    <message>
+        <location line="+292"/>
+        <source>Start service</source>
+        <translation>Գործարկել ծառայությունը</translation>
+    </message>
+    <message>
+        <location line="-190"/>
+        <source>Stop DNS on %1?</source>
+        <translation>Կանգնեցնե՞լ DNS-ը %1-ում։</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Stop service…</source>
+        <translation>Կանգնեցնել ծառայությունը…</translation>
+    </message>
+    <message>
+        <location line="-432"/>
+        <location line="+394"/>
+        <source>Test SSH</source>
+        <translation>Ստուգել SSH-ը</translation>
+    </message>
+    <message>
+        <location line="-174"/>
+        <source>Trusted Linux libstdc++ for the server</source>
+        <translation>Վստահելի Linux libstdc++ սերվերի համար</translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <source>Trusted SHA-256</source>
+        <translation>Վստահելի SHA-256</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Trusted library SHA-256</source>
+        <translation>Գրադարանի վստահելի SHA-256</translation>
+    </message>
+    <message>
+        <location line="+221"/>
+        <source>Uninstall service…</source>
+        <translation>Հեռացնել ծառայությունը…</translation>
+    </message>
+    <message>
+        <location line="-196"/>
+        <source>Uninstall the service and binary from %1? Configuration and ownership will be retained.</source>
+        <translation>Հեռացնե՞լ ծառայությունն ու գործարկվող ֆայլը %1-ից։ Կարգավորումները և սեփականությունը կպահպանվեն։</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>Unlimited</source>
+        <translation>Անսահմանափակ</translation>
+    </message>
+    <message>
+        <location line="-156"/>
+        <source>Unverified</source>
+        <translation>Չստուգված</translation>
+    </message>
+    <message>
+        <location line="+163"/>
+        <source>Upstream servers</source>
+        <translation>Վերադաս սերվերներ</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Validate DNSSEC</source>
+        <translation>Վավերացնել DNSSEC-ը</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Verify SSH host key</source>
+        <translation>Ստուգել SSH հոսթի բանալին</translation>
+    </message>
+    <message>
+        <location line="-133"/>
+        <source>Verify host</source>
+        <translation>Ստուգել հոսթը</translation>
+    </message>
+    <message>
+        <location line="-136"/>
+        <source>Version</source>
+        <translation>Տարբերակ</translation>
+    </message>
+    <message>
+        <location line="+124"/>
+        <source>dns.example.com</source>
+        <translation>dns.example.com</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Remote</name>
+    <message>
+        <location filename="../src/ui/personal/Remote.cpp" line="+218"/>
+        <source>Another profile owns this installation.</source>
+        <translation>Այս տեղադրումը պատկանում է մեկ այլ պրոֆիլի։</translation>
+    </message>
+    <message>
+        <location line="+55"/>
+        <source>Cannot read runtime library or it exceeds 64 MiB.</source>
+        <translation>Չի հաջողվում կարդալ գործարկման գրադարանը կամ այն գերազանցում է 64 MiB-ը։</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Check the C++ library architecture and SHA-256 digest.</source>
+        <translation>Ստուգեք C++ գրադարանի ճարտարապետությունը և SHA-256 ամփոփումը։</translation>
+    </message>
+    <message>
+        <location line="-10"/>
+        <source>Check the binary architecture and trusted SHA-256 digest.</source>
+        <translation>Ստուգեք գործարկվող ֆայլի ճարտարապետությունը և վստահելի SHA-256 ամփոփումը։</translation>
+    </message>
+    <message>
+        <location line="-66"/>
+        <source>Checking compatibility</source>
+        <translation>Համատեղելիության ստուգում</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>Connected</source>
+        <translation>Միացված</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>DNS verification failed. Check upstream connectivity.</source>
+        <translation>DNS-ի ստուգումը ձախողվեց։ Ստուգեք վերադաս սերվերի կապը։</translation>
+    </message>
+    <message>
+        <location line="+231"/>
+        <source>Deployment failed.</source>
+        <translation>Տեղակայումը ձախողվեց։</translation>
+    </message>
+    <message>
+        <location line="-117"/>
+        <source>Inactive</source>
+        <translation>Ոչ ակտիվ</translation>
+    </message>
+    <message>
+        <location line="+52"/>
+        <source>Insufficient free space in /opt.</source>
+        <translation>/opt-ում ազատ տեղը բավարար չէ։</translation>
+    </message>
+    <message>
+        <location line="-175"/>
+        <source>Invalid DNS response.</source>
+        <translation>DNS-ի անվավեր պատասխան։</translation>
+    </message>
+    <message>
+        <location line="+155"/>
+        <source>Invalid operation.</source>
+        <translation>Անվավեր գործողություն։</translation>
+    </message>
+    <message>
+        <location line="-137"/>
+        <source>Local DNS port already in use.</source>
+        <translation>Տեղական DNS պորտն արդեն զբաղված է։</translation>
+    </message>
+    <message>
+        <location line="+135"/>
+        <source>Managed</source>
+        <translation>Կառավարված</translation>
+    </message>
+    <message>
+        <location line="-168"/>
+        <source>Management API rejected the request.</source>
+        <translation>Կառավարման API-ն մերժեց հարցումը։</translation>
+    </message>
+    <message>
+        <location line="+167"/>
+        <source>Port 15353 is already in use.</source>
+        <translation>15353 պորտն արդեն զբաղված է։</translation>
+    </message>
+    <message>
+        <location line="-55"/>
+        <source>Provisioning and management require a root SSH session.</source>
+        <translation>Տեղակայումը և կառավարումը պահանջում են root SSH սեսիա։</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Ready</source>
+        <translation>Պատրաստ</translation>
+    </message>
+    <message>
+        <location line="-143"/>
+        <source>Running</source>
+        <translation>Աշխատում է</translation>
+    </message>
+    <message>
+        <location line="+148"/>
+        <source>Select a Linux 9ns binary under 128 MiB.</source>
+        <translation>Ընտրեք Linux 9ns գործարկվող ֆայլ 128 MiB-ից պակաս։</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Service name conflict.</source>
+        <translation>Ծառայության անվան բախում։</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Settings</source>
+        <translation>Կարգավորումներ</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>Starting service</source>
+        <translation>Ծառայությունը սկսվում է</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Stopped</source>
+        <translation>Դադարեցված</translation>
+    </message>
+    <message>
+        <location line="-154"/>
+        <source>Unexpected management reply.</source>
+        <translation>Կառավարման անսպասելի պատասխան։</translation>
+    </message>
+    <message>
+        <location line="+150"/>
+        <source>Uninstalled</source>
+        <translation>Հեռացված</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Unrecognized installation. No changes made.</source>
+        <translation>Անճանաչ տեղադրում։ Փոփոխություններ չեն կատարվել։</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Unsupported CPU architecture.</source>
+        <translation>CPU-ի չաջակցվող ճարտարապետություն։</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Unsupported DNS setting.</source>
+        <translation>DNS-ի չաջակցվող կարգավորում։</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Upload checksum mismatch. Retry deployment.</source>
+        <translation>Վերբեռնման ստուգաթերթը չի համընկնում։ Կրկին փորձեք տեղակայել։</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>Upload interrupted. Deploy again to resume.</source>
+        <translation>Վերբեռնումը ընդհատվեց։ Շարունակելու համար կրկին տեղակայեք։</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Uploading resolver</source>
+        <translation>Լուծիչը վերբեռնվում է</translation>
+    </message>
+    <message>
+        <location line="+156"/>
+        <source>Verification failed. Previous binary restored if present. Check runtime dependencies and DNS.</source>
+        <translation>Ստուգումը ձախողվեց։ Նախորդ գործարկվող ֆայլը վերականգնվել է, եթե առկա էր։ Ստուգեք գործարկման կախվածությունները և DNS-ը։</translation>
+    </message>
+    <message>
+        <location line="-30"/>
+        <source>Verifying DNS and management</source>
+        <translation>DNS-ը և կառավարումը ստուգվում են</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Ssh</name>
+    <message>
+        <location filename="../src/ui/personal/Ssh.cpp" line="+206"/>
+        <source>Authenticating</source>
+        <translation>Նույնականացում</translation>
+    </message>
+    <message>
+        <location line="-97"/>
+        <source>Cannot connect. Check SSH address and port.</source>
+        <translation>Չի հաջողվում միանալ։ Ստուգեք SSH հասցեն և պորտը։</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Cannot save the password. Retry without remembering it.</source>
+        <translation>Չի հաջողվում պահել գաղտնաբառը։ Կրկին փորձեք առանց հիշելու։</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Cannot unlock the saved password. Use Manage to forget it and sign in again.</source>
+        <translation>Չի հաջողվում բացել պահված գաղտնաբառը։ Օգտագործեք «Կառավարել»՝ մոռանալու և նորից մուտք գործելու համար։</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Check your private key and passphrase.</source>
+        <translation>Ստուգեք ձեր մասնավոր բանալին և գաղտնաբառը։</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Checking domain</source>
+        <translation>Տիրույթը ստուգվում է</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Connecting</source>
+        <translation>Միացում</translation>
+    </message>
+    <message>
+        <location line="-69"/>
+        <source>Enter your SSH password.</source>
+        <translation>Մուտքագրեք ձեր SSH գաղտնաբառը։</translation>
+    </message>
+    <message>
+        <location line="+62"/>
+        <source>Invalid SSH endpoint or profile.</source>
+        <translation>SSH-ի անվավեր վերջնակետ կամ պրոֆիլ։</translation>
+    </message>
+    <message>
+        <location line="-52"/>
+        <source>SSH authentication failed. Check your credentials.</source>
+        <translation>SSH նույնականացումը ձախողվեց։ Ստուգեք տվյալները։</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <source>SSH channel failed. Check permissions and connection.</source>
+        <translation>SSH ալիքը ձախողվեց։ Ստուգեք թույլտվությունները և կապը։</translation>
+    </message>
+    <message>
+        <location line="+153"/>
+        <source>SSH host key changed. Verify the server identity before reconnecting.</source>
+        <translation>SSH հոսթի բանալին փոխվել է։ Նորից միանալուց առաջ ստուգեք սերվերի ինքնությունը։</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Server busy or flock unavailable. Retry later.</source>
+        <translation>Սերվերը զբաղված է կամ flock-ը անհասանելի է։ Ավելի ուշ կրկին փորձեք։</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>The domain does not resolve to the saved IP. Check DNS or edit the domain.</source>
+        <translation>Տիրույթը չի լուծվում պահված IP-ի։ Ստուգեք DNS-ը կամ խմբագրեք տիրույթը։</translation>
     </message>
 </context>
 </TS>

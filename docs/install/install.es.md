@@ -129,7 +129,7 @@ Entrecomilla todo argumento con espacios, por ejemplo `"/dir=C:\Program Files\9N
 
 El registro único `%TEMP%\9NS-Setup-<random>.log` guarda las etapas, los errores previos y los avisos de integración. La pantalla final y la consola muestran la ruta.
 
-### Códigos de instalación
+**Códigos de instalación**
 
 | Código | Función |
 | --- | --- |
@@ -165,7 +165,7 @@ Siempre se conservan los archivos desconocidos y el `config.json` de la raíz de
 
 Si falla la restauración del DNS o la eliminación del controlador, consulta los avisos del registro. Si falla el borrado de archivos, se conserva la entrada ARP para reintentar.
 
-### Códigos de desinstalación
+**Códigos de desinstalación**
 
 | Código | Función |
 | --- | --- |

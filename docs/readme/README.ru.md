@@ -33,6 +33,10 @@
 
 Полное описание возможностей, включая протоколы, инструменты интерфейса, импорт резолверов и ограничения прокси, см. в [features.md](../features/features.ru.md).
 
+### Новое в версии 1.5.5
+
+Боковую панель можно свернуть. Внизу окна отображается состояние службы. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## Требования
 
 ### Windows
@@ -49,7 +53,7 @@
 
 ## Сборка
 
-Собирайте в оболочке MSYS2 UCRT64 с помощью CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium и nlohmann-json:
+Собирайте в оболочке MSYS2 UCRT64 с помощью CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh и nlohmann-json:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

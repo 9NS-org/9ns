@@ -121,7 +121,7 @@ QVariant QueryLogModel::data(const QModelIndex& index, int role) const {
             case ColRcode:
                 return QString::fromStdString(formatRcodeName(ev.rcode));
             case ColLatency:
-                return QString::number(ev.latencyMs) + QStringLiteral(" ms");
+                return QCoreApplication::translate("QueryLogModel", "%1 ms").arg(ev.latencyMs);
             case ColDnsSec:
                 return formatDnsSecName(ev.dnssec);
             default:

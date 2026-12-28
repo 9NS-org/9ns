@@ -6,7 +6,7 @@
 #define MyAppVersion Trim(FileRead(VersionFile))
 #expr FileClose(VersionFile)
 #define MyAppPublisher "Mr Amini"
-#define MyAppURL "https://github.com/amini8/9ns"
+#define MyAppURL "https://github.com/9NS-org/9ns"
 #define MyAppExeName "9ns.exe"
 
 [Setup]

@@ -14,6 +14,7 @@ public:
         std::function<void(const QString& message)> error;
         std::function<void(const QString& message)> status;
         std::function<void(const QString& title, const QString& message)> info;
+        std::function<void(const QString& message)> upstreamError;
         std::function<void()> rebuildBanner;
         std::function<void()> populate;
         std::function<void()> updateState;
@@ -28,6 +29,7 @@ public:
 
     void loadConfigFile();
     bool guardWrites();
+    bool guardUpstreamWrites();
     bool confirmDiscardDraft(const QString& reason);
     bool confirmReplacement(const QString& reason);
     bool commitEditedUpstream(const UpstreamConfig& server, int row);

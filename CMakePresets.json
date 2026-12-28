@@ -71,6 +71,49 @@
         "lhs": "${hostSystemName}",
         "rhs": "Linux"
       }
+    },
+    {
+      "name": "gcc16-cxx26",
+      "displayName": "GCC 16.2 / C++26 (DNS server)",
+      "description": "Linux-only DNS server and filtering resolver build.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/gcc16-cxx26",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTING": "ON",
+        "NINE_BUILD_SERVER": "ON",
+        "NS9_BUILD_DESKTOP": "OFF"
+      }
+    },
+    {
+      "name": "gcc16-cxx26-debug",
+      "displayName": "GCC 16.2 / C++26 Debug (DNS server)",
+      "inherits": "gcc16-cxx26",
+      "binaryDir": "${sourceDir}/build/gcc16-cxx26-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "gcc16-cxx26-asan",
+      "displayName": "GCC 16.2 / C++26 with ASan+UBSan (DNS server)",
+      "inherits": "gcc16-cxx26-debug",
+      "binaryDir": "${sourceDir}/build/gcc16-cxx26-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "gcc16-cxx26-tsan",
+      "displayName": "GCC 16.2 / C++26 with TSan (DNS server)",
+      "inherits": "gcc16-cxx26-debug",
+      "binaryDir": "${sourceDir}/build/gcc16-cxx26-tsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread"
+      }
     }
   ],
   "buildPresets": [
@@ -93,6 +136,26 @@
       "name": "linux-native",
       "configurePreset": "linux-native",
       "displayName": "Build 9NS (Linux)"
+    },
+    {
+      "name": "gcc16-cxx26",
+      "configurePreset": "gcc16-cxx26",
+      "displayName": "Build 9ns DNS server (Release)"
+    },
+    {
+      "name": "gcc16-cxx26-debug",
+      "configurePreset": "gcc16-cxx26-debug",
+      "displayName": "Build 9ns DNS server (Debug)"
+    },
+    {
+      "name": "gcc16-cxx26-asan",
+      "configurePreset": "gcc16-cxx26-asan",
+      "displayName": "Build 9ns DNS server (ASan+UBSan)"
+    },
+    {
+      "name": "gcc16-cxx26-tsan",
+      "configurePreset": "gcc16-cxx26-tsan",
+      "displayName": "Build 9ns DNS server (TSan)"
     }
   ],
   "testPresets": [
@@ -131,6 +194,30 @@
       },
       "environment": {
         "QT_QPA_PLATFORM": "offscreen"
+      }
+    },
+    {
+      "name": "gcc16-cxx26",
+      "configurePreset": "gcc16-cxx26",
+      "displayName": "ctest (DNS server)",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "gcc16-cxx26-asan",
+      "configurePreset": "gcc16-cxx26-asan",
+      "displayName": "ctest (DNS server ASan+UBSan)",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "gcc16-cxx26-tsan",
+      "configurePreset": "gcc16-cxx26-tsan",
+      "displayName": "ctest (DNS server TSan)",
+      "output": {
+        "outputOnFailure": true
       }
     }
   ]

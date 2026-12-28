@@ -10,7 +10,6 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
-#include <QMessageBox>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QStringList>
@@ -64,7 +63,14 @@ void ServerDialog::buildUi() {
     form_ = new QFormLayout();
 
     nameEdit_ = new QLineEdit(this);
+    nameEdit_->setObjectName(QStringLiteral("serverName"));
     nameEdit_->setText(QString::fromStdString(server_.name));
+    nameErrorLabel_ = new QLabel(this);
+    nameErrorLabel_->setObjectName(QStringLiteral("serverNameError"));
+    nameErrorLabel_->setTextFormat(Qt::PlainText);
+    nameErrorLabel_->setWordWrap(true);
+    nameErrorLabel_->setStyleSheet(QStringLiteral("color: %1;").arg(Theme::danger().name()));
+    nameErrorLabel_->setVisible(false);
 
     typeCombo_ = new QComboBox(this);
     typeCombo_->setObjectName(QStringLiteral("serverProtocol"));
@@ -83,6 +89,12 @@ void ServerDialog::buildUi() {
 
     addressEdit_ = FormFields::technicalInput(this, QStringLiteral("serverAddress"));
     addressEdit_->setText(QString::fromStdString(server_.address));
+    serverErrorLabel_ = new QLabel(this);
+    serverErrorLabel_->setObjectName(QStringLiteral("serverValidationError"));
+    serverErrorLabel_->setTextFormat(Qt::PlainText);
+    serverErrorLabel_->setWordWrap(true);
+    serverErrorLabel_->setStyleSheet(QStringLiteral("color: %1;").arg(Theme::danger().name()));
+    serverErrorLabel_->setVisible(false);
 
     portSpin_ = new QSpinBox(this);
     portSpin_->setObjectName(QStringLiteral("serverPort"));
@@ -110,10 +122,16 @@ void ServerDialog::buildUi() {
     tlsVerifyCheck_ = new QCheckBox(tr("Verify TLS certificates"), this);
     tlsVerifyCheck_->setChecked(server_.tlsVerify);
 
-    form_->addRow(tr("Server Name:"), nameEdit_);
+    auto* nameRow = new QHBoxLayout();
+    nameRow->addWidget(nameEdit_, 1);
+    nameRow->addWidget(nameErrorLabel_, 1);
+    form_->addRow(tr("Server Name:"), nameRow);
     form_->addRow(tr("Protocol:"), FormFields::withHelp(typeCombo_, new HelpButton(
         QCoreApplication::translate("WizardDialog", "Choose the protocol and enter the matching address or URL from your DNS provider."), this)));
-    form_->addRow(tr("Address / URL:"), addressEdit_);
+    auto* addressRow = new QHBoxLayout();
+    addressRow->addWidget(addressEdit_, 1);
+    addressRow->addWidget(serverErrorLabel_, 1);
+    form_->addRow(tr("Address / URL:"), addressRow);
     form_->addRow(tr("Port:"), portSpin_);
     form_->addRow(tr("Bootstrap IPs:"), bootstrapEdit_);
     form_->addRow(tr("SNI Hostname:"), sniEdit_);
@@ -265,9 +283,15 @@ void ServerDialog::onPingFinished(const PingResult& result) {
 }
 
 void ServerDialog::onSaveClicked() {
+    nameErrorLabel_->clear();
+    nameErrorLabel_->setVisible(false);
+    serverErrorLabel_->clear();
+    serverErrorLabel_->setVisible(false);
     const ServerFields fields = fieldsFromWidgets();
     if (fields.name.empty()) {
-        QMessageBox::warning(this, tr("Invalid Name"), tr("Please provide a name for this upstream."));
+        nameErrorLabel_->setText(tr("Please provide a name for this upstream."));
+        nameErrorLabel_->setVisible(true);
+        nameEdit_->setFocus();
         return;
     }
     try {
@@ -276,7 +300,9 @@ void ServerDialog::onSaveClicked() {
         probe.defaultTarget = probe.upstreams.front().name;
         validateConfig(probe);
     } catch (const std::exception& e) {
-        QMessageBox::warning(this, tr("Invalid Server"), QString::fromStdString(e.what()));
+        serverErrorLabel_->setText(QString::fromUtf8(e.what()));
+        serverErrorLabel_->setVisible(true);
+        addressEdit_->setFocus();
         return;
     }
     server_ = upstreamFromServerFields(server_, fields);

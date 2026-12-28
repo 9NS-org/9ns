@@ -33,6 +33,10 @@
 
 프로토콜, 화면 도구, 목록 가져오기 및 프록시 제한 사항은 [features.md](../features/features.ko.md) 문서를 참조하세요.
 
+### 1.5.5의 새로운 기능
+
+사이드바를 접고 창 하단에서 서비스 상태를 확인할 수 있습니다. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
+
 ## 요구 사항
 
 ### Windows
@@ -49,7 +53,7 @@
 
 ## 빌드
 
-MSYS2 UCRT64 셸에서 CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, nlohmann-json을 준비한 후 빌드하세요.
+MSYS2 UCRT64 셸에서 CMake, Ninja, Qt 6.12.1, GCC 16.2.x, C++26, OpenSSL, libsodium, libssh, nlohmann-json을 준비한 후 빌드하세요.
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"

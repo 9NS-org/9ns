@@ -33,7 +33,9 @@ constexpr uint16_t kTypeRrsig = 46;
 constexpr uint16_t kTypeNsec = 47;
 constexpr uint16_t kTypeDnskey = 48;
 constexpr uint16_t kTypeNsec3 = 50;
+constexpr uint16_t kTypeHttps = 65;
 constexpr uint16_t kTypeAny = 255;
+constexpr uint16_t kTypeCaa = 257;
 
 struct Query {
     uint16_t id = 0;

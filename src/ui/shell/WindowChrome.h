@@ -22,6 +22,8 @@ public:
         std::function<void()> quitApp;
         std::function<void()> onFlushCache;
         std::function<void()> openPublicResolversBrowser;
+        std::function<void()> openPersonalDns;
+        std::function<void()> openDnsChecker;
         std::function<void()> runFirstStartWizard;
         std::function<void()> addUpstream;
         std::function<void()> addPool;
@@ -50,6 +52,8 @@ public:
         QPushButton* toggleEngineBtn = nullptr;
         QPushButton* flushCacheBtn = nullptr;
         QPushButton* publicResolversBtn = nullptr;
+        QPushButton* personalDnsBtn = nullptr;
+        QPushButton* dnsCheckerBtn = nullptr;
         bool sidebarCollapsed = false;
     };
 
@@ -61,6 +65,7 @@ public:
     void buildSidebar(QHBoxLayout* body);
     void setConfigState(bool blocked, bool dirty);
     void setCacheAvailable(bool available);
+    void setPersonalDnsAvailable(bool available);
 
     Widgets& widgets() { return widgets_; }
     QAction* queryLogPageAction() const { return widgets_.queryLogPageAction; }

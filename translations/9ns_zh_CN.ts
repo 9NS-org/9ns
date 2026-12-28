@@ -71,6 +71,135 @@
     </message>
 </context>
 <context>
+    <name>DnsChecker</name>
+    <message>
+        <location filename="../src/ui/models/DnsChecker.cpp" line="+337"/>
+        <source>Could not build the DNS query</source>
+        <translation>无法构建 DNS 查询。</translation>
+    </message>
+    <message>
+        <location line="+79"/>
+        <source>Start 9NS to check DNS</source>
+        <translation>启动 9NS 以检查 DNS。</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <location line="+51"/>
+        <source>Timed out</source>
+        <translation>已超时。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Malformed response</source>
+        <translation>响应格式错误。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response did not match the question</source>
+        <translation>响应与问题不匹配。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Truncated response</source>
+        <translation>响应被截断。</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>No records</source>
+        <translation>没有记录。</translation>
+    </message>
+</context>
+<context>
+    <name>DnsCheckerPage</name>
+    <message>
+        <location filename="../src/ui/pages/DnsCheckerPage.cpp" line="+51"/>
+        <source>URL or domain</source>
+        <translation>URL 或域名。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Check</source>
+        <translation>检查。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+220"/>
+        <source>Export CSV</source>
+        <translation>导出 CSV。</translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>DNS checker results</source>
+        <translation>DNS 检查结果。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Name</source>
+        <translation>名称。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Type</source>
+        <translation>类型。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>TTL (seconds)</source>
+        <translation>TTL（秒）。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Value</source>
+        <translation>值。</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Copy Value</source>
+        <translation>复制值。</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+69"/>
+        <source>Host: %1</source>
+        <translation>主机：%1。</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+69"/>
+        <source>Resolver: %1</source>
+        <translation>解析器：%1。</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+5"/>
+        <location line="+65"/>
+        <source>Completed %1 of %2</source>
+        <translation>已完成 %1/%2。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>No records</source>
+        <translation>没有记录。</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+4"/>
+        <source>Could not write %1: %2</source>
+        <translation>无法写入 %1：%2。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Saved %1</source>
+        <translation>已保存 %1。</translation>
+    </message>
+</context>
+<context>
     <name>ForwardProxyStatusWidget</name>
     <message>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+16"/>
@@ -95,6 +224,24 @@
         <location line="+17"/>
         <source>Help</source>
         <translation>帮助</translation>
+    </message>
+</context>
+<context>
+    <name>LatencyTable</name>
+    <message>
+        <location filename="../src/ui/widgets/LatencyTable.cpp" line="+25"/>
+        <source>&lt;50 ms</source>
+        <translation>&lt;50 毫秒</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>50–149 ms</source>
+        <translation>50–149 毫秒</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>≥150 ms</source>
+        <translation>≥150 毫秒</translation>
     </message>
 </context>
 <context>
@@ -198,7 +345,7 @@
         <translation>要接收 Windows 查询，请在“设置 → DNS”中启用系统 DNS，然后重启引擎。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+141"/>
         <source>Cannot open log file: %1</source>
         <translation>无法打开日志文件：%1</translation>
     </message>
@@ -229,7 +376,7 @@
         <translation>有未保存的更改 — 下次启动时生效</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+233"/>
         <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>已保存</translation>
@@ -335,7 +482,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+57"/>
         <source>Expand sidebar labels</source>
         <translation>展开侧边栏标签</translation>
     </message>
@@ -355,7 +502,7 @@
         <translation>折叠侧边栏</translation>
     </message>
     <message>
-        <location line="-149"/>
+        <location line="-169"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;清除实时查询日志</translation>
     </message>
@@ -406,7 +553,7 @@
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+78"/>
         <source>Flush Cache</source>
         <translation>清空缓存</translation>
     </message>
@@ -426,7 +573,7 @@
         <translation>浏览并&amp;测试公共 DNS 解析器 (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+55"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - 高级系统 DNS 客户端</translation>
     </message>
@@ -451,7 +598,7 @@
         <translation>系统日志</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-38"/>
         <source>Primary navigation</source>
         <translation>主导航</translation>
     </message>
@@ -461,7 +608,7 @@
         <translation>查询日志</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+71"/>
         <source>Rules</source>
         <translation>规则</translation>
     </message>
@@ -472,26 +619,18 @@
         <translation>设置</translation>
     </message>
     <message>
-        <location line="-35"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+59"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="+23"/>
         <source>%1 ms</source>
         <translation>%1 毫秒</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+2"/>
+        <location line="+3"/>
         <location filename="../src/ui/shell/ServiceControl.cpp" line="+286"/>
         <source>Failed</source>
         <translation>失败</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+10"/>
-        <source>Server Test</source>
-        <translation>Server Test</translation>
-    </message>
-    <message>
-        <location line="+26"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+3"/>
         <source>Find in Query Log</source>
         <translation>在查询日志中查找</translation>
     </message>
@@ -533,13 +672,14 @@
     </message>
     <message>
         <location line="+8"/>
+        <location line="+10"/>
         <source>The configuration file could not be loaded (%1), so changes are disabled.
 Repair the file in the data folder or import a replacement configuration.</source>
         <translation>无法加载配置文件（%1），因此已禁用更改。
 请在数据文件夹中修复该文件，或导入替换配置。</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+29"/>
         <source>Unsaved Changes</source>
         <translation>未保存的更改</translation>
     </message>
@@ -573,7 +713,7 @@ Replace the current configuration?</source>
 要替换当前配置吗？</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <location line="+172"/>
         <source>Every upstream needs a name.</source>
         <translation>每个上游服务器都需要名称。</translation>
@@ -608,7 +748,7 @@ Replace the current configuration?</source>
         <translation>编辑后的服务器池不可用：%1</translation>
     </message>
     <message>
-        <location line="+219"/>
+        <location line="+220"/>
         <source>No saved rule is available. Create a rule first, then add the domain to it.</source>
         <translation>没有可用的已保存规则。请先创建规则，再将域名添加到其中。</translation>
     </message>
@@ -618,24 +758,22 @@ Replace the current configuration?</source>
         <translation>已将“%1”添加到规则“%2”。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+87"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;无法加载配置：&lt;/b&gt; %1&lt;br&gt;在解决此问题之前，配置修改、保存和设置向导均已禁用。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+167"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+30"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[服务器池] %1</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+4"/>
         <source>[Server] %1</source>
         <translation>[服务器] %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-228"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-229"/>
         <source>Error saving settings: %1</source>
         <translation>保存设置时出错：%1</translation>
     </message>
@@ -677,29 +815,24 @@ Replace the current configuration?</source>
         <translation>无法重新加载配置：%1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
         <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
         <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
         <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
         <translation>请先停止后台服务，再启动桌面 DNS 引擎。两者不能同时运行，因为它们使用相同的 DNS 监听端口。</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
+        <location line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>回复缓存已清除。</translation>
     </message>
     <message>
-        <location line="-22"/>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+25"/>
+        <location line="+25"/>
         <location line="+13"/>
         <source>Cannot start engine: %1</source>
         <translation>无法启动引擎：%1</translation>
     </message>
     <message>
         <location line="-7"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>无法启动引擎：配置未保存（%1）</translation>
     </message>
@@ -724,40 +857,37 @@ Replace the current configuration?</source>
         <translation>● 已启用 — 端口 %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+509"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="-108"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-116"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-115"/>
         <source>Delete Servers</source>
         <translation>Delete Servers</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+102"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+103"/>
         <location line="+5"/>
         <location line="+27"/>
         <source>%1 (used by %2)</source>
         <translation>%1 (used by %2)</translation>
     </message>
     <message>
-        <location line="-17"/>
-        <location line="+27"/>
+        <location line="-16"/>
+        <location line="+26"/>
         <source>Deleted %1 of %2. Skipped: %3</source>
         <translation>Deleted %1 of %2. Skipped: %3</translation>
     </message>
     <message>
-        <location line="-24"/>
-        <location line="+27"/>
+        <location line="+3"/>
         <source>none</source>
         <translation>none</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+37"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+59"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+58"/>
         <source>Delete Pools</source>
         <translation>Delete Pools</translation>
     </message>
@@ -804,7 +934,7 @@ Replace the current configuration?</source>
         <translation>○ 防护已停止</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-58"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-59"/>
         <source>The new server is not usable: %1</source>
         <translation>新服务器不可用：%1</translation>
     </message>
@@ -827,23 +957,22 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-15"/>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+19"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+20"/>
         <source>the last upstream cannot be removed</source>
         <translation>the last upstream cannot be removed</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-103"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="-35"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="-16"/>
         <source>Testing…</source>
         <translation>正在测试…</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-13"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>设置向导会替换当前配置。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-130"/>
         <source>DNS Servers</source>
         <translation>DNS 服务器</translation>
     </message>
@@ -1094,7 +1223,7 @@ Replace the current configuration?</source>
         <translation>已创建规则，通过系统默认适配器绕过“%1”。此更改尚未保存；请使用“保存”使其生效。</translation>
     </message>
     <message>
-        <location line="-205"/>
+        <location line="-206"/>
         <location line="+3"/>
         <source>Importing a configuration replaces your current one.</source>
         <translation>导入配置将替换当前配置。</translation>
@@ -1153,7 +1282,7 @@ Replace the current configuration?</source>
         <translation>关于 9NS</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+17"/>
         <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;现代化加密系统 DNS 客户端 &amp; 代理。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;协议：&lt;/b&gt;普通 DNS、DNS over HTTPS (DoH / HTTP/2)、DNS over TLS (DoT)、DNS over QUIC (DoQ)、Oblivious DoH (ODoH)、DNSCrypt v2、匿名中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;路由：&lt;/b&gt;灵活的通配符规则、hosts 文件、自定义操作（进程、屏蔽、绕过、本地 IP）。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务器池：&lt;/b&gt;故障转移、轮询、最快（最低延迟）、随机策略。&lt;/li&gt;&lt;li&gt;&lt;b&gt;安全性：&lt;/b&gt;完整的 DNSSEC AD 验证 &amp; 签名检查、DNS 泄漏防护（抑制多宿主解析）、系统 DNS 双栈重定向。&lt;/li&gt;&lt;li&gt;&lt;b&gt;公共解析器：&lt;/b&gt;实时仓库浏览器，支持 1,000+ 个公共解析器和中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务：&lt;/b&gt;支持 Windows 后台服务。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;捐赠 (BTC)：&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
@@ -1176,6 +1305,36 @@ Replace the current configuration?</source>
         <location filename="../src/ui/shell/RuleSelection.h" line="+24"/>
         <source>Rule</source>
         <translation>规则</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ServiceControl.cpp" line="+217"/>
+        <source>systemctl could not query 9ns.service</source>
+        <translation>systemctl 无法查询 9ns.service</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+14"/>
+        <source>Personal DNS Servers</source>
+        <translation>个人 DNS 服务器。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manage Personal DNS Servers</source>
+        <translation>管理个人 DNS 服务器。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>DNS 检查器。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Check DNS records for a domain or URL</source>
+        <translation>检查域名或 URL 的 DNS 记录。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+72"/>
+        <source>No server was deleted.</source>
+        <translation>未删除任何服务器。</translation>
     </message>
 </context>
 <context>
@@ -1248,7 +1407,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-148"/>
         <source>Not tested</source>
         <translation>未测试</translation>
     </message>
@@ -1292,7 +1451,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-315"/>
         <source>Failover (Priority order)</source>
         <translation>故障转移（优先级顺序）</translation>
     </message>
@@ -1448,6 +1607,52 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>PublicResolverCatalog</name>
+    <message>
+        <location filename="../src/web/PublicResolverCatalog.cpp" line="+44"/>
+        <source>resolver loader is not configured</source>
+        <translation>解析器加载器未配置</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>unknown error while loading resolvers</source>
+        <translation>加载解析器时发生未知错误</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolverImport</name>
+    <message>
+        <location filename="../src/web/PublicResolverImport.cpp" line="+17"/>
+        <source>Resolver &apos;%1&apos;: %2</source>
+        <translation>解析器“%1”：%2</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&apos;%1&apos; is a relay, not a standalone resolver. Copy its stamp to configure a relay separately.</source>
+        <translation>“%1”是中继，不是独立解析器。请复制其 stamp 以单独配置中继。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Every selected resolver needs a name</source>
+        <translation>每个选中的解析器都需要一个名称</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Select at least one resolver</source>
+        <translation>请至少选择一个解析器</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Pool name &apos;%1&apos; is empty or already used by a server or pool</source>
+        <translation>池名称“%1”为空或已被服务器或池使用</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>A pool requires at least two distinct resolvers</source>
+        <translation>池至少需要两个不同的解析器</translation>
+    </message>
+</context>
+<context>
     <name>PublicResolversDialog</name>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+66"/>
@@ -1464,7 +1669,7 @@ Replace the current configuration?</source>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+58"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>公共解析器 &amp; 中继浏览器</translation>
     </message>
@@ -1543,22 +1748,26 @@ Replace the current configuration?</source>
         <translation>可以选择整行。按住 Ctrl 或 Shift 单击可选择多行；名称旁的复选框会同步显示选中状态。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
+        <location line="+28"/>
         <source>Test Latency (Ping)</source>
         <translation>测试延迟（Ping）</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-27"/>
+        <location line="+32"/>
         <source>Copy Stamp</source>
         <translation>复制 Stamp</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-29"/>
+        <location line="+34"/>
         <source>Add to My Servers</source>
         <translation>添加到我的服务器</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-33"/>
+        <location line="+38"/>
         <source>Create Pool from Selection...</source>
         <translation>根据所选项创建服务器池...</translation>
     </message>
@@ -1663,7 +1872,7 @@ Replace the current configuration?</source>
         <translation>已创建池“%1”，包含 %2 个服务器，采用“最快”策略。</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-107"/>
         <source>Import from File…</source>
         <translation>从文件导入…</translation>
     </message>
@@ -1708,12 +1917,156 @@ Replace the current configuration?</source>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>请选择 Markdown（.md 或 .markdown）、CSV（.csv）或 TXT（.txt）文件。</translation>
     </message>
+    <message>
+        <location line="+127"/>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 ms — %2</source>
+        <translation>%1 毫秒 — %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+62"/>
+        <source>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 ms&lt;/qt&gt;</source>
+        <translation>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 毫秒&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 毫秒&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 毫秒&lt;/qt&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-226"/>
+        <source>Fast-Public-Pool</source>
+        <translation>Fast-Public-Pool</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogModel.cpp" line="-45"/>
+        <source>Invalid</source>
+        <translation>无效</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolversLoader</name>
+    <message>
+        <location filename="../src/web/PublicResolversLoader.cpp" line="+42"/>
+        <source>ProgramData lookup failed</source>
+        <translation>ProgramData 查找失败</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData lookup failed or changed size</source>
+        <translation>ProgramData 查找失败或大小发生变化</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData path is not absolute</source>
+        <translation>ProgramData 路径不是绝对路径</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache directory is not absolute</source>
+        <translation>缓存目录不是绝对路径</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>cannot read cache &apos;%1&apos;: %2</source>
+        <translation>无法读取缓存“%1”：%2</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache read failed: %1</source>
+        <translation>读取缓存失败：%1</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>cannot create cache directory &apos;%1&apos;: %2</source>
+        <translation>无法创建缓存目录“%1”：%2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>cannot replace cache &apos;%1&apos;: %2</source>
+        <translation>无法替换缓存“%1”：%2</translation>
+    </message>
+    <message>
+        <location line="+70"/>
+        <source>CSV contains an unterminated quoted field</source>
+        <translation>CSV 包含未结束的引号字段</translation>
+    </message>
+    <message>
+        <location line="+159"/>
+        <location line="+83"/>
+        <source>resolver list exceeds 8 MiB limit</source>
+        <translation>解析器列表超过 8 MiB 限制</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>resolver list is empty</source>
+        <translation>解析器列表为空</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>resolver list read made no progress</source>
+        <translation>读取解析器列表没有进展</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>%1 failed (WinHTTP %2)</source>
+        <translation>%1 失败（WinHTTP %2）</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>resolver list URL must use HTTPS</source>
+        <translation>解析器列表 URL 必须使用 HTTPS</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>HTTP error %1</source>
+        <translation>HTTP 错误 %1</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>HTTP body length does not match Content-Length</source>
+        <translation>HTTP 正文长度与 Content-Length 不匹配</translation>
+    </message>
+    <message>
+        <location line="+82"/>
+        <source>file exceeds 8 MiB limit</source>
+        <translation>文件超过 8 MiB 限制</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>supported file types are .md, .markdown, .csv, and .txt</source>
+        <translation>支持的文件类型为 .md、.markdown、.csv 和 .txt</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>file contains no resolver or relay entries</source>
+        <translation>文件中没有解析器或中继条目</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>cannot inspect cache &apos;%1&apos;: %2</source>
+        <translation>无法检查缓存“%1”：%2</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>download is empty or exceeds 8 MiB</source>
+        <translation>下载内容为空或超过 8 MiB</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>download has no usable resolver stamps</source>
+        <translation>下载内容中没有可用的解析器 stamp</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Failed to download resolvers: %1</source>
+        <translation>下载解析器失败：%1</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="+42"/>
-        <location line="+28"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+45"/>
+        <location line="+76"/>
         <source>Donate to 9NS</source>
         <translation>向 9NS 捐赠</translation>
     </message>
@@ -1728,17 +2081,20 @@ Replace the current configuration?</source>
         <translation>9NS 是根据 GNU AGPL v3 许可的免费开源软件。如果它已成为您设备上的常用软件，捐赠比特币可以帮助维护它。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+43"/>
         <source>Copy Address</source>
         <translation>复制地址</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-39"/>
+        <location line="+43"/>
         <source>Address copied to clipboard.</source>
         <translation>地址已复制到剪贴板。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+20"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+4"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -1910,7 +2266,7 @@ Replace the current configuration?</source>
         <translation>（空数据包）</translation>
     </message>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="-61"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="-109"/>
         <source>Enjoying 9NS?</source>
         <translation>喜欢使用 9NS 吗？</translation>
     </message>
@@ -1931,9 +2287,80 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/core/platform/Autostart.h" line="+15"/>
-        <location filename="../src/linux/Desktop.h" line="+23"/>
         <source>The autostart file was not created by 9NS.</source>
         <translation>自动启动文件不是由 9NS 创建的。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+73"/>
+        <source>Cannot read key or file exceeds 64 KiB.</source>
+        <translation>无法读取密钥或文件超过 64 KiB。</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <source>Choose private key…</source>
+        <translation>选择私钥…</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Connect</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Enter valid SSH credentials.</source>
+        <translation>请输入有效的 SSH 凭据。</translation>
+    </message>
+    <message>
+        <location line="-49"/>
+        <source>Host</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Passphrase (optional)</source>
+        <translation>密钥口令（可选）</translation>
+    </message>
+    <message>
+        <location line="-20"/>
+        <location line="+9"/>
+        <location line="+11"/>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <location line="-16"/>
+        <source>Paste a private key or choose a file</source>
+        <translation>粘贴私钥或选择文件</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Private key</source>
+        <translation>私钥</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Remember password on this computer</source>
+        <translation>在此计算机上记住密码</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>SSH agent</source>
+        <translation>SSH 代理</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>SSH authentication</source>
+        <translation>SSH 身份验证</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>SSH private key</source>
+        <translation>SSH 私钥</translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <source>Sign in with</source>
+        <translation>登录方式</translation>
     </message>
 </context>
 <context>
@@ -2158,6 +2585,14 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>QueryIdleArtwork</name>
+    <message>
+        <location filename="../src/ui/widgets/QueryIdleArtwork.cpp" line="+44"/>
+        <source>Idle query illustration</source>
+        <translation>空闲查询插图</translation>
+    </message>
+</context>
+<context>
     <name>QueryLogModel</name>
     <message>
         <location filename="../src/ui/models/QueryLogModel.cpp" line="+49"/>
@@ -2255,16 +2690,21 @@ Replace the current configuration?</source>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
+    <message>
+        <location line="-37"/>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
 </context>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+161"/>
         <source>Reset filters</source>
         <translation>重置筛选条件</translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-123"/>
         <source>&amp;Domain:</source>
         <translation>&amp;域名：</translation>
     </message>
@@ -2364,7 +2804,7 @@ Replace the current configuration?</source>
         <translation>复制域名</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+108"/>
         <source>No queries recorded yet.</source>
         <translation>尚未记录查询。</translation>
     </message>
@@ -2465,7 +2905,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+19"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+21"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>处理（转发到服务器/服务器池）</translation>
     </message>
@@ -2666,27 +3106,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>规则列表（第一个匹配项生效）</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+42"/>
         <source>Add Rule…</source>
         <translation>添加规则…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-23"/>
+        <location line="+25"/>
         <source>Edit…</source>
         <translation>编辑…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-21"/>
+        <location line="+25"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-28"/>
+        <location line="+32"/>
         <source>Move Up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-31"/>
+        <location line="+36"/>
         <source>Move Down</source>
         <translation>下移</translation>
     </message>
@@ -2734,7 +3178,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+53"/>
         <source>Add DNS Server</source>
         <translation>添加 DNS 服务器</translation>
     </message>
@@ -2744,12 +3188,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>编辑 DNS 服务器</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+27"/>
         <source>DNS over HTTPS 3 (HTTP/3)</source>
         <translation>DNS over HTTPS 3 (HTTP/3)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+24"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
@@ -2769,7 +3213,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>验证 TLS 证书</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Server Name:</source>
         <translation>服务器名称：</translation>
     </message>
@@ -2779,7 +3223,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>协议：</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Address / URL:</source>
         <translation>地址 / URL：</translation>
     </message>
@@ -2894,19 +3338,9 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>失败：</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Invalid Name</source>
-        <translation>名称无效</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+11"/>
         <source>Please provide a name for this upstream.</source>
         <translation>请为此上游服务器指定名称。</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Invalid Server</source>
-        <translation>Invalid Server</translation>
     </message>
 </context>
 <context>
@@ -2927,13 +3361,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>没有匹配规则的查询使用此上游或池。规则始终优先。</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <location line="+56"/>
+        <location line="+28"/>
+        <location line="+86"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-86"/>
         <source>Protocol</source>
         <translation>协议</translation>
     </message>
@@ -2963,35 +3397,40 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>EDNS</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+55"/>
+        <location line="+17"/>
+        <location line="+18"/>
+        <location line="+67"/>
+        <location line="+15"/>
         <source>Edit…</source>
         <translation>编辑…</translation>
     </message>
     <message>
-        <location line="-50"/>
-        <location line="+55"/>
+        <location line="-97"/>
+        <location line="+20"/>
+        <location line="+64"/>
+        <location line="+18"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location line="-50"/>
+        <location line="-104"/>
+        <location line="+27"/>
         <source>Test</source>
         <translation>测试</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+50"/>
+        <location line="+77"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-85"/>
+        <location line="-136"/>
         <source>Public Resolvers…</source>
         <translation>公共解析器…</translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+94"/>
         <source>Strategy</source>
         <translation>策略</translation>
     </message>
@@ -3001,7 +3440,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>成员</translation>
     </message>
     <message numerus="yes">
-        <location line="+167"/>
+        <location line="+227"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -3009,46 +3448,42 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         </translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-234"/>
         <source>Server pools</source>
         <translation>服务器池</translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-131"/>
         <source>Default Target</source>
         <translation>默认目标</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+104"/>
+        <location line="+160"/>
         <source>DNS Servers</source>
         <translation>DNS 服务器</translation>
     </message>
     <message>
-        <location line="-97"/>
+        <location line="-153"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>应答查询的加密或普通解析器</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+49"/>
         <source>Add DNS Server…</source>
         <translation>添加 DNS 服务器…</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+47"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>池将 DNS 服务器分组，并按均衡策略为每个查询选择一台。可将池用作默认目标或在规则中使用。</translation>
     </message>
     <message>
         <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
-        <location line="+45"/>
+        <location line="+66"/>
         <source>Pools</source>
         <translation>池</translation>
-    </message>
-    <message>
-        <source>Balancing groups of DNS servers</source>
-        <translation type="vanished">DNS 服务器的均衡组</translation>
     </message>
     <message>
         <location line="-23"/>
@@ -3061,9 +3496,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>规则</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+55"/>
         <source>Default</source>
         <translation>默认</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Set up personal server…</source>
+        <translation>设置个人服务器…</translation>
+    </message>
+    <message>
+        <location line="+160"/>
+        <source>Personal DNS Servers</source>
+        <translation>个人 DNS 服务器</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>DNS 检查器。</translation>
     </message>
 </context>
 <context>
@@ -3711,6 +4161,11 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <source>Open Data Folder</source>
         <translation>打开数据文件夹</translation>
     </message>
+    <message>
+        <location line="+49"/>
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
 </context>
 <context>
     <name>WizardDialog</name>
@@ -3805,10 +4260,726 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-162"/>
         <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
         <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
         <translation>选择协议，然后输入 DNS 服务提供商给出的相应地址或网址。</translation>
+    </message>
+</context>
+<context>
+    <name>personal::PersonalPage</name>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+179"/>
+        <source>%1@%2 • SSH port %3 • Created %4
+%5
+%6</source>
+        <translation>%1@%2 • SSH 端口 %3 • 创建于 %4
+%5
+%6</translation>
+    </message>
+    <message>
+        <location line="+112"/>
+        <source>A 64-character SHA-256 digest is required.</source>
+        <translation>需要 64 个字符的 SHA-256 摘要。</translation>
+    </message>
+    <message>
+        <location line="+194"/>
+        <source>Add connected resolver to DNS Servers</source>
+        <translation>将已连接的解析器添加到 DNS 服务器列表</translation>
+    </message>
+    <message>
+        <location line="-419"/>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <location line="+316"/>
+        <source>Apply and restart DNS</source>
+        <translation>应用并重启 DNS</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Cache size (bytes)</source>
+        <translation>缓存大小（字节）</translation>
+    </message>
+    <message>
+        <location line="+88"/>
+        <source>Cannot remove saved password</source>
+        <translation>无法删除已保存的密码</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check health</source>
+        <translation>检查运行状况</translation>
+    </message>
+    <message>
+        <location line="-214"/>
+        <location line="+11"/>
+        <source>Choose libstdc++.so.6…</source>
+        <translation>选择 libstdc++.so.6…</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Compare this fingerprint with the provider console for %1 before trusting it.
+
+%2</source>
+        <translation>请先与服务商控制台中 %1 的指纹核对，再决定是否信任此指纹。
+
+%2</translation>
+    </message>
+    <message>
+        <location line="-51"/>
+        <source>Confirm deployment</source>
+        <translation>确认部署</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Confirm operation</source>
+        <translation>确认操作</translation>
+    </message>
+    <message>
+        <location line="-239"/>
+        <location line="+116"/>
+        <location line="+280"/>
+        <source>Connect DNS</source>
+        <translation>连接 DNS</translation>
+    </message>
+    <message>
+        <location line="-25"/>
+        <source>Connect DNS first. The tunnel requires 9ns to remain open.</source>
+        <translation>请先连接 DNS。使用隧道时需保持 9ns 开启。</translation>
+    </message>
+    <message>
+        <location line="-73"/>
+        <source>Connecting</source>
+        <translation>正在连接</translation>
+    </message>
+    <message>
+        <location line="-118"/>
+        <source>Could not remove the saved password.</source>
+        <translation>未能删除已保存的密码。</translation>
+    </message>
+    <message>
+        <location line="-93"/>
+        <source>Could not save profiles. Check local permissions.</source>
+        <translation>无法保存配置文件。请检查本地权限。</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Create DNS Server</source>
+        <translation>创建 DNS 服务器</translation>
+    </message>
+    <message>
+        <location line="-131"/>
+        <location line="+39"/>
+        <location line="+401"/>
+        <source>Create DNS Server…</source>
+        <translation>创建 DNS 服务器…</translation>
+    </message>
+    <message>
+        <location line="-314"/>
+        <source>Create a profile for a Linux server you administer. No changes are made until you confirm deployment.</source>
+        <translation>为您管理的 Linux 服务器创建配置文件。确认部署前不会进行任何更改。</translation>
+    </message>
+    <message>
+        <location line="+181"/>
+        <location line="+24"/>
+        <source>DNS settings</source>
+        <translation>DNS 设置</translation>
+    </message>
+    <message>
+        <location line="+97"/>
+        <source>DNS settings…</source>
+        <translation>DNS 设置…</translation>
+    </message>
+    <message>
+        <location line="-417"/>
+        <source>DNS tunnel</source>
+        <translation>DNS 隧道</translation>
+    </message>
+    <message>
+        <location line="+169"/>
+        <source>Delete the local profile and its ownership ID? Any remote service and saved upstream will remain. This profile cannot be recovered.</source>
+        <translation>删除本地配置文件及其所有权标识吗？远程服务和已保存的上游服务器将保留。此配置文件无法恢复。</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Deploy to %1</source>
+        <translation>部署到 %1</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deployment</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <location line="-233"/>
+        <location line="+395"/>
+        <source>Deploy…</source>
+        <translation>部署…</translation>
+    </message>
+    <message>
+        <location line="-79"/>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <location line="-199"/>
+        <location line="+280"/>
+        <source>Disconnect DNS</source>
+        <translation>断开 DNS</translation>
+    </message>
+    <message>
+        <location line="-204"/>
+        <source>Disconnect DNS before changing this server.</source>
+        <translation>更改此服务器前请先断开 DNS。</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <location line="+160"/>
+        <source>Disconnected</source>
+        <translation>已断开</translation>
+    </message>
+    <message>
+        <location line="-127"/>
+        <source>Domain (optional)</source>
+        <translation>域名（可选）</translation>
+    </message>
+    <message>
+        <location line="+225"/>
+        <source>Domain updated. The next connection will verify the address.</source>
+        <translation>域名已更新。下次连接时将验证地址。</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>Edit domain…</source>
+        <translation>编辑域名…</translation>
+    </message>
+    <message>
+        <location line="-273"/>
+        <location line="+209"/>
+        <source>Enter a hostname without a protocol, port or path.</source>
+        <translation>请输入不含协议、端口或路径的主机名。</translation>
+    </message>
+    <message>
+        <location line="-198"/>
+        <source>Enter a unique name and remote IP, port and valid SSH username.</source>
+        <translation>请输入唯一名称、远程 IP、端口及有效的 SSH 用户名。</translation>
+    </message>
+    <message>
+        <location line="+109"/>
+        <source>Failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <location line="+137"/>
+        <source>Forget password</source>
+        <translation>忘记密码</translation>
+    </message>
+    <message>
+        <location line="-231"/>
+        <location line="+4"/>
+        <source>Forget profile</source>
+        <translation>移除配置文件</translation>
+    </message>
+    <message>
+        <location line="+254"/>
+        <source>Forget profile…</source>
+        <translation>移除配置文件…</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Forget saved password…</source>
+        <translation>忘记已保存的密码…</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>History</source>
+        <translation>历史记录</translation>
+    </message>
+    <message>
+        <location line="-148"/>
+        <source>Host key not accepted</source>
+        <translation>未接受主机密钥</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Host key pinned</source>
+        <translation>已固定主机密钥</translation>
+    </message>
+    <message>
+        <location line="-144"/>
+        <source>IPv4 or IPv6 address</source>
+        <translation>IPv4 或 IPv6 地址</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>If supplied, the domain must resolve to this IP.</source>
+        <translation>若填写域名，该域名必须解析到此 IP。</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>Install or replace 9ns-personal and start it at boot.
+DNS and management stay on remote loopback.
+New installations use 1.1.1.1 as the upstream.
+Existing personal configuration is preserved.</source>
+        <translation>安装或替换 9ns-personal 并设置开机启动。
+DNS 和管理接口仍仅限远程主机的回环地址。
+新安装默认使用 1.1.1.1 作为上游服务器。
+保留现有个人配置。</translation>
+    </message>
+    <message>
+        <location line="-167"/>
+        <source>Interrupted • check health</source>
+        <translation>已中断 • 请检查运行状况</translation>
+    </message>
+    <message>
+        <location line="+94"/>
+        <location line="+209"/>
+        <source>Invalid domain</source>
+        <translation>域名无效</translation>
+    </message>
+    <message>
+        <location line="-237"/>
+        <source>Keep 9ns open. Choose Manage to add this private resolver to DNS Servers.</source>
+        <translation>请保持 9ns 开启。选择“管理”将此私有解析器添加到 DNS 服务器列表。</translation>
+    </message>
+    <message>
+        <location line="-114"/>
+        <source>Last check</source>
+        <translation>上次检查</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Last result</source>
+        <translation>上次结果</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>Manage</source>
+        <translation>管理</translation>
+    </message>
+    <message>
+        <location line="+308"/>
+        <source>One address per line</source>
+        <translation>每行一个地址</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Optional domain resolving to %1. Leave blank to use the IP alone.</source>
+        <translation>可选域名，需解析到 %1。仅使用 IP 时请留空。</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Private DNS</source>
+        <translation>私人 DNS</translation>
+    </message>
+    <message>
+        <location line="-157"/>
+        <source>Private runtime (optional)</source>
+        <translation>专用运行库（可选）</translation>
+    </message>
+    <message>
+        <location line="+114"/>
+        <source>Provide 1 to 64 upstream addresses.</source>
+        <translation>请输入 1 至 64 个上游地址。</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Queries per second</source>
+        <translation>每秒查询数</translation>
+    </message>
+    <message>
+        <location line="+87"/>
+        <source>Remove the saved SSH password from this computer?</source>
+        <translation>从此计算机删除已保存的 SSH 密码吗？</translation>
+    </message>
+    <message>
+        <location line="-265"/>
+        <source>Requires Linux, systemd and root for installation.</source>
+        <translation>安装需要 Linux、systemd 和 root 权限。</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Restart DNS on %1?</source>
+        <translation>重启 %1 上的 DNS 吗？</translation>
+    </message>
+    <message>
+        <location line="+191"/>
+        <source>Restart service…</source>
+        <translation>重启服务…</translation>
+    </message>
+    <message>
+        <location line="-289"/>
+        <source>SSH port</source>
+        <translation>SSH 端口</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>SSH username</source>
+        <translation>SSH 用户名</translation>
+    </message>
+    <message>
+        <location line="+268"/>
+        <source>Saved password removed</source>
+        <translation>已删除保存的密码</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Select trusted Linux 9ns server executable</source>
+        <translation>选择可信的 Linux 版 9ns 服务器可执行文件</translation>
+    </message>
+    <message>
+        <location line="-195"/>
+        <source>Server</source>
+        <translation>服务器</translation>
+    </message>
+    <message>
+        <location line="+185"/>
+        <source>Server busy</source>
+        <translation>服务器繁忙</translation>
+    </message>
+    <message>
+        <location line="+162"/>
+        <source>Server domain</source>
+        <translation>服务器域名</translation>
+    </message>
+    <message>
+        <location line="-218"/>
+        <source>Server name</source>
+        <translation>服务器名称</translation>
+    </message>
+    <message>
+        <location line="+292"/>
+        <source>Start service</source>
+        <translation>启动服务</translation>
+    </message>
+    <message>
+        <location line="-190"/>
+        <source>Stop DNS on %1?</source>
+        <translation>停止 %1 上的 DNS 吗？</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Stop service…</source>
+        <translation>停止服务…</translation>
+    </message>
+    <message>
+        <location line="-432"/>
+        <location line="+394"/>
+        <source>Test SSH</source>
+        <translation>测试 SSH</translation>
+    </message>
+    <message>
+        <location line="-174"/>
+        <source>Trusted Linux libstdc++ for the server</source>
+        <translation>服务器使用的可信 Linux libstdc++ 库</translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <source>Trusted SHA-256</source>
+        <translation>可信 SHA-256 摘要</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Trusted library SHA-256</source>
+        <translation>可信的库文件 SHA-256 摘要</translation>
+    </message>
+    <message>
+        <location line="+221"/>
+        <source>Uninstall service…</source>
+        <translation>卸载服务…</translation>
+    </message>
+    <message>
+        <location line="-196"/>
+        <source>Uninstall the service and binary from %1? Configuration and ownership will be retained.</source>
+        <translation>从 %1 卸载服务并删除可执行文件吗？将保留配置和所有权信息。</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>Unlimited</source>
+        <translation>无限制</translation>
+    </message>
+    <message>
+        <location line="-156"/>
+        <source>Unverified</source>
+        <translation>未经验证</translation>
+    </message>
+    <message>
+        <location line="+163"/>
+        <source>Upstream servers</source>
+        <translation>上游服务器</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Validate DNSSEC</source>
+        <translation>验证 DNSSEC</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Verify SSH host key</source>
+        <translation>验证 SSH 主机密钥</translation>
+    </message>
+    <message>
+        <location line="-133"/>
+        <source>Verify host</source>
+        <translation>验证主机</translation>
+    </message>
+    <message>
+        <location line="-136"/>
+        <source>Version</source>
+        <translation>版本</translation>
+    </message>
+    <message>
+        <location line="+124"/>
+        <source>dns.example.com</source>
+        <translation>dns.example.com</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Remote</name>
+    <message>
+        <location filename="../src/ui/personal/Remote.cpp" line="+218"/>
+        <source>Another profile owns this installation.</source>
+        <translation>此安装由其他配置文件拥有。</translation>
+    </message>
+    <message>
+        <location line="+55"/>
+        <source>Cannot read runtime library or it exceeds 64 MiB.</source>
+        <translation>无法读取运行时库，或其大小超过 64 MiB。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Check the C++ library architecture and SHA-256 digest.</source>
+        <translation>请检查 C++ 库架构和 SHA-256 摘要。</translation>
+    </message>
+    <message>
+        <location line="-10"/>
+        <source>Check the binary architecture and trusted SHA-256 digest.</source>
+        <translation>请检查二进制文件架构和受信任的 SHA-256 摘要。</translation>
+    </message>
+    <message>
+        <location line="-66"/>
+        <source>Checking compatibility</source>
+        <translation>正在检查兼容性</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>Connected</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>DNS verification failed. Check upstream connectivity.</source>
+        <translation>DNS 验证失败。请检查上游连接。</translation>
+    </message>
+    <message>
+        <location line="+231"/>
+        <source>Deployment failed.</source>
+        <translation>部署失败。</translation>
+    </message>
+    <message>
+        <location line="-117"/>
+        <source>Inactive</source>
+        <translation>未激活</translation>
+    </message>
+    <message>
+        <location line="+52"/>
+        <source>Insufficient free space in /opt.</source>
+        <translation>/opt 中的可用空间不足。</translation>
+    </message>
+    <message>
+        <location line="-175"/>
+        <source>Invalid DNS response.</source>
+        <translation>无效的 DNS 响应。</translation>
+    </message>
+    <message>
+        <location line="+155"/>
+        <source>Invalid operation.</source>
+        <translation>无效操作。</translation>
+    </message>
+    <message>
+        <location line="-137"/>
+        <source>Local DNS port already in use.</source>
+        <translation>本地 DNS 端口已被占用。</translation>
+    </message>
+    <message>
+        <location line="+135"/>
+        <source>Managed</source>
+        <translation>已管理</translation>
+    </message>
+    <message>
+        <location line="-168"/>
+        <source>Management API rejected the request.</source>
+        <translation>管理 API 拒绝了请求。</translation>
+    </message>
+    <message>
+        <location line="+167"/>
+        <source>Port 15353 is already in use.</source>
+        <translation>端口 15353 已被占用。</translation>
+    </message>
+    <message>
+        <location line="-55"/>
+        <source>Provisioning and management require a root SSH session.</source>
+        <translation>预配和管理需要 root SSH 会话。</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Ready</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <location line="-143"/>
+        <source>Running</source>
+        <translation>正在运行</translation>
+    </message>
+    <message>
+        <location line="+148"/>
+        <source>Select a Linux 9ns binary under 128 MiB.</source>
+        <translation>请选择小于 128 MiB 的 Linux 9ns 二进制文件。</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Service name conflict.</source>
+        <translation>服务名称冲突。</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>Starting service</source>
+        <translation>正在启动服务</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <location line="-154"/>
+        <source>Unexpected management reply.</source>
+        <translation>意外的管理响应。</translation>
+    </message>
+    <message>
+        <location line="+150"/>
+        <source>Uninstalled</source>
+        <translation>已卸载</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Unrecognized installation. No changes made.</source>
+        <translation>无法识别的安装。未进行任何更改。</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Unsupported CPU architecture.</source>
+        <translation>不支持的 CPU 架构。</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Unsupported DNS setting.</source>
+        <translation>不支持的 DNS 设置。</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Upload checksum mismatch. Retry deployment.</source>
+        <translation>上传校验和不匹配。请重试部署。</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>Upload interrupted. Deploy again to resume.</source>
+        <translation>上传已中断。请重新部署以继续。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Uploading resolver</source>
+        <translation>正在上传解析器</translation>
+    </message>
+    <message>
+        <location line="+156"/>
+        <source>Verification failed. Previous binary restored if present. Check runtime dependencies and DNS.</source>
+        <translation>验证失败。如存在先前的二进制文件，已将其恢复。请检查运行时依赖和 DNS。</translation>
+    </message>
+    <message>
+        <location line="-30"/>
+        <source>Verifying DNS and management</source>
+        <translation>正在验证 DNS 和管理</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Ssh</name>
+    <message>
+        <location filename="../src/ui/personal/Ssh.cpp" line="+206"/>
+        <source>Authenticating</source>
+        <translation>正在验证身份</translation>
+    </message>
+    <message>
+        <location line="-97"/>
+        <source>Cannot connect. Check SSH address and port.</source>
+        <translation>无法连接。请检查 SSH 地址和端口。</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Cannot save the password. Retry without remembering it.</source>
+        <translation>无法保存密码。请在不记住密码的情况下重试。</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Cannot unlock the saved password. Use Manage to forget it and sign in again.</source>
+        <translation>无法解锁已保存的密码。请使用“管理”将其忘记并重新登录。</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Check your private key and passphrase.</source>
+        <translation>请检查您的私钥和密码短语。</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Checking domain</source>
+        <translation>正在检查域名</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Connecting</source>
+        <translation>正在连接</translation>
+    </message>
+    <message>
+        <location line="-69"/>
+        <source>Enter your SSH password.</source>
+        <translation>请输入 SSH 密码。</translation>
+    </message>
+    <message>
+        <location line="+62"/>
+        <source>Invalid SSH endpoint or profile.</source>
+        <translation>无效的 SSH 端点或配置文件。</translation>
+    </message>
+    <message>
+        <location line="-52"/>
+        <source>SSH authentication failed. Check your credentials.</source>
+        <translation>SSH 身份验证失败。请检查您的凭据。</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <source>SSH channel failed. Check permissions and connection.</source>
+        <translation>SSH 通道失败。请检查权限和连接。</translation>
+    </message>
+    <message>
+        <location line="+153"/>
+        <source>SSH host key changed. Verify the server identity before reconnecting.</source>
+        <translation>SSH 主机密钥已更改。重新连接前请验证服务器身份。</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Server busy or flock unavailable. Retry later.</source>
+        <translation>服务器繁忙或 flock 不可用。请稍后重试。</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>The domain does not resolve to the saved IP. Check DNS or edit the domain.</source>
+        <translation>该域名未解析到已保存的 IP。请检查 DNS 或编辑域名。</translation>
     </message>
 </context>
 </TS>

@@ -75,7 +75,7 @@ void TestCache::expiredRrsigYieldsBogusOnCacheHit() {
     CacheProvenance hit;
     QVERIFY(cache.get("key", 1, reply, hit));
     QVERIFY(hit.authenticatedTransport);
-    QCOMPARE(hit.status, DnsSecStatus::Bogus);  
+    QCOMPARE(hit.status, DnsSecStatus::Bogus);
     const dns::Bytes valid = testdns::makeAnswerResponse(
         query, parsed, dns::kTypeRrsig,
         testdns::makeRrsigRdata(now + 3600, now - 60), true);

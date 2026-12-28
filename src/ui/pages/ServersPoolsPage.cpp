@@ -1,12 +1,19 @@
+#ifdef NS9_PERSONAL_DNS
+#include "ui/personal/PersonalPage.h"
+#endif
 #include "ui/pages/ServersPoolsPage.h"
 
+#include <QAction>
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QMenu>
+#include <QModelIndex>
 #include <QPushButton>
 #include <QSignalBlocker>
+#include <QTableWidget>
 #include <QTabWidget>
 #include <QVBoxLayout>
 #include <vector>
@@ -17,6 +24,7 @@
 #include "ui/dialogs/PoolDialog.h"
 #include "ui/dialogs/PublicResolversDialog.h"
 #include "ui/dialogs/ServerDialog.h"
+#include "ui/pages/DnsCheckerPage.h"
 #include "ui/pages/RulesPage.h"
 
 #include <QMessageBox>
@@ -140,6 +148,11 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
         tr("Encrypted or plain resolvers that answer queries"), upstreamBox,
         QStringLiteral("dnsServersHelp")));
     upstreamHeader->addStretch(1);
+#ifdef NS9_PERSONAL_DNS
+    auto* setup = actionButton(upstreamBox, tr("Set up personal server…"),
+                               QStringLiteral("setupPersonalServerButton"));
+    upstreamHeader->addWidget(setup);
+#endif
     auto* resolversButton = actionButton(upstreamBox, tr("Public Resolvers\u2026"),
                                          QStringLiteral("openPublicResolversButton"));
     connect(resolversButton, &QPushButton::clicked, this, &ServersPoolsPage::openPublicResolversRequested);
@@ -155,6 +168,30 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
         upstreamTable_->setSelectedIds({id});
         emit editUpstreamRequested(id);
     });
+    upstreamTable_->tableWidget()->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(upstreamTable_->tableWidget(), &QWidget::customContextMenuRequested, this,
+            [this](const QPoint& pos) {
+                QTableWidget* view = upstreamTable_->tableWidget();
+                const QModelIndex index = view->indexAt(pos);
+                if (!index.isValid()) return;
+                const QString id = index.data(Qt::UserRole).toString();
+                if (id.isEmpty()) return;
+                upstreamTable_->setSelectedIds({id});
+                QMenu menu(this);
+                menu.setObjectName(QStringLiteral("upstreamContextMenu"));
+                QAction* editAction = menu.addAction(tr("Edit…"));
+                QAction* testAction = menu.addAction(tr("Test"));
+                menu.addSeparator();
+                QAction* deleteAction = menu.addAction(tr("Delete"));
+                QAction* chosen = menu.exec(view->viewport()->mapToGlobal(pos));
+                if (chosen == editAction) {
+                    emit editUpstreamRequested(id);
+                } else if (chosen == testAction) {
+                    emit testUpstreamsRequested(QStringList{id});
+                } else if (chosen == deleteAction) {
+                    emit deleteUpstreamsRequested(QStringList{id});
+                }
+            });
     upstreamLayout->addWidget(upstreamTable_, 1);
 
     auto* addUpstreamButton = actionButton(upstreamBox, tr("Add DNS Server\u2026"),
@@ -183,6 +220,12 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     upstreamLayout->addLayout(actionRow({addUpstreamButton, editUpstreamButton_, deleteUpstreamButton_},
                                         {testUpstreamButton_}, {clearUpstreamButton_},
                                         upstreamSelectionLabel_));
+    upstreamActionMessage_ = new QLabel(upstreamBox);
+    upstreamActionMessage_->setObjectName(QStringLiteral("upstreamActionMessage"));
+    upstreamActionMessage_->setTextFormat(Qt::PlainText);
+    upstreamActionMessage_->setWordWrap(true);
+    upstreamActionMessage_->setVisible(false);
+    upstreamLayout->addWidget(upstreamActionMessage_);
     serversLayout->addWidget(upstreamBox, 1);
     auto* poolsPage = new QWidget(tabs_);
     auto* poolsLayout = new QVBoxLayout(poolsPage);
@@ -210,6 +253,27 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
         poolTable_->setSelectedIds({id});
         emit editPoolRequested(id);
     });
+    poolTable_->tableWidget()->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(poolTable_->tableWidget(), &QWidget::customContextMenuRequested, this,
+            [this](const QPoint& pos) {
+                QTableWidget* view = poolTable_->tableWidget();
+                const QModelIndex index = view->indexAt(pos);
+                if (!index.isValid()) return;
+                const QString id = index.data(Qt::UserRole).toString();
+                if (id.isEmpty()) return;
+                poolTable_->setSelectedIds({id});
+                QMenu menu(this);
+                menu.setObjectName(QStringLiteral("poolContextMenu"));
+                QAction* editAction = menu.addAction(tr("Edit…"));
+                menu.addSeparator();
+                QAction* deleteAction = menu.addAction(tr("Delete"));
+                QAction* chosen = menu.exec(view->viewport()->mapToGlobal(pos));
+                if (chosen == editAction) {
+                    emit editPoolRequested(id);
+                } else if (chosen == deleteAction) {
+                    emit deletePoolsRequested(QStringList{id});
+                }
+            });
     poolLayout->addWidget(poolTable_, 1);
 
     auto* addPoolButton = actionButton(poolBox, tr("Add Pool\u2026"), QStringLiteral("addPoolButton"),
@@ -238,9 +302,25 @@ ServersPoolsPage::ServersPoolsPage(QWidget* parent) : QWidget(parent) {
     tabs_->addTab(poolsPage, QIcon(QStringLiteral(":/icons/rules.svg")), tr("Pools"));
     rulesPage_ = new RulesPage(tabs_);
     tabs_->addTab(rulesPage_, QIcon(QStringLiteral(":/icons/rules.svg")), tr("Rules"));
-    tabs_->setObjectName(QStringLiteral("serversPoolsTabs"));
+#ifdef NS9_PERSONAL_DNS
+    auto* personal = new personal::PersonalPage(tabs_);
+    personalPage_ = personal;
+    connect(setup, &QPushButton::clicked, personal, [this, personal] {
+        tabs_->setCurrentWidget(personal);
+        personal->createServer();
+    });
+    tabs_->addTab(personal, QIcon(QStringLiteral(":/icons/servers.svg")), tr("Personal DNS Servers"));
+    connect(personal, &personal::PersonalPage::addResolver, this, &ServersPoolsPage::addPersonalRequested);
+#endif
+
+    dnsCheckerPage_ = new DnsCheckerPage(tabs_);
+    tabs_->addTab(dnsCheckerPage_, QIcon(QStringLiteral(":/icons/dns-checker.svg")), tr("DNS Checker"));
 
     updateActionState();
+}
+
+void ServersPoolsPage::showPersonalTab() {
+    if (personalPage_) tabs_->setCurrentWidget(personalPage_);
 }
 
 void ServersPoolsPage::showDnsServersTab() {
@@ -253,6 +333,10 @@ void ServersPoolsPage::showPoolsTab() {
 
 void ServersPoolsPage::showRulesTab() {
     tabs_->setCurrentIndex(2);
+}
+
+void ServersPoolsPage::showDnsCheckerTab() {
+    if (dnsCheckerPage_) tabs_->setCurrentWidget(dnsCheckerPage_);
 }
 
 int ServersPoolsPage::currentTab() const {
@@ -343,11 +427,30 @@ void ServersPoolsPage::clearPoolSelection() {
 }
 
 void ServersPoolsPage::setUpstreamStatus(const QString& id, const QString& text, bool isFailure) {
-    if (isFailure) failedUpstreams_.insert(id);
-    else failedUpstreams_.remove(id);
-    upstreamTable_->setRowStatus(id, isFailure ? RowStatus::Unresponsive : RowStatus::Normal);
-    upstreamTable_->setCellText(id, 5, text, isFailure ? Theme::danger() : Theme::success());
+    setUpstreamStatus(id, text, isFailure ? UpstreamStatusStyle::Failure : UpstreamStatusStyle::Success);
+}
+
+void ServersPoolsPage::setUpstreamStatus(const QString& id, const QString& text, UpstreamStatusStyle style) {
+    if (style == UpstreamStatusStyle::Failure) {
+        failedUpstreams_.insert(id);
+        upstreamTable_->setRowStatus(id, RowStatus::Unresponsive);
+    } else if (style == UpstreamStatusStyle::Success) {
+        failedUpstreams_.remove(id);
+        upstreamTable_->setRowStatus(id, RowStatus::Normal);
+    }
+    const QColor foreground = style == UpstreamStatusStyle::Failure ? Theme::danger()
+                              : style == UpstreamStatusStyle::Success ? Theme::success()
+                              : Theme::textMuted();
+    upstreamTable_->setCellText(id, 5, text, foreground);
     applyPoolStatuses();
+}
+
+void ServersPoolsPage::setUpstreamActionMessage(const QString& message, bool error) {
+    if (!upstreamActionMessage_) return;
+    upstreamActionMessage_->setText(message);
+    upstreamActionMessage_->setStyleSheet(
+        QStringLiteral("color: %1;").arg((error ? Theme::danger() : Theme::textMuted()).name()));
+    upstreamActionMessage_->setVisible(!message.isEmpty());
 }
 
 void ServersPoolsPage::applyPoolStatuses() {

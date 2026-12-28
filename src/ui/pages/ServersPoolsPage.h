@@ -11,12 +11,19 @@ class QComboBox;
 class QLabel;
 class QPushButton;
 class QTabWidget;
+class DnsCheckerPage;
 class RulesPage;
 class SelectableTable;
 class ServersPoolsPage : public QWidget {
     Q_OBJECT
 
 public:
+    enum class UpstreamStatusStyle {
+        Neutral,
+        Success,
+        Failure,
+    };
+
     explicit ServersPoolsPage(QWidget* parent = nullptr);
 
     void setUpstreams(const std::vector<UpstreamConfig>& upstreams);
@@ -31,11 +38,17 @@ public:
     void clearUpstreamSelection();
     void clearPoolSelection();
     void setUpstreamStatus(const QString& id, const QString& text, bool isFailure);
+    void setUpstreamStatus(const QString& id, const QString& text, UpstreamStatusStyle style);
+    void setUpstreamActionMessage(const QString& message, bool error = true);
+    bool personalAvailable() const { return personalPage_ != nullptr; }
+    void showPersonalTab();
     void showDnsServersTab();
     void showPoolsTab();
     void showRulesTab();
+    void showDnsCheckerTab();
     int currentTab() const;
     RulesPage* rulesPage() const;
+    DnsCheckerPage* dnsCheckerPage() const { return dnsCheckerPage_; }
 
     bool runUpstreamDialog(UpstreamConfig& server, const std::string& testHostname);
     bool runPoolDialog(PoolConfig& pool, const std::vector<UpstreamConfig>& upstreams);
@@ -44,6 +57,7 @@ public:
     bool confirmDelete(const QString& title, int count);
     void showInfoBox(const QString& title, const QString& message);
 signals:
+    void addPersonalRequested(QString name, quint16 port);
     void addUpstreamRequested();
     void editUpstreamRequested(const QString& id);
     void deleteUpstreamsRequested(const QStringList& ids);
@@ -62,6 +76,9 @@ private:
     SelectableTable* upstreamTable_ = nullptr;
     SelectableTable* poolTable_ = nullptr;
     RulesPage* rulesPage_ = nullptr;
+    QWidget* personalPage_ = nullptr;
+    DnsCheckerPage* dnsCheckerPage_ = nullptr;
+    QLabel* upstreamActionMessage_ = nullptr;
     QSet<QString> failedUpstreams_;
     std::vector<PoolConfig> pools_;
     QComboBox* defaultTargetCombo_ = nullptr;

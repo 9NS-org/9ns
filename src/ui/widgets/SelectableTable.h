@@ -17,7 +17,7 @@ enum class RowStatus {
 };
 
 struct SelectableRow {
-    QString id; 
+    QString id;
     QStringList cells;
     std::vector<QVariant> sortKeys;
     RowStatus status = RowStatus::Normal;

@@ -96,7 +96,7 @@ public:
         return false;
     }
 };
-} 
+}
 
 class TestResolver : public QObject {
     Q_OBJECT

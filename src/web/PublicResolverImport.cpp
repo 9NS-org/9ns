@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <utility>
 
+#include <QCoreApplication>
 #include <QString>
 
 namespace resolvers {
@@ -13,17 +14,23 @@ bool resolverCandidate(const PublicDnsItem& item, UpstreamConfig& upstream, std:
     error.clear();
     DnsStamp stamp;
     if (!parseStamp(item.stamp, stamp, error)) {
-        error = "Resolver '" + item.name + "': " + error;
+        error = QCoreApplication::translate("PublicResolverImport", "Resolver '%1': %2")
+                    .arg(QString::fromStdString(item.name), QString::fromStdString(error))
+                    .toStdString();
         return false;
     }
     const char* type = upstreamType(stamp.protocol);
     if (!type) {
-        error = "'" + item.name + "' is a relay, not a standalone resolver. Copy its stamp to configure a relay separately.";
+        error = QCoreApplication::translate(
+                    "PublicResolverImport",
+                    "'%1' is a relay, not a standalone resolver. Copy its stamp to configure a relay separately.")
+                    .arg(QString::fromStdString(item.name))
+                    .toStdString();
         return false;
     }
     const std::string name = QString::fromStdString(item.name).trimmed().toStdString();
     if (name.empty()) {
-        error = "Every selected resolver needs a name";
+        error = QCoreApplication::translate("PublicResolverImport", "Every selected resolver needs a name").toStdString();
         return false;
     }
     UpstreamConfig result;
@@ -38,7 +45,7 @@ bool importCandidate(const Config& original, const std::vector<PublicDnsItem>& s
                      const std::optional<std::string>& poolName, Config& candidate, std::string& error) {
     error.clear();
     if (selection.empty()) {
-        error = "Select at least one resolver";
+        error = QCoreApplication::translate("PublicResolverImport", "Select at least one resolver").toStdString();
         return false;
     }
     Config result = original;
@@ -49,7 +56,10 @@ bool importCandidate(const Config& original, const std::vector<PublicDnsItem>& s
     if (poolName) {
         newPoolName = QString::fromStdString(*poolName).trimmed().toStdString();
         if (newPoolName.empty() || !names.insert(newPoolName).second) {
-            error = "Pool name '" + newPoolName + "' is empty or already used by a server or pool";
+            error = QCoreApplication::translate(
+                        "PublicResolverImport", "Pool name '%1' is empty or already used by a server or pool")
+                        .arg(QString::fromStdString(newPoolName))
+                        .toStdString();
             return false;
         }
     }
@@ -74,7 +84,8 @@ bool importCandidate(const Config& original, const std::vector<PublicDnsItem>& s
     if (poolName) {
         const std::set<std::string> uniqueMembers(members.begin(), members.end());
         if (uniqueMembers.size() < 2) {
-            error = "A pool requires at least two distinct resolvers";
+            error = QCoreApplication::translate(
+                        "PublicResolverImport", "A pool requires at least two distinct resolvers").toStdString();
             return false;
         }
         PoolConfig pool;

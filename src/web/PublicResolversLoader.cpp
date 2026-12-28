@@ -18,6 +18,7 @@
 #include <stdexcept>
 #include <utility>
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QSaveFile>
 
@@ -38,17 +39,17 @@ std::string toLower(std::string s) {
 std::filesystem::path getCacheDir() {
     const DWORD required = GetEnvironmentVariableW(L"ProgramData", nullptr, 0);
     if (required == 0) {
-        throw std::runtime_error("ProgramData lookup failed");
+        throw std::runtime_error(QCoreApplication::translate("PublicResolversLoader", "ProgramData lookup failed").toStdString());
     }
     std::wstring base(required, L'\0');
     const DWORD len = GetEnvironmentVariableW(L"ProgramData", base.data(), required);
     if (len == 0 || len >= required) {
-        throw std::runtime_error("ProgramData lookup failed or changed size");
+        throw std::runtime_error(QCoreApplication::translate("PublicResolversLoader", "ProgramData lookup failed or changed size").toStdString());
     }
     base.resize(len);
     const std::filesystem::path root(base);
     if (!root.is_absolute()) {
-        throw std::runtime_error("ProgramData path is not absolute");
+        throw std::runtime_error(QCoreApplication::translate("PublicResolversLoader", "ProgramData path is not absolute").toStdString());
     }
     return root / L"9NS";
 }
@@ -57,7 +58,7 @@ std::filesystem::path getCacheDir() {
     const QString cache = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
     const std::filesystem::path root(cache.toStdString());
     if (!root.is_absolute()) {
-        throw std::runtime_error("cache directory is not absolute");
+        throw std::runtime_error(QCoreApplication::translate("PublicResolversLoader", "cache directory is not absolute").toStdString());
     }
     return root / "resolvers";
 }
@@ -73,14 +74,18 @@ using HttpHandle = std::unique_ptr<void, HttpCloser>;
 bool readCache(const std::filesystem::path& path, std::string& content, std::string& error) {
     QFile file(QString::fromStdWString(path.wstring()));
     if (!file.open(QIODevice::ReadOnly)) {
-        error = "cannot read cache '" + narrow(path.native()) + "': " + file.errorString().toStdString();
+        error = QCoreApplication::translate("PublicResolversLoader", "cannot read cache '%1': %2")
+                    .arg(QString::fromStdString(narrow(path.native())), file.errorString())
+                    .toStdString();
         return false;
     }
     return readBounded([&](std::string& chunk, bool& eof, std::string& err) {
         char buffer[65536];
         const qint64 count = file.read(buffer, sizeof(buffer));
         if (count < 0) {
-            err = "cache read failed: " + file.errorString().toStdString();
+            err = QCoreApplication::translate("PublicResolversLoader", "cache read failed: %1")
+                      .arg(file.errorString())
+                      .toStdString();
             return false;
         }
         chunk.assign(buffer, static_cast<size_t>(count));
@@ -93,7 +98,9 @@ bool writeCache(const std::filesystem::path& path, const std::string& content, s
     std::error_code ec;
     std::filesystem::create_directories(path.parent_path(), ec);
     if (ec) {
-        error = "cannot create cache directory '" + narrow(path.parent_path().native()) + "': " + ec.message();
+        error = QCoreApplication::translate("PublicResolversLoader", "cannot create cache directory '%1': %2")
+                    .arg(QString::fromStdString(narrow(path.parent_path().native())), QString::fromStdString(ec.message()))
+                    .toStdString();
         return false;
     }
     QSaveFile file(QString::fromStdWString(path.wstring()));
@@ -101,7 +108,9 @@ bool writeCache(const std::filesystem::path& path, const std::string& content, s
     if (!file.open(QIODevice::WriteOnly) ||
         file.write(content.data(), static_cast<qint64>(content.size())) != static_cast<qint64>(content.size()) ||
         !file.commit()) {
-        error = "cannot replace cache '" + narrow(path.native()) + "': " + file.errorString().toStdString();
+        error = QCoreApplication::translate("PublicResolversLoader", "cannot replace cache '%1': %2")
+                    .arg(QString::fromStdString(narrow(path.native())), file.errorString())
+                    .toStdString();
         return false;
     }
     return true;
@@ -169,7 +178,7 @@ bool csvRows(const std::string& text, std::vector<std::vector<std::string>>& row
         }
     }
     if (inQuotes) {
-        error = "CSV contains an unterminated quoted field";
+        error = QCoreApplication::translate("PublicResolversLoader", "CSV contains an unterminated quoted field").toStdString();
         if (errorCode) *errorCode = ListErrorCode::CsvUnterminatedQuotedField;
         return false;
     }
@@ -328,14 +337,14 @@ bool readBounded(const ReadChunk& read, std::string& content, std::string& error
             return false;
         }
         if (chunk.size() > kMaxListBytes - candidate.size()) {
-            error = "resolver list exceeds 8 MiB limit";
+            error = QCoreApplication::translate("PublicResolversLoader", "resolver list exceeds 8 MiB limit").toStdString();
             if (errorCode) *errorCode = ListErrorCode::SizeLimitExceeded;
             return false;
         }
         candidate += chunk;
         if (eof) {
             if (candidate.empty()) {
-                error = "resolver list is empty";
+                error = QCoreApplication::translate("PublicResolversLoader", "resolver list is empty").toStdString();
                 if (errorCode) *errorCode = ListErrorCode::EmptyInput;
                 return false;
             }
@@ -343,7 +352,7 @@ bool readBounded(const ReadChunk& read, std::string& content, std::string& error
             return true;
         }
         if (chunk.empty()) {
-            error = "resolver list read made no progress";
+            error = QCoreApplication::translate("PublicResolversLoader", "resolver list read made no progress").toStdString();
             if (errorCode) *errorCode = ListErrorCode::ReadMadeNoProgress;
             return false;
         }
@@ -354,7 +363,9 @@ bool readBounded(const ReadChunk& read, std::string& content, std::string& error
 bool fetchUrl(const std::string& url, std::string& content, std::string& error) {
     error.clear();
     auto fail = [&](const char* operation) {
-        error = std::string(operation) + " failed (WinHTTP " + std::to_string(GetLastError()) + ")";
+        error = QCoreApplication::translate("PublicResolversLoader", "%1 failed (WinHTTP %2)")
+                    .arg(QString::fromUtf8(operation), QString::number(GetLastError()))
+                    .toStdString();
         return false;
     };
     const std::wstring wideUrl = widen(url);
@@ -368,7 +379,7 @@ bool fetchUrl(const std::string& url, std::string& content, std::string& error) 
         return fail("URL parsing");
     }
     if (parts.nScheme != INTERNET_SCHEME_HTTPS) {
-        error = "resolver list URL must use HTTPS";
+        error = QCoreApplication::translate("PublicResolversLoader", "resolver list URL must use HTTPS").toStdString();
         return false;
     }
     std::wstring host(parts.lpszHostName, parts.dwHostNameLength);
@@ -398,7 +409,9 @@ bool fetchUrl(const std::string& url, std::string& content, std::string& error) 
         return fail("HTTP status query");
     }
     if (status != 200) {
-        error = "HTTP error " + std::to_string(status);
+        error = QCoreApplication::translate("PublicResolversLoader", "HTTP error %1")
+                    .arg(QString::number(status))
+                    .toStdString();
         return false;
     }
     DWORD expected = 0;
@@ -407,7 +420,7 @@ bool fetchUrl(const std::string& url, std::string& content, std::string& error) 
                                                WINHTTP_HEADER_NAME_BY_INDEX, &expected, &size, WINHTTP_NO_HEADER_INDEX);
     if (!hasLength && GetLastError() != ERROR_WINHTTP_HEADER_NOT_FOUND) return fail("HTTP content length query");
     if (hasLength && expected > kMaxListBytes) {
-        error = "resolver list exceeds 8 MiB limit";
+        error = QCoreApplication::translate("PublicResolversLoader", "resolver list exceeds 8 MiB limit").toStdString();
         return false;
     }
     std::string candidate;
@@ -427,7 +440,7 @@ bool fetchUrl(const std::string& url, std::string& content, std::string& error) 
         return true;
     }, candidate, error)) return false;
     if (hasLength && candidate.size() != expected) {
-        error = "HTTP body length does not match Content-Length";
+        error = QCoreApplication::translate("PublicResolversLoader", "HTTP body length does not match Content-Length").toStdString();
         return false;
     }
     content = std::move(candidate);
@@ -509,7 +522,7 @@ std::vector<PublicDnsItem> parseUserFile(
     if (errorCode) *errorCode = ListErrorCode::None;
     error.clear();
     if (text.size() > kMaxListBytes) {
-        error = "file exceeds 8 MiB limit";
+        error = QCoreApplication::translate("PublicResolversLoader", "file exceeds 8 MiB limit").toStdString();
         if (errorCode) *errorCode = ListErrorCode::SizeLimitExceeded;
         return {};
     }
@@ -526,12 +539,12 @@ std::vector<PublicDnsItem> parseUserFile(
     } else if (normalizedExtension == "txt") {
         result = parseTextFile(content);
     } else {
-        error = "supported file types are .md, .markdown, .csv, and .txt";
+        error = QCoreApplication::translate("PublicResolversLoader", "supported file types are .md, .markdown, .csv, and .txt").toStdString();
         if (errorCode) *errorCode = ListErrorCode::UnsupportedFileType;
         return {};
     }
     if (result.empty() && error.empty()) {
-        error = "file contains no resolver or relay entries";
+        error = QCoreApplication::translate("PublicResolversLoader", "file contains no resolver or relay entries").toStdString();
         if (errorCode) *errorCode = ListErrorCode::NoEntries;
     }
     return result;
@@ -545,7 +558,9 @@ bool loadList(const std::string& url, const std::filesystem::path& cachePath, bo
         std::error_code ec;
         const bool exists = std::filesystem::exists(cachePath, ec);
         if (ec) {
-            error = "cannot inspect cache '" + narrow(cachePath.native()) + "': " + ec.message();
+            error = QCoreApplication::translate("PublicResolversLoader", "cannot inspect cache '%1': %2")
+                        .arg(QString::fromStdString(narrow(cachePath.native())), QString::fromStdString(ec.message()))
+                        .toStdString();
             return false;
         }
         if (exists) {
@@ -563,12 +578,12 @@ bool loadList(const std::string& url, const std::filesystem::path& cachePath, bo
     error.clear();
     if (!(io.fetch ? io.fetch(url, candidate, error) : fetchUrl(url, candidate, error))) return false;
     if (candidate.empty() || candidate.size() > kMaxListBytes) {
-        error = "download is empty or exceeds 8 MiB";
+        error = QCoreApplication::translate("PublicResolversLoader", "download is empty or exceeds 8 MiB").toStdString();
         return false;
     }
     const auto items = parseMarkdown(candidate);
     if (std::none_of(items.begin(), items.end(), [](const auto& item) { return item.protocol != "Invalid"; })) {
-        error = "download has no usable resolver stamps";
+        error = QCoreApplication::translate("PublicResolversLoader", "download has no usable resolver stamps").toStdString();
         return false;
     }
     if (!(io.write ? io.write(cachePath, candidate, error) : writeCache(cachePath, candidate, error))) return false;
@@ -617,7 +632,9 @@ std::vector<PublicDnsItem> loadAll(bool forceRefresh, std::string& error,
     }
 
     if (failures == static_cast<int>(sizeof(specs) / sizeof(specs[0]))) {
-        error = "Failed to download resolvers: " + firstError;
+        error = QCoreApplication::translate("PublicResolversLoader", "Failed to download resolvers: %1")
+                    .arg(QString::fromStdString(firstError))
+                    .toStdString();
         return {};
     }
     return all;

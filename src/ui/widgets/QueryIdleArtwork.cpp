@@ -41,7 +41,7 @@ QueryIdleArtwork::QueryIdleArtwork(QWidget* parent)
       svg_(loadArtwork()),
       orbit_(createOrbit()) {
     setObjectName(QStringLiteral("queryIdleArtwork"));
-    setAccessibleName(QStringLiteral("Idle query illustration"));
+    setAccessibleName(tr("Idle query illustration"));
     setMinimumSize(96, 96);
     timer_->setInterval(kFrameIntervalMs);
     connect(timer_, &QTimer::timeout, this, [this] { update(); });

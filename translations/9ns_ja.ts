@@ -71,6 +71,135 @@
     </message>
 </context>
 <context>
+    <name>DnsChecker</name>
+    <message>
+        <location filename="../src/ui/models/DnsChecker.cpp" line="+337"/>
+        <source>Could not build the DNS query</source>
+        <translation>DNS クエリを作成できませんでした。</translation>
+    </message>
+    <message>
+        <location line="+79"/>
+        <source>Start 9NS to check DNS</source>
+        <translation>DNS を確認するには 9NS を起動してください。</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <location line="+51"/>
+        <source>Timed out</source>
+        <translation>タイムアウトしました。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Malformed response</source>
+        <translation>応答の形式が正しくありません。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response did not match the question</source>
+        <translation>応答が質問と一致しません。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Truncated response</source>
+        <translation>応答が切り詰められています。</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>No records</source>
+        <translation>レコードがありません。</translation>
+    </message>
+</context>
+<context>
+    <name>DnsCheckerPage</name>
+    <message>
+        <location filename="../src/ui/pages/DnsCheckerPage.cpp" line="+51"/>
+        <source>URL or domain</source>
+        <translation>URL またはドメイン名。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Check</source>
+        <translation>確認。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+220"/>
+        <source>Export CSV</source>
+        <translation>CSV をエクスポート。</translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>DNS checker results</source>
+        <translation>DNS チェッカーの結果。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Name</source>
+        <translation>名前。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Type</source>
+        <translation>種類。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>TTL (seconds)</source>
+        <translation>TTL（秒）。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Value</source>
+        <translation>値。</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Copy Value</source>
+        <translation>値をコピー。</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+69"/>
+        <source>Host: %1</source>
+        <translation>ホスト: %1。</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+69"/>
+        <source>Resolver: %1</source>
+        <translation>リゾルバー: %1。</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <location line="+5"/>
+        <location line="+65"/>
+        <source>Completed %1 of %2</source>
+        <translation>%2 件中 %1 件完了。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>No records</source>
+        <translation>レコードがありません。</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV ファイル (*.csv)。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+4"/>
+        <source>Could not write %1: %2</source>
+        <translation>%1 に書き込めませんでした: %2。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Saved %1</source>
+        <translation>%1 を保存しました。</translation>
+    </message>
+</context>
+<context>
     <name>ForwardProxyStatusWidget</name>
     <message>
         <location filename="../src/ui/widgets/ForwardProxyStatusWidget.cpp" line="+16"/>
@@ -95,6 +224,24 @@
         <location line="+17"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
+    </message>
+</context>
+<context>
+    <name>LatencyTable</name>
+    <message>
+        <location filename="../src/ui/widgets/LatencyTable.cpp" line="+25"/>
+        <source>&lt;50 ms</source>
+        <translation>&lt;50 ミリ秒</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>50–149 ms</source>
+        <translation>50–149 ミリ秒</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>≥150 ms</source>
+        <translation>≥150 ミリ秒</translation>
     </message>
 </context>
 <context>
@@ -198,7 +345,7 @@
         <translation>Windows の問い合わせを受け取るには、設定 → DNS でシステム DNS を有効にし、エンジンを再起動してください。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+129"/>
+        <location filename="../src/ui/shell/MainWindow.cpp" line="+141"/>
         <source>Cannot open log file: %1</source>
         <translation>ログファイルを開けません: %1</translation>
     </message>
@@ -229,7 +376,7 @@
         <translation>未保存の変更 — 次回起動時に反映されます</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+216"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+233"/>
         <location filename="../src/ui/shell/WindowChrome.cpp" line="+1"/>
         <source>Saved</source>
         <translation>保存済み</translation>
@@ -335,7 +482,7 @@
         <translation>DNS</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+57"/>
         <source>Expand sidebar labels</source>
         <translation>サイドバーのラベルを展開</translation>
     </message>
@@ -355,7 +502,7 @@
         <translation>サイドバーを折りたたむ</translation>
     </message>
     <message>
-        <location line="-149"/>
+        <location line="-169"/>
         <source>&amp;Clear Live Query Log</source>
         <translation>&amp;ライブクエリログを消去</translation>
     </message>
@@ -406,7 +553,7 @@
     </message>
     <message>
         <location filename="../src/ui/shell/TrayLifecycle.cpp" line="+38"/>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="+65"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+78"/>
         <source>Flush Cache</source>
         <translation>キャッシュを消去</translation>
     </message>
@@ -426,7 +573,7 @@
         <translation>ベンチマーク対象のパブリックDNSリゾルバーを表示 &amp; (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+54"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+55"/>
         <source>9NS - Advanced System DNS Client</source>
         <translation>9NS - 高度なシステムDNSクライアント</translation>
     </message>
@@ -451,7 +598,7 @@
         <translation>システムログ</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/WindowChrome.cpp" line="-25"/>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="-38"/>
         <source>Primary navigation</source>
         <translation>メインナビゲーション</translation>
     </message>
@@ -461,7 +608,7 @@
         <translation>クエリログ</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+71"/>
         <source>Rules</source>
         <translation>ルール</translation>
     </message>
@@ -472,26 +619,18 @@
         <translation>設定</translation>
     </message>
     <message>
-        <location line="-35"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+59"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="+23"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+2"/>
+        <location line="+3"/>
         <location filename="../src/ui/shell/ServiceControl.cpp" line="+286"/>
         <source>Failed</source>
         <translation>失敗</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="+10"/>
-        <source>Server Test</source>
-        <translation>Server Test</translation>
-    </message>
-    <message>
-        <location line="+26"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+3"/>
         <source>Find in Query Log</source>
         <translation>クエリログ内を検索</translation>
     </message>
@@ -533,13 +672,14 @@
     </message>
     <message>
         <location line="+8"/>
+        <location line="+10"/>
         <source>The configuration file could not be loaded (%1), so changes are disabled.
 Repair the file in the data folder or import a replacement configuration.</source>
         <translation>設定ファイルを読み込めなかったため (%1)、変更は無効になっています。
 データフォルダー内のファイルを修復するか、代わりの設定をインポートしてください。</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+29"/>
         <source>Unsaved Changes</source>
         <translation>未保存の変更</translation>
     </message>
@@ -573,7 +713,7 @@ Replace the current configuration?</source>
 現在の設定を置き換えますか？</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <location line="+172"/>
         <source>Every upstream needs a name.</source>
         <translation>すべてのアップストリームに名前が必要です。</translation>
@@ -608,7 +748,7 @@ Replace the current configuration?</source>
         <translation>編集したプールは使用できません: %1</translation>
     </message>
     <message>
-        <location line="+219"/>
+        <location line="+220"/>
         <source>No saved rule is available. Create a rule first, then add the domain to it.</source>
         <translation>保存されたルールがありません。先にルールを作成してから、ドメインを追加してください。</translation>
     </message>
@@ -618,24 +758,22 @@ Replace the current configuration?</source>
         <translation>「%1」をルール「%2」に追加しました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+86"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+87"/>
         <source>&lt;b&gt;Configuration could not be loaded:&lt;/b&gt; %1&lt;br&gt;Changes, saving and the setup wizard are disabled until this is resolved.</source>
         <translation>&lt;b&gt;設定を読み込めませんでした:&lt;/b&gt; %1&lt;br&gt;この問題が解決されるまで、変更、保存、セットアップウィザードは無効です。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+167"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+30"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[プール] %1</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="+4"/>
         <source>[Server] %1</source>
         <translation>[サーバー] %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-228"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-229"/>
         <source>Error saving settings: %1</source>
         <translation>設定の保存エラー: %1</translation>
     </message>
@@ -677,29 +815,24 @@ Replace the current configuration?</source>
         <translation>設定を再読み込みできませんでした: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/EngineControl.cpp" line="+23"/>
         <location filename="../src/ui/shell/MainWindow.cpp" line="-63"/>
         <location filename="../src/ui/shell/StatusPresenter.cpp" line="-10"/>
         <source>Stop the background service before starting the desktop DNS engine. Both cannot run simultaneously as they use the same DNS listener port.</source>
         <translation>デスクトップ DNS エンジンを開始する前にバックグラウンド サービスを停止してください。両者は同じ DNS リスナーポートを使用するため同時に実行できません。</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-16"/>
+        <location line="-16"/>
         <source>The reply cache has been cleared.</source>
         <translation>応答キャッシュをクリアしました。</translation>
     </message>
     <message>
-        <location line="-22"/>
-        <location line="+13"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="+25"/>
+        <location line="+25"/>
         <location line="+13"/>
         <source>Cannot start engine: %1</source>
         <translation>エンジンを起動できません: %1</translation>
     </message>
     <message>
         <location line="-7"/>
-        <location filename="../src/ui/shell/MainWindow.cpp" line="-7"/>
         <source>Cannot start engine: the configuration was not saved (%1)</source>
         <translation>エンジンを起動できません: 設定が保存されていません (%1)</translation>
     </message>
@@ -724,40 +857,37 @@ Replace the current configuration?</source>
         <translation>● アクティブ — ポート %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+406"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+509"/>
         <source>Delete %n selected item(s)?</source>
         <translation>
             <numerusform>Delete %n selected item(s)?</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="-108"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-116"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-115"/>
         <source>Delete Servers</source>
         <translation>Delete Servers</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+102"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+103"/>
         <location line="+5"/>
         <location line="+27"/>
         <source>%1 (used by %2)</source>
         <translation>%1 (used by %2)</translation>
     </message>
     <message>
-        <location line="-17"/>
-        <location line="+27"/>
+        <location line="-16"/>
+        <location line="+26"/>
         <source>Deleted %1 of %2. Skipped: %3</source>
         <translation>Deleted %1 of %2. Skipped: %3</translation>
     </message>
     <message>
-        <location line="-24"/>
-        <location line="+27"/>
+        <location line="+3"/>
         <source>none</source>
         <translation>none</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/CatalogEditor.cpp" line="+37"/>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+59"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+58"/>
         <source>Delete Pools</source>
         <translation>Delete Pools</translation>
     </message>
@@ -804,7 +934,7 @@ Replace the current configuration?</source>
         <translation>○ 保護停止中</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-58"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="-59"/>
         <source>The new server is not usable: %1</source>
         <translation>新しいサーバーは使用できません: %1</translation>
     </message>
@@ -827,23 +957,22 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="-15"/>
-        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+19"/>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+20"/>
         <source>the last upstream cannot be removed</source>
         <translation>the last upstream cannot be removed</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-103"/>
-        <location filename="../src/ui/shell/ServerTester.cpp" line="-35"/>
+        <location filename="../src/ui/models/UpstreamTestFeedback.cpp" line="-16"/>
         <source>Testing…</source>
         <translation>テスト中…</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="-13"/>
         <source>The setup wizard replaces your current configuration.</source>
         <translation>セットアップウィザードを実行すると、現在の設定が置き換えられます。</translation>
     </message>
     <message>
-        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-129"/>
+        <location filename="../src/ui/shell/MainWindowAssembly.cpp" line="-130"/>
         <source>DNS Servers</source>
         <translation>DNS サーバー</translation>
     </message>
@@ -1094,7 +1223,7 @@ Replace the current configuration?</source>
         <translation>システムのデフォルトアダプター経由で「%1」をバイパスするルールを作成しました。このルールは未保存の変更に含まれています。保存をクリックして適用してください。</translation>
     </message>
     <message>
-        <location line="-205"/>
+        <location line="-206"/>
         <location line="+3"/>
         <source>Importing a configuration replaces your current one.</source>
         <translation>設定をインポートすると、現在の設定が置き換えられます。</translation>
@@ -1153,7 +1282,7 @@ Replace the current configuration?</source>
         <translation>9NSについて</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+17"/>
         <source>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;h3&gt;9NS v%1&lt;/h3&gt;&lt;p&gt;最新の暗号化システムDNSクライアント &amp; プロキシ。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;プロトコル:&lt;/b&gt; 通常のDNS、DNS over HTTPS (DoH / HTTP/2)、DNS over TLS (DoT)、DNS over QUIC (DoQ)、Oblivious DoH (ODoH)、DNSCrypt v2、匿名リレー。&lt;/li&gt;&lt;li&gt;&lt;b&gt;ルーティング:&lt;/b&gt; 柔軟なワイルドカードルール、hostsファイル、カスタムアクション（プロセス、ブロック、バイパス、ローカルIP）。&lt;/li&gt;&lt;li&gt;&lt;b&gt;プール:&lt;/b&gt; フェイルオーバー、ラウンドロビン、最速（最低レイテンシ）、ランダムの各方式。&lt;/li&gt;&lt;li&gt;&lt;b&gt;セキュリティ:&lt;/b&gt; DNSSEC ADの完全な検証 &amp; 署名チェック、DNSリーク防止（複数ネットワーク接続時の名前解決抑制）、システムDNSのデュアルスタックリダイレクト。&lt;/li&gt;&lt;li&gt;&lt;b&gt;パブリックリゾルバー:&lt;/b&gt; 1,000以上のパブリックリゾルバーとリレーに対応したライブリポジトリブラウザー。&lt;/li&gt;&lt;li&gt;&lt;b&gt;サービス:&lt;/b&gt; Windowsバックグラウンドサービスに対応。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;寄付 (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%2&quot;&gt;%2&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
@@ -1176,6 +1305,36 @@ Replace the current configuration?</source>
         <location filename="../src/ui/shell/RuleSelection.h" line="+24"/>
         <source>Rule</source>
         <translation>ルール</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ServiceControl.cpp" line="+217"/>
+        <source>systemctl could not query 9ns.service</source>
+        <translation>systemctl が 9ns.service を照会できませんでした</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/WindowChrome.cpp" line="+14"/>
+        <source>Personal DNS Servers</source>
+        <translation>個人用 DNS サーバー。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manage Personal DNS Servers</source>
+        <translation>個人用 DNS サーバーを管理。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>DNS チェッカー。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Check DNS records for a domain or URL</source>
+        <translation>ドメインまたは URL の DNS レコードを確認。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/shell/ConfigLoadSave.cpp" line="+72"/>
+        <source>No server was deleted.</source>
+        <translation>削除されたサーバーはありません。</translation>
     </message>
 </context>
 <context>
@@ -1248,7 +1407,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+21"/>
         <location line="+9"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-129"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-148"/>
         <source>Not tested</source>
         <translation>未テスト</translation>
     </message>
@@ -1292,7 +1451,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-239"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-315"/>
         <source>Failover (Priority order)</source>
         <translation>フェイルオーバー（優先順位順）</translation>
     </message>
@@ -1448,6 +1607,52 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>PublicResolverCatalog</name>
+    <message>
+        <location filename="../src/web/PublicResolverCatalog.cpp" line="+44"/>
+        <source>resolver loader is not configured</source>
+        <translation>リゾルバーのローダーが設定されていません</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>unknown error while loading resolvers</source>
+        <translation>リゾルバーの読み込み中に不明なエラーが発生しました</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolverImport</name>
+    <message>
+        <location filename="../src/web/PublicResolverImport.cpp" line="+17"/>
+        <source>Resolver &apos;%1&apos;: %2</source>
+        <translation>リゾルバー「%1」: %2</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&apos;%1&apos; is a relay, not a standalone resolver. Copy its stamp to configure a relay separately.</source>
+        <translation>「%1」は単独のリゾルバーではなくリレーです。リレーを個別に設定するには、その stamp をコピーしてください。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Every selected resolver needs a name</source>
+        <translation>選択した各リゾルバーに名前が必要です</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Select at least one resolver</source>
+        <translation>リゾルバーを少なくとも1つ選択してください</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Pool name &apos;%1&apos; is empty or already used by a server or pool</source>
+        <translation>プール名「%1」は空か、サーバーまたはプールですでに使用されています</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>A pool requires at least two distinct resolvers</source>
+        <translation>プールには少なくとも2つの異なるリゾルバーが必要です</translation>
+    </message>
+</context>
+<context>
     <name>PublicResolversDialog</name>
     <message>
         <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="+66"/>
@@ -1464,7 +1669,7 @@ Replace the current configuration?</source>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+57"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+58"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>パブリックリゾルバー &amp; リレーブラウザー</translation>
     </message>
@@ -1543,22 +1748,26 @@ Replace the current configuration?</source>
         <translation>行全体を選択できます。Ctrl または Shift を押しながらクリックすると複数行を選択でき、名前の横にあるチェックボックスに選択状態が表示されます。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
+        <location line="+28"/>
         <source>Test Latency (Ping)</source>
         <translation>レイテンシをテスト（Ping）</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-27"/>
+        <location line="+32"/>
         <source>Copy Stamp</source>
         <translation>スタンプをコピー</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-29"/>
+        <location line="+34"/>
         <source>Add to My Servers</source>
         <translation>自分のサーバーに追加</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-33"/>
+        <location line="+38"/>
         <source>Create Pool from Selection...</source>
         <translation>選択項目からプールを作成...</translation>
     </message>
@@ -1663,7 +1872,7 @@ Replace the current configuration?</source>
         <translation>「%1」プールを %2 台のサーバーと「最速」戦略で作成しました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-75"/>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="-107"/>
         <source>Import from File…</source>
         <translation>ファイルからインポート…</translation>
     </message>
@@ -1708,12 +1917,156 @@ Replace the current configuration?</source>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>Markdown（.md または .markdown）、CSV（.csv）、または TXT（.txt）ファイルを選択してください。</translation>
     </message>
+    <message>
+        <location line="+127"/>
+        <source>%1 ms</source>
+        <translation>%1 ミリ秒</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 ms — %2</source>
+        <translation>%1 ミリ秒 — %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogUi.cpp" line="+62"/>
+        <source>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 ms&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 ms&lt;/qt&gt;</source>
+        <translation>&lt;qt&gt;&lt;span style=&apos;color:#006633&apos;&gt;●&lt;/span&gt; &amp;lt;50 ミリ秒&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:#92400E&apos;&gt;●&lt;/span&gt; 50–149 ミリ秒&amp;nbsp;&amp;nbsp;&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; ≥150 ミリ秒&lt;/qt&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialog.cpp" line="-226"/>
+        <source>Fast-Public-Pool</source>
+        <translation>Fast-Public-Pool</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/PublicResolversDialogModel.cpp" line="-45"/>
+        <source>Invalid</source>
+        <translation>無効</translation>
+    </message>
+</context>
+<context>
+    <name>PublicResolversLoader</name>
+    <message>
+        <location filename="../src/web/PublicResolversLoader.cpp" line="+42"/>
+        <source>ProgramData lookup failed</source>
+        <translation>ProgramData の検索に失敗しました</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData lookup failed or changed size</source>
+        <translation>ProgramData の検索に失敗したか、サイズが変更されました</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>ProgramData path is not absolute</source>
+        <translation>ProgramData のパスが絶対パスではありません</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache directory is not absolute</source>
+        <translation>キャッシュ ディレクトリが絶対パスではありません</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>cannot read cache &apos;%1&apos;: %2</source>
+        <translation>キャッシュ「%1」を読み込めません: %2</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>cache read failed: %1</source>
+        <translation>キャッシュの読み込みに失敗しました: %1</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>cannot create cache directory &apos;%1&apos;: %2</source>
+        <translation>キャッシュ ディレクトリ「%1」を作成できません: %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>cannot replace cache &apos;%1&apos;: %2</source>
+        <translation>キャッシュ「%1」を置き換えられません: %2</translation>
+    </message>
+    <message>
+        <location line="+70"/>
+        <source>CSV contains an unterminated quoted field</source>
+        <translation>CSV に終了していない引用符付きフィールドがあります</translation>
+    </message>
+    <message>
+        <location line="+159"/>
+        <location line="+83"/>
+        <source>resolver list exceeds 8 MiB limit</source>
+        <translation>リゾルバー一覧が 8 MiB の上限を超えています</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>resolver list is empty</source>
+        <translation>リゾルバー一覧が空です</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>resolver list read made no progress</source>
+        <translation>リゾルバー一覧の読み込みが進みませんでした</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>%1 failed (WinHTTP %2)</source>
+        <translation>%1 に失敗しました (WinHTTP %2)</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>resolver list URL must use HTTPS</source>
+        <translation>リゾルバー一覧の URL は HTTPS を使用する必要があります</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>HTTP error %1</source>
+        <translation>HTTP エラー %1</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>HTTP body length does not match Content-Length</source>
+        <translation>HTTP 本文の長さが Content-Length と一致しません</translation>
+    </message>
+    <message>
+        <location line="+82"/>
+        <source>file exceeds 8 MiB limit</source>
+        <translation>ファイルが 8 MiB の上限を超えています</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>supported file types are .md, .markdown, .csv, and .txt</source>
+        <translation>サポートされているファイル形式は .md、.markdown、.csv、.txt です</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>file contains no resolver or relay entries</source>
+        <translation>ファイルにリゾルバーまたはリレーの項目がありません</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>cannot inspect cache &apos;%1&apos;: %2</source>
+        <translation>キャッシュ「%1」を確認できません: %2</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>download is empty or exceeds 8 MiB</source>
+        <translation>ダウンロードが空か、8 MiB を超えています</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>download has no usable resolver stamps</source>
+        <translation>ダウンロードに使用可能なリゾルバー stamp がありません</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Failed to download resolvers: %1</source>
+        <translation>リゾルバーのダウンロードに失敗しました: %1</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="+42"/>
-        <location line="+28"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+45"/>
+        <location line="+76"/>
         <source>Donate to 9NS</source>
         <translation>9NS に寄付</translation>
     </message>
@@ -1728,17 +2081,20 @@ Replace the current configuration?</source>
         <translation>9NS は GNU AGPL v3 ライセンスの無料オープンソースソフトウェアです。お使いのマシンにインストールする価値があると感じたら、Bitcoin での寄付がメンテナンスの支えになります。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+43"/>
         <source>Copy Address</source>
         <translation>アドレスをコピー</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-39"/>
+        <location line="+43"/>
         <source>Address copied to clipboard.</source>
         <translation>アドレスをクリップボードにコピーしました。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/ui/shell/MainWindowActions.cpp" line="+20"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="+4"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
@@ -1910,7 +2266,7 @@ Replace the current configuration?</source>
         <translation>(空のパケット)</translation>
     </message>
     <message>
-        <location filename="../src/ui/widgets/Donate.cpp" line="-61"/>
+        <location filename="../src/ui/widgets/Donate.cpp" line="-109"/>
         <source>Enjoying 9NS?</source>
         <translation>9NSを気に入っていただけましたか？</translation>
     </message>
@@ -1931,9 +2287,80 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location filename="../src/core/platform/Autostart.h" line="+15"/>
-        <location filename="../src/linux/Desktop.h" line="+23"/>
         <source>The autostart file was not created by 9NS.</source>
         <translation>自動起動ファイルは 9NS が作成したものではありません。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+73"/>
+        <source>Cannot read key or file exceeds 64 KiB.</source>
+        <translation>鍵を読み取れないか、ファイルが 64 KiB を超えています。</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <source>Choose private key…</source>
+        <translation>秘密鍵を選択…</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Connect</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Enter valid SSH credentials.</source>
+        <translation>有効な SSH 認証情報を入力してください。</translation>
+    </message>
+    <message>
+        <location line="-49"/>
+        <source>Host</source>
+        <translation>ホスト</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Passphrase (optional)</source>
+        <translation>パスフレーズ（任意）</translation>
+    </message>
+    <message>
+        <location line="-20"/>
+        <location line="+9"/>
+        <location line="+11"/>
+        <source>Password</source>
+        <translation>パスワード</translation>
+    </message>
+    <message>
+        <location line="-16"/>
+        <source>Paste a private key or choose a file</source>
+        <translation>秘密鍵を貼り付けるかファイルを選択</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Private key</source>
+        <translation>秘密鍵</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Remember password on this computer</source>
+        <translation>このコンピューターにパスワードを保存</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>SSH agent</source>
+        <translation>SSH エージェント</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>SSH authentication</source>
+        <translation>SSH 認証</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>SSH private key</source>
+        <translation>SSH 秘密鍵</translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <source>Sign in with</source>
+        <translation>ログイン方法</translation>
     </message>
 </context>
 <context>
@@ -2158,6 +2585,14 @@ Replace the current configuration?</source>
     </message>
 </context>
 <context>
+    <name>QueryIdleArtwork</name>
+    <message>
+        <location filename="../src/ui/widgets/QueryIdleArtwork.cpp" line="+44"/>
+        <source>Idle query illustration</source>
+        <translation>アイドルクエリのイラスト</translation>
+    </message>
+</context>
+<context>
     <name>QueryLogModel</name>
     <message>
         <location filename="../src/ui/models/QueryLogModel.cpp" line="+49"/>
@@ -2255,16 +2690,21 @@ Replace the current configuration?</source>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
+    <message>
+        <location line="-37"/>
+        <source>%1 ms</source>
+        <translation>%1 ミリ秒</translation>
+    </message>
 </context>
 <context>
     <name>QueryLogPage</name>
     <message>
-        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+162"/>
+        <location filename="../src/ui/pages/QueryLogPage.cpp" line="+161"/>
         <source>Reset filters</source>
         <translation>フィルターをリセット</translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-123"/>
         <source>&amp;Domain:</source>
         <translation>&amp;ドメイン:</translation>
     </message>
@@ -2364,7 +2804,7 @@ Replace the current configuration?</source>
         <translation>ドメイン名をコピー</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+108"/>
         <source>No queries recorded yet.</source>
         <translation>クエリはまだ記録されていません。</translation>
     </message>
@@ -2465,7 +2905,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+19"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+21"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>処理（サーバー/プールに転送）</translation>
     </message>
@@ -2666,27 +3106,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ルール一覧（最初に一致したルールを適用）</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+42"/>
         <source>Add Rule…</source>
         <translation>ルールを追加…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-23"/>
+        <location line="+25"/>
         <source>Edit…</source>
         <translation>編集…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-21"/>
+        <location line="+25"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-28"/>
+        <location line="+32"/>
         <source>Move Up</source>
         <translation>上へ移動</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-31"/>
+        <location line="+36"/>
         <source>Move Down</source>
         <translation>下へ移動</translation>
     </message>
@@ -2734,7 +3178,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServerDialog</name>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+54"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="+53"/>
         <source>Add DNS Server</source>
         <translation>DNSサーバーを追加</translation>
     </message>
@@ -2744,12 +3188,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNSサーバーを編集</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+27"/>
         <source>DNS over HTTPS 3 (HTTP/3)</source>
         <translation>DNS over HTTPS 3 (HTTP/3)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+24"/>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
@@ -2769,7 +3213,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>TLS証明書を検証する</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Server Name:</source>
         <translation>サーバー名:</translation>
     </message>
@@ -2779,7 +3223,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>プロトコル:</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Address / URL:</source>
         <translation>アドレス / URL:</translation>
     </message>
@@ -2894,19 +3338,9 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>失敗: </translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Invalid Name</source>
-        <translation>無効な名前</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+11"/>
         <source>Please provide a name for this upstream.</source>
         <translation>このアップストリームの名前を入力してください。</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Invalid Server</source>
-        <translation>Invalid Server</translation>
     </message>
 </context>
 <context>
@@ -2927,13 +3361,13 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>一致するルールのないクエリはこのアップストリームまたはプールを使用します。ルールが常に優先されます。</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <location line="+56"/>
+        <location line="+28"/>
+        <location line="+86"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-86"/>
         <source>Protocol</source>
         <translation>プロトコル</translation>
     </message>
@@ -2963,35 +3397,40 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>EDNS</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+55"/>
+        <location line="+17"/>
+        <location line="+18"/>
+        <location line="+67"/>
+        <location line="+15"/>
         <source>Edit…</source>
         <translation>編集…</translation>
     </message>
     <message>
-        <location line="-50"/>
-        <location line="+55"/>
+        <location line="-97"/>
+        <location line="+20"/>
+        <location line="+64"/>
+        <location line="+18"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location line="-50"/>
+        <location line="-104"/>
+        <location line="+27"/>
         <source>Test</source>
         <translation>テスト</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+50"/>
+        <location line="+77"/>
         <source>Clear selection</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location line="-85"/>
+        <location line="-136"/>
         <source>Public Resolvers…</source>
         <translation>パブリックリゾルバー…</translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+94"/>
         <source>Strategy</source>
         <translation>戦略</translation>
     </message>
@@ -3001,7 +3440,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>メンバー</translation>
     </message>
     <message numerus="yes">
-        <location line="+167"/>
+        <location line="+227"/>
         <location line="+6"/>
         <source>%n row(s) selected</source>
         <translation>
@@ -3009,46 +3448,42 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         </translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-234"/>
         <source>Server pools</source>
         <translation>サーバープール</translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-131"/>
         <source>Default Target</source>
         <translation>デフォルトターゲット</translation>
     </message>
     <message>
         <location line="+23"/>
-        <location line="+104"/>
+        <location line="+160"/>
         <source>DNS Servers</source>
         <translation>DNS サーバー</translation>
     </message>
     <message>
-        <location line="-97"/>
+        <location line="-153"/>
         <source>Encrypted or plain resolvers that answer queries</source>
         <translation>クエリに応答する暗号化または平文のリゾルバ</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+49"/>
         <source>Add DNS Server…</source>
         <translation>DNS サーバーを追加…</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/PoolDialog.cpp" line="-223"/>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+41"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+47"/>
         <source>Pools group DNS servers and pick one per query using a balancing strategy. Use a pool as the default target or from a rule.</source>
         <translation>プールは DNS サーバーをまとめ、負荷分散戦略でクエリごとに 1 つを選びます。デフォルトターゲットまたはルールから使用してください。</translation>
     </message>
     <message>
         <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-8"/>
-        <location line="+45"/>
+        <location line="+66"/>
         <source>Pools</source>
         <translation>プール</translation>
-    </message>
-    <message>
-        <source>Balancing groups of DNS servers</source>
-        <translation type="vanished">DNS サーバーの負荷分散グループ</translation>
     </message>
     <message>
         <location line="-23"/>
@@ -3061,9 +3496,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ルール</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+55"/>
         <source>Default</source>
         <translation>デフォルト</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Set up personal server…</source>
+        <translation>個人用サーバーを設定…</translation>
+    </message>
+    <message>
+        <location line="+160"/>
+        <source>Personal DNS Servers</source>
+        <translation>個人用 DNS サーバー</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS Checker</source>
+        <translation>DNS チェッカー。</translation>
     </message>
 </context>
 <context>
@@ -3711,6 +4161,11 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <source>Open Data Folder</source>
         <translation>データフォルダーを開く</translation>
     </message>
+    <message>
+        <location line="+49"/>
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
 </context>
 <context>
     <name>WizardDialog</name>
@@ -3805,10 +4260,726 @@ System DNS changes apply when the engine starts. Stop the engine to restore adap
         <translation>完了</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-164"/>
+        <location filename="../src/ui/dialogs/ServerDialog.cpp" line="-162"/>
         <location filename="../src/ui/dialogs/WizardDialog.cpp" line="-35"/>
         <source>Choose the protocol and enter the matching address or URL from your DNS provider.</source>
         <translation>プロトコルを選択し、DNS プロバイダーが指定する対応アドレスまたは URL を入力してください。</translation>
+    </message>
+</context>
+<context>
+    <name>personal::PersonalPage</name>
+    <message>
+        <location filename="../src/ui/personal/PersonalPage.cpp" line="+179"/>
+        <source>%1@%2 • SSH port %3 • Created %4
+%5
+%6</source>
+        <translation>%1@%2 • SSH ポート %3 • 作成日時 %4
+%5
+%6</translation>
+    </message>
+    <message>
+        <location line="+112"/>
+        <source>A 64-character SHA-256 digest is required.</source>
+        <translation>64 文字の SHA-256 ハッシュが必要です。</translation>
+    </message>
+    <message>
+        <location line="+194"/>
+        <source>Add connected resolver to DNS Servers</source>
+        <translation>接続中のリゾルバーを DNS サーバーに追加</translation>
+    </message>
+    <message>
+        <location line="-419"/>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <location line="+316"/>
+        <source>Apply and restart DNS</source>
+        <translation>適用して DNS を再起動</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Cache size (bytes)</source>
+        <translation>キャッシュサイズ（バイト）</translation>
+    </message>
+    <message>
+        <location line="+88"/>
+        <source>Cannot remove saved password</source>
+        <translation>保存したパスワードを削除できません</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check health</source>
+        <translation>稼働状況を確認</translation>
+    </message>
+    <message>
+        <location line="-214"/>
+        <location line="+11"/>
+        <source>Choose libstdc++.so.6…</source>
+        <translation>libstdc++.so.6 を選択…</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Compare this fingerprint with the provider console for %1 before trusting it.
+
+%2</source>
+        <translation>信頼する前に、プロバイダーの管理画面で %1 の指紋と照合してください。
+
+%2</translation>
+    </message>
+    <message>
+        <location line="-51"/>
+        <source>Confirm deployment</source>
+        <translation>デプロイの確認</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Confirm operation</source>
+        <translation>操作の確認</translation>
+    </message>
+    <message>
+        <location line="-239"/>
+        <location line="+116"/>
+        <location line="+280"/>
+        <source>Connect DNS</source>
+        <translation>DNS に接続</translation>
+    </message>
+    <message>
+        <location line="-25"/>
+        <source>Connect DNS first. The tunnel requires 9ns to remain open.</source>
+        <translation>先に DNS に接続してください。トンネルの使用中は 9ns を開いたままにしてください。</translation>
+    </message>
+    <message>
+        <location line="-73"/>
+        <source>Connecting</source>
+        <translation>接続中</translation>
+    </message>
+    <message>
+        <location line="-118"/>
+        <source>Could not remove the saved password.</source>
+        <translation>保存したパスワードを削除できませんでした。</translation>
+    </message>
+    <message>
+        <location line="-93"/>
+        <source>Could not save profiles. Check local permissions.</source>
+        <translation>プロファイルを保存できません。ローカルの権限を確認してください。</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Create DNS Server</source>
+        <translation>DNS サーバーを作成</translation>
+    </message>
+    <message>
+        <location line="-131"/>
+        <location line="+39"/>
+        <location line="+401"/>
+        <source>Create DNS Server…</source>
+        <translation>DNS サーバーを作成…</translation>
+    </message>
+    <message>
+        <location line="-314"/>
+        <source>Create a profile for a Linux server you administer. No changes are made until you confirm deployment.</source>
+        <translation>管理している Linux サーバーのプロファイルを作成します。デプロイを確定するまで変更は行いません。</translation>
+    </message>
+    <message>
+        <location line="+181"/>
+        <location line="+24"/>
+        <source>DNS settings</source>
+        <translation>DNS 設定</translation>
+    </message>
+    <message>
+        <location line="+97"/>
+        <source>DNS settings…</source>
+        <translation>DNS 設定…</translation>
+    </message>
+    <message>
+        <location line="-417"/>
+        <source>DNS tunnel</source>
+        <translation>DNS トンネル</translation>
+    </message>
+    <message>
+        <location line="+169"/>
+        <source>Delete the local profile and its ownership ID? Any remote service and saved upstream will remain. This profile cannot be recovered.</source>
+        <translation>ローカルプロファイルと所有者 ID を削除しますか？リモートサービスと保存済みの上流サーバーは残ります。プロファイルは復元できません。</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Deploy to %1</source>
+        <translation>%1 にデプロイ</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deployment</source>
+        <translation>デプロイ</translation>
+    </message>
+    <message>
+        <location line="-233"/>
+        <location line="+395"/>
+        <source>Deploy…</source>
+        <translation>デプロイ…</translation>
+    </message>
+    <message>
+        <location line="-79"/>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <location line="-199"/>
+        <location line="+280"/>
+        <source>Disconnect DNS</source>
+        <translation>DNS を切断</translation>
+    </message>
+    <message>
+        <location line="-204"/>
+        <source>Disconnect DNS before changing this server.</source>
+        <translation>このサーバーを変更する前に DNS を切断してください。</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <location line="+160"/>
+        <source>Disconnected</source>
+        <translation>切断済み</translation>
+    </message>
+    <message>
+        <location line="-127"/>
+        <source>Domain (optional)</source>
+        <translation>ドメイン（任意）</translation>
+    </message>
+    <message>
+        <location line="+225"/>
+        <source>Domain updated. The next connection will verify the address.</source>
+        <translation>ドメインを更新しました。次回接続時にアドレスを確認します。</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>Edit domain…</source>
+        <translation>ドメインを編集…</translation>
+    </message>
+    <message>
+        <location line="-273"/>
+        <location line="+209"/>
+        <source>Enter a hostname without a protocol, port or path.</source>
+        <translation>プロトコル、ポート、パスを含まないホスト名を入力してください。</translation>
+    </message>
+    <message>
+        <location line="-198"/>
+        <source>Enter a unique name and remote IP, port and valid SSH username.</source>
+        <translation>一意の名前、リモート IP、ポート、有効な SSH ユーザー名を入力してください。</translation>
+    </message>
+    <message>
+        <location line="+109"/>
+        <source>Failed</source>
+        <translation>失敗</translation>
+    </message>
+    <message>
+        <location line="+137"/>
+        <source>Forget password</source>
+        <translation>パスワードを削除</translation>
+    </message>
+    <message>
+        <location line="-231"/>
+        <location line="+4"/>
+        <source>Forget profile</source>
+        <translation>プロファイルを削除</translation>
+    </message>
+    <message>
+        <location line="+254"/>
+        <source>Forget profile…</source>
+        <translation>プロファイルを削除…</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Forget saved password…</source>
+        <translation>保存したパスワードを削除…</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>History</source>
+        <translation>履歴</translation>
+    </message>
+    <message>
+        <location line="-148"/>
+        <source>Host key not accepted</source>
+        <translation>ホスト鍵を拒否しました</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Host key pinned</source>
+        <translation>ホスト鍵を固定しました</translation>
+    </message>
+    <message>
+        <location line="-144"/>
+        <source>IPv4 or IPv6 address</source>
+        <translation>IPv4 または IPv6 アドレス</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>If supplied, the domain must resolve to this IP.</source>
+        <translation>ドメインを指定する場合、この IP に解決される必要があります。</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>Install or replace 9ns-personal and start it at boot.
+DNS and management stay on remote loopback.
+New installations use 1.1.1.1 as the upstream.
+Existing personal configuration is preserved.</source>
+        <translation>9ns-personal をインストールまたは置換し、起動時に実行します。
+DNS と管理機能はリモートのループバックに限定されます。
+新規インストールでは上流に 1.1.1.1 を使用します。
+既存の個人設定は保持されます。</translation>
+    </message>
+    <message>
+        <location line="-167"/>
+        <source>Interrupted • check health</source>
+        <translation>中断 • 稼働状況を確認</translation>
+    </message>
+    <message>
+        <location line="+94"/>
+        <location line="+209"/>
+        <source>Invalid domain</source>
+        <translation>無効なドメイン</translation>
+    </message>
+    <message>
+        <location line="-237"/>
+        <source>Keep 9ns open. Choose Manage to add this private resolver to DNS Servers.</source>
+        <translation>9ns を開いたまま「管理」を選び、このプライベートリゾルバーを DNS サーバーに追加してください。</translation>
+    </message>
+    <message>
+        <location line="-114"/>
+        <source>Last check</source>
+        <translation>前回の確認</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Last result</source>
+        <translation>前回の結果</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>Manage</source>
+        <translation>管理</translation>
+    </message>
+    <message>
+        <location line="+308"/>
+        <source>One address per line</source>
+        <translation>1 行に 1 アドレス</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Optional domain resolving to %1. Leave blank to use the IP alone.</source>
+        <translation>%1 に解決されるドメイン（任意）。IP のみ使う場合は空欄にしてください。</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Private DNS</source>
+        <translation>プライベート DNS</translation>
+    </message>
+    <message>
+        <location line="-157"/>
+        <source>Private runtime (optional)</source>
+        <translation>専用ランタイム（任意）</translation>
+    </message>
+    <message>
+        <location line="+114"/>
+        <source>Provide 1 to 64 upstream addresses.</source>
+        <translation>上流アドレスを 1～64 件入力してください。</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Queries per second</source>
+        <translation>毎秒のクエリ数</translation>
+    </message>
+    <message>
+        <location line="+87"/>
+        <source>Remove the saved SSH password from this computer?</source>
+        <translation>このコンピューターから保存済みの SSH パスワードを削除しますか？</translation>
+    </message>
+    <message>
+        <location line="-265"/>
+        <source>Requires Linux, systemd and root for installation.</source>
+        <translation>インストールには Linux、systemd、root 権限が必要です。</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Restart DNS on %1?</source>
+        <translation>%1 の DNS を再起動しますか？</translation>
+    </message>
+    <message>
+        <location line="+191"/>
+        <source>Restart service…</source>
+        <translation>サービスを再起動…</translation>
+    </message>
+    <message>
+        <location line="-289"/>
+        <source>SSH port</source>
+        <translation>SSH ポート</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>SSH username</source>
+        <translation>SSH ユーザー名</translation>
+    </message>
+    <message>
+        <location line="+268"/>
+        <source>Saved password removed</source>
+        <translation>保存したパスワードを削除しました</translation>
+    </message>
+    <message>
+        <location line="-207"/>
+        <source>Select trusted Linux 9ns server executable</source>
+        <translation>信頼できる Linux 用 9ns サーバー実行ファイルを選択</translation>
+    </message>
+    <message>
+        <location line="-195"/>
+        <source>Server</source>
+        <translation>サーバー</translation>
+    </message>
+    <message>
+        <location line="+185"/>
+        <source>Server busy</source>
+        <translation>サーバーは使用中です</translation>
+    </message>
+    <message>
+        <location line="+162"/>
+        <source>Server domain</source>
+        <translation>サーバードメイン</translation>
+    </message>
+    <message>
+        <location line="-218"/>
+        <source>Server name</source>
+        <translation>サーバー名</translation>
+    </message>
+    <message>
+        <location line="+292"/>
+        <source>Start service</source>
+        <translation>サービスを開始</translation>
+    </message>
+    <message>
+        <location line="-190"/>
+        <source>Stop DNS on %1?</source>
+        <translation>%1 の DNS を停止しますか？</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Stop service…</source>
+        <translation>サービスを停止…</translation>
+    </message>
+    <message>
+        <location line="-432"/>
+        <location line="+394"/>
+        <source>Test SSH</source>
+        <translation>SSH をテスト</translation>
+    </message>
+    <message>
+        <location line="-174"/>
+        <source>Trusted Linux libstdc++ for the server</source>
+        <translation>サーバー用の信頼できる Linux 版 libstdc++</translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <source>Trusted SHA-256</source>
+        <translation>信頼できる SHA-256</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Trusted library SHA-256</source>
+        <translation>信頼できるライブラリの SHA-256</translation>
+    </message>
+    <message>
+        <location line="+221"/>
+        <source>Uninstall service…</source>
+        <translation>サービスをアンインストール…</translation>
+    </message>
+    <message>
+        <location line="-196"/>
+        <source>Uninstall the service and binary from %1? Configuration and ownership will be retained.</source>
+        <translation>%1 からサービスと実行ファイルを削除しますか？設定と所有権は保持されます。</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>Unlimited</source>
+        <translation>無制限</translation>
+    </message>
+    <message>
+        <location line="-156"/>
+        <source>Unverified</source>
+        <translation>未確認</translation>
+    </message>
+    <message>
+        <location line="+163"/>
+        <source>Upstream servers</source>
+        <translation>上流サーバー</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Validate DNSSEC</source>
+        <translation>DNSSEC を検証</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Verify SSH host key</source>
+        <translation>SSH ホスト鍵を確認</translation>
+    </message>
+    <message>
+        <location line="-133"/>
+        <source>Verify host</source>
+        <translation>ホストを確認</translation>
+    </message>
+    <message>
+        <location line="-136"/>
+        <source>Version</source>
+        <translation>バージョン</translation>
+    </message>
+    <message>
+        <location line="+124"/>
+        <source>dns.example.com</source>
+        <translation>dns.example.com</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Remote</name>
+    <message>
+        <location filename="../src/ui/personal/Remote.cpp" line="+218"/>
+        <source>Another profile owns this installation.</source>
+        <translation>このインストールは別のプロファイルが所有しています。</translation>
+    </message>
+    <message>
+        <location line="+55"/>
+        <source>Cannot read runtime library or it exceeds 64 MiB.</source>
+        <translation>ランタイムライブラリを読み取れないか、64 MiB を超えています。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Check the C++ library architecture and SHA-256 digest.</source>
+        <translation>C++ ライブラリのアーキテクチャと SHA-256 ダイジェストを確認してください。</translation>
+    </message>
+    <message>
+        <location line="-10"/>
+        <source>Check the binary architecture and trusted SHA-256 digest.</source>
+        <translation>バイナリのアーキテクチャと信頼済み SHA-256 ダイジェストを確認してください。</translation>
+    </message>
+    <message>
+        <location line="-66"/>
+        <source>Checking compatibility</source>
+        <translation>互換性を確認中</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <source>Connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>DNS verification failed. Check upstream connectivity.</source>
+        <translation>DNS 検証に失敗しました。上流サーバーへの接続を確認してください。</translation>
+    </message>
+    <message>
+        <location line="+231"/>
+        <source>Deployment failed.</source>
+        <translation>デプロイに失敗しました。</translation>
+    </message>
+    <message>
+        <location line="-117"/>
+        <source>Inactive</source>
+        <translation>非アクティブ</translation>
+    </message>
+    <message>
+        <location line="+52"/>
+        <source>Insufficient free space in /opt.</source>
+        <translation>/opt の空き容量が不足しています。</translation>
+    </message>
+    <message>
+        <location line="-175"/>
+        <source>Invalid DNS response.</source>
+        <translation>無効な DNS 応答です。</translation>
+    </message>
+    <message>
+        <location line="+155"/>
+        <source>Invalid operation.</source>
+        <translation>無効な操作です。</translation>
+    </message>
+    <message>
+        <location line="-137"/>
+        <source>Local DNS port already in use.</source>
+        <translation>ローカル DNS ポートは既に使用されています。</translation>
+    </message>
+    <message>
+        <location line="+135"/>
+        <source>Managed</source>
+        <translation>管理済み</translation>
+    </message>
+    <message>
+        <location line="-168"/>
+        <source>Management API rejected the request.</source>
+        <translation>管理 API がリクエストを拒否しました。</translation>
+    </message>
+    <message>
+        <location line="+167"/>
+        <source>Port 15353 is already in use.</source>
+        <translation>ポート 15353 は既に使用されています।</translation>
+    </message>
+    <message>
+        <location line="-55"/>
+        <source>Provisioning and management require a root SSH session.</source>
+        <translation>プロビジョニングと管理には root の SSH セッションが必要です。</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Ready</source>
+        <translation>準備完了</translation>
+    </message>
+    <message>
+        <location line="-143"/>
+        <source>Running</source>
+        <translation>実行中</translation>
+    </message>
+    <message>
+        <location line="+148"/>
+        <source>Select a Linux 9ns binary under 128 MiB.</source>
+        <translation>128 MiB 未満の Linux 用 9ns バイナリを選択してください。</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Service name conflict.</source>
+        <translation>サービス名が競合しています。</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>Starting service</source>
+        <translation>サービスを開始中</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Stopped</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location line="-154"/>
+        <source>Unexpected management reply.</source>
+        <translation>予期しない管理応答です。</translation>
+    </message>
+    <message>
+        <location line="+150"/>
+        <source>Uninstalled</source>
+        <translation>アンインストール済み</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Unrecognized installation. No changes made.</source>
+        <translation>認識されないインストールです。変更は行われませんでした。</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Unsupported CPU architecture.</source>
+        <translation>サポートされていない CPU アーキテクチャです。</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Unsupported DNS setting.</source>
+        <translation>サポートされていない DNS 設定です。</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Upload checksum mismatch. Retry deployment.</source>
+        <translation>アップロードのチェックサムが一致しません。デプロイを再試行してください。</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>Upload interrupted. Deploy again to resume.</source>
+        <translation>アップロードが中断されました。再デプロイして再開してください。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Uploading resolver</source>
+        <translation>リゾルバーをアップロード中</translation>
+    </message>
+    <message>
+        <location line="+156"/>
+        <source>Verification failed. Previous binary restored if present. Check runtime dependencies and DNS.</source>
+        <translation>検証に失敗しました。存在する場合は前のバイナリを復元しました。ランタイム依存関係と DNS を確認してください。</translation>
+    </message>
+    <message>
+        <location line="-30"/>
+        <source>Verifying DNS and management</source>
+        <translation>DNS と管理機能を検証中</translation>
+    </message>
+</context>
+<context>
+    <name>personal::Ssh</name>
+    <message>
+        <location filename="../src/ui/personal/Ssh.cpp" line="+206"/>
+        <source>Authenticating</source>
+        <translation>認証中</translation>
+    </message>
+    <message>
+        <location line="-97"/>
+        <source>Cannot connect. Check SSH address and port.</source>
+        <translation>接続できません。SSH のアドレスとポートを確認してください。</translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Cannot save the password. Retry without remembering it.</source>
+        <translation>パスワードを保存できません。記憶せずに再試行してください。</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Cannot unlock the saved password. Use Manage to forget it and sign in again.</source>
+        <translation>保存したパスワードを解除できません。「管理」で忘れてから再度サインインしてください。</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Check your private key and passphrase.</source>
+        <translation>秘密鍵とパスフレーズを確認してください。</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Checking domain</source>
+        <translation>ドメインを確認中</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Connecting</source>
+        <translation>接続中</translation>
+    </message>
+    <message>
+        <location line="-69"/>
+        <source>Enter your SSH password.</source>
+        <translation>SSH パスワードを入力してください。</translation>
+    </message>
+    <message>
+        <location line="+62"/>
+        <source>Invalid SSH endpoint or profile.</source>
+        <translation>SSH エンドポイントまたはプロファイルが無効です。</translation>
+    </message>
+    <message>
+        <location line="-52"/>
+        <source>SSH authentication failed. Check your credentials.</source>
+        <translation>SSH 認証に失敗しました。認証情報を確認してください。</translation>
+    </message>
+    <message>
+        <location line="-87"/>
+        <source>SSH channel failed. Check permissions and connection.</source>
+        <translation>SSH チャネルに失敗しました。権限と接続を確認してください。</translation>
+    </message>
+    <message>
+        <location line="+153"/>
+        <source>SSH host key changed. Verify the server identity before reconnecting.</source>
+        <translation>SSH ホスト鍵が変更されました。再接続する前にサーバーの身元を確認してください。</translation>
+    </message>
+    <message>
+        <location line="-41"/>
+        <source>Server busy or flock unavailable. Retry later.</source>
+        <translation>サーバーがビジーか、flock を利用できません。後で再試行してください。</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>The domain does not resolve to the saved IP. Check DNS or edit the domain.</source>
+        <translation>ドメインが保存された IP に解決されません。DNS を確認するか、ドメインを編集してください。</translation>
     </message>
 </context>
 </TS>

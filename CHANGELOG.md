@@ -2,6 +2,18 @@
 
 Notable changes to 9NS are recorded here.
 
+## [Unreleased]
+
+- Preserve the previous DNS and HTTP services on failed reloads and settings updates. Restart HTTP outside the listener after sending its response, and reject nonpositive timeouts.
+- Separate cached DNS responses by upstream route and outgoing client subnet. Reserve time for TCP fallback when UDP upstreams are silent.
+- Verify personal server deployment files before replacing them and restore the previous service unit, defaults, binary and runtime on failure.
+- Add context menus to the Public Resolvers & Relays Browser table (Test Latency (Ping), Copy Stamp, Add to My Servers, Create Pool from Selection...) and the Personal DNS Servers table (Test SSH, Deploy, Connect/Disconnect DNS, the Manage actions, and Create DNS Server), targeting the clicked row and preserving an existing multi-row selection.
+- Add Edit, Test and Delete actions to the DNS server table context menu, with inline results in the Status column and inline validation/edit/delete errors instead of result dialogs.
+- Add context menus to the Pools table (Edit…, Delete) and Rules table (Edit…, Move Up, Move Down, Delete), targeting only the clicked row and mirroring toolbar availability.
+- Add **Personal DNS Servers** and **DNS Checker** tools to the sidebar above Public Resolvers; both open the DNS page directly.
+- Add the DNS Checker tab: look up 13 DNS record types (A, AAAA, HTTPS, CNAME, MX, NS, TXT, SRV, SOA, CAA, DS, DNSKEY and PTR) for a URL or hostname through the running 9NS loopback engine, with per-type states shown in the sortable result table, copyable full values and atomic CSV export of answer rows.
+- Decode TXT, SOA, CAA, DS, DNSKEY and HTTPS answers in the desktop packet codec.
+
 ## [1.5.5] - 2026-12-23
 
 - Standardize help buttons across the UI.

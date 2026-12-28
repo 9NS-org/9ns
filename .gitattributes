@@ -28,3 +28,5 @@
 *.msi binary
 *.sys binary
 *.svg text
+tests/corpus/http/*.txt text eol=crlf whitespace=-blank-at-eof
+tests/corpus/http1/*.txt text eol=crlf whitespace=-blank-at-eof

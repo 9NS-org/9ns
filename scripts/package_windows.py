@@ -63,7 +63,7 @@ def main():
     print("=== Creating 9NS Windows x64 Distribution Package ===")
     print(f"Toolchain bin: {TOOLCHAIN_BIN}")
     print(f"Qt plugins:    {QT_PLUGINS_DIR}")
-    
+
     # 1. Clean staging directory
     if os.path.exists(STAGE_DIR):
         shutil.rmtree(STAGE_DIR)

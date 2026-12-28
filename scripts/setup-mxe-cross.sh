@@ -14,7 +14,8 @@ Environment:
   WINEPREFIX    Isolated Wine prefix (default: $HOME/.wine-9ns-mxe)
 
 The MXE dependency build includes qt6-qtbase, qt6-qtsvg, qt6-qttools, openssl, libsodium and
-nlohmann-json. Run once normally; --skip-mxe-build reuses an already built MXE tree.
+nlohmann-json. If the MXE tree lacks a libssh recipe, install target libssh in the
+MXE prefix before configuring the desktop app. Run once normally; --skip-mxe-build reuses an already built MXE tree.
 EOF
 }
 
@@ -56,8 +57,12 @@ fi
 if ! $skip_mxe_build; then
     echo "Building MXE Qt 6 and project dependencies for $MXE_TARGET."
     echo "This initial build is heavyweight; MXE caches the packages for later runs."
+    dependencies=(qt6-qtbase qt6-qtsvg qt6-qttools openssl libsodium nlohmann-json)
+    if [[ -f "$MXE_DIR/src/libssh.mk" ]]; then
+        dependencies+=(libssh)
+    fi
     make -C "$MXE_DIR" -j"$MXE_JOBS" MXE_TARGETS="$MXE_TARGET" \
-        qt6-qtbase qt6-qtsvg qt6-qttools openssl libsodium nlohmann-json
+        "${dependencies[@]}"
 fi
 
 cmake_wrapper="$MXE_DIR/usr/bin/$MXE_TARGET-cmake"

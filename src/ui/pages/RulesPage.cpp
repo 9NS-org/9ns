@@ -1,9 +1,11 @@
 #include "ui/pages/RulesPage.h"
 
+#include <QAction>
 #include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
+#include <QMenu>
 #include <QPushButton>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -60,6 +62,40 @@ RulesPage::RulesPage(QWidget* parent) : QWidget(parent) {
     connect(ruleTable_, &QTableWidget::itemSelectionChanged, this, &RulesPage::updateActionState);
     connect(ruleTable_, &QTableWidget::cellDoubleClicked, this, [this](int row, int) {
         emit editRequested(row);
+    });
+    ruleTable_->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(ruleTable_, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
+        const QModelIndex index = ruleTable_->indexAt(pos);
+        if (!index.isValid()) return;
+        const int row = index.row();
+        if (row < 0 || row >= ruleTable_->rowCount()) return;
+        ruleTable_->selectRow(row);
+        const auto movable = [this](int i) {
+            auto* item = ruleTable_->item(i, 0);
+            return item && !item->data(Qt::UserRole).toBool();
+        };
+        const bool ordinary = movable(row);
+        QMenu menu(this);
+        menu.setObjectName(QStringLiteral("ruleContextMenu"));
+        QAction* editAction = menu.addAction(tr("Edit…"));
+        QAction* moveUpAction = menu.addAction(tr("Move Up"));
+        QAction* moveDownAction = menu.addAction(tr("Move Down"));
+        menu.addSeparator();
+        QAction* deleteAction = menu.addAction(tr("Delete"));
+        moveUpAction->setEnabled(ordinary && row > 0 && movable(row - 1));
+        moveDownAction->setEnabled(ordinary && row + 1 < ruleTable_->rowCount()
+                                    && movable(row + 1));
+        deleteAction->setEnabled(ordinary);
+        QAction* chosen = menu.exec(ruleTable_->viewport()->mapToGlobal(pos));
+        if (chosen == editAction) {
+            emit editRequested(row);
+        } else if (chosen == moveUpAction) {
+            emit moveRequested(row, -1);
+        } else if (chosen == moveDownAction) {
+            emit moveRequested(row, 1);
+        } else if (chosen == deleteAction) {
+            emit deleteRequested(row);
+        }
     });
     root->addWidget(ruleTable_, 1);
 
