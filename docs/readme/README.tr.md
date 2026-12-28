@@ -30,12 +30,10 @@ Kurulum, yükseltme, katılımsız kurulum, onarım ve kaldırma için **[Kurulu
 - **Sorgu araçları:** Canlı sorgu geçmişine göz atın, çözülmüş ve ham paket ayrıntılarını inceleyin, sonuçları arayıp filtreleyin ve gecikmeyi gözden geçirin.
 - **Çözümleyici tarayıcısı:** Genel çözümleyicileri ve aktarıcıları arayın, gecikmeyi ölçün, girdileri sıralayıp filtreleyin ve Markdown, CSV veya TXT listelerini içe aktarın. İçe aktarılan listeler, web'den yenilenene kadar görüntülenen kataloğun yerini alır.
 - **İsteğe bağlı entegrasyonlar:** Bir Windows arka plan hizmeti veya Linux systemd çözümleyicisi çalıştırın, çekirdek DNS koruma sürücüsünü etkinleştirin veya yalnızca geri döngüde dinleyen bir SOCKS/HTTP CONNECT iletme vekil sunucusu sağlayın.
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** SSH üzerinden bir Linux DNS çözümleyicisi kurun ve yönetin.
+- **DNS Checker:** 9NS motoru çalışırken bir URL veya ana makine adı girin.
 
 Protokol ayrıntıları, arayüz araçları, çözümleyici içe aktarmaları ve vekil sunucusu sınırlamaları dahil tam özellik başvurusu için [features.md](../features/features.tr.md) belgesine bakın.
-
-### 1.5.7 sürümündeki yenilikler
-
-Kenar çubuğunu daraltabilir ve pencerenin altında hizmet durumunu görebilirsiniz. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
 ## Gereksinimler
 

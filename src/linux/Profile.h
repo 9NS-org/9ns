@@ -1,4 +1,4 @@
-// Linux profile 
+// Linux profile
 #ifndef _WIN32
 #pragma once
 

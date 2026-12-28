@@ -128,6 +128,20 @@ The response `msg` names the failing field, for example
 "tls://" (supported: plain address, udp://, dns://, tcp://)`. Validate the
 same values with `--check-config` on a copy of the config file.
 
+## Reload and settings failures
+
+- `reload failed; previous services restored` means the old DNS and control
+  services restarted. The edited file is still on disk. Correct it and run
+  `--check-config` with the same `--config` path before sending `SIGHUP` again.
+- `rollback failed` or `DNS rollback failed` means the previous service could
+  not restart. Check the original error and the rollback error in the journal
+  or CLI response. Verify that the configured addresses are available and the
+  service user can write to the config directory before restarting the unit.
+- A successful `personal health` only checks the control socket. On the remote
+  host, test the default personal DNS listener separately with
+  `dig @127.0.0.1 -p 15353 example.org A` and repeat with `+tcp`. For a custom
+  deployment, substitute the address and port from `dns.addresses`.
+
 ## Runtime / systemd
 
 ### Cannot bind port 53: permission denied

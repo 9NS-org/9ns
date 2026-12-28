@@ -90,6 +90,8 @@ La navigation principale est une barre latérale repliable avec trois destinatio
 | `Ctrl+5` | Paramètres | (onglet Paramètres actuel) |
 | `Ctrl+6` | Journaux | Journal système |
 
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Déployez et gérez un résolveur Linux via SSH.
+- **DNS Checker:** Lorsque le moteur 9NS fonctionne, saisissez une URL ou un nom d’hôte. Exportez les réponses au format CSV. Les requêtes PTR utilisent les adresses renvoyées par les requêtes A et AAAA.
 - **Journaux → Journal des requêtes :** Historique borné des requêtes avec recherche de domaine (`Ctrl+F`), filtrage par statut, tri numérique de la latence et actions par clic droit pour bloquer, contourner ou inspecter. L’affichage du journal et son filtre de statut par défaut se règlent dans **Paramètres → Général → Journal des requêtes**.
 - **Journaux → Journal système :** Rechercher avec Ctrl+F dans les 5 000 derniers messages de diagnostic, filtrer par niveau et copier les entrées correspondantes. Faire défiler vers le haut met en pause le défilement automatique ; **Dernier** le reprend. **Effacer le journal** ne vide que l’historique en mémoire.
 - **DNS → Serveurs DNS :** Résolveurs amont, cible par défaut et tests de latence intégrés. Sélection par cases à cocher avec en-tête de sélection globale à trois états, suppression groupée (les deux tableaux) et test groupé (serveurs) avec résultat par ligne, et options EDNS et DoH3 par serveur. **Résolveurs publics** ouvre le navigateur pour la recherche, la mesure et l’import.

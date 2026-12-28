@@ -304,7 +304,7 @@ void Proxy::acceptConnection(std::uintptr_t tcpSocket) {
     const SOCKET connection = accept(static_cast<SOCKET>(tcpSocket), nullptr, nullptr);
     if (connection == INVALID_SOCKET) {
         const int error = WSAGetLastError();
-        if (error != WSAECONNRESET && running_) { 
+        if (error != WSAECONNRESET && running_) {
             logger_.log(Logger::Level::Error, "accept failed (error " + std::to_string(error) + ")");
             std::this_thread::sleep_for(kErrorBackoff);
         }

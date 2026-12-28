@@ -79,7 +79,7 @@ bool createStagedArchive(StagedArchive& staged, const void* data, DWORD size, st
         errorOut = L"The temporary directory could not be resolved.";
         return false;
     }
-    const std::wstring tempRoot = std::wstring(tempPath).substr(0, wcslen(tempPath) - 1); 
+    const std::wstring tempRoot = std::wstring(tempPath).substr(0, wcslen(tempPath) - 1);
     if (isReparsePoint(tempRoot)) {
         errorOut = L"The temporary directory is a reparse point: " + tempRoot;
         return false;

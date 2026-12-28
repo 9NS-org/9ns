@@ -65,4 +65,4 @@ bool aeadOpen(const EVP_CIPHER* cipher, const std::vector<uint8_t>& key, const s
               const std::vector<uint8_t>& aad, const std::vector<uint8_t>& ciphertext,
               std::vector<uint8_t>& out, std::string& error);
 
-} 
+}

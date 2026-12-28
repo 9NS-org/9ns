@@ -90,6 +90,8 @@ Primary navigation is a collapsible sidebar with three destinations: **Logs**, *
 | `Ctrl+5` | Settings | (current Settings tab) |
 | `Ctrl+6` | Logs | System Log |
 
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Deploy and manage a Linux resolver over SSH.
+- **DNS Checker:** Enter a URL or hostname while the 9NS engine is running. Export answers to CSV. PTR lookups use the addresses returned by A and AAAA queries.
 - **Logs → Query Log:** Bounded query history with domain search (`Ctrl+F`), status filtering, numeric latency sorting, and right-click actions to block, bypass, or inspect. The log display and its default status filter can be changed in **Settings → General → Query Log**.
 - **Logs → System Log:** Search the latest 5,000 diagnostic messages with Ctrl+F, filter by level, and copy matching entries. Scroll up to pause automatic scrolling or select **Latest** to resume. **Clear Log** clears the in-memory history only.
 - **DNS → DNS Servers:** Upstream resolvers, default target, and inline latency tests. Checkbox selection with a tri-state select-all header, bulk delete (both tables) and bulk test (servers) with per-row results, and per-server EDNS and DoH3 options. **Public Resolvers** opens the browser for search, benchmark, and import.

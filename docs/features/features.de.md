@@ -90,6 +90,8 @@ Die Hauptnavigation ist eine einklappbare Seitenleiste mit drei Zielen: **Logs**
 | `Ctrl+5` | Einstellungen | (aktueller Einstellungen-Reiter) |
 | `Ctrl+6` | Logs | Systemprotokoll |
 
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Richten Sie einen Linux-Resolver über SSH ein und verwalten Sie ihn.
+- **DNS Checker:** Geben Sie bei laufender 9NS-Engine eine URL oder einen Hostnamen ein. Exportieren Sie die Antworten als CSV. PTR-Abfragen verwenden die Adressen aus den A- und AAAA-Antworten.
 - **Logs → Abfrageprotokoll:** Begrenzter Abfrageverlauf mit Domänensuche (`Ctrl+F`), Statusfilter, numerischer Latenzsortierung und Kontextmenüaktionen zum Blockieren, Umgehen oder Inspizieren. Die Anzeige des Protokolls und der Standard-Statusfilter lassen sich unter **Einstellungen → Allgemein → Abfrageprotokoll** ändern.
 - **Logs → Systemprotokoll:** Die letzten 5.000 Diagnosemeldungen mit Ctrl+F durchsuchen, nach Stufe filtern und passende Einträge kopieren. Nach oben scrollen pausiert das automatische Scrollen; **Neueste** setzt es fort. **Protokoll leeren** löscht nur den Verlauf im Arbeitsspeicher.
 - **DNS → DNS-Server:** Upstream-Resolver, Standardziel und Inline-Latenztests. Auswahl per Kontrollkästchen mit dreiwertigem „Alle auswählen“-Kopf, Sammellöschen (beide Tabellen) und Sammeltest (Server) mit Ergebnis pro Zeile sowie EDNS- und DoH3-Optionen pro Server. **Öffentliche Resolver** öffnet den Browser für Suche, Benchmark und Import.

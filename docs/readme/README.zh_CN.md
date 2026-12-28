@@ -30,12 +30,10 @@
 - **查询工具：** 浏览实时查询记录，检查解码后的数据包和原始数据包，搜索和筛选结果，并查看响应延迟。
 - **解析器浏览器：** 搜索公共解析器和中继，测试响应延迟，排序和筛选条目，并导入 Markdown、CSV 或 TXT 列表。导入的列表会替换当前显示的目录，直到下次从网络刷新。
 - **可选集成：** 运行 Windows 后台服务或 Linux systemd 解析器，启用内核级 DNS 守护驱动，或提供仅监听回环的 SOCKS/HTTP CONNECT 转发代理。
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** 通过 SSH 部署和管理 Linux DNS 解析器。
+- **DNS Checker:** 在 9NS 引擎运行时输入网址或主机名。可将应答导出为 CSV。PTR 查询使用 A 和 AAAA 应答返回的地址。
 
 有关协议、界面工具、列表导入和代理限制的详细信息，请参阅 [features.md](../features/features.zh_CN.md)。
-
-### 1.5.7 新功能
-
-现在可以折叠侧边栏，并在窗口底部查看服务状态。 [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
 ## 系统要求
 

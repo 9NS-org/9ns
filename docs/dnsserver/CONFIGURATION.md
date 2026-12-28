@@ -79,10 +79,14 @@ schema_version: 35
 
 ## Runtime settings changes
 
-Settings changed through `9ns ... personal settings patch-dns` use the same
-validation as the config file. The live DNS service is restarted and the file
-is atomically rewritten; if either step fails the previous service is restored
-and the error is returned. Rewritten files contain only `dns`, `log` and
+Use `personal settings get` to inspect the running configuration before
+sending a JSON object to `personal settings patch-dns`. The JSON names
+`upstream_servers` and `bootstrap_servers` correspond to `dns.upstream_dns`
+and `dns.bootstrap_dns` in YAML. Omitted fields keep their live values.
+
+A successful patch restarts DNS and atomically rewrites the file from the
+running settings. Apply pending file edits first or the patch can overwrite
+them. Rewritten files contain only `dns`, `log` and
 `schema_version`; comments and unknown keys are dropped. See
 [API.md](API.md).
 
@@ -105,8 +109,9 @@ failure, `2` command-line or request-body error.
 ## Signals
 
 - `SIGTERM` / `SIGINT`: shut down cleanly.
-- `SIGHUP`: reload configuration (services are stopped and recreated; the
-  previous services are restored if the reload fails).
+- `SIGHUP`: load the file before stopping DNS and control services. If either
+  replacement fails to start, the daemon tries to restart both old services.
+  It does not revert the file. See [reload failures](TROUBLESHOOTING.md#reload-and-settings-failures).
 
 ## Security guidance
 

@@ -293,7 +293,7 @@ LookupVerdict Resolver::resolveAddresses(const std::string& name, const std::str
             return LookupVerdict::Failed;
         }
         if (allUnspecified(found)) {
-            blockedFamily = true;  
+            blockedFamily = true;
             continue;
         }
         addresses.insert(addresses.end(), found.begin(), found.end());

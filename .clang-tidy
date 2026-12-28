@@ -1,4 +1,4 @@
-# Static-analysis ratchet 
+# Static-analysis ratchet
 Checks: '-*,bugprone-*,cert-*,concurrency-*,performance-*'
 WarningsAsErrors: 'bugprone-use-after-move,bugprone-dangling-handle,bugprone-unchecked-optional-access,bugprone-infinite-loop,bugprone-integer-division,cert-err58-cpp,concurrency-thread-clef'
 HeaderFilterRegex: 'src/(config|core|dns|dnsserver|filtering|home|net|observability|os|service|tui|util)/.*'

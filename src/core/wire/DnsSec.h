@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include "core/wire/DnsMessage.h"
-// DNSSEC status 
+// DNSSEC status
 enum class DnsSecStatus {
     Secure,
     Insecure,

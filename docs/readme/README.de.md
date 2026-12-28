@@ -30,12 +30,10 @@ Die Anleitung [install.md](../install/install.de.md) beschreibt Installation, Up
 - **Abfragewerkzeuge:** Durchsuchen Sie den Live-Abfrageverlauf, untersuchen Sie dekodierte und rohe Paketdetails, suchen und filtern Sie Ergebnisse und prüfen Sie Antwortzeiten.
 - **Resolver-Browser:** Suchen Sie öffentliche Resolver und Relays, messen Sie Latenzen, sortieren und filtern Sie Einträge und importieren Sie Markdown-, CSV- oder TXT-Listen. Importierte Listen ersetzen den angezeigten Katalog bis zur nächsten Aktualisierung aus dem Internet.
 - **Optionale Integrationen:** Betreiben Sie einen Windows-Hintergrunddienst oder einen Linux-Systemd-Resolver, aktivieren Sie den DNS-Schutztreiber im Kernel oder stellen Sie einen ausschließlich lokal erreichbaren SOCKS/HTTP-CONNECT-Weiterleitungs-Proxy bereit.
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Richten Sie einen Linux-Resolver über SSH ein und verwalten Sie ihn.
+- **DNS Checker:** Geben Sie bei laufender 9NS-Engine eine URL oder einen Hostnamen ein.
 
 [features.md](../features/features.de.md) erläutert Protokolle, Bedienelemente, Listenimport und Einschränkungen des Proxys.
-
-### Neu in 1.5.7
-
-Die Seitenleiste lässt sich einklappen. In der Fußleiste sehen Sie den Dienststatus. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
 ## Voraussetzungen
 

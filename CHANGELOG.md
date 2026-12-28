@@ -4,7 +4,7 @@ Notable changes to 9NS are recorded here.
 
 ## [1.5.7] - 2026-12-28
 
-- Preserve the previous DNS and HTTP services on failed reloads and settings updates. Restart HTTP outside the listener after sending its response, and reject nonpositive timeouts.
+- Preserve the previous DNS and control services if reloading the Linux companion server fails.
 - Separate cached DNS responses by upstream route and outgoing client subnet. Reserve time for TCP fallback when UDP upstreams are silent.
 - Verify personal server deployment files before replacing them and restore the previous service unit, defaults, binary and runtime on failure.
 - Add context menus to the Public Resolvers & Relays Browser table (Test Latency (Ping), Copy Stamp, Add to My Servers, Create Pool from Selection...) and the Personal DNS Servers table (Test SSH, Deploy, Connect/Disconnect DNS, the Manage actions, and Create DNS Server), targeting the clicked row and preserving an existing multi-row selection.

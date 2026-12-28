@@ -29,7 +29,13 @@ request body.
 
 ## Request and response
 
-One JSON object per line, one response line per request.
+Open a new connection for each request. Send one newline-terminated JSON
+object and read one response line. The server limits requests to 1 MiB and
+the client limits responses to 4 MiB. Both set five-second send and receive
+socket timeouts. These are not end-to-end DNS lookup deadlines.
+
+`health` confirms that the control service can respond. It does not send a
+DNS query or check upstream connectivity.
 
 | Operation | Request | Success response |
 | --- | --- | --- |
@@ -69,4 +75,5 @@ rejected with `decoding: property cannot be removed`. `upstream_timeout` must
 be positive and `queue_limit` must not be negative. `cache_size` also toggles
 cache enablement (`cache_size > 0`). A patch validates the upstream and
 bootstrap lists, restarts the live DNS service, persists the config file, and
-rolls the service back if writing or starting fails.
+attempts to restore the previous service if writing or starting fails. If the
+error includes `DNS rollback failed`, follow the [recovery steps](TROUBLESHOOTING.md#reload-and-settings-failures).

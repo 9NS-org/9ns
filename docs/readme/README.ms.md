@@ -30,12 +30,10 @@ Rujuk [install.md](../install/install.ms.md) untuk pemasangan, naik taraf, pemas
 - **Alat pertanyaan:** Tatal sejarah pertanyaan langsung, periksa butiran paket ternyahkod dan mentah, cari dan tapis hasil, serta semak kependaman.
 - **Pelayar penyelesai:** Cari penyelesai dan geganti awam, uji kependaman, isih dan tapis entri, serta import senarai Markdown, CSV atau TXT. Senarai yang diimport menggantikan katalog yang dipaparkan sehingga muat turun semula daripada web.
 - **Integrasi pilihan:** Jalankan perkhidmatan latar Windows atau penyelesai systemd Linux, dayakan pemacu pengawal DNS kernel, atau sediakan proksi pemajuan SOCKS/HTTP CONNECT yang hanya mendengar pada gelung balik.
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Pasang dan urus pelayan DNS Linux melalui SSH.
+- **DNS Checker:** Masukkan URL atau nama hos semasa enjin 9NS berjalan.
 
 Rujuk [features.md](../features/features.ms.md) untuk butiran protokol, alat antara muka, import senarai dan had proksi.
-
-### Baharu dalam 1.5.7
-
-Anda boleh meruntuhkan bar sisi dan melihat status perkhidmatan di bahagian bawah tetingkap. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
 ## Keperluan
 

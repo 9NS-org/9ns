@@ -151,12 +151,18 @@ Unit properties to know before editing:
 
 ## 7. Verify
 
+Run the control commands as the service user or root. The following examples
+assume the loopback configuration and a `/usr/local` install. `personal health`
+checks only the control socket. Check DNS over both UDP and TCP with `dig`;
+look for a successful status and an answer, not just a zero exit code.
+
 ```sh
 /usr/local/bin/9ns --config /var/lib/9ns/config.yaml personal health
 # → {"ok":true}
 /usr/local/bin/9ns --config /var/lib/9ns/config.yaml personal info
 # → {"arch":"amd64","channel":"development","os":"linux","start":...,"version":"v..."}
-dig @127.0.0.1 -p 15353 example.com                 # resolves via udp://1.1.1.1
+dig @127.0.0.1 -p 15353 example.com A
+dig @127.0.0.1 -p 15353 example.com A +tcp
 /usr/local/bin/9ns --version                        # or -v for the verbose block
 ```
 

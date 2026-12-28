@@ -1,4 +1,4 @@
-// Headless 9NS resolver for the systemd service. 
+// Headless 9NS resolver for the systemd service.
 #include "core/resolver/Engine.h"
 #include "core/shared/Logger.h"
 #include "core/resolver/Resolver.h"

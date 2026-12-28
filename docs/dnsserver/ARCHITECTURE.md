@@ -64,16 +64,21 @@ main.cpp ──parse_options──► configmgr::Manager::create (read + validat
 
 `configmgr::Manager` owns the DNS service, persists the typed config back to
 YAML on updates through `renameio` (atomic rename, mode `0600`), and keeps the
-control service in the same process. `SIGHUP` creates a candidate manager and
-restarts both services; on failure it restarts the previous services and
-reports `reload failed; previous services restored: ...`.
-`Manager::replace_dns` tears down the old DNS service, starts the candidate,
-and writes the config; on failure it stops the candidate, restarts the old
-service, and returns the original error.
+control service in the same process. There are two update paths:
+
+- On `SIGHUP`, `refresh()` builds a candidate manager before stopping either
+  service. If candidate startup fails, it tries to restart both old services.
+  This does not undo edits to the YAML file.
+- For `settings.patch_dns`, `Manager::replace_dns` validates the merged config
+  before stopping DNS. It starts the replacement before writing the file.
+  If shutdown, startup or persistence fails, it restores the in-memory settings
+  and tries to restart the old DNS service. The control socket stays available.
+
+Both paths report the original error and any rollback failure.
 
 ## DNS service (`dnssvc`)
 
-`src/dnssvc.cpp` binds UDP and TCP sockets for each entry in `dns.addresses`
+`src/dnsserver/core/service/dnssvc.cpp` binds UDP and TCP sockets for each entry in `dns.addresses`
 (`bind_socket`). Query handling (`handle_query`) does:
 
 1. DNS wire validation, question parsing, `refuse_any` check and per-client

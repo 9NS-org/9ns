@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a self-contained 9NS AppImage for Linux x86_64 
+# Build a self-contained 9NS AppImage for Linux x86_64
 
 set -euo pipefail
 

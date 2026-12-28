@@ -30,12 +30,10 @@ Consultez [install.md](../install/install.fr.md) pour installer, mettre à jour,
 - **Outils de requête :** parcourez l’historique des requêtes en direct, examinez les détails des paquets décodés et bruts, recherchez et filtrez les résultats et mesurez la latence.
 - **Navigateur de résolveurs :** recherchez des résolveurs et relais publics, mesurez la latence, triez et filtrez les entrées et importez des listes Markdown, CSV ou TXT. Une liste importée remplace le catalogue affiché jusqu’à la prochaine actualisation en ligne.
 - **Intégrations facultatives :** exécutez un service Windows en arrière-plan ou un résolveur systemd Linux, activez le pilote de protection DNS du noyau ou utilisez un proxy de transfert SOCKS/HTTP CONNECT accessible uniquement sur l’interface de bouclage.
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Déployez et gérez un résolveur Linux via SSH.
+- **DNS Checker:** Lorsque le moteur 9NS fonctionne, saisissez une URL ou un nom d’hôte.
 
 [features.md](../features/features.fr.md) détaille les protocoles, les outils de l’interface, les imports et les limites du proxy.
-
-### Nouveautés de la version 1.5.7
-
-Vous pouvez réduire la barre latérale et consulter l’état du service au bas de la fenêtre. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
 ## Prérequis
 

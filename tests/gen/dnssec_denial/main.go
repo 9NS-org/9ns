@@ -131,7 +131,7 @@ func nsec3Chain(sets map[string][][]dns.RR, optOut bool) map[string]dns.RR {
 	var entries []entry
 	for _, n := range sortedNames(sets) {
 		if optOut && n == "sub."+zone {
-			continue 
+			continue
 		}
 		entries = append(entries, entry{owner: nsec3Owner(n), types: typesAt(sets, n)})
 	}
@@ -233,7 +233,7 @@ func main() {
 		m.Extra = append(dnskey(), s.sign(dnskey()))
 		return m
 	}
-	soa := func() []dns.RR { return sets[zone][0] } 
+	soa := func() []dns.RR { return sets[zone][0] }
 	section("nsec")
 	{
 		var ns []dns.RR

@@ -36,10 +36,11 @@ The repository also contains the Linux-only companion DNS server under `src/dnss
 - **DNSSEC:** Validate secure upstream responses and report secure, insecure, bogus, or indeterminate results.
 - **Privacy controls:** Dual-stack loopback, multi-homed leak mitigation, and a watchdog that can restore adapter DNS after an unexpected shutdown. Optional DNS policy controls intercept injected DNS, block system TCP DNS, and bypass local DNS during captive-portal sign-in.
 - **Query tools:** Browse live query history, inspect decoded and raw packet details, search and filter results, review latency, and right-click a query to add its domain to the current saved rule.
-- **Resolver browser:** Search public resolvers and relays, benchmark latency, sort and filter entries, and import Markdown, CSV, or TXT lists. 
+- **Resolver browser:** Search public resolvers and relays, benchmark latency, sort and filter entries, and import Markdown, CSV, or TXT lists.
 - **Server health visibility:** Unresponsive DNS servers are shown in red in the DNS Servers table, pools containing them are highlighted in red, and failed query-log results are shown in red.
 - **Optional integrations:** Run a Windows background service or Linux systemd resolver with live service state in the footer, enable the kernel DNS guard driver, or provide a loopback-only SOCKS/HTTP CONNECT forwarding proxy.
-- **Personal DNS Servers:** Press Ctrl+2 and choose **Set up personal server…** to add a Linux resolver. Manage it under **Personal DNS Servers**.See [docs/dnsserver/SERVER.md](docs/dnsserver/SERVER.md).
+- **Personal DNS Servers:** Open this sidebar tool to deploy and manage a [Linux resolver](docs/dnsserver/SERVER.md) over SSH.
+- **DNS Checker:** Enter a URL or hostname to check DNS records through the running 9NS engine and export answers to CSV.
 
 See [features.md](docs/features/features.md) for the full feature reference, including protocol details, interface tools, resolver imports, and proxy limitations.
 

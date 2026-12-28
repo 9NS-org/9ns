@@ -27,7 +27,7 @@ struct UpstreamConfig {
     std::string name;
     std::string type;
     std::string address;
-    std::string stamp = {};  
+    std::string stamp = {};
     uint16_t port = 0;  // 0 uses default for the protocol
     std::vector<std::string> bootstrapIps = {};
     std::string sni = {};
@@ -67,7 +67,7 @@ struct ForwardProxyConfig {
     std::string password;
     uint16_t maxClients = 128;
     uint16_t idleTimeoutSeconds = 120;
-    bool allowPlainHttp = true; 
+    bool allowPlainHttp = true;
 };
 
 struct UpstreamProxyConfig {

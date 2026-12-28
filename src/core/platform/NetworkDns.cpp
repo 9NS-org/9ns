@@ -36,7 +36,7 @@ bool isLoopbackAddress(const SOCKET_ADDRESS& address) {
     return isLoopbackText(text);
 }
 
-    
+
 std::vector<std::string> collectAdapterDns(std::string& suffix) {
     std::vector<std::string> servers;
     ULONG size = 16 * 1024;
@@ -87,7 +87,7 @@ bool detectCaptivePortal() {
     hints.ai_flags = AI_ADDRCONFIG;
     addrinfo* result = nullptr;
     if (getaddrinfo("www.msftconnecttest.com", "80", &hints, &result) != 0 || result == nullptr) {
-        return false; 
+        return false;
     }
 
     bool captive = false;

@@ -399,4 +399,4 @@ DWORD WINAPI installThread(LPVOID) {
     consoleOutput(result.text + L"\r\n");
     return static_cast<DWORD>(result.code);
 }
-} 
+}

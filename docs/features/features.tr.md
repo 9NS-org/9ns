@@ -90,6 +90,8 @@ Birincil gezinme üç hedefi olan katlanabilir bir kenar çubuğudur: **Logs**, 
 | `Ctrl+5` | Settings | (geçerli Settings sekmesi) |
 | `Ctrl+6` | Logs | System Log |
 
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** SSH üzerinden bir Linux DNS çözümleyicisi kurun ve yönetin.
+- **DNS Checker:** 9NS motoru çalışırken bir URL veya ana makine adı girin. Yanıtları CSV olarak dışa aktarın. PTR sorguları A ve AAAA yanıtlarındaki adresleri kullanır.
 - **Logs → Query Log:** Etki alanı araması (`Ctrl+F`), durum filtresi, sayısal gecikme sıralaması ve engelleme, bypass etme veya inceleme için sağ tıklama eylemleriyle sınırlı sorgu geçmişi. Günlük görünümü ve varsayılan durum filtresi **Settings → General → Query Log** bölümünden değiştirilebilir.
 - **Logs → System Log:** En son 5.000 tanılama iletisini Ctrl+F ile arayın, düzeye göre filtreleyin ve eşleşen girdileri kopyalayın. Otomatik kaydırmayı duraklatmak için yukarı kaydırın veya sürdürmek için **Latest** öğesini seçin. **Clear Log** yalnızca bellek içindeki geçmişi temizler.
 - **DNS → DNS Servers:** Üst akış çözümleyicileri, varsayılan hedef ve satır içi gecikme testleri. Üç durumlu tümünü seç başlığıyla onay kutusu seçimi, toplu silme (her iki tabloda) ve toplu test (sunucularda) satır sonuçlarıyla ve sunucu başına EDNS ve DoH3 seçenekleri. **Public Resolvers** arama, ölçüm ve içe aktarma tarayıcısını açar.

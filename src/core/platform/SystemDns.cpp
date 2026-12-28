@@ -302,7 +302,7 @@ std::vector<Adapter> eligibleAdapters() {
     std::vector<Adapter> result;
     const std::vector<uint8_t> buffer = queryAdapters(AF_UNSPEC);
     if (buffer.empty()) {
-        return result; 
+        return result;
     }
     for (const IP_ADAPTER_ADDRESSES* a = reinterpret_cast<const IP_ADAPTER_ADDRESSES*>(buffer.data()); a;
          a = a->Next) {

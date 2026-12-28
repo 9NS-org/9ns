@@ -1,4 +1,4 @@
-# %post scriptlet for the 9ns .rpm package 
+# %post scriptlet for the 9ns .rpm package
 if ! id 9ns >/dev/null 2>&1; then
   if command -v systemd-sysusers >/dev/null 2>&1; then
     systemd-sysusers /usr/lib/sysusers.d/9ns.conf >/dev/null 2>&1 || true

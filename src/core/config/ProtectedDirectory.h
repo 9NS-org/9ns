@@ -55,7 +55,7 @@ std::wstring buildNativeUninstallString(const std::wstring& executable, bool qui
 std::wstring buildNativeRepairString(const std::wstring& executable);
 bool isSafeNetshValue(const std::wstring& value);
 bool isSafeAddressToken(const std::wstring& token);
-}  
+}
 namespace protected_runtime {
 constexpr wchar_t kConfigFileName[] = L"config.json";
 constexpr wchar_t kBackupFileName[] = L"system-dns-backup.json";

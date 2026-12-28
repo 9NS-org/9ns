@@ -90,6 +90,8 @@ La navegación principal es una barra lateral plegable con tres destinos: **Regi
 | `Ctrl+5` | Configuración | (pestaña de Configuración actual) |
 | `Ctrl+6` | Registros | Registro del sistema |
 
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Instale y gestione un resolvedor Linux por SSH.
+- **DNS Checker:** Con el motor de 9NS en marcha, introduzca una URL o un nombre de host. Exporte las respuestas a CSV. Las consultas PTR usan las direcciones devueltas por A y AAAA.
 - **Registros → Registro de consultas:** Historial acotado de consultas con búsqueda de dominios (`Ctrl+F`), filtro por estado, ordenación numérica de latencia y acciones de clic derecho para bloquear, omitir o inspeccionar. La visualización del registro y su filtro de estado predeterminado se pueden cambiar en **Configuración → General → Registro de consultas**.
 - **Registros → Registro del sistema:** Buscar con Ctrl+F en los últimos 5.000 mensajes de diagnóstico, filtrar por nivel y copiar las entradas coincidentes. Desplazarse hacia arriba pausa el desplazamiento automático; **Más reciente** lo reanuda. **Borrar registro** borra solo el historial en memoria.
 - **DNS → Servidores DNS:** Resolutores ascendentes, destino predeterminado y pruebas de latencia en línea. Selección con casillas y encabezado de selección total de tres estados, eliminación masiva (ambas tablas) y prueba masiva (servidores) con resultados por fila, y opciones EDNS y DoH3 por servidor. **Resolutores públicos** abre el navegador para buscar, medir e importar.

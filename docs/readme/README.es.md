@@ -30,12 +30,10 @@ Consulta [install.md](../install/install.es.md) para instalar, actualizar, autom
 - **Herramientas de consulta:** Explora el historial de consultas en vivo, examina detalles de paquetes decodificados y en bruto, busca y filtra resultados y revisa la latencia.
 - **Navegador de resolutores:** Busca resolutores y retransmisores públicos, mide la latencia, ordena y filtra entradas e importa listas Markdown, CSV o TXT. Una lista importada sustituye al catálogo visible hasta la próxima actualización desde la web.
 - **Integraciones opcionales:** Ejecuta un servicio de Windows en segundo plano o un resolutor systemd de Linux, activa el controlador de protección DNS del núcleo o usa un proxy SOCKS/HTTP CONNECT de reenvío que solo escucha en la interfaz de bucle local.
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Instale y gestione un resolvedor Linux por SSH.
+- **DNS Checker:** Con el motor de 9NS en marcha, introduzca una URL o un nombre de host.
 
 Consulta [features.md](../features/features.es.md) para conocer los protocolos, las herramientas de la interfaz, la importación de listas y las limitaciones del proxy.
-
-### Novedades de 1.5.7
-
-Puede contraer la barra lateral y consultar el estado del servicio al pie de la ventana. [CHANGELOG.md](../../CHANGELOG.md#155---2026-12-23)
 
 ## Requisitos
 

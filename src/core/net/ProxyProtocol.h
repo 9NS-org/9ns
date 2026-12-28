@@ -77,7 +77,7 @@ std::string httpMethod(const Bytes& bytes);
 struct HttpForwardRequest {
     Target target;
     std::string method;
-    std::string originForm;  
+    std::string originForm;
     std::vector<std::pair<std::string, std::string>> headers;
     bool hasCredentials = false;
     std::string username;

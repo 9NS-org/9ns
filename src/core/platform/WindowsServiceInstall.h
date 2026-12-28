@@ -28,7 +28,7 @@ enum class RollbackDisposition {
 struct InstallOutcome {
     bool succeeded = false;
     bool caughtException = false;
-    const char* operation = nullptr; 
+    const char* operation = nullptr;
     DWORD operationError = ERROR_SUCCESS;
     RollbackDisposition rollback = RollbackDisposition::NotNeeded;
     DWORD rollbackError = ERROR_SUCCESS;
@@ -39,4 +39,4 @@ InstallApi systemInstallApi() noexcept;
 bool installServiceWithApi(const InstallApi& api, std::string& error,
                            InstallOutcome* outcome = nullptr);
 
-}  
+}

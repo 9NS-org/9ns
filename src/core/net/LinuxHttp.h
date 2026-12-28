@@ -1,4 +1,4 @@
-// Bounded HTTPS client 
+// Bounded HTTPS client
 #ifndef _WIN32
 #pragma once
 

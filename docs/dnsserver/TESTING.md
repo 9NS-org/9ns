@@ -100,11 +100,11 @@ engine instead. Each libFuzzer build also registers a 512-run smoke test per
 target (`nine_fuzz_<target>_smoke`, label `fuzz`) against a writable copy of
 its seed corpus.
 
-- **ClusterFuzzLite** (`.clusterfuzzlite/`, weekly batch workflow
-  `.github/workflows/clusterfuzzlite.yml`): builds and runs all targets with
-  ASan in the OSS-Fuzz base image; findings become GitHub issues.
-- **OSS-Fuzz** submission staging lives in `oss-fuzz/` (see
-  [OSS_FUZZ.md](OSS_FUZZ.md)).
+The [ClusterFuzzLite workflow](../../.github/workflows/clusterfuzzlite.yml)
+requests an ASan batch run every Monday at 07:00 UTC or on manual dispatch.
+The workflow is separate from local CTest smoke tests. See
+[OSS_FUZZ.md](OSS_FUZZ.md) for the missing integration files and the
+requirements for an upstream submission.
 
 ## Coverage
 

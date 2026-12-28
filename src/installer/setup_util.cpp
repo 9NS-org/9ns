@@ -216,4 +216,4 @@ bool writeAllBytes(HANDLE file, const void* data, DWORD size) {
     return FlushFileBuffers(file) != 0;
 }
 
-} 
+}

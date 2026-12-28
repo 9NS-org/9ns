@@ -88,7 +88,7 @@ private:
         try {
             (void)api_->closeServiceHandle(value_);
         } catch (...) {
-            
+
         }
         value_ = nullptr;
     }
@@ -135,7 +135,7 @@ public:
 
 private:
     const InstallApi& api_;
-    SC_HANDLE service_; 
+    SC_HANDLE service_;
     InstallOutcome& outcome_;
     bool armed_;
 };
@@ -301,4 +301,4 @@ bool installServiceWithApi(const InstallApi& api, std::string& error, InstallOut
     return false;
 }
 
-} 
+}

@@ -90,6 +90,8 @@ Navigasi utama ialah bar sisi boleh lipat dengan tiga destinasi: **Log**, **DNS*
 | `Ctrl+5` | Tetapan | (tab Tetapan semasa) |
 | `Ctrl+6` | Log | Log Sistem |
 
+- **[Personal DNS Servers](../dnsserver/SERVER.md):** Pasang dan urus pelayan DNS Linux melalui SSH.
+- **DNS Checker:** Masukkan URL atau nama hos semasa enjin 9NS berjalan. Eksport jawapan ke CSV. Carian PTR menggunakan alamat yang dikembalikan oleh pertanyaan A dan AAAA.
 - **Log → Log Kuiri:** Sejarah kuiri terhad dengan carian domain (`Ctrl+F`), penapisan status, pengisihan kependaman berangka, dan tindakan klik kanan untuk menyekat, memintas, atau memeriksa. Paparan log dan penapis status lalai boleh diubah dalam **Tetapan → Umum → Log Kuiri**.
 - **Log → Log Sistem:** Cari 5,000 mesej diagnostik terkini dengan Ctrl+F, tapis mengikut tahap, dan salin entri yang sepadan. Tatal ke atas untuk menjeda penatalan automatik atau pilih **Terkini** untuk menyambung. **Kosongkan Log** hanya mengosongkan sejarah dalam memori.
 - **DNS → DNS Servers:** Penyelesai hulu, sasaran lalai, dan ujian kependaman sebaris. Pemilihan kotak semak dengan pengepala pilih-semua triadaan, padam pukal (kedua-dua jadual) dan uji pukal (pelayan) dengan hasil setiap baris, serta pilihan EDNS dan DoH3 setiap pelayan. **Penyelesai Awam** membuka pelayar untuk carian, penanda aras dan import.

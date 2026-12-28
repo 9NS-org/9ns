@@ -56,7 +56,7 @@ struct QueryContext {
     bool doBit = false;
     bool hasOpt = false;
     uint16_t ednsPayloadSize = 0;
-    uint64_t ednsOptionsHash = 0;  // FNV-1a 
+    uint64_t ednsOptionsHash = 0;  // FNV-1a
 };
 
 struct Record {

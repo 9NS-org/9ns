@@ -69,7 +69,7 @@ cmake --build --preset gcc16-cxx26
 # 3. Validate the bundled loopback-only example config
 ./build/gcc16-cxx26/9ns --config config/9ns.example.yaml --check-config
 
-# 4. Run it (DNS on 127.0.0.1:15353, control socket in the current dir)
+# 4. Run it (DNS on 127.0.0.1:15353, control socket at config/control.sock)
 ./build/gcc16-cxx26/9ns --config config/9ns.example.yaml
 
 # 5. Smoke-test from another terminal
@@ -102,8 +102,8 @@ Exit codes: `0` success/help/version/valid config, `1` runtime or validation
 failure, `2` command-line or request-body error.
 
 Signals: `SIGTERM`/`SIGINT` shut down cleanly; `SIGHUP` reloads configuration
-(services are stopped and recreated, with rollback to the previous services on
-failure).
+from disk. If replacement services fail to start, the daemon attempts to
+restore the previous services, not the file. See [reload failures](TROUBLESHOOTING.md#reload-and-settings-failures).
 
 ## Configuration
 
@@ -177,7 +177,7 @@ ctest --preset gcc16-cxx26-tsan --output-on-failure   # TSan preset
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Toolchain, presets, coding rules |
 | [TESTING.md](TESTING.md) | Test suites, sanitizers, fuzzing, benchmarks, fixtures |
 | [BENCHMARKS.md](BENCHMARKS.md) | Microbenchmark and load-probe runners, golden-response snapshots |
-| [OSS_FUZZ.md](OSS_FUZZ.md) | OSS-Fuzz submission staging |
+| [OSS_FUZZ.md](OSS_FUZZ.md) | ClusterFuzzLite status and OSS-Fuzz submission requirements |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Build/runtime symptom → cause → fix |
 | [RELEASE.md](RELEASE.md) | Versioning, `.tar.gz`/`.deb`/`.rpm` packaging, release checklist |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | Contribution workflow |
